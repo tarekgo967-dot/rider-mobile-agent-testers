@@ -1,0 +1,78 @@
+name: Rider 18376 dirty+fresh API36 compileverify
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/test-18376.yml"]
+jobs:
+  test:
+    name: v18376 ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [google_apis, default]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download 18350 from channel, rebuild 18372 and 18373 from private patches, verify sha256
+        run: |
+          set -euo pipefail
+          mkdir -p "evidence-v18376-${{ matrix.target }}"
+          python3 - <<'PYEOF' 2>&1 | tee "evidence-v18376-${{ matrix.target }}/download-summary.txt"
+          import hashlib, urllib.request
+          UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
+          BASE = "https://rider-updates.togo-rider-test.pages.dev/updates/"
+          EXPECT = {
+            "18350": ("e2283f588e910fcee701cffec27a14b63d898e999d8a61a97eb2daaaf6a287b2", 79900523),
+          }
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                  return r.read()
+          for v, (exp_sha, exp_size) in EXPECT.items():
+              blob = b""
+              for i in range(10):
+                  name = f"rider-{v}.apk.part{i:02d}"
+                  data = get(BASE + v + "/" + name)
+                  print("part ok", name, len(data), hashlib.sha256(data).hexdigest())
+                  blob += data
+              h = hashlib.sha256(blob).hexdigest()
+              print(f"rider-{v}.apk size={len(blob)} sha256={h}")
+              assert len(blob) == exp_size and h == exp_sha, f"{v} mismatch"
+              open(f"rider-{v}.apk", "wb").write(blob)
+          print("channel APKs verified")
+          PYEOF
+          cat patch18372/part00.b64 patch18372/part01.b64 | grep -v '^#' | base64 -d > patch-18350-to-18372.zst
+          echo "120022fb319a353b330a27457b884f9b1ef31f386242be9137973dfbba9267a0  patch-18350-to-18372.zst" | sha256sum -c -
+          zstd -d --long=27 --patch-from=rider-18350.apk patch-18350-to-18372.zst -o rider-18372.apk -f
+          echo "364cce096d6fcef61370fe2db61def888c2ac31425012d7a15da6b5b95283060  rider-18372.apk" | sha256sum -c - | tee -a "evidence-v18376-${{ matrix.target }}/download-summary.txt"
+          cat patch18373/part00.b64 patch18373/part01.b64 | grep -v '^#' | base64 -d > patch-18350-to-18373.zst
+          echo "487db23ae08cb477326b03468e8cb673d9009dac4e4ff5d8283e9581be595042  patch-18350-to-18373.zst" | sha256sum -c -
+          zstd -d --long=27 --patch-from=rider-18350.apk patch-18350-to-18373.zst -o rider-18373.apk -f
+          echo "ca345bfb7e0246087385ea58a63ff50cc24a9e0eda748f783df87e85b6422c13  rider-18373.apk" | sha256sum -c - | tee -a "evidence-v18376-${{ matrix.target }}/download-summary.txt"
+          cat patch18376/part00.b64 patch18376/part01.b64 | grep -v '^#' | base64 -d > patch-18350-to-18376.zst
+          echo "78b644ac396aaa8a0a92e35d366489b313d9e4151a604bde54cb030e0c933dc8  patch-18350-to-18376.zst" | sha256sum -c -
+          zstd -d --long=27 --patch-from=rider-18350.apk patch-18350-to-18376.zst -o rider-18376.apk -f
+          echo "72f0c157a10fc85d4cecbc3210df5c84310f2acd3cd8ddba929b7bc8444c3e52  rider-18376.apk" | sha256sum -c - | tee -a "evidence-v18376-${{ matrix.target }}/download-summary.txt"
+          ls -l rider-18372.apk rider-18373.apk rider-18376.apk | tee -a "evidence-v18376-${{ matrix.target }}/download-summary.txt"
+      - name: Run dirty upgrade on Android emulator API36 4GB RAM
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -memory 4096 -cores 4
+          disable-animations: true
+          script: bash .github/scripts/test-18376.sh ${{ matrix.target }}
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rider-v18376-${{ matrix.target }}-evidence
+          path: evidence-v18376-${{ matrix.target }}/
+          if-no-files-found: warn
