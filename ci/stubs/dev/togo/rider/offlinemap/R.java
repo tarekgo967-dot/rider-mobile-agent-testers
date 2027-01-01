@@ -15,6 +15,10 @@ public final class R {
         public static int ic_back;
         public static int ic_about;
         public static int ic_bell;
+        public static int ic_trip_cancel;
+        public static int ic_trip_postpone;
+        public static int ic_trip_partial_return;
+        public static int ic_trip_full_return;
     }
     public static final class id {
         public static int rider_update_card;
