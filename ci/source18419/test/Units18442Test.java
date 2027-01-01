@@ -183,7 +183,7 @@ public class Units18442Test {
         eq(rl.timeText(Double.valueOf(30)), "1 د", "timeText min");
         eq(rl.timeText(Double.valueOf(3600)), "1 س", "timeText hour");
         eq(rl.timeText(Double.valueOf(3900)), "1 س 5 د", "timeText hour minutes");
-        eq(rl.distanceText(Double.valueOf(999.6)), "1000 م", "distanceText rounded meters");
+        eq(rl.distanceText(Double.valueOf(999.6)), "1.0 كم", "distanceText rounded to km");
         eq(rl.distanceText(Double.valueOf(1500)), "1.5 كم", "distanceText km");
         eq(rl.distanceText(null), "—", "distanceText null");
         RouteLegs.Plan emptyPlan = rl.build(new BrouterEngine(new File("/tmp")),
