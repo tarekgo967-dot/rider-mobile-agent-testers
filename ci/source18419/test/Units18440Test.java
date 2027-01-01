@@ -6,6 +6,8 @@ public class Units18440Test {
         n++; if (!c) throw new AssertionError(name);
     }
     public static void main(String[] args) throws Exception {
+        org.json.JSONArray sharedArr = sharedArr;
+        org.json.JSONObject sharedObj = sharedObj;
         // NotificationCenter$Item
         dev.togo.rider.offlinemap.NotificationCenter.Item a_NotificationItemSource = new dev.togo.rider.offlinemap.NotificationCenter.Item("x-id", "x-kind", "x-title", "x-body", "x-createdAt", "x-openedAt", "x-readAt", "x-acknowledgedAt", 11L);
         dev.togo.rider.offlinemap.NotificationCenter.Item b_NotificationItemSource = new dev.togo.rider.offlinemap.NotificationCenter.Item("x-id", "x-kind", "x-title", "x-body", "x-createdAt", "x-openedAt", "x-readAt", "x-acknowledgedAt", 11L);
@@ -40,14 +42,14 @@ public class Units18440Test {
         catch (NullPointerException e) { threw_UpdateCardContentSource = "state".equals(e.getMessage()); }
         ok(threw_UpdateCardContentSource, "UpdateCardContent check state");
         // BreakFlag$State
-        dev.togo.rider.offlinemap.BreakFlag.State a_BreakFlagStateSource = new dev.togo.rider.offlinemap.BreakFlag.State(7, true, "x-installation", 7, new org.json.JSONArray(), true);
-        dev.togo.rider.offlinemap.BreakFlag.State b_BreakFlagStateSource = new dev.togo.rider.offlinemap.BreakFlag.State(7, true, "x-installation", 7, new org.json.JSONArray(), true);
+        dev.togo.rider.offlinemap.BreakFlag.State a_BreakFlagStateSource = new dev.togo.rider.offlinemap.BreakFlag.State(7, true, "x-installation", 7, sharedArr, true);
+        dev.togo.rider.offlinemap.BreakFlag.State b_BreakFlagStateSource = new dev.togo.rider.offlinemap.BreakFlag.State(7, true, "x-installation", 7, sharedArr, true);
         ok(a_BreakFlagStateSource.equals(b_BreakFlagStateSource) && a_BreakFlagStateSource.hashCode() == b_BreakFlagStateSource.hashCode(), "BreakFlag$State eq/hash");
-        ok(a_BreakFlagStateSource.copy(7, true, "x-installation", 7, new org.json.JSONArray(), true).equals(a_BreakFlagStateSource), "BreakFlag$State copy");
+        ok(a_BreakFlagStateSource.copy(7, true, "x-installation", 7, sharedArr, true).equals(a_BreakFlagStateSource), "BreakFlag$State copy");
         ok(dev.togo.rider.source18419.BreakFlagStateSource.copy$default(a_BreakFlagStateSource, 0, false, null, 0, null, false, 63, null).equals(a_BreakFlagStateSource), "BreakFlag$State copy$default");
         ok(a_BreakFlagStateSource.toString().startsWith("State(v="), "BreakFlag$State toString");
         boolean threw_BreakFlagStateSource = false;
-        try { new dev.togo.rider.offlinemap.BreakFlag.State(7, true, null, 7, new org.json.JSONArray(), true); }
+        try { new dev.togo.rider.offlinemap.BreakFlag.State(7, true, null, 7, sharedArr, true); }
         catch (NullPointerException e) { threw_BreakFlagStateSource = "installation".equals(e.getMessage()); }
         ok(threw_BreakFlagStateSource, "BreakFlag$State check installation");
         // Tour$Step
@@ -62,10 +64,10 @@ public class Units18440Test {
         catch (NullPointerException e) { threw_TourStepSource = "icon".equals(e.getMessage()); }
         ok(threw_TourStepSource, "Tour$Step check icon");
         // GatewayClient$Answer
-        dev.togo.rider.offlinemap.GatewayClient.Answer a_GatewayAnswerSource = new dev.togo.rider.offlinemap.GatewayClient.Answer(true, "x-code", new org.json.JSONObject(), 11L, 7);
-        dev.togo.rider.offlinemap.GatewayClient.Answer b_GatewayAnswerSource = new dev.togo.rider.offlinemap.GatewayClient.Answer(true, "x-code", new org.json.JSONObject(), 11L, 7);
+        dev.togo.rider.offlinemap.GatewayClient.Answer a_GatewayAnswerSource = new dev.togo.rider.offlinemap.GatewayClient.Answer(true, "x-code", sharedObj, 11L, 7);
+        dev.togo.rider.offlinemap.GatewayClient.Answer b_GatewayAnswerSource = new dev.togo.rider.offlinemap.GatewayClient.Answer(true, "x-code", sharedObj, 11L, 7);
         ok(a_GatewayAnswerSource.equals(b_GatewayAnswerSource) && a_GatewayAnswerSource.hashCode() == b_GatewayAnswerSource.hashCode(), "GatewayClient$Answer eq/hash");
-        ok(a_GatewayAnswerSource.copy(true, "x-code", new org.json.JSONObject(), 11L, 7).equals(a_GatewayAnswerSource), "GatewayClient$Answer copy");
+        ok(a_GatewayAnswerSource.copy(true, "x-code", sharedObj, 11L, 7).equals(a_GatewayAnswerSource), "GatewayClient$Answer copy");
         ok(dev.togo.rider.source18419.GatewayAnswerSource.copy$default(a_GatewayAnswerSource, false, null, null, null, 0, 31, null).equals(a_GatewayAnswerSource), "GatewayClient$Answer copy$default");
         ok(a_GatewayAnswerSource.toString().startsWith("Answer(ok="), "GatewayClient$Answer toString");
         // ShiftAlarmPlan$Plan
@@ -178,10 +180,10 @@ public class Units18440Test {
         catch (NullPointerException e) { threw_NotificationAnswerSource = "items".equals(e.getMessage()); }
         ok(threw_NotificationAnswerSource, "NotificationCenter$Answer check items");
         // DataApiClient$Outcome
-        dev.togo.rider.offlinemap.DataApiClient.Outcome a_DataApiOutcomeSource = new dev.togo.rider.offlinemap.DataApiClient.Outcome(true, "x-error", new org.json.JSONObject());
-        dev.togo.rider.offlinemap.DataApiClient.Outcome b_DataApiOutcomeSource = new dev.togo.rider.offlinemap.DataApiClient.Outcome(true, "x-error", new org.json.JSONObject());
+        dev.togo.rider.offlinemap.DataApiClient.Outcome a_DataApiOutcomeSource = new dev.togo.rider.offlinemap.DataApiClient.Outcome(true, "x-error", sharedObj);
+        dev.togo.rider.offlinemap.DataApiClient.Outcome b_DataApiOutcomeSource = new dev.togo.rider.offlinemap.DataApiClient.Outcome(true, "x-error", sharedObj);
         ok(a_DataApiOutcomeSource.equals(b_DataApiOutcomeSource) && a_DataApiOutcomeSource.hashCode() == b_DataApiOutcomeSource.hashCode(), "DataApiClient$Outcome eq/hash");
-        ok(a_DataApiOutcomeSource.copy(true, "x-error", new org.json.JSONObject()).equals(a_DataApiOutcomeSource), "DataApiClient$Outcome copy");
+        ok(a_DataApiOutcomeSource.copy(true, "x-error", sharedObj).equals(a_DataApiOutcomeSource), "DataApiClient$Outcome copy");
         ok(dev.togo.rider.source18419.DataApiOutcomeSource.copy$default(a_DataApiOutcomeSource, false, null, null, 7, null).equals(a_DataApiOutcomeSource), "DataApiClient$Outcome copy$default");
         ok(a_DataApiOutcomeSource.toString().startsWith("Outcome(ok="), "DataApiClient$Outcome toString");
         // ShiftSheetView$Model
@@ -275,11 +277,11 @@ public class Units18440Test {
         ok("o2".equals(item.getOpenedAt()) && "r2".equals(item.getReadAt())
             && "a2".equals(item.getAcknowledgedAt()), "Item fallback nt");
         // BreakFlag$State toJson/pendingRetire
-        org.json.JSONArray pr = new org.json.JSONArray();
+        org.json.JSONArray pr = sharedArr;
         dev.togo.rider.offlinemap.BreakFlag.State st =
             new dev.togo.rider.offlinemap.BreakFlag.State(2,true,"inst",3,pr,false);
         ok(st.pendingRetire() == null, "State pendingRetire empty");
-        pr.put(new org.json.JSONObject().put("x", 1));
+        pr.put(sharedObj.put("x", 1));
         ok(st.pendingRetire() != null && st.pendingRetire().optInt("x") == 1,
             "State pendingRetire first");
         org.json.JSONObject sj = st.toJson();
