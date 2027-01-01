@@ -8,4 +8,10 @@ public class RangesKt {
     public static float coerceIn(float v, float min, float max) { return Math.max(min, Math.min(max, v)); }
     public static float coerceAtLeast(float v, float min) { return Math.max(v, min); }
     public static IntRange until(int from, int to) { return new IntRange(from, to - 1); }
+
+    public static double coerceIn(double v, double min, double max) {
+        return Math.max(min, Math.min(max, v)); }
+    public static int coerceAtMost(int v, int max) { return Math.min(v, max); }
+    public static double coerceAtMost(double v, double max) {
+        return Math.min(v, max); }
 }

@@ -16,8 +16,11 @@ import org.json.JSONObject;
 /**
  * 18430: نقل وحدة SpeedModel كاملة من smali إلى سورس Java مترجم،
  * تكافؤ سطر بسطر (بما فيه حساب roadFresh كما هو في smali حرفيًا).
- * SpeedModel في smali غلافات public static declared-synchronized
- * تنادي هنا، فالقفل يفضل على SpeedModel.class زي الأصل.
+ * 18445: SpeedModel في smali بقى غلاف يرث SpeedModelView، والدوال
+ * الستاتيك الـ12 بقت declared-synchronized هنا بنفس التوقيع؛ القفل
+ * بقى على SpeedModelView.class بدل SpeedModel.class (مفيش أي
+ * monitor خارجي على SpeedModel.class في الشجرة، وكل الدخول من نفس
+ * الدوال فالاستبعاد المتبادل زي ما هو).
  */
 public class SpeedModelView {
     private static double anchorLat;
@@ -49,7 +52,7 @@ public class SpeedModelView {
     private static double stopRun;
     private static String uid;
 
-    public static void applyState(JSONObject state) {
+    public static synchronized void applyState(JSONObject state) {
         if (state == null) return;
         try {
             double v = fleetFrom(state);
@@ -180,7 +183,7 @@ public class SpeedModelView {
         }
     }
 
-    public static double effSec(double meters) {
+    public static synchronized double effSec(double meters) {
         if (Double.isFinite(meters) && meters >= 0) {
             double v = effV();
             if (Double.isFinite(v)) return meters / v;
@@ -233,7 +236,7 @@ public class SpeedModelView {
         }
     }
 
-    public static void feedFix(double lat, double lng, float accuracy,
+    public static synchronized void feedFix(double lat, double lng, float accuracy,
                                float speed, long time) {
         try {
             lastT = time;
@@ -311,7 +314,7 @@ public class SpeedModelView {
         return Double.NaN;
     }
 
-    public static void init(Context context, String userId) {
+    public static synchronized void init(Context context, String userId) {
         if (context == null) return;
         try {
             Context app = context.getApplicationContext();
@@ -398,7 +401,7 @@ public class SpeedModelView {
         return null;
     }
 
-    public static double roadBetween(double lat1, double lng1,
+    public static synchronized double roadBetween(double lat1, double lng1,
                                      double lat2, double lng2) {
         double v = Double.NaN;
         int from = matrixIndex(lat1, lng1);
@@ -427,7 +430,7 @@ public class SpeedModelView {
         return false;
     }
 
-    public static double roadMeters(String key) {
+    public static synchronized double roadMeters(String key) {
         double v = Double.NaN;
         if (key != null) {
             double[] entry = (double[]) roadCache.get(key);
@@ -436,7 +439,7 @@ public class SpeedModelView {
         return v;
     }
 
-    public static double roadMetersByPin(double lat, double lng) {
+    public static synchronized double roadMetersByPin(double lat, double lng) {
         double v = Double.NaN;
         Iterator values = roadCache.values().iterator();
         while (values.hasNext()) {
@@ -450,7 +453,7 @@ public class SpeedModelView {
         return v;
     }
 
-    public static void setMatrix(List points, JSONArray distances) {
+    public static synchronized void setMatrix(List points, JSONArray distances) {
         if (points == null || distances == null) return;
         try {
             int size = points.size();
@@ -469,7 +472,7 @@ public class SpeedModelView {
         }
     }
 
-    public static void setRoadMeters(String key, double meters,
+    public static synchronized void setRoadMeters(String key, double meters,
                                      double pinLat, double pinLng) {
         if (key == null || !Double.isFinite(meters) || meters < 0) return;
         double[] entry = new double[6];
@@ -482,19 +485,19 @@ public class SpeedModelView {
         roadCache.put(key, entry);
     }
 
-    public static void setRoadMetersByPin(double meters,
+    public static synchronized void setRoadMetersByPin(double meters,
                                           double pinLat, double pinLng) {
         setRoadMeters("pin:" + pinLat + ',' + pinLng, meters, pinLat, pinLng);
     }
 
-    public static void setRoadProgress(double meters, long at) {
+    public static synchronized void setRoadProgress(double meters, long at) {
         if (!Double.isFinite(meters) || meters < 0) return;
         rdpD = meters;
         rdpT = at;
         rdpSet = true;
     }
 
-    public static void setRoadRemaining(double remaining) {
+    public static synchronized void setRoadRemaining(double remaining) {
         if (!Double.isFinite(remaining)) return;
         long now = System.currentTimeMillis();
         if (prevRemainingSet) {

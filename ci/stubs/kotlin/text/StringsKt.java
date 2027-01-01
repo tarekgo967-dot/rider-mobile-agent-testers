@@ -48,4 +48,9 @@ public class StringsKt {
         return a == null ? b == null : (ic ? a.equalsIgnoreCase(b) : a.equals(b)); }
     public static String substringBefore$default(String s, char d, String miss, int m, Object o) {
         int i = s.indexOf(d); return i < 0 ? (miss == null ? s : miss) : s.substring(0, i); }
+
+    public static boolean endsWith$default(String s, String suffix,
+            boolean ignoreCase, int mask, Object marker) {
+        return ignoreCase ? s.toLowerCase().endsWith(suffix.toLowerCase())
+                          : s.endsWith(suffix); }
 }

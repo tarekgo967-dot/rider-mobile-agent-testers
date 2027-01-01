@@ -51,4 +51,13 @@ public class CollectionsKt {
         Collections.sort(out, comparator);
         return out;
     }
+
+    public static List listOf(Object[] items) {
+        return java.util.Arrays.asList(items); }
+    public static List sorted(Iterable iterable) {
+        List out = new ArrayList();
+        for (Object item : iterable) out.add(item);
+        Collections.sort(out);
+        return out; }
+    public static Object last(List list) { return list.get(list.size() - 1); }
 }

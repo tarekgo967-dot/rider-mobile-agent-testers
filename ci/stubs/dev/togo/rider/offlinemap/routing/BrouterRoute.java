@@ -1,11 +1,9 @@
 package dev.togo.rider.offlinemap.routing;
 import java.util.List;
-/** Stub تجميع فقط. */
-public class BrouterRoute {
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث BrouterRouteSource (18445). */
+public class BrouterRoute extends dev.togo.rider.source18419.BrouterRouteSource {
     public BrouterRoute(List points, double[] cumulativeMeters, double[] seconds,
-            List steps, double totalMeters, double totalSeconds, StepSource stepSource) { }
-    public List getPoints() { return null; }
-    public List getSteps() { return null; }
-    public double getTotalMeters() { return 0; }
-    public double getTotalSeconds() { return 0; }
+            List steps, double totalMeters, double totalSeconds, StepSource stepSource) {
+        super(points, cumulativeMeters, seconds, steps, totalMeters, totalSeconds, stepSource);
+    }
 }

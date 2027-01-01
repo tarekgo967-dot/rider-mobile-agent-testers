@@ -15,4 +15,8 @@ public class ArraysKt {
         }
         return sb.toString();
     }
+
+    public static double first(double[] a) { return a[0]; }
+    public static java.util.List toList(Object[] a) {
+        return java.util.Arrays.asList(a); }
 }
