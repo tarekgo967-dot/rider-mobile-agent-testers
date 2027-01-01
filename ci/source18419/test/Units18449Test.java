@@ -216,7 +216,7 @@ public class Units18449Test {
         eq(c.getTitle(), "مفيش إنترنت", "OFFLINE title");
         ok(c.getPrimary(), "OFFLINE primary true");
         c = t.of(UpdateCardState.NO_SPACE, null, null, null);
-        eq(c.getDetail(), "مساحة مش كفاية", "NO_SPACE detail default");
+        eq(c.getDetail(), "المساحة مش كفاية", "NO_SPACE detail default");
         ok(c.getDetailIsError() && !c.getPrimary(), "NO_SPACE error not primary");
         eq(c.getButton(), "تمام", "NO_SPACE button");
         c = t.of(UpdateCardState.PERMISSION_DENIED, null, null, null);
