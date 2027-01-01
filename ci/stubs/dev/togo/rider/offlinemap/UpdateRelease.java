@@ -1,7 +1,19 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط. */
-public class UpdateRelease {
-    public int getVersionCode() { return 0; }
-    public String getSha256() { return null; }
-    public long getSize() { return 0L; }
+import dev.togo.rider.source18419.UpdateReleaseSource;
+import java.util.List;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث UpdateReleaseSource. */
+public class UpdateRelease extends UpdateReleaseSource {
+    public UpdateRelease(int versionCode, String version, String apkUrl,
+            String sha256, long size, String partsBase, List parts,
+            List patches) {
+        super(versionCode, version, apkUrl, sha256, size, partsBase, parts,
+            patches);
+    }
+    public UpdateRelease(int versionCode, String version, String apkUrl,
+            String sha256, long size, String partsBase, List parts,
+            List patches, int mask, DefaultConstructorMarker marker) {
+        super(versionCode, version, apkUrl, sha256, size, partsBase, parts,
+            patches);
+    }
 }

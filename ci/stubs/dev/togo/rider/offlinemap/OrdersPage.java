@@ -1,7 +1,22 @@
 package dev.togo.rider.offlinemap;
 /** Stub تجميع فقط: الكلاس الحقيقي في classes.dex وقت التشغيل. */
 public class OrdersPage {
-    public static class Adjustment {}
+    public static class Adjustment
+            extends dev.togo.rider.source18419.AdjustmentSource {
+        public Adjustment(boolean settlement, String originalReference,
+                String originalCustomer, String dateText, String amountText,
+                String cashDeltaText) {
+            super(settlement, originalReference, originalCustomer, dateText,
+                amountText, cashDeltaText);
+        }
+        public Adjustment(boolean settlement, String originalReference,
+                String originalCustomer, String dateText, String amountText,
+                String cashDeltaText, int mask,
+                kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            super(settlement, originalReference, originalCustomer, dateText,
+                amountText, cashDeltaText);
+        }
+    }
     public static class AdminAssignment {
         public AdminAssignment(String name, String reference, String notice,
                                boolean current) {}

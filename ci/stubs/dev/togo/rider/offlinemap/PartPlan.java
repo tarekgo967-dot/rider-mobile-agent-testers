@@ -1,17 +1,16 @@
 package dev.togo.rider.offlinemap;
-import java.util.List;
-import java.util.Map;
-/** Stub تجميع فقط: التوقيعات الحقيقية من smali. */
-public class PartPlan {
+import dev.togo.rider.source18419.PartPlanPartSource;
+import dev.togo.rider.source18419.PartPlanSource;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+/** Stub تجميع فقط: PartPlan وPart غلافات smali ترث السورس،
+ * وAction باقية smali زي ما هي. */
+public class PartPlan extends PartPlanSource {
     public static final PartPlan INSTANCE = new PartPlan();
+    private PartPlan() { super(); }
     public enum Action { FETCH, KEEP }
-    public static class Part {
-        public Part(String name, long size, String sha256) { }
-        public String getName() { return null; }
-        public long getSize() { return 0L; }
-        public String getSha256() { return null; }
+    public static class Part extends PartPlanPartSource {
+        public Part(String name, long size, String sha256) {
+            super(name, size, sha256);
+        }
     }
-    public Action action(Part part, long existing) { return null; }
-    public boolean complete(List parts, Map done) { return false; }
-    public String tempName(Part part) { return null; }
 }
