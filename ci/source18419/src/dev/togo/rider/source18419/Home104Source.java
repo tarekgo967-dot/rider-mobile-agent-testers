@@ -16,6 +16,10 @@ public class Home104Source {
     }
 
     public static JSONObject wrap(JSONObject object) {
-        return SmallUnitsView.homeWrap(object);
+        try {
+            return SmallUnitsView.homeWrap(object);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
