@@ -11,7 +11,13 @@ public class JSONObject {
     };
     private final Map<String, Object> map = new LinkedHashMap<String, Object>();
     public JSONObject() { }
-    public JSONObject(String json) throws JSONException { }
+    public JSONObject(String json) throws JSONException {
+        Object parsed = new JsonParser(json).parseValue();
+        if (!(parsed instanceof JSONObject)) {
+            throw new JSONException("Not a JSONObject");
+        }
+        map.putAll(((JSONObject) parsed).map);
+    }
     public JSONObject(Map copyFrom) { if (copyFrom != null) map.putAll(copyFrom); }
     public JSONObject put(String name, boolean value) throws JSONException {
         map.put(name, Boolean.valueOf(value)); return this;

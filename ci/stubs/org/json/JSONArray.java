@@ -7,7 +7,13 @@ import java.util.Map;
 public class JSONArray {
     private final List<Object> list = new ArrayList<Object>();
     public JSONArray() { }
-    public JSONArray(String json) throws JSONException { }
+    public JSONArray(String json) throws JSONException {
+        Object parsed = new JsonParser(json).parseValue();
+        if (!(parsed instanceof JSONArray)) {
+            throw new JSONException("Not a JSONArray");
+        }
+        list.addAll(((JSONArray) parsed).list);
+    }
     public JSONArray(Collection copyFrom) {
         if (copyFrom != null) list.addAll(copyFrom);
     }
