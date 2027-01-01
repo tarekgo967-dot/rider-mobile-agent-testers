@@ -1,0 +1,35 @@
+name: eta-helper-ci
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ci/eta-helper/**', '.github/workflows/eta-helper-ci.yml']
+jobs:
+  compile-test-dex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Compile and unit test EtaHelper
+        run: |
+          set -eux
+          mkdir -p out
+          javac -source 8 -target 8 -d out ci/eta-helper/src/dev/togo/rider/helper/EtaHelper.java ci/eta-helper/test/EtaHelperTest.java
+          java -cp out EtaHelperTest
+      - name: Build classes3.dex with d8
+        run: |
+          set -eux
+          D8=$(find "$ANDROID_HOME/build-tools" -name d8 | sort | tail -1)
+          echo "d8=$D8"
+          mkdir -p dex
+          "$D8" --min-api 24 --output dex out/dev/togo/rider/helper/EtaHelper.class
+          ls -l dex/classes.dex
+          sha256sum dex/classes.dex
+          strings dex/classes.dex | grep -E 'EtaHelper|sanitize'
+      - name: Verify 18394 baseline record
+        run: |
+          cat ci/eta-helper/BASELINE-18394.txt
+          grep -q '30ae74f8f36843eb822436c394e5a2ef39172c1be331e693d86d52cde75787fc' ci/eta-helper/BASELINE-18394.txt
+          grep -q 'bad_descriptor_count=0' ci/eta-helper/BASELINE-18394.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: classes3-dex, path: dex/classes.dex}

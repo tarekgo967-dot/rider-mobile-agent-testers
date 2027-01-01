@@ -1,0 +1,9 @@
+version=18394
+size_bytes=79912811
+sha256=30ae74f8f36843eb822436c394e5a2ef39172c1be331e693d86d52cde75787fc
+dex_files=classes.dex,classes2.dex
+smali_files=7306
+invoke_lines=232050
+bad_descriptor_count=0
+getTag_correct_sites=MapSheet.smali:2159,2228
+note=APK not uploaded; hash verified locally 2027-01-01. No secrets, no customer data.
