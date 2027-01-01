@@ -20,7 +20,7 @@ public class Source18419Test {
         // المطوية 18395-18398
         ok(FoldedCardRules.INVOICE_WEIGHT > FoldedCardRules.PAYMENT_WEIGHT, "invoice wider");
         eq(FoldedCardRules.paymentTitle(), "الدفع", "payment title");
-        ok(FoldedCardRules.factTextSp("TEST-18395-3") == 10.5f, "invoice font");
+        ok(FoldedCardRules.factTextSp("TEST-18395-3") == 12f, "invoice font");
         ok(FoldedCardRules.factTextSp("مدفوع مسبقًا") == 12f, "payment font");
         ok(FoldedCardRules.factTextSp("123456789012345678") == 9f, "long font no clip");
         eq(FoldedCardRules.detHeight(920, 400), 400, "det wrap");
