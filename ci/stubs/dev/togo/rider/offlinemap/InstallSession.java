@@ -1,12 +1,10 @@
 package dev.togo.rider.offlinemap;
-import android.content.Context;
-import java.io.File;
-import kotlin.Pair;
-import kotlin.jvm.functions.Function2;
-/** Stub تجميع فقط: التوقيعات الحقيقية من smali. */
-public class InstallSession {
+import dev.togo.rider.source18419.InstallSessionSource;
+/** Stub تجميع فقط: الغلاف الحقيقي smali يرث InstallSessionSource
+ * (18449) وبيحتفظ بـACTION/TAG/INSTANCE والكونستركتور الخاص. */
+public class InstallSession extends InstallSessionSource {
+    public static final String ACTION = "dev.togo.rider.offlinemap.INSTALL_STATUS";
+    public static final String TAG = "RiderUpdate";
     public static final InstallSession INSTANCE = new InstallSession();
-    public Pair cardFor(int status) { return null; }
-    public boolean hasRoomFor(long free, long size) { return false; }
-    public boolean start(Context context, File apk, Function2 onCard) { return false; }
+    private InstallSession() { super(); }
 }

@@ -1,16 +1,19 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: التوقيعات الحقيقية من smali. */
-public class DownloadGuard {
+import dev.togo.rider.source18419.DownloadGuardSource;
+import kotlin.enums.EnumEntries;
+import kotlin.enums.EnumEntriesKt;
+/** Stub تجميع فقط: الغلاف الحقيقي smali يرث DownloadGuardSource
+ * (18449) وبيحتفظ بـINSTANCE والكونستركتور الخاص. Failure enum
+ * سورس حقيقي بنفس الاسم الكامل DownloadGuard$Failure وترتيب
+ * clinit الأصلي OVERSIZE/RANGE_MISMATCH/NETWORK/SIZE/SHA/STORE،
+ * وبيتdex صراحةً في خطوة d8 وملف smali بتاعه اتحذف؛ $ENTRIES
+ * مش synthetic (فرق ميتاداتا بس). */
+public class DownloadGuard extends DownloadGuardSource {
     public static final DownloadGuard INSTANCE = new DownloadGuard();
-    public enum Failure { NETWORK, OVERSIZE, RANGE_MISMATCH, SHA, SIZE, STORE }
-    public int capWrite(long onDisk, long size, int read) { return read; }
-    public String failureText(Failure failure, long have, long size, String detail) { return null; }
-    public static String failureText$default(DownloadGuard self, Failure failure,
-            long have, long size, String detail, int mask, Object marker) {
-        return self.failureText(failure, have, size, detail);
+    private DownloadGuard() { super(); }
+    public enum Failure {
+        OVERSIZE, RANGE_MISMATCH, NETWORK, SIZE, SHA, STORE;
+        private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
+        public static EnumEntries getEntries() { return $ENTRIES; }
     }
-    public String mb(long bytes) { return null; }
-    public boolean oversize(long have, long size) { return false; }
-    public boolean rangeMatches(String range, long have) { return false; }
-    public long resumePoint(long have, long size) { return have; }
 }

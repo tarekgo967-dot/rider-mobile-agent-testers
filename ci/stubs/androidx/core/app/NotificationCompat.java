@@ -10,6 +10,9 @@ public class NotificationCompat {
         public Builder setContentTitle(CharSequence title) { return this; }
         public Builder setContentText(CharSequence text) { return this; }
         public Builder setPriority(int priority) { return this; }
+        public Builder setOngoing(boolean ongoing) { return this; }
+        public Builder setOnlyAlertOnce(boolean onlyAlertOnce) { return this; }
+        public Builder setProgress(int max, int progress, boolean indeterminate) { return this; }
         public Builder setAutoCancel(boolean autoCancel) { return this; }
         public Builder setContentIntent(PendingIntent intent) { return this; }
         public Notification build() { return null; }

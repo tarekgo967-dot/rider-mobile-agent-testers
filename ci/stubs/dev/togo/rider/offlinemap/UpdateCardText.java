@@ -1,12 +1,8 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: التوقيعات الحقيقية من smali. */
-public class UpdateCardText {
+import dev.togo.rider.source18419.UpdateCardTextSource;
+/** Stub تجميع فقط: الغلاف الحقيقي smali يرث UpdateCardTextSource
+ * (18449) وبيحتفظ بـINSTANCE والكونستركتور الخاص. */
+public class UpdateCardText extends UpdateCardTextSource {
     public static final UpdateCardText INSTANCE = new UpdateCardText();
-    public UpdateCardContent of(UpdateCardState state, String detail,
-            Float progress, String button) { return null; }
-    public static UpdateCardContent of$default(UpdateCardText self,
-            UpdateCardState state, String detail, Float progress, String button,
-            int mask, Object marker) {
-        return self.of(state, detail, progress, button);
-    }
+    private UpdateCardText() { super(); }
 }
