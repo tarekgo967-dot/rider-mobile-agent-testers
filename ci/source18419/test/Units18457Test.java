@@ -350,7 +350,7 @@ public class Units18457Test {
                 && state.getFollowing().getType() == ManeuverType.STRAIGHT,
            "state following");
         ok(state.getFollowingDistance() == 200.0, "state followingDistance");
-        eq(state.getAlternative(), null, "state alternative >300 null");
+        eq(state.getAlternative(), "ثم تابع مستقيمًا", "state alternative 200m");
         eq(state.getSpeedText(), "36", "state speed 10mps");
         ok(!state.getMuted() && state.getFollow(), "state muted/follow");
         ok(!state.getArrived(), "state not arrived");
