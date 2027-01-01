@@ -283,9 +283,9 @@ public final class ShareHelper {
         c.drawLine(55, 310, 665, 310, line);
 
         text(c, m.paid > 0 ? "المنتجات المتبقية" : "قيمة المنتجات", 665, 375, 330, paint(regular, 24, ink), Paint.Align.RIGHT);
-        text(c, num(m.goods) + " ج.م", 55, 375, 260, paint(regular, 27, ink), Paint.Align.LEFT);
+        text(c, "ج.م " + num(m.goods), 55, 375, 260, paint(regular, 27, ink), Paint.Align.LEFT);
         text(c, m.paid > 0 ? "الشحن المتبقي" : "الشحن", 665, 448, 330, paint(regular, 24, ink), Paint.Align.RIGHT);
-        text(c, num(m.shipping) + " ج.م", 55, 448, 260, paint(regular, 27, ink), Paint.Align.LEFT);
+        text(c, "ج.م " + num(m.shipping), 55, 448, 260, paint(regular, 27, ink), Paint.Align.LEFT);
 
         float y = 500;
         if (m.paid > 0) {
@@ -296,7 +296,7 @@ public final class ShareHelper {
         box.setColor(Color.parseColor("#fff1e6"));
         c.drawRoundRect(new RectF(50, y, 670, y + 140), 24, 24, box);
         text(c, "المطلوب دفعه", 640, y + 82, 260, paint(regular, 25, ink), Paint.Align.RIGHT);
-        text(c, num(m.due) + " ج.م", 80, y + 85, 300, paint(semi, 43, ink), Paint.Align.LEFT);
+        text(c, "ج.م " + num(m.due), 80, y + 85, 300, paint(semi, 43, ink), Paint.Align.LEFT);
         text(c, "ملخص للمبلغ المطلوب، وليس إيصال سداد", 360, y + 205, 630, paint(regular, 20, grey), Paint.Align.CENTER);
         return bmp;
     }
@@ -462,6 +462,13 @@ public final class ShareHelper {
             }
         });
         dialog.show();
+        Window w2 = dialog.getWindow();
+        if (w2 != null) {
+            WindowManager.LayoutParams lp2 = w2.getAttributes();
+            lp2.gravity = Gravity.CENTER;
+            lp2.y = -dp(act, 14); // centre on full screen, not below status bar
+            w2.setAttributes(lp2);
+        }
         Log.i(TAG, "amount-share preview shown centred order=" + orderId);
     }
 
