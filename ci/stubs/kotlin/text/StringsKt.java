@@ -76,4 +76,10 @@ public class StringsKt {
             boolean ignoreCase, int mask, Object marker) {
         return ignoreCase ? s.toLowerCase().endsWith(suffix.toLowerCase())
                           : s.endsWith(suffix); }
+    public static String removePrefix(String s, CharSequence prefix) {
+        String p = prefix.toString();
+        return s.startsWith(p) ? s.substring(p.length()) : s; }
+    public static String removeSuffix(String s, CharSequence suffix) {
+        String p = suffix.toString();
+        return s.endsWith(p) ? s.substring(0, s.length() - p.length()) : s; }
 }

@@ -24,4 +24,19 @@ public class ArraysKt {
     public static double first(double[] a) { return a[0]; }
     public static java.util.List toList(Object[] a) {
         return java.util.Arrays.asList(a); }
+    public static Byte getOrNull(byte[] a, int index) {
+        return index >= 0 && index < a.length ? Byte.valueOf(a[index]) : null; }
+    public static String joinToString$default(double[] array,
+            CharSequence separator, CharSequence prefix, CharSequence postfix,
+            int limit, CharSequence truncated,
+            kotlin.jvm.functions.Function1 transform, int mask, Object marker) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < array.length; i++) {
+            if (i > 0) sb.append(separator);
+            sb.append(transform != null
+                ? transform.invoke(Double.valueOf(array[i]))
+                : Double.valueOf(array[i]));
+        }
+        return sb.toString();
+    }
 }

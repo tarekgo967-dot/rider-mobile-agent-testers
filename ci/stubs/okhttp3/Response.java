@@ -12,4 +12,13 @@ public class Response implements java.io.Closeable {
         String value = response.header(name);
         return value != null ? value : defaultValue;
     }
+    public static class Builder {
+        public Builder request(Request r) { return this; }
+        public Builder protocol(Protocol p) { return this; }
+        public Builder code(int c) { return this; }
+        public Builder message(String m) { return this; }
+        public Builder header(String n, String v) { return this; }
+        public Builder body(ResponseBody b) { return this; }
+        public Response build() { return new Response(); }
+    }
 }

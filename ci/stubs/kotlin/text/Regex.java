@@ -9,6 +9,17 @@ public class Regex {
     public Regex(String pattern) { this.pattern = Pattern.compile(pattern); }
     public boolean matches(CharSequence input) {
         return pattern.matcher(input).matches(); }
+    public MatchResult matchEntire(CharSequence input) {
+        Matcher m = pattern.matcher(input);
+        if (!m.matches()) return null;
+        List<String> groups = new ArrayList<String>();
+        for (int i = 0; i <= m.groupCount(); i++) groups.add(m.group(i));
+        final List<String> result = groups;
+        return new MatchResult() {
+            public List getGroupValues() { return result; }
+            public Destructured getDestructured() { return new Destructured(this); }
+        };
+    }
     public static MatchResult find$default(Regex regex, CharSequence input,
             int startIndex, int mask, Object marker) {
         Matcher m = regex.pattern.matcher(input);
@@ -18,6 +29,7 @@ public class Regex {
         final List<String> result = groups;
         return new MatchResult() {
             public List getGroupValues() { return result; }
+            public Destructured getDestructured() { return new Destructured(this); }
         };
     }
 }

@@ -12,4 +12,6 @@ public class IntRange implements Iterable {
             public int nextInt() { return cur++; }
         };
     }
+    public int getFirst() { return first; }
+    public int getLast() { return last; }
 }

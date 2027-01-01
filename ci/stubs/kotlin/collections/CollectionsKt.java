@@ -79,4 +79,8 @@ public class CollectionsKt {
         Collections.sort(out);
         return out; }
     public static Object last(List list) { return list.get(list.size() - 1); }
+    public static boolean addAll(java.util.Collection c, Iterable elements) {
+        boolean changed = false;
+        for (Object e : elements) changed |= c.add(e);
+        return changed; }
 }

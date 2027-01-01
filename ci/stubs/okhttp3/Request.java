@@ -8,4 +8,5 @@ public class Request {
         public Builder header(String n, String v) { return this; }
         public Request build() { return new Request(); }
     }
+    public HttpUrl url() { return new HttpUrl(); }
 }

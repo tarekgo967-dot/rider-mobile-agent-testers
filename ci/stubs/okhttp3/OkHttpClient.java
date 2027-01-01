@@ -6,6 +6,10 @@ public class OkHttpClient {
         public Builder connectTimeout(long t, java.util.concurrent.TimeUnit u) { return this; }
         public Builder readTimeout(long t, java.util.concurrent.TimeUnit u) { return this; }
         public Builder callTimeout(long t, java.util.concurrent.TimeUnit u) { return this; }
+        public Builder addInterceptor(Interceptor i) { return this; }
+        public Builder followRedirects(boolean f) { return this; }
+        public Builder followSslRedirects(boolean f) { return this; }
+        public Builder proxy(java.net.Proxy p) { return this; }
         public OkHttpClient build() { return new OkHttpClient(); }
     }
 }
