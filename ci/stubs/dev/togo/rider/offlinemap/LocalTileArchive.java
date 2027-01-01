@@ -4,14 +4,17 @@ package dev.togo.rider.offlinemap;
  * مصغر مؤقت) وليس في الغلاف الحقيقي. */
 public final class LocalTileArchive
         extends dev.togo.rider.source18419.LocalTileArchiveSource {
-    public LocalTileArchive(android.content.res.AssetManager assets) { super(assets); }
-    public LocalTileArchive(java.io.File file) { super(file); }
-    public LocalTileArchive() { this(minimalArchive()); }
-    LocalTileArchive(Opened opened, kotlin.jvm.functions.Function0 opener) {
+    public LocalTileArchive(android.content.res.AssetManager assets)
+            throws java.io.IOException { super(assets); }
+    public LocalTileArchive(java.io.File file) throws java.io.IOException { super(file); }
+    public LocalTileArchive() throws java.io.IOException { this(minimalArchive()); }
+    LocalTileArchive(Opened opened, kotlin.jvm.functions.Function0 opener)
+            throws java.io.IOException {
         super(opened, opener);
     }
     public LocalTileArchive(Opened opened, kotlin.jvm.functions.Function0 opener,
-            int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            int mask, kotlin.jvm.internal.DefaultConstructorMarker marker)
+            throws java.io.IOException {
         super(opened, opener, mask, marker);
     }
     private static java.io.File minimalArchive() {
@@ -46,7 +49,7 @@ public final class LocalTileArchive
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
         public static final Opened access$openAsset(Companion companion,
-                android.content.res.AssetManager assets) {
+                android.content.res.AssetManager assets) throws java.io.IOException {
             return (Opened) companion.openAsset(assets);
         }
     }

@@ -55,7 +55,7 @@ public class LocalTileArchiveSource implements Closeable {
     private final Function0 opener;
     private final List root;
 
-    public LocalTileArchiveSource(final AssetManager assets) {
+    public LocalTileArchiveSource(final AssetManager assets) throws IOException {
         this(openChecked(assets), new Function0() {
             public Object invoke() {
                 return LocalTileArchiveSource.Companion.openAsset(assets);
@@ -63,12 +63,12 @@ public class LocalTileArchiveSource implements Closeable {
         });
     }
 
-    private static LocalTileArchiveOpenedSource openChecked(AssetManager assets) {
+    private static LocalTileArchiveOpenedSource openChecked(AssetManager assets) throws IOException {
         Intrinsics.checkNotNullParameter(assets, "assets");
         return Companion.openAsset(assets);
     }
 
-    public LocalTileArchiveSource(final File file) {
+    public LocalTileArchiveSource(final File file) throws IOException {
         this(openFileChecked(file), new Function0() {
             public Object invoke() {
                 return openFile(file);
@@ -76,19 +76,19 @@ public class LocalTileArchiveSource implements Closeable {
         });
     }
 
-    private static LocalTileArchiveOpenedSource openFileChecked(File file) {
+    private static LocalTileArchiveOpenedSource openFileChecked(File file) throws IOException {
         Intrinsics.checkNotNullParameter(file, "file");
         return openFile(file);
     }
 
-    private static LocalTileArchiveOpenedSource openFile(File file) {
+    private static LocalTileArchiveOpenedSource openFile(File file) throws IOException {
         FileChannel channel = new FileInputStream(file).getChannel();
         Intrinsics.checkNotNullExpressionValue(channel, "getChannel(...)");
         return new LocalTileArchiveOpenedSource(channel, 0L, file.length(), null);
     }
 
     protected LocalTileArchiveSource(LocalTileArchiveOpenedSource opened,
-            Function0 opener) {
+            Function0 opener) throws IOException {
         this.opener = opener;
         this.channel = opened.getChannel();
         this.dataStart = opened.getDataStart();
@@ -113,7 +113,8 @@ public class LocalTileArchiveSource implements Closeable {
     }
 
     public LocalTileArchiveSource(LocalTileArchiveOpenedSource opened,
-            Function0 opener, int mask, DefaultConstructorMarker marker) {
+            Function0 opener, int mask, DefaultConstructorMarker marker)
+            throws IOException {
         this(opened, (mask & 2) != 0 ? null : opener);
     }
 
@@ -135,7 +136,7 @@ public class LocalTileArchiveSource implements Closeable {
         }
     }
 
-    private final LocalTileArchive.Tile tileOnce(int z, int x, int y) {
+    private final LocalTileArchive.Tile tileOnce(int z, int x, int y) throws IOException {
         long tileId = Companion.tileId$app_release(z, x, y);
         Ref.ObjectRef ref = new Ref.ObjectRef();
         ref.element = this.root;
@@ -191,14 +192,14 @@ public class LocalTileArchiveSource implements Closeable {
         return (LocalTileArchiveEntrySource) a.get(i - 1);
     }
 
-    private final int bounded(long n) {
+    private final int bounded(long n) throws IOException {
         if (1 > n || n >= 8388609) {
             throw new IOException("Invalid PMTiles read length");
         }
         return (int) n;
     }
 
-    private final List directory(long offset, int length) {
+    private final List directory(long offset, int length) throws IOException {
         GZIPInputStream gzip = new GZIPInputStream(
                 new ByteArrayInputStream(read(offset, length)));
         byte[] bytes;
@@ -245,7 +246,7 @@ public class LocalTileArchiveSource implements Closeable {
         throw (T) th;
     }
 
-    private static final long directory$v(Ref.IntRef pos, byte[] bytes) {
+    private static final long directory$v(Ref.IntRef pos, byte[] bytes) throws IOException {
         long result = 0;
         for (int shift = 0; pos.element < bytes.length && shift < 63; shift += 7) {
             int i = pos.element;
@@ -258,7 +259,7 @@ public class LocalTileArchiveSource implements Closeable {
         throw new IOException("Invalid PMTiles varint");
     }
 
-    private final byte[] read(long offset, int length) {
+    private final byte[] read(long offset, int length) throws IOException {
         if (offset < 0) {
             throw new IOException("Invalid PMTiles read offset");
         }

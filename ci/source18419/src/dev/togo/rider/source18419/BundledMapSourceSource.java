@@ -112,7 +112,7 @@ public class BundledMapSourceSource implements Closeable {
     private final ConcurrentHashMap tileCache;
     private volatile boolean tileServed;
 
-    public BundledMapSourceSource(AssetManager assets, File archiveFile) {
+    public BundledMapSourceSource(AssetManager assets, File archiveFile) throws IOException {
         Intrinsics.checkNotNullParameter(assets, "assets");
         this.assets = assets;
         boolean fromFile = archiveFile != null && MapPayload.INSTANCE.valid(archiveFile);
@@ -164,7 +164,7 @@ public class BundledMapSourceSource implements Closeable {
     }
 
     public BundledMapSourceSource(AssetManager assets, File archiveFile, int mask,
-            DefaultConstructorMarker marker) {
+            DefaultConstructorMarker marker) throws IOException {
         this(assets, (mask & 2) != 0 ? null : archiveFile);
     }
 
@@ -197,20 +197,20 @@ public class BundledMapSourceSource implements Closeable {
         return new OkHttpClient.Builder().proxy(Proxy.NO_PROXY)
                 .followRedirects(false).followSslRedirects(false)
                 .addInterceptor(new Interceptor() {
-                    public Response intercept(Interceptor.Chain chain) {
+                    public Response intercept(Interceptor.Chain chain) throws IOException {
                         return client$lambda$2(self, chain);
                     }
                 }).build();
     }
 
     public static final Response client$lambda$2(BundledMapSourceSource this$0,
-            Interceptor.Chain chain) {
+            Interceptor.Chain chain) throws IOException {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(chain, "chain");
         return this$0.serve(chain.request());
     }
 
-    private final Response serve(Request request) {
+    private final Response serve(Request request) throws IOException {
         HttpUrl url = request.url();
         if (!Intrinsics.areEqual(url.scheme(), "http")
                 || !Intrinsics.areEqual(url.host(), HOST) || url.port() != 80
