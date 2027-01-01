@@ -270,9 +270,9 @@ public class SupportSheetSource extends FrameLayout {
             size = 13.0f;
         }
         if ((mask & 4) != 0) {
-            colour = sheet.MUT;
+            colour = ((SupportSheetSource) sheet).MUT;
         }
-        return sheet.line(text, size, colour);
+        return ((SupportSheetSource) sheet).line(text, size, colour);
     }
 
     private final TextView button(String label, int colour,
@@ -322,20 +322,20 @@ public class SupportSheetSource extends FrameLayout {
     }
 
     public static final String access$getOrderId$p(SupportSheet sheet) {
-        return sheet.orderId;
+        return ((SupportSheetSource) sheet).orderId;
     }
 
     public static final void access$showChoices(SupportSheet sheet) {
-        sheet.showChoices();
+        ((SupportSheetSource) sheet).showChoices();
     }
 
     public static final void access$showInstapay(SupportSheet sheet) {
-        sheet.showInstapay();
+        ((SupportSheetSource) sheet).showInstapay();
     }
 
     public static final void access$showReason(SupportSheet sheet,
             String kind, String label) {
-        sheet.showReason(kind, label);
+        ((SupportSheetSource) sheet).showReason(kind, label);
     }
 
     private final void showChoices() {
