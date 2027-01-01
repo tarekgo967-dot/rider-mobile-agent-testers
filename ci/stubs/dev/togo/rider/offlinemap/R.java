@@ -5,5 +5,8 @@ public final class R {
         public static int ic_chevron_left;
         public static int ic_eye;
         public static int ic_eye_off;
+        public static int ic_call;
+        public static int ic_chevron_right;
+        public static int ic_whatsapp;
     }
 }
