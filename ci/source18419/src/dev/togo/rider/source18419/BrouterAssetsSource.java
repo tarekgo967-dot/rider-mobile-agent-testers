@@ -186,7 +186,7 @@ public class BrouterAssetsSource {
                     throw th;
                 } catch (Throwable th2) {
                     CloseableKt.closeFinally(fileOutputStream, th);
-                    throw th2;
+                    throw BrouterAssetsSource.<RuntimeException>sneaky(th2);
                 }
             }
             CloseableKt.closeFinally(fileOutputStream, null);
@@ -195,7 +195,7 @@ public class BrouterAssetsSource {
                 throw th;
             } catch (Throwable th2) {
                 CloseableKt.closeFinally(inputStream, th);
-                throw th2;
+                throw BrouterAssetsSource.<RuntimeException>sneaky(th2);
             }
         }
         CloseableKt.closeFinally(inputStream, null);
@@ -211,6 +211,11 @@ public class BrouterAssetsSource {
         }
         file.delete();
         throw new IllegalStateException("cannot place router asset: " + assetName);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> RuntimeException sneaky(Throwable t) throws T {
+        throw (T) t;
     }
 
     private final void writeMarker(File marker, String value) {
