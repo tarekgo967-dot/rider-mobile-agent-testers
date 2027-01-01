@@ -140,7 +140,11 @@ public class TourSource extends FrameLayout {
         STEPS = CollectionsKt.listOf((Object[]) new Tour.Step[]{new Tour.Step("🚚", "مرحبًا بك في ToGo", "شرح سريع لمهامك. يمكنك التخطي في أي وقت.", null, false, 24, null), new Tour.Step("📋", "طلبات اليوم", "اضغط العداد لترى ترتيب العملاء. الطلبات تأتي من الإدارة، ولا تضيفها أو تعدّلها من هنا.", "prog", false, 16, null), new Tour.Step("🔄", "تحديث الطلبات", "يجلب أحدث البيانات من الخادم دون تغيير ما تعمل عليه.", "rf", z, i, defaultConstructorMarker), new Tour.Step("📍", "موقعي", "يعيد الخريطة إليك. فعّل الموقع لاستخدام الملاحة وتأكيد الوصول.", "loc", z, i, defaultConstructorMarker), new Tour.Step("▶️", "ابدأ العمل", "ابدأ العمل ثم الملاحة. عند الاقتراب من العميل يظهر تسليم الطلب. راجع الفاتورة والتحصيل ثم أكّد التسليم؛ المحفظة تتحدث بعد نجاح التسجيل.", "sheet", z, i, defaultConstructorMarker), new Tour.Step("📦", "الطلبات", "المتبقي يعرض كل طلباتك النشطة مهما كان تاريخها. الأيام تخص سجل التسليم فقط. اضغط اسم العميل لتفتح التفاصيل في مكانها؛ ضغطة أخرى تغلقها.", "menu:orders", true), new Tour.Step("💰", "المحفظة", "دخلك ظاهر أولًا. اضغط ملخص الفترة أو حساب الشركة أو سجل الحركات لترى التفاصيل المؤكدة من النظام.", "menu:wallet", true), new Tour.Step("👤", "الملف الشخصي", "الاسم والرقم هنا يُحفظان على هاتفك فقط. بياناتك الرسمية وأجر المهمة تحددهما الإدارة.", "menu:profile", true), new Tour.Step("💬", "الدعم الفني", "راسل الدعم عند وجود مشكلة. راجع حالة إرسال الرسالة قبل الاعتماد على وصولها.", "menu:support", true), new Tour.Step("✅", "جاهز للعمل", "دون اتصال قد ترى بيانات قديمة. تأكيد التسليم والمحفظة يحتاجان اتصالًا وردًا ناجحًا من الخادم. يمكنك إعادة الشرح من القائمة.", null, false, 24, defaultConstructorMarker)});
     }
 
-    public final Function1 getTargetBounds() {
+    public static final List access$getSTEPS$cp() {
+        return STEPS;
+    }
+
+    public final Function1<String, Rect> getTargetBounds() {
         return this.targetBounds;
     }
 

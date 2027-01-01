@@ -68,10 +68,11 @@ public class ReturnPointPromptSource extends FrameLayout {
             public Unit invoke() {
                 Log.i("RiderReturn", "ret-prompt answer=continue");
                 ReturnPointPromptSource.this.hide();
-                Function0 onContinue = ReturnPointPrompt.this.getOnContinue();
+                Function0 onContinue = ReturnPointPromptSource.this.getOnContinue();
                 if (onContinue != null) {
                     onContinue.invoke();
                 }
+                return Unit.INSTANCE;
             }
         }), new LinearLayout.LayoutParams(0, -2, 1.0f));
         TextView button = button(ReturnPointObjectSource.GO_NOW, true, new Function0() { // from class: dev.togo.rider.offlinemap.ReturnPointPrompt.5
@@ -79,10 +80,11 @@ public class ReturnPointPromptSource extends FrameLayout {
             public Unit invoke() {
                 Log.i("RiderReturn", "ret-prompt answer=go-now");
                 ReturnPointPromptSource.this.hide();
-                Function0 onGoNow = ReturnPointPrompt.this.getOnGoNow();
+                Function0 onGoNow = ReturnPointPromptSource.this.getOnGoNow();
                 if (onGoNow != null) {
                     onGoNow.invoke();
                 }
+                return Unit.INSTANCE;
             }
         });
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, -2, 1.0f);
