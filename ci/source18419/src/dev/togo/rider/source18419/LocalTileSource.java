@@ -1,7 +1,6 @@
 package dev.togo.rider.source18419;
 
 import dev.togo.rider.offlinemap.LocalTileArchive;
-import dev.togo.rider.offlinemap.byte[];
 import kotlin.jvm.internal.Intrinsics;
 
 /**
