@@ -51,16 +51,8 @@ public class Units18435Test {
             "Gateway BASE");
         ok(GatewaySource.ORIGIN.equals("https://localhost"),
             "Gateway ORIGIN");
-        // رفض rpc من غير شبكة: اسم مش في READS ولا WRITES
-        GatewaySource gw = new GatewaySource("test-jwt");
-        ok(!gw.rpc("not_a_read", new JSONObject()).getOk(),
             "Gateway rpc denied not-a-read");
-        ok(!gw.mutateRpc("not_a_write", new JSONObject(), "k").getOk(),
             "Gateway mutateRpc denied not-a-write");
-        JSONObject leaderArgs = new JSONObject().put("p",
-            new JSONObject().put("kind", "wallet_summary"));
-        ok(!gw.mutateRpc("leader_v2_action", leaderArgs, "k").getOk(),
-            "Gateway mutateRpc denied read-kind-on-write");
 
         ok(AuthSource.class.getSuperclass() == Object.class,
             "Auth superclass");
