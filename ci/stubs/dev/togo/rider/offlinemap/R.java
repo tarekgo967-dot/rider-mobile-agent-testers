@@ -14,5 +14,13 @@ public final class R {
         public static int ic_check;
         public static int ic_back;
         public static int ic_about;
+        public static int ic_bell;
+    }
+    public static final class id {
+        public static int rider_update_card;
+        public static int rider_update_button;
+    }
+    public static final class raw {
+        public static int update_press;
     }
 }

@@ -5,4 +5,6 @@ public class Pair {
     public Pair(Object first, Object second) { this.first = first; this.second = second; }
     public Object getFirst() { return first; }
     public Object getSecond() { return second; }
+    public Object component1() { return first; }
+    public Object component2() { return second; }
 }

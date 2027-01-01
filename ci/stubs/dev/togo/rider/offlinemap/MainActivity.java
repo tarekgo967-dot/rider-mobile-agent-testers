@@ -2,6 +2,7 @@ package dev.togo.rider.offlinemap;
 import java.util.List;
 /** Stub تجميع فقط. */
 public class MainActivity extends android.app.Activity {
+    public static final String TAG = "RiderOfflineMap";
     public static OrdersPage.Order currentOrder;
     public LocationSource location;
     public void home102SetOrders(List orders) {}

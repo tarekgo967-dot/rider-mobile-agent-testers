@@ -2,6 +2,30 @@ package kotlin.text;
 /** Stub تجميع فقط: توقيعات Kotlin الحقيقية. */
 public class StringsKt {
     public static boolean isBlank(CharSequence s) { return s.toString().trim().isEmpty(); }
+    public static Double toDoubleOrNull(String s) {
+        try { return Double.valueOf(s); } catch (Exception e) { return null; } }
+    public static String replace$default(String s, String oldValue,
+            String newValue, boolean ignoreCase, int mask, Object marker) {
+        return s.replace(oldValue, newValue); }
+    public static java.util.List split$default(CharSequence s, char[] delimiters,
+            boolean ignoreCase, int limit, int mask, Object marker) {
+        java.util.List out = new java.util.ArrayList();
+        StringBuilder cur = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            boolean delim = false;
+            for (char d : delimiters) if (c == d) delim = true;
+            if (delim) { out.add(cur.toString()); cur.setLength(0); }
+            else cur.append(c);
+        }
+        out.add(cur.toString());
+        return out;
+    }
+    public static CharSequence trimEnd(CharSequence s) {
+        int end = s.length();
+        while (end > 0 && Character.isWhitespace(s.charAt(end - 1))) end--;
+        return s.subSequence(0, end);
+    }
     public static CharSequence trim(CharSequence s) { return s.toString().trim(); }
     public static String take(String s, int n) { return s.length() <= n ? s : s.substring(0, n); }
     public static boolean startsWith$default(String s, String p, boolean ic, int m, Object o) { return s.startsWith(p); }

@@ -13,6 +13,37 @@ public class CollectionsKt {
         return out;
     }
     public static List emptyList() { return Collections.emptyList(); }
+    public static List listOf(Object item) { return Collections.singletonList(item); }
+    public static List listOfNotNull(Object[] items) {
+        List out = new ArrayList();
+        for (Object item : items) if (item != null) out.add(item);
+        return out;
+    }
+    public static List take(Iterable iterable, int n) {
+        List out = new ArrayList();
+        for (Object item : iterable) {
+            if (out.size() >= n) break;
+            out.add(item);
+        }
+        return out;
+    }
+    public static int collectionSizeOrDefault(Iterable iterable, int def) {
+        return iterable instanceof java.util.Collection
+            ? ((java.util.Collection) iterable).size() : def;
+    }
+    public static String joinToString$default(Iterable iterable,
+            CharSequence separator, CharSequence prefix, CharSequence postfix,
+            int limit, CharSequence truncated,
+            kotlin.jvm.functions.Function1 transform, int mask, Object marker) {
+        StringBuilder sb = new StringBuilder();
+        boolean first = true;
+        for (Object item : iterable) {
+            if (!first) sb.append(separator);
+            first = false;
+            sb.append(transform != null ? transform.invoke(item) : item);
+        }
+        return sb.toString();
+    }
     public static List sortedWith(Iterable iterable, Comparator comparator) {
         List out = new ArrayList();
         for (Object item : iterable) out.add(item);

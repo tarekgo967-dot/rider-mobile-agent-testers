@@ -1,0 +1,221 @@
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import dev.togo.rider.offlinemap.*;
+import dev.togo.rider.source18419.*;
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.net.UnknownHostException;
+import java.nio.file.Files;
+import java.util.List;
+
+/** اختبار وحدات 18443: عنقود التحديث كامل (UpdateJob/UpdateController/
+ * UpdateCardView/CanvasView). الكلاسات اللي تهيئتها الstatic بتعتمد على
+ * أندرويد (Handler) بتتفحص بالانعكاس وUnsafe من غير تشغيل clinit. */
+public class Units18443Test {
+    static int n = 0;
+    static void ok(boolean c, String name) {
+        n++; if (!c) throw new AssertionError(name);
+    }
+    static void eq(Object a, Object b, String name) {
+        ok(a == null ? b == null : a.equals(b),
+            name + " expected=" + b + " actual=" + a);
+    }
+    static sun.misc.Unsafe unsafe() throws Exception {
+        Field f = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        f.setAccessible(true);
+        return (sun.misc.Unsafe) f.get(null);
+    }
+    static Object alloc(Class<?> c) throws Exception {
+        return unsafe().allocateInstance(c);
+    }
+    static Method priv(Class<?> c, String name, Class<?>... params)
+            throws Exception {
+        Method m = c.getDeclaredMethod(name, params);
+        m.setAccessible(true);
+        return m;
+    }
+    public static class FakeActivity extends Activity {
+        public String getPackageName() { return "dev.togo.rider.offlinemap"; }
+    }
+    public static class FakePaint extends Paint {
+        public float measureText(String text) { return text.length() * 10.0f; }
+    }
+
+    public static void main(String[] args) throws Exception {
+        // ثوابت UpdateController
+        eq(UpdateControllerSource.CHANNEL_ID, "rider_update", "CHANNEL_ID");
+        eq(UpdateControllerSource.EXTRA_INSTALL_READY, "install_ready",
+            "EXTRA_INSTALL_READY");
+        eq(Integer.valueOf(UpdateControllerSource.NOTIFICATION_ID),
+            Integer.valueOf(4711), "NOTIFICATION_ID");
+        eq(UpdateControllerSource.TAG, "RiderUpdate", "TAG");
+
+        // توقيعات synthetic/access$ حرفيًا
+        ok(UpdateJobSource.class.getMethod("publish$default", UpdateJob.class,
+            UpdateCardState.class, String.class, int.class, Object.class) != null,
+            "publish$default signature");
+        ok(UpdateJobSource.class.getMethod("start$lambda$6",
+            UpdatePatch.Plan.class, UpdateRelease.class, Context.class,
+            File.class, File.class) != null, "start$lambda$6 signature");
+        ok(UpdateJobSource.class.getMethod("notifyChanged$lambda$3") != null,
+            "notifyChanged$lambda$3 signature");
+        ok(UpdateControllerSource.class.getMethod("access$getActivity$p",
+            UpdateController.class) != null, "access$getActivity$p");
+        ok(UpdateControllerSource.class.getMethod("access$getCHANNEL$cp") != null,
+            "access$getCHANNEL$cp");
+        ok(UpdateControllerSource.class.getMethod("access$getCard$p",
+            UpdateController.class) != null, "access$getCard$p");
+        ok(UpdateControllerSource.class.getMethod("access$onAction",
+            UpdateController.class) != null, "access$onAction");
+        ok(UpdateControllerSource.class.getMethod("access$renderCurrent",
+            UpdateController.class) != null, "access$renderCurrent");
+        ok(UpdateControllerSource.class.getMethod("check$lambda$6",
+            UpdateController.class) != null, "check$lambda$6");
+        ok(UpdateControllerSource.class.getMethod("worker$lambda$1",
+            Runnable.class) != null, "worker$lambda$1");
+        ok(UpdateCardViewSource.class.getMethod("_init_$lambda$0",
+            UpdateCardView.class, View.class, MotionEvent.class) != null,
+            "_init_$lambda$0");
+        ok(UpdateCardViewSource.class.getMethod("access$placeButton",
+            UpdateCardView.class, RectF.class) != null, "access$placeButton");
+        ok(UpdateCardCanvasSource.class.getMethod("press$lambda$6$lambda$5",
+            UpdateCardView.CanvasView.class,
+            android.animation.ValueAnimator.class) != null,
+            "press$lambda$6$lambda$5");
+
+        // تسلسل الوراثة: الغلافات ترث السورس
+        ok(UpdateJobSource.class.isAssignableFrom(UpdateJob.class),
+            "UpdateJob extends source");
+        ok(UpdateControllerSource.class.isAssignableFrom(UpdateController.class),
+            "UpdateController extends source");
+        ok(UpdateCardViewSource.class.isAssignableFrom(UpdateCardView.class),
+            "UpdateCardView extends source");
+        ok(UpdateCardCanvasSource.class.isAssignableFrom(
+            UpdateCardView.CanvasView.class), "CanvasView extends source");
+
+        // UpdateJob: detailFor فروع الباقي (mb من stub بترجع null في CI)
+        UpdateJobSource job = (UpdateJobSource) alloc(UpdateJob.class);
+        ok(job.detailFor(50, 100, 0).endsWith("ميجا، 50%"), "detailFor pct");
+        ok(job.detailFor(0, 0, 0).endsWith("ميجا، 0%"), "detailFor zero total");
+        ok(job.detailFor(0, 100, 10).endsWith("، باقي 10 ثانية"),
+            "detailFor seconds");
+        ok(job.detailFor(0, 3600, 60).endsWith("، باقي 1:00 دقيقة"),
+            "detailFor minutes");
+        ok(job.detailFor(0, 7200, 1).endsWith("، باقي 2:00 ساعة"),
+            "detailFor hours");
+        ok(job.detailFor(100, 100, 10).endsWith("ميجا، 100%"),
+            "detailFor complete no remain");
+
+        // UpdateJob: reason
+        Method reason = priv(UpdateJobSource.class, "reason", Exception.class);
+        eq(reason.invoke(job, new InterruptedException()), "اتلغى", "reason int");
+        eq(reason.invoke(job, new UnknownHostException()), "مفيش اتصال",
+            "reason dns");
+        eq(reason.invoke(job, new IOException()), "الشبكة قطعت أثناء التنزيل",
+            "reason io");
+        eq(reason.invoke(job, new RuntimeException()), "حصل خطأ أثناء التنزيل",
+            "reason other");
+
+        // UpdateJob: sha256 لملف معروف
+        File tmp = File.createTempFile("units18443", ".bin");
+        Files.write(tmp.toPath(), "abc".getBytes("UTF-8"));
+        Method sha = priv(UpdateJobSource.class, "sha256", File.class);
+        eq(sha.invoke(job, tmp),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "sha256 abc");
+        tmp.delete();
+
+        // UpdateController: parse
+        UpdateControllerSource ctl =
+            (UpdateControllerSource) alloc(UpdateController.class);
+        Field activityField =
+            UpdateControllerSource.class.getDeclaredField("activity");
+        activityField.setAccessible(true);
+        activityField.set(ctl, alloc(FakeActivity.class));
+        Method parse = priv(UpdateControllerSource.class, "parse", String.class);
+        String body = "{\"package\":\"dev.togo.rider.offlinemap\","
+            + "\"versionCode\":18443,\"version\":\"1.0\",\"apk\":\"https://x/a.apk\","
+            + "\"sha256\":\"abc\",\"size\":123,\"partsBase\":\"https://x/parts\","
+            + "\"parts\":[{\"name\":\"p1\",\"size\":10,\"sha256\":\"s1\"},"
+            + "{\"name\":\"\",\"size\":1,\"sha256\":\"s\"},null],"
+            + "\"patches\":[{\"from\":18442,\"url\":\"https://x/p\",\"sha256\":\"ps\",\"size\":5},"
+            + "{\"from\":0,\"url\":\"https://x/q\",\"sha256\":\"\",\"size\":1},"
+            + "{\"from\":9,\"url\":\"\",\"sha256\":\"\",\"size\":1}]}";
+        UpdateRelease rel = (UpdateRelease) parse.invoke(ctl, body);
+        ok(rel != null, "parse ok");
+        eq(Integer.valueOf(rel.getVersionCode()), Integer.valueOf(18443),
+            "parse versionCode");
+        eq(rel.getVersion(), "1.0", "parse version");
+        eq(rel.getApkUrl(), "https://x/a.apk", "parse apk");
+        eq(rel.getSha256(), "abc", "parse sha256");
+        eq(Long.valueOf(rel.getSize()), Long.valueOf(123L), "parse size");
+        eq(rel.getPartsBase(), "https://x/parts", "parse partsBase");
+        eq(Integer.valueOf(rel.getParts().size()), Integer.valueOf(1),
+            "parse parts filtered");
+        eq(Integer.valueOf(rel.getPatches().size()), Integer.valueOf(1),
+            "parse patches filtered");
+        eq(Integer.valueOf(((UpdatePatch.Plan) rel.getPatches().get(0)).getFrom()),
+            Integer.valueOf(18442), "parse patch from");
+        ok(parse.invoke(ctl, "{\"package\":\"other\"}") == null,
+            "parse wrong package");
+        ok(parse.invoke(ctl, "not json") == null, "parse bad json");
+        String blankBase = "{\"package\":\"dev.togo.rider.offlinemap\","
+            + "\"versionCode\":1,\"version\":\"v\",\"apk\":\"a\",\"sha256\":\"\","
+            + "\"partsBase\":\"  \"}";
+        UpdateRelease rel2 = (UpdateRelease) parse.invoke(ctl, blankBase);
+        ok(rel2 != null && rel2.getPartsBase() == null, "parse blank partsBase");
+        eq(Integer.valueOf(rel2.getParts().size()), Integer.valueOf(0),
+            "parse no parts empty");
+        eq(Integer.valueOf(rel2.getPatches().size()), Integer.valueOf(0),
+            "parse no patches empty");
+
+        // CanvasView: blend/ellipsize/clamp/wrap/fitDetail بPaint وهمية
+        UpdateCardCanvasSource canvas =
+            (UpdateCardCanvasSource) alloc(UpdateCardView.CanvasView.class);
+        ok(priv(UpdateCardCanvasSource.class, "blend",
+            int.class, int.class, float.class) != null, "blend exists");
+        Paint paint = (Paint) alloc(FakePaint.class);
+        Method ellipsize = priv(UpdateCardCanvasSource.class, "ellipsize",
+            String.class, Paint.class, float.class);
+        eq(ellipsize.invoke(canvas, "abc", paint, 100.0f), "abc",
+            "ellipsize fits");
+        eq(ellipsize.invoke(canvas, "abcdef", paint, 35.0f), "ab…",
+            "ellipsize cuts");
+        Method clamp = priv(UpdateCardCanvasSource.class, "clamp",
+            String.class, Paint.class, float.class);
+        eq(clamp.invoke(canvas, "abc", paint, 0.0f), "", "clamp zero width");
+        eq(clamp.invoke(canvas, "abc", paint, 100.0f), "abc", "clamp fits");
+        Method wrap = priv(UpdateCardCanvasSource.class, "wrap",
+            String.class, Paint.class, float.class);
+        List wrapped = (List) wrap.invoke(canvas, "aa bb cc", paint, 55.0f);
+        eq(Integer.valueOf(wrapped.size()), Integer.valueOf(2), "wrap lines");
+        eq(wrapped.get(0), "aa bb", "wrap first");
+        eq(wrapped.get(1), "cc", "wrap second");
+        Method fitDetail = priv(UpdateCardCanvasSource.class, "fitDetail",
+            String.class, Paint.class, float.class);
+        eq(fitDetail.invoke(canvas, "2048 ميجا", paint, 85.0f), "2.0 جيجا",
+            "fitDetail giga");
+        eq(fitDetail.invoke(canvas, "قصير", paint, 100.0f), "قصير",
+            "fitDetail fits");
+
+        // Tokens حرفيًا
+        Class<?> tokens = Class.forName(
+            "dev.togo.rider.source18419.UpdateCardCanvasSource$Tokens");
+        eq(Float.valueOf(tokens.getField("CARD_WIDTH_RATIO").getFloat(null)),
+            Float.valueOf(0.623f), "Tokens ratio");
+        eq(Float.valueOf(tokens.getField("CARD_MAX_WIDTH").getFloat(null)),
+            Float.valueOf(280.0f), "Tokens max width");
+        eq(Float.valueOf(tokens.getField("CARD_HEIGHT").getFloat(null)),
+            Float.valueOf(71.0f), "Tokens card height");
+        eq(Long.valueOf(tokens.getField("PRESS_MS").getLong(null)),
+            Long.valueOf(100L), "Tokens press ms");
+
+        System.out.println("Units18443Test OK " + n);
+    }
+}
