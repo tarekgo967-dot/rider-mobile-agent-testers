@@ -1,11 +1,15 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الكلاسات الحقيقية غلافات smali ترث سورس 18440. */
-public class ShiftAlarmPlan {
+/** Stub تجميع فقط: ShiftAlarmPlan الحقيقية غلاف smali يرث ShiftAlarmPlanSource. */
+public class ShiftAlarmPlan extends dev.togo.rider.source18419.ShiftAlarmPlanSource {
+    public static final ShiftAlarmPlan INSTANCE = new ShiftAlarmPlan();
+    private ShiftAlarmPlan() { super(); }
     public static class Plan extends dev.togo.rider.source18419.AlarmPlanSource {
         public Plan(boolean cancel, boolean invalid, String binding, java.util.List jobs) { super(cancel, invalid, binding, jobs); }
         public Plan(boolean cancel, boolean invalid, String binding, java.util.List jobs, int mask,
                 kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super(cancel, invalid, binding, jobs);
+            super((mask & 1) != 0 ? false : cancel, (mask & 2) != 0 ? false : invalid,
+                  (mask & 4) != 0 ? null : binding,
+                  (mask & 8) != 0 ? java.util.Collections.emptyList() : jobs);
         }
         public Plan() { super(false, false, null, java.util.Collections.emptyList()); }
     }
