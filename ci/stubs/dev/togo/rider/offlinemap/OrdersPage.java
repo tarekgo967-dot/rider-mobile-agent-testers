@@ -17,9 +17,8 @@ public class OrdersPage {
                 amountText, cashDeltaText);
         }
     }
-    public static class AdminAssignment {
-        public AdminAssignment(String name, String reference, String notice,
-                               boolean current) {}
+    public static class AdminAssignment extends dev.togo.rider.source18419.AdminAssignmentSource {
+        public AdminAssignment(String customerName, String reference, String notice, boolean current) { super(customerName, reference, notice, current); }
     }
     public static class Order extends dev.togo.rider.source18419.OrderSource {
         public Order(String id, String name, String ref, String zone, String addr,

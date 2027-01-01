@@ -4,16 +4,7 @@ import dev.togo.rider.source18419.UpdatePatchSource;
 public class UpdatePatch extends UpdatePatchSource {
     public static final UpdatePatch INSTANCE = new UpdatePatch();
     private UpdatePatch() { super(); }
-    public static class Plan {
-        private final int from; private final String url;
-        private final String sha256; private final long size;
-        public Plan(int from, String url, String sha256, long size) {
-            this.from = from; this.url = url; this.sha256 = sha256;
-            this.size = size;
-        }
-        public int getFrom() { return from; }
-        public String getUrl() { return url; }
-        public String getSha256() { return sha256; }
-        public long getSize() { return size; }
+    public static class Plan extends dev.togo.rider.source18419.UpdatePatchPlanSource {
+        public Plan(int from, String url, String sha256, long size) { super(from, url, sha256, size); }
     }
 }

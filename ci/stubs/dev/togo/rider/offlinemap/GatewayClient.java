@@ -3,13 +3,8 @@ package dev.togo.rider.offlinemap;
 public class GatewayClient {
     public GatewayClient(String jwt) { }
     public Answer setProfile(String courierId, String name, String phone, double rate, boolean working) { return null; }
-    public static class Answer {
-        public Answer(boolean ok, String code, org.json.JSONObject data, Long version, int bytes) { }
-        public boolean getOk() { return false; }
-        public String getCode() { return null; }
-        public org.json.JSONObject getData() { return null; }
-        public Long getVersion() { return null; }
-        public int getBytes() { return 0; }
+    public static class Answer extends dev.togo.rider.source18419.GatewayAnswerSource {
+        public Answer(boolean ok, String code, org.json.JSONObject data, Long version, int bytes) { super(ok, code, data, version, bytes); }
     }
     public static class Companion { }
 }

@@ -1,7 +1,5 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الكلاس الحقيقي في smali وقت التشغيل. */
-public class ShiftWindow {
-    public long getStartsAtMillis() { return 0L; }
-    public long getEndsAtMillis() { return 0L; }
-    public int getOrderCount() { return 0; }
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث سورس 18440. */
+public class ShiftWindow extends dev.togo.rider.source18419.ShiftWindowSource {
+    public ShiftWindow(long startsAtMillis, long endsAtMillis, int orderCount) { super(startsAtMillis, endsAtMillis, orderCount); }
 }

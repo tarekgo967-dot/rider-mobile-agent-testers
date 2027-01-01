@@ -8,17 +8,14 @@ public class AuthClient {
         public String phoneEmail(String s) { return s; }
         public String legacySuffix(String s) { return s; }
     }
-    public static class Result {
-        public Result(boolean ok, String error, String code, String token) { }
-        public boolean getOk() { return false; }
-        public String getError() { return null; }
-        public String getCode() { return null; }
-        public String getToken() { return null; }
+    public static class Result extends dev.togo.rider.source18419.AuthResultSource {
+        public Result(boolean ok, String error, String code, String token) { super(ok, error, code, token); }
+        public Result(boolean ok, String error, String code, String token, int mask,
+                kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            super(ok, error, code, token);
+        }
     }
-    public static class Identity {
-        public Identity(String jwt, String subject, String status) { }
-        public String getJwt() { return null; }
-        public String getSubject() { return null; }
-        public String getStatus() { return null; }
+    public static class Identity extends dev.togo.rider.source18419.AuthIdentitySource {
+        public Identity(String jwt, String subject, String status) { super(jwt, subject, status); }
     }
 }
