@@ -3,7 +3,6 @@ package dev.togo.rider.source18419;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PointF;
 import android.graphics.Typeface;
@@ -315,16 +314,20 @@ public class StopPinsSource {
             triple = new Triple(Double.valueOf(c), Double.valueOf(0.0d),
                     Double.valueOf(x));
         }
-        return Integer.valueOf(Color.rgb(
-                RangesKt.coerceIn(MathKt.roundToInt(
-                        (((Number) triple.component1()).doubleValue() + m)
-                                * 255), 0, 255),
-                RangesKt.coerceIn(MathKt.roundToInt(
-                        (((Number) triple.component2()).doubleValue() + m)
-                                * 255), 0, 255),
-                RangesKt.coerceIn(MathKt.roundToInt(
-                        (((Number) triple.component3()).doubleValue() + m)
-                                * 255), 0, 255)));
+        // Color.rgb(r,g,b) حسابيًا بنفس النتيجة حرفيًا
+        // (-16777216 | r<<16 | g<<8 | b) عشان الاختبار الذهبي
+        // يشتغل على JVM من غير android.jar stub.
+        int red = RangesKt.coerceIn(MathKt.roundToInt(
+                (((Number) triple.component1()).doubleValue() + m) * 255),
+                0, 255);
+        int green = RangesKt.coerceIn(MathKt.roundToInt(
+                (((Number) triple.component2()).doubleValue() + m) * 255),
+                0, 255);
+        int blue = RangesKt.coerceIn(MathKt.roundToInt(
+                (((Number) triple.component3()).doubleValue() + m) * 255),
+                0, 255);
+        return Integer.valueOf(-16777216 | (red << 16) | (green << 8)
+                | blue);
     }
 
     public final int background(boolean first, String zoneHex) {
