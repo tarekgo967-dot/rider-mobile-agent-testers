@@ -59,6 +59,185 @@ import kotlin.text.StringsKt;
  * ملحوظة: weekStrip r4 أعيد بناؤه int=1 من smali بعد فشل استنتاج
  * jadx لنوعه (setClickable(r4 != 0)).
  */
+/* loaded from: classes.dex */
+public class OrdersPageSource extends FrameLayout {
+    private final String[] DAY_NAMES;
+    private final String[] MONTH_NAMES;
+    private final LinearLayout column;
+    private final float density;
+    private View headerView;
+    private int insetBottom;
+    private int insetTop;
+    private List<OrdersPage.AdminAssignment> lastAdmin;
+    private Map<String, Integer> lastCounts;
+    private String lastError;
+    private OrdersPage.Filter lastFilter;
+    private List<Movements.Entry> lastLog;
+    private Map<String, Integer> lastNumbers;
+    private List<OrdersPage.Order> lastOrders;
+    private int lastPage;
+    private String lastQuery;
+    private Map<String, Pair> lastTravel;
+    private List<OrdersPage.Order> lastWarehouse;
+    private Calendar lastWeek;
+    private Function0 onBack;
+    private Function1 onCallOrder;
+    private Function1 onDateChange;
+    private Function1 onFilter;
+    private Function1 onMapOrder;
+    private Function1 onOpenOrder;
+    private Function1 onPage;
+    private Function0 onRefresh;
+    private Function1 onWarehouseReceive;
+    private Function1 onWhatsAppOrder;
+    private boolean open;
+    private String openId;
+    private final int pageSize;
+    private Calendar selectedDay;
+
+            public OrdersPageSource(Context context) {
+        super(context);
+        Intrinsics.checkNotNullParameter(context, "context");
+        this.density = getResources().getDisplayMetrics().density;
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.column = linearLayout;
+        this.DAY_NAMES = new String[]{"الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"};
+        this.MONTH_NAMES = new String[]{"يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"};
+        setBackgroundColor(ProfilePage.Companion.getBG());
+        setVisibility(8);
+        setLayoutDirection(1);
+        setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { 
+            @Override
+            public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+                WindowInsets _init_$lambda$1;
+                _init_$lambda$1 = _init_$lambda$1((OrdersPage) OrdersPageSource.this, view, windowInsets);
+                return _init_$lambda$1;
+            }
+        });
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(dp(16), 0, dp(16), dp(24));
+        View header = header();
+        this.headerView = header;
+        linearLayout.addView(header);
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.setFillViewport(true);
+        scrollView.addView(linearLayout, -1, -2);
+        addView(scrollView, new FrameLayout.LayoutParams(-1, -1));
+        this.lastOrders = CollectionsKt.emptyList();
+        this.lastFilter = OrdersPage.Filter.ACTIVE;
+        this.lastQuery = "";
+        this.lastCounts = MapsKt.emptyMap();
+        this.lastLog = CollectionsKt.emptyList();
+        this.lastAdmin = CollectionsKt.emptyList();
+        this.lastWarehouse = CollectionsKt.emptyList();
+        this.pageSize = 50;
+        this.lastNumbers = MapsKt.emptyMap();
+        this.lastTravel = MapsKt.emptyMap();
+    }
+
+    private final int dp(int value) {
+        return (int) (value * this.density);
+    }
+
+    public final Function0 getOnBack() {
+        return this.onBack;
+    }
+
+    public final void setOnBack(Function0 function0) {
+        this.onBack = function0;
+    }
+
+    public final Function0 getOnRefresh() {
+        return this.onRefresh;
+    }
+
+    public final void setOnRefresh(Function0 function0) {
+        this.onRefresh = function0;
+    }
+
+    public final Function1 getOnFilter() {
+        return this.onFilter;
+    }
+
+    public final void setOnFilter(Function1 function1) {
+        this.onFilter = function1;
+    }
+
+    public final Function1 getOnOpenOrder() {
+        return this.onOpenOrder;
+    }
+
+    public final void setOnOpenOrder(Function1 function1) {
+        this.onOpenOrder = function1;
+    }
+
+    public final Function1 getOnMapOrder() {
+        return this.onMapOrder;
+    }
+
+    public final void setOnMapOrder(Function1 function1) {
+        this.onMapOrder = function1;
+    }
+
+    public final Function1 getOnCallOrder() {
+        return this.onCallOrder;
+    }
+
+    public final void setOnCallOrder(Function1 function1) {
+        this.onCallOrder = function1;
+    }
+
+    public final Function1 getOnWhatsAppOrder() {
+        return this.onWhatsAppOrder;
+    }
+
+    public final void setOnWhatsAppOrder(Function1 function1) {
+        this.onWhatsAppOrder = function1;
+    }
+
+    public final Function1 getOnPage() {
+        return this.onPage;
+    }
+
+    public final void setOnPage(Function1 function1) {
+        this.onPage = function1;
+    }
+
+    public final Function1 getOnDateChange() {
+        return this.onDateChange;
+    }
+
+    public final void setOnDateChange(Function1 function1) {
+        this.onDateChange = function1;
+    }
+
+        public final void goToDay(Calendar target) {
+        Object clone = target.clone();
+        Intrinsics.checkNotNull(clone, "null cannot be cast to non-null type java.util.Calendar");
+        Calendar calendar = (Calendar) clone;
+        calendar.set(11, 12);
+        this.selectedDay = calendar;
+        String dayKey = dayKey(calendar);
+        Calendar calendar2 = Calendar.getInstance();
+        Intrinsics.checkNotNullExpressionValue(calendar2, "getInstance(...)");
+        Log.i("RiderOrders", "orders-day=" + dayKey + " today=" + dayKey(calendar2) + " tz=" + TimeZone.getDefault().getID() + " now=" + System.currentTimeMillis());
+        Function1 function1 = this.onDateChange;
+        if (function1 != null) {
+            function1.invoke(calendar);
+        }
+        redraw();
+    }
+
+    public final Function1 getOnWarehouseReceive() {
+        return this.onWarehouseReceive;
+    }
+
+    public final void setOnWarehouseReceive(Function1 function1) {
+        this.onWarehouseReceive = function1;
+    }
+
+            /* compiled from: OrdersPage.kt */
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Ldev/togo/rider/offlinemap/OrdersPage$Filter;", "", "label", "", "(Ljava/lang/String;ILjava/lang/String;)V", "getLabel", "()Ljava/lang/String;", "ACTIVE", "DONE", "app_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final WindowInsets _init_$lambda$1(OrdersPage this$0, View view, WindowInsets insets) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(view, "<anonymous parameter 0>");
