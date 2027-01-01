@@ -1,0 +1,18 @@
+package dev.togo.rider.offlinemap;
+/** Stub تجميع فقط. */
+public final class R {
+    public static final class drawable {
+        public static int ic_chevron_left;
+        public static int ic_eye;
+        public static int ic_eye_off;
+        public static int ic_call;
+        public static int ic_chevron_right;
+        public static int ic_whatsapp;
+        public static int ic_wallet_cash;
+        public static int ic_orders;
+        public static int ic_locate;
+        public static int ic_check;
+        public static int ic_back;
+        public static int ic_about;
+    }
+}
