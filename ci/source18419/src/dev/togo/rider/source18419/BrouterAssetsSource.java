@@ -96,7 +96,8 @@ public class BrouterAssetsSource {
         file.delete();
         int size = plan.getFiles().size();
         int i = 0;
-        for (Pair pair : plan.getFiles()) {
+        for (Object obj : plan.getFiles()) {
+            Pair pair = (Pair) obj;
             String str = (String) pair.component1();
             File file2 = (File) pair.component2();
             if (!file2.isFile() || file2.length() == 0) {
