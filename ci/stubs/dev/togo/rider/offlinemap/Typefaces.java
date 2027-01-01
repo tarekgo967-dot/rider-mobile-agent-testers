@@ -4,5 +4,6 @@ import android.graphics.Typeface;
 public class Typefaces {
     public static final Typefaces INSTANCE = new Typefaces();
     public Typeface bold() { return null; }
+    public Typeface medium() { return null; }
     public Typeface regular() { return null; }
 }

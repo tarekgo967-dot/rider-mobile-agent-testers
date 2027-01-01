@@ -72,6 +72,10 @@ jobs:
         run: |
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           java -cp "out:$ANDROID_JAR" Units18433Test
+      - name: Test Units18434
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18434Test
       - name: Build dex with d8
         run: |
           set -eux
@@ -81,6 +85,6 @@ jobs:
           "$D8" --min-api 24 --lib "$ANDROID_JAR" --output dex $(find out/dev/togo/rider/source18419 -name '*.class')
           ls -l dex/classes.dex
           sha256sum dex/classes.dex
-          strings dex/classes.dex | grep -E 'ShareHelper|BreakHelper|FoldedCardRules|DecideRules|SupportInstapayRules|UiButtonView|Ui102View|PartialView|SmallUnitsView|OfflineView|BootView|FirstView|DeleteView|SupportChatView|Home103View|SmallUnits18427View|InstapayView|AboutView|AssignmentsView|SpeedModelView|LoginView|SettingsView|AccountView|AssignmentsPageView|WalletView' | sort -u | head -20
+          strings dex/classes.dex | grep -E 'ShareHelper|BreakHelper|FoldedCardRules|DecideRules|SupportInstapayRules|UiButtonView|Ui102View|PartialView|SmallUnitsView|OfflineView|BootView|FirstView|DeleteView|SupportChatView|Home103View|SmallUnits18427View|InstapayView|AboutView|AssignmentsView|SpeedModelView|LoginView|SettingsView|AccountView|AssignmentsPageView|WalletView|ProfileView' | sort -u | head -20
       - uses: actions/upload-artifact@v4
         with: {name: source18419-rules-dex, path: dex/classes.dex}

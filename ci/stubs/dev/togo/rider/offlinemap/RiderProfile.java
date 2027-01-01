@@ -5,5 +5,9 @@ public class RiderProfile {
     public static final RiderProfile INSTANCE = new RiderProfile();
     public String image(Context context) { return null; }
     public String name(Context context) { return null; }
+    public String courierId(Context context) { return null; }
+    public String phone(Context context) { return null; }
+    public boolean working(Context context) { return false; }
+    public void saveRate(Context context, double rate) { }
     public Double rate(Context context) { return null; }
 }
