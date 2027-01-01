@@ -27,6 +27,13 @@ import org.json.JSONObject;
  * VoiceDurations في smali غلاف يرث VoiceDurationsSource وبيحتفظ
  * بـINSTANCE وclinit والكونستركتور الخاص.
  */
+/* loaded from: classes.dex */
+public class VoiceDurationsSource {
+    private static volatile Map table;
+
+    protected VoiceDurationsSource() {
+    }
+
     public final Map load(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         Map map = table;

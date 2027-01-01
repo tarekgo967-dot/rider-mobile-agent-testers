@@ -9,7 +9,15 @@ import kotlin.jvm.internal.Intrinsics;
  * PromptPolicy في smali غلاف يرث PromptPolicySource وبيحتفظ بـINSTANCE وclinit
  * والكونستركتور الخاص بنفس التوقيع الأصلي.
  */
-    protected PromptPolicySource() {
+/* loaded from: classes.dex */
+public class PromptPolicySource {
+    public static final int BAND_1 = 1;
+    public static final int BAND_2 = 2;
+    public static final int BAND_3 = 3;
+    public static final int NONE = 0;
+    private static double leadMeters = 45.0d;
+
+        protected PromptPolicySource() {
     }
 
     public final double getLeadMeters() {
