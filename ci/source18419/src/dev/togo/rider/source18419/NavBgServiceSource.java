@@ -114,9 +114,9 @@ public class NavBgServiceSource extends Service implements LocationListener {
         NavBgService navBgService = instance;
         if (navBgService != null) {
             if (z) {
-                navBgService.gpsStart();
+                ((NavBgServiceSource) navBgService).gpsStart();
             } else {
-                navBgService.gpsStop();
+                ((NavBgServiceSource) navBgService).gpsStop();
             }
         }
     }

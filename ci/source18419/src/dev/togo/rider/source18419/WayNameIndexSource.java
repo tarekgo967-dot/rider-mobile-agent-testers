@@ -23,7 +23,10 @@ import kotlin.jvm.internal.Intrinsics;
  * tile-decode-failed مرة واحدة، بديل DecodedTile(4096, emptyList)،
  * ومسح الكاش لو size>64 قبل الإدخال. الغلاف يحتفظ بـCompanion
  * والثوابت وZOOMS وclinit وaccess$getZOOMS$cp؛ صادرها الوحيد
- * LocalTileArchive.tile بتوقيعه الحرفي (لم يُنقل).
+ * LocalTileArchive.tile بتوقيعه الحرفي (لم يُنقل). الأنواع
+ * الداخلية package-private فلا يصلها السورس من باكدج أخرى:
+ * الاستخدام الداخلي بأنواع السورس نفسها والغلافات باقية بنفس
+ * الأسماء (فرق هوية كلاس داخلي خاص فقط).
  */
 public class WayNameIndexSource {
     public static final int CACHE_TILES = 64;
@@ -98,14 +101,14 @@ public class WayNameIndexSource {
                         if (i7 < 0 || i8 < 0 || i7 >= i3 || i8 >= i3) {
                             continue;
                         }
-                        WayNameIndex.DecodedTile tileAt = tileAt(i7, i8, zoom);
+                        WayNameIndexDecodedTileSource tileAt = tileAt(i7, i8, zoom);
                         if (tileAt != null) {
                             double extent = tileAt.getExtent();
                             double d6 = cos / extent;
                             double d7 = (d4 - i7) * extent;
                             double d8 = (log - i8) * extent;
                             for (Object o : tileAt.getRoads()) {
-                                WayNameIndex.NamedRoad namedRoad = (WayNameIndex.NamedRoad) o;
+                                WayNameIndexNamedRoadSource namedRoad = (WayNameIndexNamedRoadSource) o;
                                 double distanceUnitsTo = namedRoad.distanceUnitsTo(d7, d8) * d6;
                                 if (distanceUnitsTo <= radiusMeters && distanceUnitsTo < d5 - 0.01d) {
                                     str = namedRoad.getName();
@@ -120,9 +123,9 @@ public class WayNameIndexSource {
         return str;
     }
 
-    private final WayNameIndex.DecodedTile tileAt(int tx, int ty, int zoom) {
+    private final WayNameIndexDecodedTileSource tileAt(int tx, int ty, int zoom) {
         long key = ((long) zoom << 58) | ((long) tx << 29) | (long) ty;
-        WayNameIndex.DecodedTile cached = (WayNameIndex.DecodedTile) this.cache.get(Long.valueOf(key));
+        WayNameIndexDecodedTileSource cached = (WayNameIndexDecodedTileSource) this.cache.get(Long.valueOf(key));
         if (cached != null) {
             return cached;
         }
@@ -143,7 +146,7 @@ public class WayNameIndexSource {
         if (raw == null) {
             return null;
         }
-        WayNameIndex.DecodedTile decoded;
+        WayNameIndexDecodedTileSource decoded;
         try {
             decoded = decode(raw);
         } catch (Throwable th) {
@@ -152,7 +155,7 @@ public class WayNameIndexSource {
                 Log.w(TAG, "tile-decode-failed z=" + zoom + " x=" + tx + " y=" + ty + " "
                         + th.getClass().getSimpleName() + ": " + th.getMessage());
             }
-            decoded = new WayNameIndex.DecodedTile(4096, CollectionsKt.emptyList());
+            decoded = new WayNameIndexDecodedTileSource(4096, CollectionsKt.emptyList());
         }
         if (this.cache.size() > 64) {
             this.cache.clear();
@@ -161,7 +164,7 @@ public class WayNameIndexSource {
         return decoded;
     }
 
-    private final WayNameIndex.DecodedTile decode(byte[] raw) {
+    private final WayNameIndexDecodedTileSource decode(byte[] raw) {
         if (raw.length > 2 && raw[0] == 31 && raw[1] == -117) {
             GZIPInputStream gZIPInputStream;
             try {
@@ -183,14 +186,14 @@ public class WayNameIndexSource {
             }
         }
         ArrayList arrayList = new ArrayList();
-        WayNameIndex.Proto proto = new WayNameIndex.Proto(raw);
+        WayNameIndexProtoSource proto = new WayNameIndexProtoSource(raw);
         int i = 4096;
         while (proto.hasMore()) {
             int varint = (int) proto.varint();
             int i2 = varint >>> 3;
             int i3 = varint & 7;
             if (i2 == 3 && i3 == 2) {
-                WayNameIndex.DecodedTile decodeLayer = decodeLayer(proto.bytes());
+                WayNameIndexDecodedTileSource decodeLayer = decodeLayer(proto.bytes());
                 if (decodeLayer != null) {
                     i = decodeLayer.getExtent();
                     arrayList.addAll(decodeLayer.getRoads());
@@ -199,14 +202,14 @@ public class WayNameIndexSource {
                 proto.skip(i3);
             }
         }
-        return new WayNameIndex.DecodedTile(i, arrayList);
+        return new WayNameIndexDecodedTileSource(i, arrayList);
     }
 
-    private final WayNameIndex.DecodedTile decodeLayer(byte[] data) {
+    private final WayNameIndexDecodedTileSource decodeLayer(byte[] data) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
-        WayNameIndex.Proto proto = new WayNameIndex.Proto(data);
+        WayNameIndexProtoSource proto = new WayNameIndexProtoSource(data);
         String str = "";
         int i = 4096;
         while (proto.hasMore()) {
@@ -228,23 +231,23 @@ public class WayNameIndexSource {
             }
         }
         if (!Intrinsics.areEqual(str, LAYER_ROADS) && !Intrinsics.areEqual(str, LAYER_ROAD_NAMES)) {
-            return new WayNameIndex.DecodedTile(i, CollectionsKt.emptyList());
+            return new WayNameIndexDecodedTileSource(i, CollectionsKt.emptyList());
         }
         ArrayList arrayList4 = new ArrayList(arrayList3.size());
         Iterator it = arrayList3.iterator();
         while (it.hasNext()) {
             byte[] bArr = (byte[]) it.next();
             Intrinsics.checkNotNull(bArr);
-            WayNameIndex.NamedRoad decodeFeature = decodeFeature(bArr, arrayList, arrayList2);
+            WayNameIndexNamedRoadSource decodeFeature = decodeFeature(bArr, arrayList, arrayList2);
             if (decodeFeature != null) {
                 arrayList4.add(decodeFeature);
             }
         }
-        return new WayNameIndex.DecodedTile(i, arrayList4);
+        return new WayNameIndexDecodedTileSource(i, arrayList4);
     }
 
     private final String decodeValue(byte[] data) {
-        WayNameIndex.Proto proto = new WayNameIndex.Proto(data);
+        WayNameIndexProtoSource proto = new WayNameIndexProtoSource(data);
         while (proto.hasMore()) {
             int varint = (int) proto.varint();
             int i = varint >>> 3;
@@ -257,9 +260,9 @@ public class WayNameIndexSource {
         return null;
     }
 
-    private final WayNameIndex.NamedRoad decodeFeature(byte[] data, List keys, List values) {
+    private final WayNameIndexNamedRoadSource decodeFeature(byte[] data, List keys, List values) {
         String str;
-        WayNameIndex.Proto proto = new WayNameIndex.Proto(data);
+        WayNameIndexProtoSource proto = new WayNameIndexProtoSource(data);
         int[] iArr = null;
         int[] iArr2 = null;
         while (proto.hasMore()) {
@@ -283,7 +286,7 @@ public class WayNameIndexSource {
             int i4 = i3 + 1;
             if (i4 >= iArr.length) {
                 if (str2 != null) {
-                    return new WayNameIndex.NamedRoad(str2, lines(iArr2));
+                    return new WayNameIndexNamedRoadSource(str2, lines(iArr2));
                 }
                 return null;
             }
@@ -293,7 +296,7 @@ public class WayNameIndexSource {
             if (i5 >= 0 && i5 < keys.size() && i6 >= 0 && i6 < values.size() && (str = (String) values.get(i6)) != null) {
                 String str3 = (String) keys.get(i5);
                 if (Intrinsics.areEqual(str3, "name:ar")) {
-                    return new WayNameIndex.NamedRoad(str, lines(iArr2));
+                    return new WayNameIndexNamedRoadSource(str, lines(iArr2));
                 }
                 if (Intrinsics.areEqual(str3, "name")) {
                     str2 = str;

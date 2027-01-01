@@ -90,11 +90,11 @@ public class NavRunnerSource {
     }
 
     public static final Function4 access$getOnStarted$p(NavRunner navRunner) {
-        return navRunner.onStarted;
+        return ((NavRunnerSource) navRunner).onStarted;
     }
 
     public static final Function2 access$getOnFailed$p(NavRunner navRunner) {
-        return navRunner.onFailed;
+        return ((NavRunnerSource) navRunner).onFailed;
     }
 
     private final void onMain(final Function0 block) {
@@ -135,11 +135,11 @@ public class NavRunnerSource {
                 + " to=" + latLng2.getLat() + "," + latLng2.getLng()
                 + " stations=" + destination.getStations().size()
                 + " source=" + destination.getSource());
-        final NavRunner self = (NavRunner) this;
+        final NavRunnerSource self = this;
         this.worker.execute(new Runnable() {
             @Override
             public void run() {
-                NavRunnerSource.start$lambda$4(self, latLng, latLng2, destination);
+                NavRunnerSource.start$lambda$4((NavRunner) self, latLng, latLng2, destination);
             }
         });
         return true;
@@ -150,10 +150,11 @@ public class NavRunnerSource {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(from, "$from");
         Intrinsics.checkNotNullParameter(to, "$to");
+        final NavRunnerSource self = this$0;
         try {
             try {
-                BrouterAssets.INSTANCE.ensure(new AndroidAssetSource(this$0.context),
-                        this$0.workDir, new Function1() {
+                BrouterAssets.INSTANCE.ensure(new AndroidAssetSource(self.context),
+                        self.workDir, new Function1() {
                             @Override
                             public Object invoke(Object num) {
                                 if (((Integer) num).intValue() == 100) {
@@ -165,13 +166,13 @@ public class NavRunnerSource {
             } catch (Throwable th) {
                 Log.w(TAG, "nav-router-assets failed " + th.getClass().getSimpleName()
                         + ": " + th.getMessage());
-                this$0.fail(new NavRunner.Failure.NoRoute("router-assets"));
+                self.fail(new NavRunner.Failure.NoRoute("router-assets"));
                 return;
             }
             try {
                 CollectionsKt.emptyList();
                 long currentTimeMillis = System.currentTimeMillis();
-                Nav053.prepareGate(this$0.context, from.getLat(), from.getLng(),
+                Nav053.prepareGate(self.context, from.getLat(), from.getLng(),
                         to.getLat(), to.getLng());
                 OsrmEngine.Outcome route = new OsrmEngine(null, null, 3, null).route(from, to);
                 BrouterRoute brouterRoute;
@@ -194,17 +195,17 @@ public class NavRunnerSource {
                 if (elapsed > 4000L) {
                     Log.w(TAG, "osrm slow ms=" + elapsed);
                 }
-                BrouterEngine engine = new BrouterEngine(this$0.workDir);
+                BrouterEngine engine = new BrouterEngine(self.workDir);
                 BrouterEngine.Result result = brouterRoute != null
                         ? new BrouterEngine.Result.Ok(brouterRoute)
                         : Nav053.brouterRoute(engine, from, to);
                 if (result instanceof BrouterEngine.Result.Failed) {
                     Log.w(TAG, "nav-route failed reason="
                             + ((BrouterEngine.Result.Failed) result).getReason());
-                    this$0.fail(new NavRunner.Failure.NoRoute(
+                    self.fail(new NavRunner.Failure.NoRoute(
                             ((BrouterEngine.Result.Failed) result).getReason()));
                 } else if (result instanceof BrouterEngine.Result.Ok) {
-                    final WayNameIndex lookup = (WayNameIndex) this$0.wayNames.invoke();
+                    final WayNameIndex lookup = (WayNameIndex) self.wayNames.invoke();
                     final BrouterRoute named;
                     if (lookup == null) {
                         Log.w(TAG, "nav-route names unavailable: instructions go out without streets");
@@ -250,10 +251,10 @@ public class NavRunnerSource {
                             + " named=" + namedCount + " meters="
                             + ((int) named.getTotalMeters()) + " source="
                             + named.getStepSource() + " alternatives=" + keep.size());
-                    this$0.onMain(new Function0() {
+                    self.onMain(new Function0() {
                         @Override
                         public Object invoke() {
-                            this$0.onStarted.invoke(named, destination.getStations(),
+                            self.onStarted.invoke(named, destination.getStations(),
                                     destination, keep);
                             return Unit.INSTANCE;
                         }
@@ -262,16 +263,16 @@ public class NavRunnerSource {
             } catch (Throwable th) {
                 Log.w(TAG, "nav-route crashed " + th.getClass().getSimpleName()
                         + ": " + th.getMessage());
-                this$0.fail(new NavRunner.Failure.NoRoute("crash"));
+                self.fail(new NavRunner.Failure.NoRoute("crash"));
             }
         } finally {
-            this$0.busy.set(false);
+            self.busy.set(false);
         }
     }
 
     private final void fail(final NavRunner.Failure failure) {
         Log.w(TAG, "nav-fail code=" + failure.getCode() + " message=" + failure.getMessage());
-        final NavRunner self = (NavRunner) this;
+        final NavRunnerSource self = this;
         onMain(new Function0() {
             @Override
             public Object invoke() {
