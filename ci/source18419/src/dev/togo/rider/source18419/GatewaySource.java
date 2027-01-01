@@ -25,6 +25,8 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -92,7 +94,7 @@ public class GatewaySource {
     }
 
     private GatewayClient.Answer post(String route, JSONObject body,
-            String label) {
+            String label) throws JSONException {
         String url = BASE + route;
         Log.i(TAG, "gateway-fetch start route=" + route + " label="
             + label + " url=" + url);
@@ -160,7 +162,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer leaderActionWrite(JSONObject p,
-            String requestKey) {
+            String requestKey) throws JSONException {
         Intrinsics.checkNotNullParameter(p, "p");
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
         JSONObject args = new JSONObject().put("p", p);
@@ -169,7 +171,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer mutate(String operation,
-            JSONObject payload, String requestKey) {
+            JSONObject payload, String requestKey) throws JSONException {
         Intrinsics.checkNotNullParameter(operation, "operation");
         Intrinsics.checkNotNullParameter(payload, "payload");
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
@@ -200,7 +202,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer mutateRpc(String name, JSONObject args,
-            String requestKey) {
+            String requestKey) throws JSONException {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
@@ -233,13 +235,13 @@ public class GatewaySource {
         return answer;
     }
 
-    public GatewayClient.Answer riderPost(String route, JSONObject body) {
+    public GatewayClient.Answer riderPost(String route, JSONObject body) throws JSONException {
         Intrinsics.checkNotNullParameter(route, "route");
         Intrinsics.checkNotNullParameter(body, "body");
         return post(route, body, "rider:" + route);
     }
 
-    public GatewayClient.Answer rpc(String name, JSONObject args) {
+    public GatewayClient.Answer rpc(String name, JSONObject args) throws JSONException {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
         if (Intrinsics.areEqual(name, "leader_v2_action")) {
@@ -321,7 +323,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer setProfile(String courierId, String name,
-            String phone, double rate, boolean working) {
+            String phone, double rate, boolean working) throws JSONException {
         Intrinsics.checkNotNullParameter(courierId, "courierId");
         JSONObject row = new JSONObject()
             .put("courier_id", courierId)
@@ -344,7 +346,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer setWorking(String courierId,
-            boolean working, String phone) {
+            boolean working, String phone) throws JSONException {
         Intrinsics.checkNotNullParameter(courierId, "courierId");
         JSONObject row = new JSONObject()
             .put("courier_id", courierId)
@@ -364,7 +366,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer shiftEnd(String requestKey,
-            String expectedShiftId, String clientAt) {
+            String expectedShiftId, String clientAt) throws JSONException {
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
         Intrinsics.checkNotNullParameter(expectedShiftId,
             "expectedShiftId");
@@ -378,7 +380,7 @@ public class GatewaySource {
         return mutateRpc("rider_v2_shift_end", args, requestKey);
     }
 
-    public GatewayClient.Answer state() {
+    public GatewayClient.Answer state() throws JSONException {
         GatewayClient.Answer manifest = post("/state/manifest",
             new JSONObject(), "state:manifest");
         if (!manifest.getOk()) return manifest;
@@ -531,7 +533,7 @@ public class GatewaySource {
     }
 
     public GatewayClient.Answer table(String table, String projection,
-            JSONArray filters, int limit, String single) {
+            JSONArray filters, int limit, String single) throws JSONException {
         Intrinsics.checkNotNullParameter(table, "table");
         Intrinsics.checkNotNullParameter(projection, "projection");
         Intrinsics.checkNotNullParameter(filters, "filters");

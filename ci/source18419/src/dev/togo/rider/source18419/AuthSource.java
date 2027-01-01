@@ -28,6 +28,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
@@ -58,7 +59,7 @@ public class AuthSource {
     }
 
     private AuthClient.Result attempt(String email, String password,
-            String label) {
+            String label) throws JSONException {
         JSONObject body = new JSONObject()
             .put("email", email)
             .put("password", password);
@@ -388,7 +389,7 @@ public class AuthSource {
         return refreshIdentity(context);
     }
 
-    public AuthClient.Result signIn(String identifier, String password) {
+    public AuthClient.Result signIn(String identifier, String password) throws JSONException {
         Intrinsics.checkNotNullParameter(identifier, "identifier");
         Intrinsics.checkNotNullParameter(password, "password");
         String id = StringsKt.trim(identifier).toString();
