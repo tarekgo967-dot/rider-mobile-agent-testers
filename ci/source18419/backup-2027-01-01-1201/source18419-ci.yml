@@ -1,0 +1,78 @@
+name: source18419-ci
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ci/source18419/**', 'ci/stubs/**', '.github/workflows/source18419-ci.yml']
+jobs:
+  compile-test-dex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Compile and unit test transferred source
+        run: |
+          set -eux
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          mkdir -p out
+          javac -encoding UTF-8 -source 8 -target 8 -cp "$ANDROID_JAR" -d out $(find ci/source18419/src ci/source18419/test ci/stubs -name '*.java') && echo COMPILE_OK
+      - name: Test Source18419
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Source18419Test
+      - name: Test ShareHelper
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" ShareHelperTest
+      - name: Test BreakHelper
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" BreakHelperTest
+      - name: Test UiButtonView
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" UiButtonViewTest
+      - name: Test Ui102View
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Ui102ViewTest
+      - name: Test PartialSmall
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" PartialSmallTest
+      - name: Test Units18426
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18426Test
+      - name: Test Units18427
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18427Test
+      - name: Test InstapayView
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" InstapayViewTest
+      - name: Test Units18429
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18429Test
+      - name: Test Units18430
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18430Test
+      - name: Test Units18431
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18431Test
+      - name: Build dex with d8
+        run: |
+          set -eux
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          D8=$(find "$ANDROID_HOME/build-tools" -name d8 | sort | tail -1)
+          mkdir -p dex
+          "$D8" --min-api 24 --lib "$ANDROID_JAR" --output dex $(find out/dev/togo/rider/source18419 -name '*.class')
+          ls -l dex/classes.dex
+          sha256sum dex/classes.dex
+          strings dex/classes.dex | grep -E 'ShareHelper|BreakHelper|FoldedCardRules|DecideRules|SupportInstapayRules|UiButtonView|Ui102View|PartialView|SmallUnitsView|OfflineView|BootView|FirstView|DeleteView|SupportChatView|Home103View|SmallUnits18427View|InstapayView|AboutView|AssignmentsView|SpeedModelView|LoginView|SettingsView' | sort -u | head -20
+      - uses: actions/upload-artifact@v4
+        with: {name: source18419-rules-dex, path: dex/classes.dex}
