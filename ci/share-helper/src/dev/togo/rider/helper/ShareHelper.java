@@ -86,6 +86,18 @@ public final class ShareHelper {
         }
     }
 
+    /** WhatsApp chat address for the customer, no typing/searching by rider */
+    public static String whatsappJid(String phone) {
+        return phone + "@s.whatsapp.net";
+    }
+
+    /** direct WhatsApp package only; never a generic chooser */
+    public static String whatsappPackage(boolean consumer, boolean business) {
+        if (consumer) return "com.whatsapp";
+        if (business) return "com.whatsapp.w4b";
+        return null;
+    }
+
     /** returns {goodsRemaining, shippingRemaining, due, paid} or throws Arabic 498 message */
     public static long[] amounts(String goods, String shipping, String gp, String sp, String due) {
         long g = minor(goods), s = minor(shipping), a = minor(gp), b = minor(sp), d = minor(due);
@@ -436,11 +448,13 @@ public final class ShareHelper {
                                 public void run() {
                                     synchronized (ShareHelper.class) { busy = false; }
                                     try {
+                                        act.startActivity(intent); // WhatsApp, customer chat
                                         dialog.dismiss(); // card served its purpose, disappears
-                                        act.startActivity(intent);
-                                        Log.i(TAG, "amount-share launched order=" + orderId);
+                                        Log.i(TAG, "amount-share launched whatsapp order=" + orderId);
                                     } catch (ActivityNotFoundException e) {
-                                        toast(act, "لا يوجد تطبيق متاح لمشاركة الصورة.");
+                                        share.setEnabled(true);
+                                        cancel.setEnabled(true);
+                                        status.setText("واتساب مش متثبت على الجهاز. لم يُرسل شيء.");
                                     } catch (Throwable e) {
                                         toast(act, "تعذرت المشاركة. لم يرسل التطبيق أي رسالة.");
                                     }
@@ -472,6 +486,15 @@ public final class ShareHelper {
         Log.i(TAG, "amount-share preview shown centred order=" + orderId);
     }
 
+    private static boolean installed(Activity act, String pkg) {
+        try {
+            act.getPackageManager().getPackageInfo(pkg, 0);
+            return true;
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
     private static Intent shareIntent(Activity act, Model m) throws Exception {
         Bitmap bmp = image(act, m);
         File dir = new File(act.getCacheDir(), "amount-share");
@@ -485,13 +508,19 @@ public final class ShareHelper {
         Method getUri = fp.getMethod("getUriForFile", Context.class, String.class, File.class);
         Uri uri = (Uri) getUri.invoke(null, act, act.getPackageName() + ".updates", file);
 
+        // 498 mechanism: image goes to WhatsApp on the customer's own chat,
+        // addressed by his number. No generic chooser, no typing/searching.
+        String pkg = whatsappPackage(installed(act, "com.whatsapp"),
+                                     installed(act, "com.whatsapp.w4b"));
+        if (pkg == null)
+            throw new IllegalStateException("واتساب مش متثبت على الجهاز. لم يُرسل شيء.");
+        act.grantUriPermission(pkg, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("image/png");
+        send.setPackage(pkg);
         send.putExtra(Intent.EXTRA_STREAM, uri);
-        send.putExtra("jid", m.phone + "@s.whatsapp.net"); // 498 addressed share, experimental
+        send.putExtra("jid", whatsappJid(m.phone));
         send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        Intent chooser = Intent.createChooser(send, "مشاركة");
-        chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        return chooser;
+        return send;
     }
 }

@@ -31,6 +31,10 @@ public class ShareHelperTest {
         fails(new Runnable() { public void run() { ShareHelper.amounts(null, "0", "0", "0", "0"); } }, "المبلغ غير متحقق");
         fails(new Runnable() { public void run() { ShareHelper.amounts("100", "0", "200", "0", "0"); } },
             "تفاصيل المبلغ لا تطابق المطلوب الحالي. راجع الإدارة.");
+        eq(ShareHelper.whatsappJid("201000000000"), "201000000000@s.whatsapp.net");
+        eq(ShareHelper.whatsappPackage(true, true), "com.whatsapp");
+        eq(ShareHelper.whatsappPackage(false, true), "com.whatsapp.w4b");
+        eq(ShareHelper.whatsappPackage(false, false), null);
         System.out.println("ShareHelperTest OK " + n + " cases");
     }
 }
