@@ -25,6 +25,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -109,7 +110,8 @@ public final class ShareHelper {
                     act.runOnUiThread(new Runnable() {
                         public void run() {
                             synchronized (ShareHelper.class) { busy = false; }
-                            show(act, orderId, m, bmp);
+                            try { show(act, orderId, m, bmp); }
+                            catch (Throwable e) { Log.i(TAG, "amount-share show failed " + e); toast(act, "تعذرت المشاركة."); }
                         }
                     });
                 } catch (final Throwable e) {
@@ -404,7 +406,7 @@ public final class ShareHelper {
             int maxH = Math.round(dm.heightPixels * 0.90f);
             w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
             w.setGravity(Gravity.CENTER); // exactly centred, not bottom/side
-            scroll.setLayoutParams(new ViewGroup.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
+            scroll.setLayoutParams(new FrameLayout.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
             // cap height at 90% like 498 max-height:90dvh, content scrolls inside
             card.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
