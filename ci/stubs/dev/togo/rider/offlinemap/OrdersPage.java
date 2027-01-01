@@ -1,6 +1,14 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الكلاس الحقيقي في classes.dex وقت التشغيل. */
-public class OrdersPage {
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث OrdersPageSource،
+ * وFilter enum حقيقي في smali. */
+public class OrdersPage extends dev.togo.rider.source18419.OrdersPageSource {
+    public OrdersPage(android.content.Context context) { super(context); }
+    public enum Filter {
+        ACTIVE("المتبقي"), DONE("سجل التسليم");
+        private final String label;
+        Filter(String label) { this.label = label; }
+        public String getLabel() { return label; }
+    }
     public static class Adjustment
             extends dev.togo.rider.source18419.AdjustmentSource {
         public Adjustment(boolean settlement, String originalReference,

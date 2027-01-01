@@ -1,6 +1,13 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الكلاسات الحقيقية غلافات smali ترث سورس 18440. */
-public class OrdersPeek {
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث OrdersPeekSource
+ * وبيحتفظ بـCompanion؛ Row غلاف سورس 18440. */
+public class OrdersPeek extends dev.togo.rider.source18419.OrdersPeekSource {
+    public static final Companion Companion = new Companion();
+    public OrdersPeek(android.content.Context context) { super(context); }
+    public static class Companion {
+        private Companion() { }
+        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { }
+    }
     public static class Row extends dev.togo.rider.source18419.OrdersPeekRowSource {
         public Row(String id, Integer number, String name, String time, String distance, String phone, boolean noLocation, java.util.List notes, boolean returnPoint) { super(id, number, name, time, distance, phone, noLocation, notes, returnPoint); }
         public Row(String id, Integer number, String name, String time, String distance, String phone, boolean noLocation, java.util.List notes, boolean returnPoint, int mask,

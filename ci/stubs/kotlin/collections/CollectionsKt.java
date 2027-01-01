@@ -44,6 +44,7 @@ public class CollectionsKt {
         }
         return sb.toString();
     }
+    public static void throwCountOverflow() { throw new ArithmeticException("Count overflow has happened."); }
     public static List sortedWith(Iterable iterable, Comparator comparator) {
         List out = new ArrayList();
         for (Object item : iterable) out.add(item);

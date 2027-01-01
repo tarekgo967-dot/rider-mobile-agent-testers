@@ -6,4 +6,5 @@ public class Typefaces {
     public Typeface bold() { return null; }
     public Typeface medium() { return null; }
     public Typeface regular() { return null; }
+    public Typeface semiBold() { return null; }
 }
