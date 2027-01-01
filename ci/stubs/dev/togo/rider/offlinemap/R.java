@@ -3,5 +3,7 @@ package dev.togo.rider.offlinemap;
 public final class R {
     public static final class drawable {
         public static int ic_chevron_left;
+        public static int ic_eye;
+        public static int ic_eye_off;
     }
 }
