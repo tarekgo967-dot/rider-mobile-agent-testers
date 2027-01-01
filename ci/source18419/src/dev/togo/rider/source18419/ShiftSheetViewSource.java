@@ -167,7 +167,7 @@ public class ShiftSheetViewSource extends LinearLayout {
         this.onStartWorkClick = function0;
     }
 
-        public public static final void startButton$lambda$7$lambda$6(ShiftSheetViewSource this$0, View view) {
+        public static final void startButton$lambda$7$lambda$6(ShiftSheetViewSource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Function0 function0 = this$0.onStartWorkClick;
         if (function0 != null) {
@@ -175,7 +175,7 @@ public class ShiftSheetViewSource extends LinearLayout {
         }
     }
 
-        public public static final WindowInsets _init_$lambda$14(ShiftSheetViewSource this$0, View view, WindowInsets insets) {
+        public static final WindowInsets _init_$lambda$14(ShiftSheetViewSource this$0, View view, WindowInsets insets) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(view, "<anonymous parameter 0>");
         Intrinsics.checkNotNullParameter(insets, "insets");
