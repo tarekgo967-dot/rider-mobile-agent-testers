@@ -14,12 +14,8 @@ public class WalletPage {
         public String getKey() { return null; }
         public String getLabel() { return null; }
     }
-    public static class Entry {
-        public String getDay() { return null; }
-        public boolean getHistorical() { return false; }
-        public String getKind() { return null; }
-        public long getAmount() { return 0L; }
-        public long getBalance() { return 0L; }
+    public static class Entry extends dev.togo.rider.source18419.WalletEntrySource {
+        public Entry(String kind, boolean historical, String day, long amount, long balance) { super(kind, historical, day, amount, balance); }
     }
     public static class Summary
             extends dev.togo.rider.source18419.WalletSummarySource {

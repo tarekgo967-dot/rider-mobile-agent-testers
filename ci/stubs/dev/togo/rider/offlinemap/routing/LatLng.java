@@ -1,7 +1,5 @@
 package dev.togo.rider.offlinemap.routing;
-/** Stub تجميع فقط: الكلاس الحقيقي في smali وقت التشغيل. */
-public class LatLng {
-    public LatLng(double lat, double lng) {}
-    public double getLat() { return 0; }
-    public double getLng() { return 0; }
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث سورس 18441. */
+public class LatLng extends dev.togo.rider.source18419.LatLngSource {
+    public LatLng(double lat, double lng) { super(lat, lng); }
 }

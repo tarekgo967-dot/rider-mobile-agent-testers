@@ -15,14 +15,13 @@ public class OsrmEngine extends OsrmEngineSource {
         public double distanceMeters(LatLng a, LatLng b) { return 0; }
     }
     public static abstract class Outcome {
-        public static class Ok extends Outcome {
-            public Ok(BrouterRoute primary, List alternatives) { }
-            public BrouterRoute getPrimary() { return null; }
-            public List getAlternatives() { return null; }
+        protected Outcome() { }
+        public Outcome(kotlin.jvm.internal.DefaultConstructorMarker marker) { }
+        public static class Ok extends dev.togo.rider.source18419.OsrmOkSource {
+            public Ok(dev.togo.rider.offlinemap.routing.BrouterRoute primary, java.util.List alternatives) { super(primary, alternatives); }
         }
-        public static class Failed extends Outcome {
-            public Failed(String reason) { }
-            public String getReason() { return null; }
+        public static class Failed extends dev.togo.rider.source18419.OsrmFailedSource {
+            public Failed(String reason) { super(reason); }
         }
     }
 }
