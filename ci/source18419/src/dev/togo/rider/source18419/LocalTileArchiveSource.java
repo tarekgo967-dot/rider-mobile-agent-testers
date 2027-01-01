@@ -58,7 +58,11 @@ public class LocalTileArchiveSource implements Closeable {
     public LocalTileArchiveSource(final AssetManager assets) throws IOException {
         this(openChecked(assets), new Function0() {
             public Object invoke() {
-                return LocalTileArchiveSource.Companion.openAsset(assets);
+                try {
+                    return LocalTileArchiveSource.Companion.openAsset(assets);
+                } catch (IOException e) {
+                    throw sneaky(e);
+                }
             }
         });
     }
@@ -71,7 +75,11 @@ public class LocalTileArchiveSource implements Closeable {
     public LocalTileArchiveSource(final File file) throws IOException {
         this(openFileChecked(file), new Function0() {
             public Object invoke() {
-                return openFile(file);
+                try {
+                    return openFile(file);
+                } catch (IOException e) {
+                    throw sneaky(e);
+                }
             }
         });
     }
@@ -130,7 +138,11 @@ public class LocalTileArchiveSource implements Closeable {
             return tileOnce(z, x, y);
         } catch (IOException unused) {
             if (recover()) {
-                return tileOnce(z, x, y);
+                try {
+                    return tileOnce(z, x, y);
+                } catch (IOException e) {
+                    throw sneaky(e);
+                }
             }
             return null;
         }
