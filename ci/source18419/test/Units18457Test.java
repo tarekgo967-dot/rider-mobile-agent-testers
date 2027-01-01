@@ -97,6 +97,7 @@ public class Units18457Test {
            "softZone 8hex");
         eq(StopPins.INSTANCE.softZone("red"), null, "softZone red-name");
         eq(StopPins.INSTANCE.softZone("#gggggg"), null, "softZone bad hex");
+        eq(StopPins.INSTANCE.softZone("bad"), -4478243, "softZone bad is 3hex");
         eq(StopPins.INSTANCE.softZone("  #FF8800  "), -4818379,
            "softZone trim");
         eq(StopPins.INSTANCE.background(true, "#00FF00"), -890341,
@@ -105,7 +106,7 @@ public class Units18457Test {
            "background zone");
         eq(StopPins.INSTANCE.background(false, null), -15656921,
            "background fallback INK");
-        eq(StopPins.INSTANCE.background(false, "bad"), -15656921,
+        eq(StopPins.INSTANCE.background(false, "xyz"), -15656921,
            "background bad INK");
 
         // features: ترتيب وحقول (stub JSON بصيغة Map)
