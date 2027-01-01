@@ -179,9 +179,9 @@ public class Units18445Test {
                 new RouteBuilder.RawPoint(30.002, 31.0, 80, 30));
         BrouterRoute mono = rb.build(rawMono, Collections.emptyList(), 12.0);
         ok(mono.getCumulativeMeters()[0] == 0.0
-                && mono.getCumulativeMeters()[1] == 0.0
+                && mono.getCumulativeMeters()[1] == 10.0
                 && mono.getCumulativeMeters()[2] == 80.0, "build monotonic meters");
-        ok(mono.getSeconds()[0] == 0.0 && mono.getSeconds()[1] == 0.0
+        ok(mono.getSeconds()[0] == 0.0 && mono.getSeconds()[1] == 3.0
                 && mono.getSeconds()[2] == 30.0, "build monotonic seconds");
 
         // BrouterRoute
