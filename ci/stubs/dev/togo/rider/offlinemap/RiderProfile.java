@@ -10,4 +10,8 @@ public class RiderProfile {
     public boolean working(Context context) { return false; }
     public void saveRate(Context context, double rate) { }
     public Double rate(Context context) { return null; }
+    public void saveName(Context c, String v) { }
+    public void saveImage(Context c, String v) { }
+    public void savePhone(Context c, String v) { }
+    public void clear(Context c) { }
 }

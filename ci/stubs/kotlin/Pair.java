@@ -1,5 +1,8 @@
 package kotlin;
 /** Stub تجميع فقط. */
 public class Pair {
-    public Pair(Object first, Object second) {}
+    private final Object first; private final Object second;
+    public Pair(Object first, Object second) { this.first = first; this.second = second; }
+    public Object getFirst() { return first; }
+    public Object getSecond() { return second; }
 }
