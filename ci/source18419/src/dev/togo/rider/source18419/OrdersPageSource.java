@@ -1,5 +1,6 @@
 package dev.togo.rider.source18419;
 
+import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.graphics.Insets;
@@ -317,7 +318,7 @@ public class OrdersPageSource extends FrameLayout {
     }
 
     public final void render(List<OrdersPage.Order> orders, OrdersPage.Filter filter, String query, Calendar weekStart, Map<String, Integer> counts, String error, List<OrdersPage.AdminAssignment> admin, int page, List<OrdersPage.Order> warehouse, Map<String, Integer> numbers, Map<String, Pair> travel, List<Movements.Entry> log) {
-        ArrayList arrayList;
+        List<OrdersPage.Order> arrayList;
         Intrinsics.checkNotNullParameter(orders, "orders");
         Intrinsics.checkNotNullParameter(filter, "filter");
         Intrinsics.checkNotNullParameter(query, "query");
@@ -416,7 +417,7 @@ public class OrdersPageSource extends FrameLayout {
             this.column.addView(emptyCard(filter));
             return;
         }
-        for (OrdersPage.Order order : filter == OrdersPage.Filter.DONE ? CollectionsKt.take(CollectionsKt.drop(arrayList, this.pageSize * page), this.pageSize) : arrayList) {
+        for (OrdersPage.Order order : (List<OrdersPage.Order>) (filter == OrdersPage.Filter.DONE ? CollectionsKt.take(CollectionsKt.drop(arrayList, this.pageSize * page), this.pageSize) : arrayList)) {
             OrdersPage.Adjustment adjustment = order.getAdjustment();
             this.column.addView(adjustment != null ? adjustmentCard(adjustment) : card(order));
         }
