@@ -15,9 +15,18 @@ jobs:
           set -eux
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           mkdir -p out
-          javac -encoding UTF-8 -source 8 -target 8 -cp "$ANDROID_JAR" -d out $(find ci/source18419/src ci/source18419/test -name '*.java')
+          javac -encoding UTF-8 -source 8 -target 8 -cp "$ANDROID_JAR" -d out $(find ci/source18419/src ci/source18419/test -name '*.java') && echo COMPILE_OK
+      - name: Test Source18419
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           java -cp "out:$ANDROID_JAR" Source18419Test
+      - name: Test ShareHelper
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           java -cp "out:$ANDROID_JAR" ShareHelperTest
+      - name: Test BreakHelper
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           java -cp "out:$ANDROID_JAR" BreakHelperTest
       - name: Build dex with d8
         run: |
