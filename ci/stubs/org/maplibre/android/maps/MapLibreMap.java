@@ -1,7 +1,10 @@
 package org.maplibre.android.maps;
-/** Stub تجميع فقط: توقيعات MapLibre الحقيقية من smali. */
+/** Stub تجميع فقط: توقيعات MapLibre الحقيقية من smali.
+ * 18457: onMapClick بتوقيعها الحقيقي (LatLng) بدل Object. */
 public class MapLibreMap {
-    public interface OnMapClickListener { boolean onMapClick(Object latLng); }
+    public interface OnMapClickListener {
+        boolean onMapClick(org.maplibre.android.geometry.LatLng latLng);
+    }
     public void addOnMapClickListener(OnMapClickListener listener) { }
     public void removeOnMapClickListener(OnMapClickListener listener) { }
     public void setPadding(int left, int top, int right, int bottom) { }
@@ -12,4 +15,9 @@ public class MapLibreMap {
     public void animateCamera(
             org.maplibre.android.camera.CameraUpdate update,
             int durationMs) { }
+    public Projection getProjection() { return null; }
+    public java.util.List queryRenderedFeatures(
+            android.graphics.PointF point, String... layerIds) {
+        return null;
+    }
 }

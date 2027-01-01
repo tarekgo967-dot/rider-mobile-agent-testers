@@ -1,0 +1,18 @@
+package org.maplibre.android.style.layers;
+/** Stub تجميع فقط: توقيعات MapLibre الحقيقية من smali (18457). */
+public class PropertyFactory {
+    public static PropertyValue iconImage(
+            org.maplibre.android.style.expressions.Expression expression) {
+        return null;
+    }
+    public static PropertyValue iconAllowOverlap(Boolean value) { return null; }
+    public static PropertyValue iconIgnorePlacement(Boolean value) {
+        return null;
+    }
+    public static PropertyValue iconAnchor(String value) { return null; }
+    public static PropertyValue symbolSortKey(
+            org.maplibre.android.style.expressions.Expression expression) {
+        return null;
+    }
+    public static PropertyValue symbolZOrder(String value) { return null; }
+}

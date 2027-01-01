@@ -7,4 +7,8 @@ public class Triple {
     public Object getFirst() { return first; }
     public Object getSecond() { return second; }
     public Object getThird() { return third; }
+    @Override public String toString() { return "(" + first + ", " + second + ", " + third + ")"; }
+    public Object component1() { return first; }
+    public Object component2() { return second; }
+    public Object component3() { return third; }
 }

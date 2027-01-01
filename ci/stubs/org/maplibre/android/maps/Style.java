@@ -1,0 +1,15 @@
+package org.maplibre.android.maps;
+/** Stub تجميع فقط: توقيعات MapLibre الحقيقية من smali (18457). */
+public class Style {
+    public void addImage(String name, android.graphics.Bitmap bitmap) { }
+    public void addLayer(org.maplibre.android.style.layers.Layer layer) { }
+    public void addSource(org.maplibre.android.style.sources.Source source) { }
+    public org.maplibre.android.style.layers.Layer getLayer(String id) {
+        return null;
+    }
+    public org.maplibre.android.style.sources.Source getSource(String id) {
+        return null;
+    }
+    public boolean removeLayer(String id) { return false; }
+    public boolean removeSource(String id) { return false; }
+}

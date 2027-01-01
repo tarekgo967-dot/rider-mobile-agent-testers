@@ -65,6 +65,8 @@ public class StringsKt {
                   : s.toString().contains(o.toString()); }
     public static boolean contains$default(CharSequence s, CharSequence o, boolean ic, int m, Object x) {
         return contains(s, o, ic); }
+    public static Integer toIntOrNull(String s, int radix) {
+        try { return Integer.valueOf(s, radix); } catch (Exception e) { return null; } }
     public static Long toLongOrNull(String s) {
         try { return Long.valueOf(s); } catch (Exception e) { return null; } }
     public static Integer toIntOrNull(String s) {
