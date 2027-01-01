@@ -33,8 +33,8 @@ import okhttp3.ResponseBody;
  * وMainActivity.TAG.
  */
 public class MapInstallerSource {
-    private static final MapInstaller.Companion Companion =
-            new MapInstaller.Companion(null);
+    // Companion الخاصة (package-private) وحقلها وclinit في الغلاف
+    // smali بنفس التوقيع، لأن السورس في باكدج أخرى لا يصلها.
     public static final long MEGABYTE = 1048576L;
     private final Context app;
     private final File archive;
