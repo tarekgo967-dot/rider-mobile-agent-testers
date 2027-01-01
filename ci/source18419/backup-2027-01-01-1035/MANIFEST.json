@@ -1,0 +1,170 @@
+{
+  "created": "2027-01-01T10:35 Africa/Cairo",
+  "files": [
+    {
+      "path": "PLAN.md",
+      "bytes": 1583,
+      "sha256": "3dc92992423a6eac4bc45164ccd6ae3d43079f9407998d756b8230a65ed29c85"
+    },
+    {
+      "path": "README-BACKUP.md",
+      "bytes": 278,
+      "sha256": "3e954e74799ba3112d2f347bc7760b4945d892f2411d815a1687c846f68702ef"
+    },
+    {
+      "path": "REPORT-18420.md",
+      "bytes": 1846,
+      "sha256": "d20e95fe1b63b6b065f61f4e2f714e775bb464c5c9b06efb9ed894bd63ed358c"
+    },
+    {
+      "path": "REPORT-18421.md",
+      "bytes": 6461,
+      "sha256": "354323f6aa2d711f5f29aa4466e51845480aaf15071441c3eaec44d4939dab94"
+    },
+    {
+      "path": "REPORT-18422.md",
+      "bytes": 8085,
+      "sha256": "80c06e9f58286fbedeb6389f77557b922d9356fde23e77d0cea1f99eae37dffe"
+    },
+    {
+      "path": "REPORT-18423.md",
+      "bytes": 5840,
+      "sha256": "8335864b74b6530d6e9c8c66cb65a3d6b4aa2cc810b8d6fec0e5b59c1bc6eba5"
+    },
+    {
+      "path": "REPORT-18424.md",
+      "bytes": 3728,
+      "sha256": "713acbc5bc6b6448c9455e06b81cd53dd7c3e5e21fb7472eaea7210a0d1045a1"
+    },
+    {
+      "path": "REPORT-transfer-18419.md",
+      "bytes": 4405,
+      "sha256": "e20d0c37f8586ada5092a2fdc74d63905bcc18aec057ca32e25543662469e391"
+    },
+    {
+      "path": "patch121.py",
+      "bytes": 6146,
+      "sha256": "90a4d99741f0d6c23558ec4b41d4d18e0505cea0694f88d38b68b3b064f9df07"
+    },
+    {
+      "path": "patch122.py",
+      "bytes": 8044,
+      "sha256": "b6ca49d367207b9bf598cff1afeccbe20359de6b2a3705e761532b115a361b40"
+    },
+    {
+      "path": "patch123.py",
+      "bytes": 2534,
+      "sha256": "196d8e5b6fa0178fbaf669af5d07cdf0a9afa3e522b607eeccd667d86d0da717"
+    },
+    {
+      "path": "patch124.py",
+      "bytes": 7344,
+      "sha256": "a677be781cfbd70d1e88941bc51c1715a61799b1e8e0834959be88a99e4a6b62"
+    },
+    {
+      "path": "patch125.py",
+      "bytes": 7604,
+      "sha256": "4a706ee0d7e91dd7fee39c5fab7b135af6279aac2e92e8516503b68b6d3e581f"
+    },
+    {
+      "path": "source18419-ci.yml",
+      "bytes": 2590,
+      "sha256": "dea4ac4b721f56dc7eb0da7d1ce01226d61e40a1f42c2c969c60c503722ba71b"
+    },
+    {
+      "path": "src/dev/togo/rider/helper/BreakHelper.java",
+      "bytes": 7023,
+      "sha256": "f8d073c8317aa5e191c7fa7d12d7e6b0212d09016133664b9619838a7293ccde"
+    },
+    {
+      "path": "src/dev/togo/rider/helper/BreakReminderReceiver.java",
+      "bytes": 3494,
+      "sha256": "7d3596a51e1fc05ae9f398d24161a01f716b2e4d91366e7d10ea8cf6987b9b0a"
+    },
+    {
+      "path": "src/dev/togo/rider/helper/EtaHelper.java",
+      "bytes": 1118,
+      "sha256": "39c472f1a6f3001f833e5e95dbe0b555d4041cbf4e9c5e58a8472d790c67073b"
+    },
+    {
+      "path": "src/dev/togo/rider/helper/ShareHelper.java",
+      "bytes": 23847,
+      "sha256": "dfa5a6a962ee9dcbf863d74c7826365428ed1b0acb20eaa2721bb4520fbf5d82"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/DecideRules.java",
+      "bytes": 3849,
+      "sha256": "ca995d0f6e463948dfc486a3af3603c6d60464d85751df3da2c9d36f2427362b"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/FoldedCardRules.java",
+      "bytes": 3141,
+      "sha256": "9da0028e27a16d8a6147d5c7caae8220712bf5750e283548e2f483df8a3cafd3"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/PartialView.java",
+      "bytes": 11219,
+      "sha256": "9cebf4dd162a0e4e0f4a1a972d5e779cf3922b93bd491cd235b34273554f4c0d"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/SmallUnitsView.java",
+      "bytes": 2050,
+      "sha256": "7403d56d379803acded510c36109aebfc75a87292b04373fab36a369189a21a0"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/SupportInstapayRules.java",
+      "bytes": 2290,
+      "sha256": "661c973c67213c48c2cd3510044444e674de62927c1865dd62c71be2bebc9c61"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/Ui102View.java",
+      "bytes": 11882,
+      "sha256": "e15c2cd1bd383708dde55f5e8e457fbebb3ac650c60efd82b6f3e2a8adaf70be"
+    },
+    {
+      "path": "src/dev/togo/rider/source18419/UiButtonView.java",
+      "bytes": 2987,
+      "sha256": "0e5a293b3f3d65667e3ac219659ae0859cf49668972fcbf7299ef874baa3f88e"
+    },
+    {
+      "path": "stubs/dev/togo/rider/offlinemap/OrdersPage.java",
+      "bytes": 247,
+      "sha256": "ca7aa888806e0ab78ca45fee9b022eb206abee116c0d8a91eb999892f838bd8c"
+    },
+    {
+      "path": "stubs/dev/togo/rider/offlinemap/Partial102.java",
+      "bytes": 764,
+      "sha256": "1e28ecd2be0e1c98fe8a77be5e449f750c3dcb3751b3190fc78e5a6504fdcc22"
+    },
+    {
+      "path": "test/BreakHelperTest.java",
+      "bytes": 1153,
+      "sha256": "bc7b20f3ac935052d5777376c25fe782cc7871c5b3faf7fa96655a559839c65c"
+    },
+    {
+      "path": "test/PartialSmallTest.java",
+      "bytes": 2118,
+      "sha256": "92ae1932b17a40b9ee0f5bab74dcc6fcb888995ac39ba14bfa4cf784960452bc"
+    },
+    {
+      "path": "test/ShareHelperTest.java",
+      "bytes": 2399,
+      "sha256": "dbf1438bb76623753f53f9e39782888be430c6f58acd97a92ceba002b6175b66"
+    },
+    {
+      "path": "test/Source18419Test.java",
+      "bytes": 4114,
+      "sha256": "ebf457394b8a6bff6611799b4a85be9a7f927c4bab22d3e856b97991e2181358"
+    },
+    {
+      "path": "test/Ui102ViewTest.java",
+      "bytes": 3986,
+      "sha256": "20268eee652c38bc2e23a3d1fa01306fe329bda28f63edb78ec954d66404f9fb"
+    },
+    {
+      "path": "test/UiButtonViewTest.java",
+      "bytes": 2234,
+      "sha256": "ae0b11cb6e52c57a4efbcd03b82ac016451a0447c52e85dea0c0f76a42efb948"
+    }
+  ]
+}
