@@ -1,6 +1,6 @@
 package dev.togo.rider.offlinemap;
-import android.view.View;
-/** Stub تجميع فقط: الكلاس الحقيقي في classes2.dex وقت التشغيل. */
-public final class Safe114 {
-    public static void attach(View view) {}
+/** Stub تجميع فقط: الغلاف الحقيقي يرث Safe114Source (18458). */
+public final class Safe114
+        extends dev.togo.rider.source18419.Safe114Source {
+    public Safe114() { super(); }
 }
