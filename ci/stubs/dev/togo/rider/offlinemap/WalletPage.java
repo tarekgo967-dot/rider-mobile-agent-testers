@@ -5,14 +5,35 @@ import org.json.JSONObject;
  * 18433: WalletPage في smali غلاف يرث WalletView؛ Companion/Entry/Period
  * باقية smali، وSummary من 18439 غلاف يرث WalletSummarySource. */
 public class WalletPage {
-    public static final Companion Companion = new Companion();
-    public static final class Companion {
-        public Summary parse(JSONObject a, JSONObject b) { return null; }
+    public static final Companion Companion = new Companion(null);
+    /** Stub تجميع: الغلاف الحقيقي يرث WalletPageCompanionSource (18454). */
+    public static final class Companion
+            extends dev.togo.rider.source18419.WalletPageCompanionSource {
+        private Companion() { super(); }
+        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            super();
+        }
     }
+    /** Period enum سورس بنفس الاسم الكامل (يُdex صراحة، 18454). */
     public enum Period {
-        TODAY, YESTERDAY, DAY, WEEK, MONTH;
-        public String getKey() { return null; }
-        public String getLabel() { return null; }
+        TODAY("today", "اليوم"),
+        YESTERDAY("yesterday", "أمس"),
+        WEEK("week", "هذا الأسبوع"),
+        MONTH("month", "هذا الشهر"),
+        DAY("day", "يوم محدد");
+        private final String key;
+        private final String label;
+        Period(String key, String label) {
+            this.key = key;
+            this.label = label;
+        }
+        public final String getKey() { return key; }
+        public final String getLabel() { return label; }
+        private static final kotlin.enums.EnumEntries $ENTRIES =
+            kotlin.enums.EnumEntriesKt.enumEntries(values());
+        public static kotlin.enums.EnumEntries getEntries() {
+            return $ENTRIES;
+        }
     }
     public static class Entry extends dev.togo.rider.source18419.WalletEntrySource {
         public Entry(String kind, boolean historical, String day, long amount, long balance) { super(kind, historical, day, amount, balance); }

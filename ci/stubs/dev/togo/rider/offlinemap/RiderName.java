@@ -1,8 +1,7 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط. */
-public class RiderName {
+/** Stub تجميع فقط: الغلاف الحقيقي يرث RiderNameSource (18454). */
+public final class RiderName
+        extends dev.togo.rider.source18419.RiderNameSource {
     public static final RiderName INSTANCE = new RiderName();
-    public String clean(String s) { return null; }
-    public String initial(String s) { return null; }
-    public String resolve(String a, String b, String c, String d) { return d; }
+    private RiderName() { super(); }
 }

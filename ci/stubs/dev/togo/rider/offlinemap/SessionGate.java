@@ -1,7 +1,7 @@
 package dev.togo.rider.offlinemap;
-import android.content.Context;
-/** Stub تجميع فقط: الكلاس الحقيقي في smali وقت التشغيل. */
-public class SessionGate {
+/** Stub تجميع فقط: الغلاف الحقيقي يرث SessionGateSource (18454). */
+public final class SessionGate
+        extends dev.togo.rider.source18419.SessionGateSource {
     public static final SessionGate INSTANCE = new SessionGate();
-    public String ensureFresh(Context context) { return null; }
+    private SessionGate() { super(); }
 }

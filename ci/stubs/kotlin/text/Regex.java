@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 public class Regex {
     private final Pattern pattern;
     public Regex(String pattern) { this.pattern = Pattern.compile(pattern); }
+    public String replace(CharSequence input, String replacement) {
+        return pattern.matcher(input).replaceAll(replacement); }
     public boolean matches(CharSequence input) {
         return pattern.matcher(input).matches(); }
     public MatchResult matchEntire(CharSequence input) {

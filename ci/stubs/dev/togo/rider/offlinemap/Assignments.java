@@ -1,15 +1,12 @@
 package dev.togo.rider.offlinemap;
 import java.util.List;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/** Stub تجميع فقط: الحقول والغلافات الحقيقية في smali. */
-public class Assignments {
+/** Stub تجميع فقط: الغلاف الحقيقي يرث AssignmentsSource (18454)
+ * والحقول والتفويضات موروثة منه. */
+public final class Assignments
+        extends dev.togo.rider.source18419.AssignmentsSource {
     public static final Assignments INSTANCE = new Assignments();
-    public static String pendingAddress498;
-    public static String pendingDeliveryDate;
-    public static String pendingInvoiceNo;
-    public static String pendingAdminNote498;
-    public static String currentAdminNote91;
-    public static String shortRef(String ref, String invoiceNo) { return ref; }
+    private Assignments() { super(); }
     public static final class Result
             extends dev.togo.rider.source18419.AssignmentsResultSource {
         public Result(List orders, int dropped, int held, int pending,
