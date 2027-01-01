@@ -201,7 +201,7 @@ public class ShiftCardSource extends LinearLayout {
         render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, null, null, null, false, 122, null));
     }
 
-    public final void inWindowWithOrders(String readinessEnd, List<Pair<String, String>> rows, int count) {
+    public final void inWindowWithOrders(String readinessEnd, List rows, int count) {
         Intrinsics.checkNotNullParameter(rows, "rows");
         render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, null, new ShiftCard.Orders(count, rows), null, false, 106, null));
     }
