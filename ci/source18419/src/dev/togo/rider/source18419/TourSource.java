@@ -23,7 +23,7 @@ import kotlin.jvm.internal.Intrinsics;
 
 /**
  * 18447: نقل وحدة Tour كاملة من smali إلى سورس Java مترجم،
- * تكافؤ حرفي بلا تغيير مرئي/وظيفي مقصود. نفس الحقول وSTEPS العشر خطوات بنصوصها وأهدافها وstart/step/finish/onDraw/dp ولوجات RiderTour (tour-open/step/done) وتوقيتات الانتظار 0/400/480ms وحفظ rider-tour/togo_tour. Step فضلت غلاف سورس 18440 وCompanion غلاف يرث TourCompanionSource؛ حقل Companion الستاتيك وclinit في غلاف Tour، وSTEPS وaccess$getSTEPS$cp هنا بنفس التوقيع (التهيئة الستاتيكية للسورس تسبق clinit الغلاف). jadx أخطأ في onDraw فاستخدم r0 بدل hole فأُصلح من smali. الـ$r8$lambda الثلاثة فضلت في غلاف smali بتوقيعاتها لأن أسماءها فيها شرطة وتفوّض للامبدات هنا (وُسّع وصولها ووسيط this$0 نوعه TourSource)، ولامبدات ExternalSynthetic اتحذفت.
+ * تكافؤ حرفي بلا تغيير مرئي/وظيفي مقصود. نفس الحقول وSTEPS العشر خطوات بنصوصها وأهدافها وstart/step/finish/onDraw/dp ولوجات RiderTour (tour-open/step/done) وتوقيتات الانتظار 0/400/480ms وحفظ rider-tour/togo_tour. Step فضلت غلاف سورس 18440 وCompanion غلاف يرث TourCompanionSource؛ حقل Companion الستاتيك وclinit في غلاف Tour، وSTEPS وaccess$getSTEPS$cp هنا بنفس التوقيع (التهيئة الستاتيكية للسورس تسبق clinit الغلاف). jadx أخطأ في onDraw فاستخدم r0 بدل hole فأُصلح من smali. الـ$r8$lambda الثلاثة فضلت في غلاف smali بتوقيعاتها لأن أسماءها فيها شرطة وتفوّض للامبدات هنا (وصولها public أصلًا ووسيط this$0 نوعه TourSource)، ولامبدات ExternalSynthetic اتحذفت.
  * Tour في smali غلاف يرث TourSource وبيحتفظ بالكونستركتور
  * بنفس التوقيع الأصلي.
  */
@@ -139,7 +139,7 @@ public class TourSource extends FrameLayout {
         STEPS = CollectionsKt.listOf((Object[]) new Tour.Step[]{new Tour.Step("🚚", "مرحبًا بك في ToGo", "شرح سريع لمهامك. يمكنك التخطي في أي وقت.", null, false, 24, null), new Tour.Step("📋", "طلبات اليوم", "اضغط العداد لترى ترتيب العملاء. الطلبات تأتي من الإدارة، ولا تضيفها أو تعدّلها من هنا.", "prog", false, 16, null), new Tour.Step("🔄", "تحديث الطلبات", "يجلب أحدث البيانات من الخادم دون تغيير ما تعمل عليه.", "rf", z, i, defaultConstructorMarker), new Tour.Step("📍", "موقعي", "يعيد الخريطة إليك. فعّل الموقع لاستخدام الملاحة وتأكيد الوصول.", "loc", z, i, defaultConstructorMarker), new Tour.Step("▶️", "ابدأ العمل", "ابدأ العمل ثم الملاحة. عند الاقتراب من العميل يظهر تسليم الطلب. راجع الفاتورة والتحصيل ثم أكّد التسليم؛ المحفظة تتحدث بعد نجاح التسجيل.", "sheet", z, i, defaultConstructorMarker), new Tour.Step("📦", "الطلبات", "المتبقي يعرض كل طلباتك النشطة مهما كان تاريخها. الأيام تخص سجل التسليم فقط. اضغط اسم العميل لتفتح التفاصيل في مكانها؛ ضغطة أخرى تغلقها.", "menu:orders", true), new Tour.Step("💰", "المحفظة", "دخلك ظاهر أولًا. اضغط ملخص الفترة أو حساب الشركة أو سجل الحركات لترى التفاصيل المؤكدة من النظام.", "menu:wallet", true), new Tour.Step("👤", "الملف الشخصي", "الاسم والرقم هنا يُحفظان على هاتفك فقط. بياناتك الرسمية وأجر المهمة تحددهما الإدارة.", "menu:profile", true), new Tour.Step("💬", "الدعم الفني", "راسل الدعم عند وجود مشكلة. راجع حالة إرسال الرسالة قبل الاعتماد على وصولها.", "menu:support", true), new Tour.Step("✅", "جاهز للعمل", "دون اتصال قد ترى بيانات قديمة. تأكيد التسليم والمحفظة يحتاجان اتصالًا وردًا ناجحًا من الخادم. يمكنك إعادة الشرح من القائمة.", null, false, 24, defaultConstructorMarker)});
     }
 
-    public static final synthetic List access$getSTEPS$cp() {
+    public static final List access$getSTEPS$cp() {
         return STEPS;
     }
 
@@ -167,12 +167,12 @@ public class TourSource extends FrameLayout {
         this.onFinish = function0;
     }
 
-        public public static final void _init_$lambda$12(TourSource this$0, View view) {
+        public static final void _init_$lambda$12(TourSource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.step(this$0.index + 1);
     }
 
-        public public static final void _init_$lambda$13(TourSource this$0, View view) {
+        public static final void _init_$lambda$13(TourSource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.finish(true);
     }
@@ -219,7 +219,7 @@ public class TourSource extends FrameLayout {
         }, j);
     }
 
-        public public static final void step$lambda$15(TourSource this$0, int i, Tour.Step s, long j) {
+        public static final void step$lambda$15(TourSource this$0, int i, Tour.Step s, long j) {
         Function1<? super String, Rect> function1;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(s, "$s");

@@ -19,7 +19,7 @@ import kotlin.jvm.internal.StringCompanionObject;
 
 /**
  * 18447: نقل وحدة RewardDialog كاملة من smali إلى سورس Java مترجم،
- * تكافؤ حرفي بلا تغيير مرئي/وظيفي مقصود. نفس card/density/onAcknowledge/onDetails/open/tag=RiderReward والنصوص والألوان والمقاسات وmoney (قرش←جنيه، %.2f عند الكسر) وفروع show/dismiss ولوجات reward-open/ok/details/outside-tap/close. jadx سمّى isDialogOpen باسم getOpen وثابت 300 باسم MapLibreConstants.ANIMATION_DURATION فأُعيدا حرفيًا من smali. الـ$r8$lambda الثلاثة فضلت في غلاف smali بتوقيعاتها لأن أسماءها فيها شرطة وتفوّض للامبدات هنا (وُسّع وصولها private←public ووسيط this$0 نوعه RewardDialogSource لأن الحقول الخاصة لا تُنال عبر نوع الغلاف في Java)، ولامبدات ExternalSynthetic اتحذفت.
+ * تكافؤ حرفي بلا تغيير مرئي/وظيفي مقصود. نفس card/density/onAcknowledge/onDetails/open/tag=RiderReward والنصوص والألوان والمقاسات وmoney (قرش←جنيه، %.2f عند الكسر) وفروع show/dismiss ولوجات reward-open/ok/details/outside-tap/close. jadx سمّى isDialogOpen باسم getOpen وثابت 300 باسم MapLibreConstants.ANIMATION_DURATION فأُعيدا حرفيًا من smali. الـ$r8$lambda الثلاثة فضلت في غلاف smali بتوقيعاتها لأن أسماءها فيها شرطة وتفوّض للامبدات هنا (وصولها public أصلًا في smali ووسيط this$0 نوعه RewardDialogSource لأن الحقول الخاصة لا تُنال عبر نوع الغلاف في Java)، ولامبدات ExternalSynthetic اتحذفت.
  * RewardDialog في smali غلاف يرث RewardDialogSource وبيحتفظ بالكونستركتور
  * بنفس التوقيع الأصلي.
  */
@@ -79,7 +79,7 @@ public class RewardDialogSource extends FrameLayout {
         this.onDetails = function0;
     }
 
-        public public static final void _init_$lambda$0(RewardDialogSource this$0, View view) {
+        public static final void _init_$lambda$0(RewardDialogSource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.Log2("reward-outside-tap");
         this$0.dismiss(false);
@@ -199,13 +199,13 @@ public class RewardDialogSource extends FrameLayout {
         Log2("reward-open id=" + id + " amount=" + (amountMinor != null ? amountMinor.longValue() : -1L));
     }
 
-        public public static final void show$lambda$11$lambda$10(RewardDialogSource this$0, View view) {
+        public static final void show$lambda$11$lambda$10(RewardDialogSource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.Log2("reward-ok one-tap");
         this$0.dismiss(true);
     }
 
-        public public static final void show$lambda$13$lambda$12(RewardDialogSource this$0, View view) {
+        public static final void show$lambda$13$lambda$12(RewardDialogSource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.Log2("reward-details one-tap");
         this$0.dismiss(false);
