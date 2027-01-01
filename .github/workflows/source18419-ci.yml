@@ -28,6 +28,10 @@ jobs:
         run: |
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           java -cp "out:$ANDROID_JAR" BreakHelperTest
+      - name: Test UiButtonView
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" UiButtonViewTest
       - name: Build dex with d8
         run: |
           set -eux
@@ -37,6 +41,6 @@ jobs:
           "$D8" --min-api 24 --lib "$ANDROID_JAR" --output dex $(find out/dev/togo/rider/source18419 -name '*.class')
           ls -l dex/classes.dex
           sha256sum dex/classes.dex
-          strings dex/classes.dex | grep -E 'ShareHelper|BreakHelper|FoldedCardRules|DecideRules|SupportInstapayRules' | sort -u | head -20
+          strings dex/classes.dex | grep -E 'ShareHelper|BreakHelper|FoldedCardRules|DecideRules|SupportInstapayRules|UiButtonView' | sort -u | head -20
       - uses: actions/upload-artifact@v4
         with: {name: source18419-rules-dex, path: dex/classes.dex}
