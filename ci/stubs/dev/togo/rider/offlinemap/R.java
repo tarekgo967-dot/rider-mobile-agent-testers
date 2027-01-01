@@ -8,5 +8,6 @@ public final class R {
         public static int ic_call;
         public static int ic_chevron_right;
         public static int ic_whatsapp;
+        public static int ic_wallet_cash;
     }
 }
