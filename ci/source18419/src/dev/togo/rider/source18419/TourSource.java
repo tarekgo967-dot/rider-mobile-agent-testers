@@ -144,7 +144,7 @@ public class TourSource extends FrameLayout {
         return STEPS;
     }
 
-    public final Function1<String, Rect> getTargetBounds() {
+    public final Function1 getTargetBounds() {
         return this.targetBounds;
     }
 
