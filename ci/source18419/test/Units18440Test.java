@@ -6,8 +6,8 @@ public class Units18440Test {
         n++; if (!c) throw new AssertionError(name);
     }
     public static void main(String[] args) throws Exception {
-        org.json.JSONArray sharedArr = sharedArr;
-        org.json.JSONObject sharedObj = sharedObj;
+        org.json.JSONArray sharedArr = new org.json.JSONArray();
+        org.json.JSONObject sharedObj = new org.json.JSONObject();
         // NotificationCenter$Item
         dev.togo.rider.offlinemap.NotificationCenter.Item a_NotificationItemSource = new dev.togo.rider.offlinemap.NotificationCenter.Item("x-id", "x-kind", "x-title", "x-body", "x-createdAt", "x-openedAt", "x-readAt", "x-acknowledgedAt", 11L);
         dev.togo.rider.offlinemap.NotificationCenter.Item b_NotificationItemSource = new dev.togo.rider.offlinemap.NotificationCenter.Item("x-id", "x-kind", "x-title", "x-body", "x-createdAt", "x-openedAt", "x-readAt", "x-acknowledgedAt", 11L);
