@@ -6,6 +6,7 @@ public class Units18441Test {
     }
     public static void main(String[] args) throws Exception {
         byte[] sharedBytes = new byte[] {1, 2, 3};
+        kotlin.Triple sharedTriple = new kotlin.Triple(null, null, null);
         dev.togo.rider.offlinemap.routing.BrouterRoute sharedRoute =
             new dev.togo.rider.offlinemap.routing.BrouterRoute(
                 java.util.Collections.emptyList(), new double[0],
@@ -21,14 +22,14 @@ public class Units18441Test {
                 "nb","bld","apt","det","010",null,"pay",null,false,
                 null,"last");
         // TurnIcon$Shape
-        dev.togo.rider.offlinemap.nav.TurnIcon.Shape a_TurnShapeSource = new dev.togo.rider.offlinemap.nav.TurnIcon.Shape(dev.togo.rider.offlinemap.nav.TurnIcon.Kind.ARROW, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), new kotlin.Triple(null, null, null), java.util.Collections.emptyList());
-        dev.togo.rider.offlinemap.nav.TurnIcon.Shape b_TurnShapeSource = new dev.togo.rider.offlinemap.nav.TurnIcon.Shape(dev.togo.rider.offlinemap.nav.TurnIcon.Kind.ARROW, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), new kotlin.Triple(null, null, null), java.util.Collections.emptyList());
+        dev.togo.rider.offlinemap.nav.TurnIcon.Shape a_TurnShapeSource = new dev.togo.rider.offlinemap.nav.TurnIcon.Shape(dev.togo.rider.offlinemap.nav.TurnIcon.Kind.ARROW, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), sharedTriple, java.util.Collections.emptyList());
+        dev.togo.rider.offlinemap.nav.TurnIcon.Shape b_TurnShapeSource = new dev.togo.rider.offlinemap.nav.TurnIcon.Shape(dev.togo.rider.offlinemap.nav.TurnIcon.Kind.ARROW, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), sharedTriple, java.util.Collections.emptyList());
         ok(a_TurnShapeSource.equals(b_TurnShapeSource) && a_TurnShapeSource.hashCode() == b_TurnShapeSource.hashCode(), "TurnIcon$Shape eq/hash");
-        ok(a_TurnShapeSource.copy(dev.togo.rider.offlinemap.nav.TurnIcon.Kind.ARROW, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), new kotlin.Triple(null, null, null), java.util.Collections.emptyList()).equals(a_TurnShapeSource), "TurnIcon$Shape copy");
+        ok(a_TurnShapeSource.copy(dev.togo.rider.offlinemap.nav.TurnIcon.Kind.ARROW, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), sharedTriple, java.util.Collections.emptyList()).equals(a_TurnShapeSource), "TurnIcon$Shape copy");
         ok(dev.togo.rider.source18419.TurnShapeSource.copy$default(a_TurnShapeSource, null, null, null, null, null, null, 63, null).equals(a_TurnShapeSource), "TurnIcon$Shape copy$default");
         ok(a_TurnShapeSource.toString().startsWith("Shape(kind="), "TurnIcon$Shape toString");
         boolean threw_TurnShapeSource = false;
-        try { new dev.togo.rider.offlinemap.nav.TurnIcon.Shape(null, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), new kotlin.Triple(null, null, null), java.util.Collections.emptyList()); }
+        try { new dev.togo.rider.offlinemap.nav.TurnIcon.Shape(null, java.util.Collections.emptyList(), java.util.Collections.emptyList(), java.util.Collections.emptyList(), sharedTriple, java.util.Collections.emptyList()); }
         catch (NullPointerException e) { threw_TurnShapeSource = "kind".equals(e.getMessage()); }
         ok(threw_TurnShapeSource, "TurnIcon$Shape check kind");
         // NavDestination
