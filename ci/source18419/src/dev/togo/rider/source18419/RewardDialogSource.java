@@ -27,8 +27,8 @@ import kotlin.jvm.internal.StringCompanionObject;
 public class RewardDialogSource extends FrameLayout {
     private final LinearLayout card;
     private final float density;
-    private Function0<Unit> onAcknowledge;
-    private Function0<Unit> onDetails;
+    private Function0 onAcknowledge;
+    private Function0 onDetails;
     private boolean open;
     private final String tag;
 
@@ -63,19 +63,19 @@ public class RewardDialogSource extends FrameLayout {
         return (int) (v * this.density);
     }
 
-    public final Function0<Unit> getOnAcknowledge() {
+    public final Function0 getOnAcknowledge() {
         return this.onAcknowledge;
     }
 
-    public final void setOnAcknowledge(Function0<Unit> function0) {
+    public final void setOnAcknowledge(Function0 function0) {
         this.onAcknowledge = function0;
     }
 
-    public final Function0<Unit> getOnDetails() {
+    public final Function0 getOnDetails() {
         return this.onDetails;
     }
 
-    public final void setOnDetails(Function0<Unit> function0) {
+    public final void setOnDetails(Function0 function0) {
         this.onDetails = function0;
     }
 
@@ -209,14 +209,14 @@ public class RewardDialogSource extends FrameLayout {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         this$0.Log2("reward-details one-tap");
         this$0.dismiss(false);
-        Function0<Unit> function0 = this$0.onDetails;
+        Function0 function0 = this$0.onDetails;
         if (function0 != null) {
             function0.invoke();
         }
     }
 
     private final void dismiss(boolean acknowledge) {
-        Function0<Unit> function0;
+        Function0 function0;
         if (this.open) {
             this.open = false;
             setVisibility(8);

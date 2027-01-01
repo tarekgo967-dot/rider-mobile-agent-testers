@@ -19,6 +19,7 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
 /**
@@ -38,12 +39,12 @@ public class TourSource extends FrameLayout {
     private int index;
     private boolean menuOpen;
     private final TextView next;
-    private Function0<Unit> onFinish;
-    private Function1<? super Boolean, Unit> onMenu;
+    private Function0 onFinish;
+    private Function1 onMenu;
     private final Paint scrim;
     private final TextView skip;
     private final String tag;
-    private Function1<? super String, Rect> targetBounds;
+    private Function1 targetBounds;
     private final TextView textView;
     private final TextView titleView;
 
@@ -139,31 +140,27 @@ public class TourSource extends FrameLayout {
         STEPS = CollectionsKt.listOf((Object[]) new Tour.Step[]{new Tour.Step("🚚", "مرحبًا بك في ToGo", "شرح سريع لمهامك. يمكنك التخطي في أي وقت.", null, false, 24, null), new Tour.Step("📋", "طلبات اليوم", "اضغط العداد لترى ترتيب العملاء. الطلبات تأتي من الإدارة، ولا تضيفها أو تعدّلها من هنا.", "prog", false, 16, null), new Tour.Step("🔄", "تحديث الطلبات", "يجلب أحدث البيانات من الخادم دون تغيير ما تعمل عليه.", "rf", z, i, defaultConstructorMarker), new Tour.Step("📍", "موقعي", "يعيد الخريطة إليك. فعّل الموقع لاستخدام الملاحة وتأكيد الوصول.", "loc", z, i, defaultConstructorMarker), new Tour.Step("▶️", "ابدأ العمل", "ابدأ العمل ثم الملاحة. عند الاقتراب من العميل يظهر تسليم الطلب. راجع الفاتورة والتحصيل ثم أكّد التسليم؛ المحفظة تتحدث بعد نجاح التسجيل.", "sheet", z, i, defaultConstructorMarker), new Tour.Step("📦", "الطلبات", "المتبقي يعرض كل طلباتك النشطة مهما كان تاريخها. الأيام تخص سجل التسليم فقط. اضغط اسم العميل لتفتح التفاصيل في مكانها؛ ضغطة أخرى تغلقها.", "menu:orders", true), new Tour.Step("💰", "المحفظة", "دخلك ظاهر أولًا. اضغط ملخص الفترة أو حساب الشركة أو سجل الحركات لترى التفاصيل المؤكدة من النظام.", "menu:wallet", true), new Tour.Step("👤", "الملف الشخصي", "الاسم والرقم هنا يُحفظان على هاتفك فقط. بياناتك الرسمية وأجر المهمة تحددهما الإدارة.", "menu:profile", true), new Tour.Step("💬", "الدعم الفني", "راسل الدعم عند وجود مشكلة. راجع حالة إرسال الرسالة قبل الاعتماد على وصولها.", "menu:support", true), new Tour.Step("✅", "جاهز للعمل", "دون اتصال قد ترى بيانات قديمة. تأكيد التسليم والمحفظة يحتاجان اتصالًا وردًا ناجحًا من الخادم. يمكنك إعادة الشرح من القائمة.", null, false, 24, defaultConstructorMarker)});
     }
 
-    public static final List access$getSTEPS$cp() {
-        return STEPS;
-    }
-
-    public final Function1<String, Rect> getTargetBounds() {
+    public final Function1 getTargetBounds() {
         return this.targetBounds;
     }
 
-    public final void setTargetBounds(Function1<? super String, Rect> function1) {
+    public final void setTargetBounds(Function1 function1) {
         this.targetBounds = function1;
     }
 
-    public final Function1<Boolean, Unit> getOnMenu() {
+    public final Function1 getOnMenu() {
         return this.onMenu;
     }
 
-    public final void setOnMenu(Function1<? super Boolean, Unit> function1) {
+    public final void setOnMenu(Function1 function1) {
         this.onMenu = function1;
     }
 
-    public final Function0<Unit> getOnFinish() {
+    public final Function0 getOnFinish() {
         return this.onFinish;
     }
 
-    public final void setOnFinish(Function0<Unit> function0) {
+    public final void setOnFinish(Function0 function0) {
         this.onFinish = function0;
     }
 
@@ -200,7 +197,7 @@ public class TourSource extends FrameLayout {
         this.counter.setText((at + 1) + " من " + list.size());
         this.next.setText(at == list.size() + (-1) ? "تم" : "التالي");
         boolean z = this.menuOpen;
-        Function1<? super Boolean, Unit> function1 = this.onMenu;
+        Function1 function1 = this.onMenu;
         if (function1 != null) {
             function1.invoke(Boolean.valueOf(step.getMenu()));
         }
@@ -220,7 +217,7 @@ public class TourSource extends FrameLayout {
     }
 
         public static final void step$lambda$15(TourSource this$0, int i, Tour.Step s, long j) {
-        Function1<? super String, Rect> function1;
+        Function1 function1;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(s, "$s");
         if (this$0.index == i && this$0.getVisibility() == 0) {
@@ -245,7 +242,7 @@ public class TourSource extends FrameLayout {
         setVisibility(8);
         getContext().getSharedPreferences("rider-tour", 0).edit().putBoolean("togo_tour", true).apply();
         Log.i(this.tag, "tour-done skipped=" + skipped + " step=" + (this.index + 1));
-        Function0<Unit> function0 = this.onFinish;
+        Function0 function0 = this.onFinish;
         if (function0 != null) {
             function0.invoke();
         }

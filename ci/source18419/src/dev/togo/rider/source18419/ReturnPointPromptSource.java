@@ -22,8 +22,8 @@ import kotlin.jvm.internal.Intrinsics;
 /* loaded from: classes.dex */
 public class ReturnPointPromptSource extends FrameLayout {
     private final float density;
-    private Function0<Unit> onContinue;
-    private Function0<Unit> onGoNow;
+    private Function0 onContinue;
+    private Function0 onGoNow;
 
         public ReturnPointPromptSource(Context context) {
         super(context);
@@ -63,28 +63,26 @@ public class ReturnPointPromptSource extends FrameLayout {
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setLayoutDirection(1);
-        linearLayout2.addView(button(ReturnPointObjectSource.CONTINUE, false, new Function0() {
+        linearLayout2.addView(button(ReturnPointObjectSource.CONTINUE, false, new Function0() { // from class: dev.togo.rider.offlinemap.ReturnPointPrompt.4
             @Override
             public Unit invoke() {
                 Log.i("RiderReturn", "ret-prompt answer=continue");
                 ReturnPointPromptSource.this.hide();
-                Function0<Unit> onContinue = ReturnPointPromptSource.this.getOnContinue();
+                Function0 onContinue = ReturnPointPrompt.this.getOnContinue();
                 if (onContinue != null) {
                     onContinue.invoke();
                 }
-                return Unit.INSTANCE;
             }
         }), new LinearLayout.LayoutParams(0, -2, 1.0f));
-        TextView button = button(ReturnPointObjectSource.GO_NOW, true, new Function0() {
+        TextView button = button(ReturnPointObjectSource.GO_NOW, true, new Function0() { // from class: dev.togo.rider.offlinemap.ReturnPointPrompt.5
             @Override
             public Unit invoke() {
                 Log.i("RiderReturn", "ret-prompt answer=go-now");
                 ReturnPointPromptSource.this.hide();
-                Function0<Unit> onGoNow = ReturnPointPromptSource.this.getOnGoNow();
+                Function0 onGoNow = ReturnPointPrompt.this.getOnGoNow();
                 if (onGoNow != null) {
                     onGoNow.invoke();
                 }
-                return Unit.INSTANCE;
             }
         });
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, -2, 1.0f);
@@ -102,19 +100,19 @@ public class ReturnPointPromptSource extends FrameLayout {
         return (int) (value * this.density);
     }
 
-    public final Function0<Unit> getOnContinue() {
+    public final Function0 getOnContinue() {
         return this.onContinue;
     }
 
-    public final void setOnContinue(Function0<Unit> function0) {
+    public final void setOnContinue(Function0 function0) {
         this.onContinue = function0;
     }
 
-    public final Function0<Unit> getOnGoNow() {
+    public final Function0 getOnGoNow() {
         return this.onGoNow;
     }
 
-    public final void setOnGoNow(Function0<Unit> function0) {
+    public final void setOnGoNow(Function0 function0) {
         this.onGoNow = function0;
     }
 
