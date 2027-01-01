@@ -89,7 +89,7 @@ public class VoiceDurationsSource {
         Iterator it = clips.iterator();
         double d = 0.0d;
         while (it.hasNext()) {
-            Double d2 = load.get((String) it.next());
+            Double d2 = (Double) load.get((String) it.next());
             d += d2 != null ? d2.doubleValue() : 2.5d;
         }
         if (d <= 0.0d) {

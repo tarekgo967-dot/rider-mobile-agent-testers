@@ -1,5 +1,6 @@
 package dev.togo.rider.source18419;
 
+import dev.togo.rider.offlinemap.nav.voice.VoiceRules;
 import java.util.Arrays;
 import java.util.Locale;
 import kotlin.jvm.internal.Intrinsics;

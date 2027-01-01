@@ -26,7 +26,7 @@ import kotlin.jvm.internal.Intrinsics;
  * play/done/fail/retry/stop/missing بنفس النصوص، والـ$r8$lambda
  * الثلاثة (أسماؤها فيها شرطة لا تصح في Java) فضلت في غلاف smali
  * بتوقيعاتها وتفوّض لـstart$lambda$1/2/3 في السورس (وُسّع وصولها
- * private←public لهذا النداء). لامبدات ExternalSyntheticLambda0/1/2
+ * private←public لهذا النداء، ووسيط this$0 في start$lambda$2/3 نوعه NavVoicePlayerSource لأن الحقول الخاصة لا تُنال عبر نوع الغلاف في Java). لامبدات ExternalSyntheticLambda0/1/2
  * وsay$2 اتحذفت من smali لأن مرجعها الوحيد كان الجسم القديم والجسم
  * الجديد فيه anonymous بنفس السلوك؛ jadx أخطأ في onError فمرّر
  * this (الليسنر) بدل الخارجي فأُصلح من smali. حقل Companion
@@ -170,14 +170,14 @@ public class NavVoicePlayerSource {
             mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { // from class: dev.togo.rider.offlinemap.nav.voice.NavVoicePlayer$$ExternalSyntheticLambda1
                 @Override
                 public final void onCompletion(MediaPlayer mediaPlayer2) {
-                    start$lambda$2((NavVoicePlayer) NavVoicePlayerSource.this, clip, mediaPlayer2);
+                    start$lambda$2(NavVoicePlayerSource.this, clip, mediaPlayer2);
                 }
             });
             mediaPlayer.setOnErrorListener(new MediaPlayer.OnErrorListener() { // from class: dev.togo.rider.offlinemap.nav.voice.NavVoicePlayer$$ExternalSyntheticLambda2
                 @Override
                 public final boolean onError(MediaPlayer mediaPlayer2, int i, int i2) {
                     return start$lambda$3(clip,
-                            (NavVoicePlayer) NavVoicePlayerSource.this, mediaPlayer2, i, i2);
+                            NavVoicePlayerSource.this, mediaPlayer2, i, i2);
                 }
             });
             mediaPlayer.prepareAsync();
@@ -193,7 +193,7 @@ public class NavVoicePlayerSource {
         Log.i(TAG, "play clip=" + clip);
         mediaPlayer.start();
     }
-    public static final void start$lambda$2(NavVoicePlayer this$0, String clip, MediaPlayer mediaPlayer) {
+    public static final void start$lambda$2(NavVoicePlayerSource this$0, String clip, MediaPlayer mediaPlayer) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(clip, "$clip");
         long currentTimeMillis = System.currentTimeMillis() - this$0.startedAt;
@@ -202,7 +202,7 @@ public class NavVoicePlayerSource {
         this$0.counters("clip=" + clip);
         this$0.finish();
     }
-    public static final boolean start$lambda$3(String clip, NavVoicePlayer this$0, MediaPlayer mediaPlayer, int i, int i2) {
+    public static final boolean start$lambda$3(String clip, NavVoicePlayerSource this$0, MediaPlayer mediaPlayer, int i, int i2) {
         Intrinsics.checkNotNullParameter(clip, "$clip");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Log.w(TAG, "fail clip=" + clip + " what=" + i + " extra=" + i2);
