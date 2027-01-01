@@ -123,7 +123,7 @@ public final class BootView implements View.OnClickListener {
         return true;
     }
 
-    static void menuBtn(MainActivity activity, LinearLayout parent, String text,
+    public static void menuBtn(MainActivity activity, LinearLayout parent, String text,
                         int bg, int textColor, int action, String reason,
                         Typeface bold) {
         TextView button = UiButtonView.button(activity, text, bg, textColor,
