@@ -336,7 +336,7 @@ public final class ShareHelper {
         card.addView(title);
 
         TextView recipient = new TextView(act);
-        recipient.setText(m.name + " · +" + m.phone);
+        recipient.setText(m.name + " · \u2066+" + m.phone + "\u2069");
         recipient.setTextSize(13);
         recipient.setTypeface(regular);
         recipient.setTextColor(ink);
