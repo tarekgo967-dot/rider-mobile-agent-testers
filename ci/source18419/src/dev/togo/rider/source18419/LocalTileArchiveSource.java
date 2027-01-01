@@ -58,15 +58,14 @@ public class LocalTileArchiveSource implements Closeable {
     public LocalTileArchiveSource(final AssetManager assets) {
         this(openChecked(assets), new Function0() {
             public Object invoke() {
-                return LocalTileArchive.Companion.access$openAsset(
-                        LocalTileArchiveSource.Companion, assets);
+                return LocalTileArchiveSource.Companion.openAsset(assets);
             }
         });
     }
 
-    private static LocalTileArchive.Opened openChecked(AssetManager assets) {
+    private static LocalTileArchiveOpenedSource openChecked(AssetManager assets) {
         Intrinsics.checkNotNullParameter(assets, "assets");
-        return LocalTileArchive.Companion.access$openAsset(Companion, assets);
+        return Companion.openAsset(assets);
     }
 
     public LocalTileArchiveSource(final File file) {
@@ -77,15 +76,15 @@ public class LocalTileArchiveSource implements Closeable {
         });
     }
 
-    private static LocalTileArchive.Opened openFileChecked(File file) {
+    private static LocalTileArchiveOpenedSource openFileChecked(File file) {
         Intrinsics.checkNotNullParameter(file, "file");
         return openFile(file);
     }
 
-    private static LocalTileArchive.Opened openFile(File file) {
+    private static LocalTileArchiveOpenedSource openFile(File file) {
         FileChannel channel = new FileInputStream(file).getChannel();
         Intrinsics.checkNotNullExpressionValue(channel, "getChannel(...)");
-        return new LocalTileArchive.Opened(channel, 0L, file.length(), null);
+        return new LocalTileArchiveOpenedSource(channel, 0L, file.length(), null);
     }
 
     protected LocalTileArchiveSource(LocalTileArchiveOpenedSource opened,
@@ -237,7 +236,7 @@ public class LocalTileArchiveSource implements Closeable {
             if (entryOffset < 0) {
                 throw new IOException("Invalid PMTiles offset");
             }
-            entries.add(new LocalTileArchive.Entry(ids[i], runs[i], lengths[i], entryOffset));
+            entries.add(new LocalTileArchiveEntrySource(ids[i], runs[i], lengths[i], entryOffset));
         }
         return entries;
     }

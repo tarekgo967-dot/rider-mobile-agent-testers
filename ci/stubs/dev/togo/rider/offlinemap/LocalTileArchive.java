@@ -6,7 +6,7 @@ public final class LocalTileArchive
         extends dev.togo.rider.source18419.LocalTileArchiveSource {
     public LocalTileArchive(android.content.res.AssetManager assets) { super(assets); }
     public LocalTileArchive(java.io.File file) { super(file); }
-    public LocalTileArchive() { super(minimalArchive(), null); }
+    public LocalTileArchive() { this(minimalArchive()); }
     LocalTileArchive(Opened opened, kotlin.jvm.functions.Function0 opener) {
         super(opened, opener);
     }
@@ -47,17 +47,17 @@ public final class LocalTileArchive
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
         public static final Opened access$openAsset(Companion companion,
                 android.content.res.AssetManager assets) {
-            return companion.openAsset(assets);
+            return (Opened) companion.openAsset(assets);
         }
     }
-    static final class Opened
+    public static final class Opened
             extends dev.togo.rider.source18419.LocalTileArchiveOpenedSource {
         public Opened(java.nio.channels.FileChannel channel, long dataStart,
                 long archiveLength, java.io.Closeable holder) {
             super(channel, dataStart, archiveLength, holder);
         }
     }
-    static final class Entry
+    public static final class Entry
             extends dev.togo.rider.source18419.LocalTileArchiveEntrySource {
         public Entry(long id, long run, int length, long offset) {
             super(id, run, length, offset);

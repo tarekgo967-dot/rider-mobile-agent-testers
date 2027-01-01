@@ -11,17 +11,18 @@ import kotlin.jvm.internal.Intrinsics;
  * 18452: نقل LocalTileArchive$Companion من smali (jadx exit 0
  * متقاطعًا مع smali tree151). tileId$app_release أُعيدت من smali
  * (jadx ترك متغيرًا غير معرف في حساب Hilbert). openAsset ترجع
- * غلاف Opened نفسه؛ access$openAsset باقية في غلاف Companion.
+ * نوع السورس الداخلي (Opened package-private لا يصلها السورس من
+ * باكدج أخرى)؛ access$openAsset بجسمها الأصلي في غلاف Companion.
  */
 public class LocalTileArchiveCompanionSource {
     protected LocalTileArchiveCompanionSource() { }
 
-    public final LocalTileArchive.Opened openAsset(AssetManager assets) {
+    public final LocalTileArchiveOpenedSource openAsset(AssetManager assets) {
         AssetFileDescriptor openFd = assets.openFd("egypt.pmtiles");
         Intrinsics.checkNotNullExpressionValue(openFd, "openFd(...)");
         FileChannel channel = new FileInputStream(openFd.getFileDescriptor()).getChannel();
         Intrinsics.checkNotNullExpressionValue(channel, "getChannel(...)");
-        return new LocalTileArchive.Opened(channel, openFd.getStartOffset(),
+        return new LocalTileArchiveOpenedSource(channel, openFd.getStartOffset(),
                 openFd.getLength(), openFd);
     }
 
