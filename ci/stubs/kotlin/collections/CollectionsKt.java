@@ -51,6 +51,10 @@ public class CollectionsKt {
         }
         return sb.toString();
     }
+    public static Object getOrNull(List list, int index) {
+        return index >= 0 && index < list.size() ? list.get(index) : null; }
+    public static void throwIndexOverflow() {
+        throw new ArithmeticException("Index overflow has happened."); }
     public static void throwCountOverflow() { throw new ArithmeticException("Count overflow has happened."); }
     public static List sortedWith(Iterable iterable, Comparator comparator) {
         List out = new ArrayList();

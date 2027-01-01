@@ -7,6 +7,8 @@ import java.util.regex.Pattern;
 public class Regex {
     private final Pattern pattern;
     public Regex(String pattern) { this.pattern = Pattern.compile(pattern); }
+    public boolean matches(CharSequence input) {
+        return pattern.matcher(input).matches(); }
     public static MatchResult find$default(Regex regex, CharSequence input,
             int startIndex, int mask, Object marker) {
         Matcher m = regex.pattern.matcher(input);

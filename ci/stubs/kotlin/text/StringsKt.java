@@ -21,6 +21,24 @@ public class StringsKt {
         out.add(cur.toString());
         return out;
     }
+    public static java.util.List split$default(CharSequence s, String[] delimiters,
+            boolean ignoreCase, int limit, int mask, Object marker) {
+        java.util.List out = new java.util.ArrayList();
+        String cur = s.toString();
+        for (String d : delimiters) {
+            java.util.List next = new java.util.ArrayList();
+            for (Object part : out.isEmpty() ? java.util.Collections.singletonList(cur) : out) {
+                String p = (String) part;
+                int i;
+                while ((i = p.indexOf(d)) >= 0) {
+                    next.add(p.substring(0, i)); p = p.substring(i + d.length());
+                }
+                next.add(p);
+            }
+            out = next;
+        }
+        return out;
+    }
     public static CharSequence trimEnd(CharSequence s) {
         int end = s.length();
         while (end > 0 && Character.isWhitespace(s.charAt(end - 1))) end--;
