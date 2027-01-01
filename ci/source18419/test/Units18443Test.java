@@ -48,6 +48,7 @@ public class Units18443Test {
     }
 
     public static void main(String[] args) throws Exception {
+        System.out.println("SECTION // ثوابت");
         // ثوابت UpdateController
         eq(UpdateControllerSource.CHANNEL_ID, "rider_update", "CHANNEL_ID");
         eq(UpdateControllerSource.EXTRA_INSTALL_READY, "install_ready",
@@ -56,6 +57,7 @@ public class Units18443Test {
             Integer.valueOf(4711), "NOTIFICATION_ID");
         eq(UpdateControllerSource.TAG, "RiderUpdate", "TAG");
 
+        System.out.println("SECTION // توقيعات");
         // توقيعات synthetic/access$ حرفيًا
         ok(UpdateJobSource.class.getMethod("publish$default", UpdateJob.class,
             UpdateCardState.class, String.class, int.class, Object.class) != null,
@@ -89,6 +91,7 @@ public class Units18443Test {
             android.animation.ValueAnimator.class) != null,
             "press$lambda$6$lambda$5");
 
+        System.out.println("SECTION // تسلسل");
         // تسلسل الوراثة: الغلافات ترث السورس
         ok(UpdateJobSource.class.isAssignableFrom(UpdateJob.class),
             "UpdateJob extends source");
@@ -99,6 +102,7 @@ public class Units18443Test {
         ok(UpdateCardCanvasSource.class.isAssignableFrom(
             UpdateCardView.CanvasView.class), "CanvasView extends source");
 
+        System.out.println("SECTION // UpdateJob: detailFor");
         // UpdateJob: detailFor فروع الباقي (mb من stub بترجع null في CI)
         UpdateJobSource job = (UpdateJobSource) alloc(UpdateJob.class);
         ok(job.detailFor(50, 100, 0).endsWith("ميجا، 50%"), "detailFor pct");
@@ -112,6 +116,7 @@ public class Units18443Test {
         ok(job.detailFor(100, 100, 10).endsWith("ميجا، 100%"),
             "detailFor complete no remain");
 
+        System.out.println("SECTION // UpdateJob: reason");
         // UpdateJob: reason
         Method reason = priv(UpdateJobSource.class, "reason", Exception.class);
         eq(reason.invoke(job, new InterruptedException()), "اتلغى", "reason int");
@@ -122,6 +127,7 @@ public class Units18443Test {
         eq(reason.invoke(job, new RuntimeException()), "حصل خطأ أثناء التنزيل",
             "reason other");
 
+        System.out.println("SECTION // UpdateJob: sha256");
         // UpdateJob: sha256 لملف معروف
         File tmp = File.createTempFile("units18443", ".bin");
         Files.write(tmp.toPath(), "abc".getBytes("UTF-8"));
@@ -131,6 +137,7 @@ public class Units18443Test {
             "sha256 abc");
         tmp.delete();
 
+        System.out.println("SECTION // UpdateController: parse");
         // UpdateController: parse
         UpdateControllerSource ctl =
             (UpdateControllerSource) alloc(UpdateController.class);
@@ -175,6 +182,7 @@ public class Units18443Test {
         eq(Integer.valueOf(rel2.getPatches().size()), Integer.valueOf(0),
             "parse no patches empty");
 
+        System.out.println("SECTION // CanvasView:");
         // CanvasView: blend/ellipsize/clamp/wrap/fitDetail بPaint وهمية
         UpdateCardCanvasSource canvas =
             (UpdateCardCanvasSource) alloc(UpdateCardView.CanvasView.class);
@@ -204,6 +212,7 @@ public class Units18443Test {
         eq(fitDetail.invoke(canvas, "قصير", paint, 100.0f), "قصير",
             "fitDetail fits");
 
+        System.out.println("SECTION // Tokens");
         // Tokens حرفيًا
         Class<?> tokens = Class.forName(
             "dev.togo.rider.source18419.UpdateCardCanvasSource$Tokens");

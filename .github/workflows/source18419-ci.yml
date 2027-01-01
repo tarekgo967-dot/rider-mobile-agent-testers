@@ -115,7 +115,11 @@ jobs:
       - name: Test Units18443
         run: |
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
-          java -cp "out:$ANDROID_JAR" Units18443Test
+          java -cp "out:$ANDROID_JAR" Units18443Test > units18443.log 2>&1; code=$?; cat units18443.log; exit $code
+      - name: Upload Units18443 log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: units18443-log, path: units18443.log}
       - name: Build dex with d8
         run: |
           set -eux
