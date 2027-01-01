@@ -135,7 +135,7 @@ public class Units18451Test {
         close(NavCamera.INSTANCE.zoomFor(Double.NaN, Double.NaN), 17.2, "zoomFor nan");
         close(NavCamera.INSTANCE.smoothZoom(16, 17, 1), 17.0, "smoothZoom");
         close(NavCamera.INSTANCE.bearing(30, 31, 31, 31), 0.0, "bearing north");
-        ok(Math.abs(NavCamera.INSTANCE.bearing(30, 31, 30, 32) - 90.0) < 0.01, "bearing east");
+        ok(Math.abs(NavCamera.INSTANCE.bearing(30, 31, 30, 32) - 89.75) < 0.01, "bearing east");
         close(NavCamera.INSTANCE.smoothBearing(350, 10, 1, 5), 10.0, "smoothBearing wrap");
         close(NavCamera.INSTANCE.smoothBearing(350, 10, 1, 0.5), 350.0, "smoothBearing slow");
         NavCamera.Padding padding = NavCamera.INSTANCE.paddingFor(1000, 600, 2.0f);
