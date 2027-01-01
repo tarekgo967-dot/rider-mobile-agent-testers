@@ -1,5 +1,6 @@
 package dev.togo.rider.source18419;
 
+import dev.togo.rider.offlinemap.UpdatePatch;
 import dev.togo.rider.offlinemap.UpdateRelease;
 import java.util.List;
 import kotlin.jvm.internal.Intrinsics;
