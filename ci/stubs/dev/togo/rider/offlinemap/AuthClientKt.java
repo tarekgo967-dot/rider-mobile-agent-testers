@@ -1,5 +1,5 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط. */
-public class AuthClientKt {
-    public static okhttp3.MediaType access$getJSON_MEDIA$p() { return null; }
+/** Stub تجميع فقط: الغلاف الحقيقي يرث AuthClientKtSource (18455). */
+public class AuthClientKt extends dev.togo.rider.source18419.AuthClientKtSource {
+    public AuthClientKt() { super(); }
 }

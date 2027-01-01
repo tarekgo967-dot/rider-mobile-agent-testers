@@ -1,0 +1,21 @@
+package dev.togo.rider.source18419;
+
+import org.json.JSONObject;
+
+/**
+ * 18455: نقل بقايا Home104 من smali إلى سورس Java
+ * مترجم؛ الجسم منقول أصلًا في SmallUnitsView فهذا نقل
+ * الغلاف فقط بنفس توقيعي clean وwrap.
+ */
+public class Home104Source {
+    public Home104Source() {
+    }
+
+    public static String clean(String str) {
+        return SmallUnitsView.homeClean(str);
+    }
+
+    public static JSONObject wrap(JSONObject object) {
+        return SmallUnitsView.homeWrap(object);
+    }
+}

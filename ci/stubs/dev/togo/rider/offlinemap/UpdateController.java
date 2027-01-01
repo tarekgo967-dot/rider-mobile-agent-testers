@@ -7,7 +7,11 @@ public class UpdateController extends UpdateControllerSource {
     public UpdateController(Activity activity, UpdateCardView card) {
         super(activity, card);
     }
-    public static class Companion {
-        public String getCHANNEL() { return null; }
+    public static class Companion
+            extends dev.togo.rider.source18419.UpdateControllerCompanionSource {
+        private Companion() { super(); }
+        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            super();
+        }
     }
 }

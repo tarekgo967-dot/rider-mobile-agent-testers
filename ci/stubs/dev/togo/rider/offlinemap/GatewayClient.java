@@ -6,5 +6,11 @@ public class GatewayClient {
     public static class Answer extends dev.togo.rider.source18419.GatewayAnswerSource {
         public Answer(boolean ok, String code, org.json.JSONObject data, Long version, int bytes) { super(ok, code, data, version, bytes); }
     }
-    public static class Companion { }
+    public static class Companion
+            extends dev.togo.rider.source18419.GatewayClientCompanionSource {
+        private Companion() { super(); }
+        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            super();
+        }
+    }
 }

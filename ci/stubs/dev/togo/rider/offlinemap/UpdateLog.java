@@ -1,7 +1,7 @@
 package dev.togo.rider.offlinemap;
-import android.content.Context;
-/** Stub تجميع فقط: التوقيع الحقيقي من smali. */
-public class UpdateLog {
+/** Stub تجميع فقط: الغلاف الحقيقي يرث UpdateLogSource (18455). */
+public final class UpdateLog
+        extends dev.togo.rider.source18419.UpdateLogSource {
     public static final UpdateLog INSTANCE = new UpdateLog();
-    public synchronized void write(Context context, String line) { }
+    private UpdateLog() { super(); }
 }

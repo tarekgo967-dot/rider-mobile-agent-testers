@@ -11,6 +11,7 @@ public class MainActivity extends android.app.Activity {
     public void home102Reload() {}
     public static HomeOverlay access$getHome$p(MainActivity a) { return null; }
     public static java.util.List access$getStopOrders$p(MainActivity a) { return null; }
+    public static void access$renderMapSheet(MainActivity a) { }
     public static class ShiftStart extends dev.togo.rider.source18419.ShiftStartSource {
         public ShiftStart(boolean ok, boolean reconciled, String error, String message) { super(ok, reconciled, error, message); }
         public ShiftStart(boolean ok, boolean reconciled, String error, String message, int mask,

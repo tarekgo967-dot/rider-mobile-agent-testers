@@ -1,6 +1,5 @@
 package dev.togo.rider.offlinemap;
-import android.view.View;
-/** Stub تجميع فقط. */
-public class CardLong implements View.OnLongClickListener {
-    public boolean onLongClick(View v) { return false; }
+/** Stub تجميع فقط: الغلاف الحقيقي يرث CardLongSource (18455). */
+public class CardLong extends dev.togo.rider.source18419.CardLongSource {
+    public CardLong() { super(); }
 }

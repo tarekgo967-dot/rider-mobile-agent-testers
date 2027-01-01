@@ -1,7 +1,5 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الحقول الستاتيك الحقيقية في smali. */
-public class Offline102 {
-    public static boolean fresh;
-    public static boolean restored;
-    public static boolean stale;
+/** Stub تجميع فقط: الغلاف الحقيقي يرث Offline102Source (18455). */
+public class Offline102 extends dev.togo.rider.source18419.Offline102Source {
+    public Offline102() { super(); }
 }

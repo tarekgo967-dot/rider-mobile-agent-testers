@@ -1,8 +1,7 @@
 package dev.togo.rider.offlinemap;
-import kotlin.Triple;
-import org.json.JSONObject;
-/** Stub تجميع فقط. */
-public class OrderStops {
+/** Stub تجميع فقط: الغلاف الحقيقي يرث OrderStopsSource (18455). */
+public final class OrderStops
+        extends dev.togo.rider.source18419.OrderStopsSource {
     public static final OrderStops INSTANCE = new OrderStops();
-    public Triple read(JSONObject row) { return null; }
+    private OrderStops() { super(); }
 }

@@ -10,6 +10,12 @@ public class DataApiClient extends DataApiSource {
             super(ok, error, row);
         }
     }
-    public static class Companion { }
+    public static class Companion
+            extends dev.togo.rider.source18419.DataApiClientCompanionSource {
+        private Companion() { super(); }
+        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
+            super();
+        }
+    }
     public DataApiClient(String jwt) { super(jwt); }
 }

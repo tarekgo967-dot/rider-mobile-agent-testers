@@ -1,8 +1,5 @@
 package dev.togo.rider.offlinemap;
-import android.content.Context;
-import android.view.View;
-/** Stub تجميع فقط: الكلاس الحقيقي في smali وقت التشغيل. */
-public class Delete102 {
-    public static boolean deleting;
-    public static View section(Context context) { return null; }
+/** Stub تجميع فقط: الغلاف الحقيقي يرث Delete102Source (18455). */
+public class Delete102 extends dev.togo.rider.source18419.Delete102Source {
+    public Delete102() { super(); }
 }
