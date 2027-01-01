@@ -7,10 +7,20 @@ public class Units18441Test {
     public static void main(String[] args) throws Exception {
         byte[] sharedBytes = new byte[] {1, 2, 3};
         kotlin.Triple sharedTriple = new kotlin.Triple(null, null, null);
+        // 18445: BrouterRoute بقى سورس حقيقي بفحوص كونستركتور،
+        // فالفيكستشر لازم مسار صالح (نقطتين وخطوة) بدل الفاضي.
         dev.togo.rider.offlinemap.routing.BrouterRoute sharedRoute =
             new dev.togo.rider.offlinemap.routing.BrouterRoute(
-                java.util.Collections.emptyList(), new double[0],
-                new double[0], java.util.Collections.emptyList(), 0, 0,
+                java.util.Arrays.asList(
+                    new dev.togo.rider.offlinemap.routing.LatLng(30.0, 31.0),
+                    new dev.togo.rider.offlinemap.routing.LatLng(30.01, 31.0)),
+                new double[] {0.0, 1113.2}, new double[] {0.0, 40.0},
+                java.util.Arrays.asList(
+                    new dev.togo.rider.offlinemap.routing.RouteStep(0.0, 1113.2, 40.0,
+                        new dev.togo.rider.offlinemap.routing.Maneuver(
+                            dev.togo.rider.offlinemap.routing.ManeuverType.DEPART,
+                            dev.togo.rider.offlinemap.routing.TurnSide.NONE, null, null))),
+                1113.2, 40.0,
                 dev.togo.rider.offlinemap.routing.StepSource.GEOMETRY);
         dev.togo.rider.offlinemap.routing.Maneuver sharedManeuver =
             new dev.togo.rider.offlinemap.routing.Maneuver(
