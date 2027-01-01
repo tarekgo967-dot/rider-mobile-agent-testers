@@ -1,6 +1,5 @@
 package dev.togo.rider.offlinemap;
-import org.json.JSONObject;
-/** Stub تجميع فقط: التوقيع الحقيقي من smali. */
-public class ZoneColor {
-    public static void apply(JSONObject state) { }
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث سورس 18447. */
+public class ZoneColor extends dev.togo.rider.source18419.ZoneColorSource {
+    private ZoneColor() { super(); }
 }
