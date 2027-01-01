@@ -1,6 +1,9 @@
 package kotlin.text;
 /** Stub تجميع فقط: توقيعات Kotlin الحقيقية. */
 public class StringsKt {
+    public static String decodeToString(byte[] bytes) {
+        try { return new String(bytes, "UTF-8"); }
+        catch (Exception e) { throw new RuntimeException(e); } }
     public static boolean isBlank(CharSequence s) { return s.toString().trim().isEmpty(); }
     public static Double toDoubleOrNull(String s) {
         try { return Double.valueOf(s); } catch (Exception e) { return null; } }

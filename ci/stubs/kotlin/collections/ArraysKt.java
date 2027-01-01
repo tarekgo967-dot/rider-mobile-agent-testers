@@ -1,6 +1,11 @@
 package kotlin.collections;
 /** Stub تجميع فقط. */
 public class ArraysKt {
+    public static int first(int[] a) { return a[0]; }
+    public static byte[] copyOfRange(byte[] a, int from, int to) {
+        return java.util.Arrays.copyOfRange(a, from, to); }
+    public static Double getOrNull(double[] a, int index) {
+        return index >= 0 && index < a.length ? Double.valueOf(a[index]) : null; }
     public static double last(double[] a) { return a[a.length - 1]; }
     public static String joinToString$default(byte[] array,
             CharSequence separator, CharSequence prefix, CharSequence postfix,

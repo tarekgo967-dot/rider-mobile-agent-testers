@@ -5,6 +5,14 @@ import java.util.Comparator;
 import java.util.List;
 /** Stub تجميع فقط. */
 public class CollectionsKt {
+    public static double[] toDoubleArray(java.util.Collection c) {
+        double[] out = new double[c.size()]; int i = 0;
+        for (Object o : c) out[i++] = ((Number) o).doubleValue();
+        return out; }
+    public static int[] toIntArray(java.util.Collection c) {
+        int[] out = new int[c.size()]; int i = 0;
+        for (Object o : c) out[i++] = ((Number) o).intValue();
+        return out; }
     public static Object firstOrNull(List l) { return l.isEmpty() ? null : l.get(0); }
     public static Object firstOrNull(Iterable iterable) {
         java.util.Iterator it = iterable.iterator();
