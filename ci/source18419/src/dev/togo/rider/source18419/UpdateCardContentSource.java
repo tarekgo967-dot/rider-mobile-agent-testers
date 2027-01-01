@@ -1,5 +1,7 @@
 package dev.togo.rider.source18419;
 
+import dev.togo.rider.offlinemap.UpdateCardContent;
+import dev.togo.rider.offlinemap.UpdateCardState;
 import kotlin.jvm.internal.Intrinsics;
 
 /**

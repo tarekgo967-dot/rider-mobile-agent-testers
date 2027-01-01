@@ -1,5 +1,6 @@
 package dev.togo.rider.source18419;
 
+import dev.togo.rider.offlinemap.ShiftCounts;
 import kotlin.jvm.internal.Intrinsics;
 
 /**
