@@ -306,10 +306,13 @@ public class Units18457Test {
         eq(kinds[2].toString(), "FOLLOW", "ControlKind 2");
         eq(kinds[3].toString(), "OVERVIEW", "ControlKind 3");
         eq(kinds[4].toString(), "RECENTER", "ControlKind 4");
-        ok(ck.getMethod("getEntries").invoke(null) != null,
-           "ControlKind entries");
-        eq(ck.getMethod("valueOf", String.class).invoke(null, "FOLLOW"),
-           kinds[2], "ControlKind valueOf");
+        java.lang.reflect.Method entriesM = ck.getMethod("getEntries");
+        entriesM.setAccessible(true);
+        ok(entriesM.invoke(null) != null, "ControlKind entries");
+        java.lang.reflect.Method valueOfM =
+                ck.getMethod("valueOf", String.class);
+        valueOfM.setAccessible(true);
+        eq(valueOfM.invoke(null, "FOLLOW"), kinds[2], "ControlKind valueOf");
 
         // RouteStepView$Companion.of + نسخ 498
         Maneuver man = new Maneuver(ManeuverType.TURN, TurnSide.LEFT,
@@ -382,8 +385,15 @@ public class Units18457Test {
            "of$default muted/follow defaults");
 
         // NtLineSpan حساب ذهبي
+        // FontMetricsInt من android.jar stub: Unsafe بلا كونستركتور
+        java.lang.reflect.Field uf =
+                sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        uf.setAccessible(true);
+        sun.misc.Unsafe unsafe = (sun.misc.Unsafe) uf.get(null);
         android.graphics.Paint.FontMetricsInt fm =
-                new android.graphics.Paint.FontMetricsInt();
+                (android.graphics.Paint.FontMetricsInt) unsafe
+                        .allocateInstance(
+                                android.graphics.Paint.FontMetricsInt.class);
         fm.ascent = -100; fm.descent = 20; fm.top = -110; fm.bottom = 30;
         new NtLineSpan(1.0f).chooseHeight("x", 0, 1, 0, 0, fm);
         eq(fm.ascent, -40, "NtLineSpan ascent");
@@ -391,7 +401,9 @@ public class Units18457Test {
         eq(fm.descent, 16, "NtLineSpan descent");
         eq(fm.bottom, 16, "NtLineSpan bottom");
         android.graphics.Paint.FontMetricsInt fm2 =
-                new android.graphics.Paint.FontMetricsInt();
+                (android.graphics.Paint.FontMetricsInt) unsafe
+                        .allocateInstance(
+                                android.graphics.Paint.FontMetricsInt.class);
         fm2.ascent = -100; fm2.descent = 20;
         new NtLineSpan(0.5f).chooseHeight("x", 0, 1, 0, 0, fm2);
         eq(fm2.ascent, -20, "NtLineSpan half ascent");
