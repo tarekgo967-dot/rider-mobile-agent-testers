@@ -372,7 +372,7 @@ public class Nav053Source {
             }
             sb.append(charAt);
         }
-        return sb.toString().replaceAll("\s+", " ").trim();
+        return sb.toString().replaceAll("\\s+", " ").trim();
     }
 
     public static boolean prepareGate(Context context, double d, double d2, double d3, double d4) {
