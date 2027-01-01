@@ -89,7 +89,7 @@ public class DropdownSource extends FrameLayout {
     private float startScale;
     private int topGapDp;
 
-    public static final class CardOutline extends ViewOutlineProvider {
+    public static class CardOutline extends ViewOutlineProvider {
         private final int radiusPx;
 
         public CardOutline(int radiusPx) {
