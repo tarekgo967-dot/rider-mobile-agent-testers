@@ -1,0 +1,66 @@
+{
+  "stamp": "2027-01-01-1314",
+  "files": 159,
+  "secret_hits": [],
+  "commit": {
+    "branch": "main",
+    "branch_created": false,
+    "changed_paths": [
+      "ci/source18419/backup-2027-01-01-1314/MANIFEST.json",
+      "ci/source18419/backup-2027-01-01-1314/PLAN.md",
+      "...157 more items"
+    ],
+    "commit": {
+      "html_url": "https://github.com/tarekgo967-dot/rider-mobile-agent-testers/commit/d1735d011f62bbec5f373f27d6ba93616925570f",
+      "message": "backup: rider source 18435 2027-01-01-1314 (no secrets)",
+      "sha": "d1735d011f62bbec5f373f27d6ba93616925570f"
+    },
+    "commit_url": "https://github.com/tarekgo967-dot/rider-mobile-agent-testers/commit/d1735d011f62bbec5f373f27d6ba93616925570f",
+    "new_commit_sha": "d1735d011f62bbec5f373f27d6ba93616925570f",
+    "new_tree_sha": "26a0ef25522c2552b798d166fc02bc6a119945ce",
+    "path_status": [
+      {
+        "blob_sha": "1712993c6a15978eeda32fcf24283f21eadd8a40",
+        "operation": "upsert",
+        "path": "ci/source18419/backup-2027-01-01-1314/MANIFEST.json"
+      },
+      {
+        "blob_sha": "ad8134e5b5ee14504056befeb6a4ea5fcd076583",
+        "operation": "upsert",
+        "path": "ci/source18419/backup-2027-01-01-1314/PLAN.md"
+      },
+      "...157 more items"
+    ],
+    "retry_count": 0
+  },
+  "drive": {
+    "display_url": "https://drive.google.com/file/d/1-lA0WvW3bdmP-MpWT_AYQHuS1yZzsbN4/view",
+    "id": "1-lA0WvW3bdmP-MpWT_AYQHuS1yZzsbN4",
+    "kind": "drive#file",
+    "link_label": "View File in Google Drive",
+    "mimeType": "text/plain",
+    "name": "rider-source-backup-2027-01-01-1314.txt"
+  },
+  "find": {
+    "files": [
+      {
+        "createdTime": "2027-01-01T11:15:15.961Z",
+        "display_url": "https://drive.google.com/file/d/1-lA0WvW3bdmP-MpWT_AYQHuS1yZzsbN4/view?usp=drivesdk",
+        "id": "1-lA0WvW3bdmP-MpWT_AYQHuS1yZzsbN4",
+        "link_label": "View File in Google Drive",
+        "mimeType": "text/plain",
+        "modifiedTime": "2027-01-01T11:15:15.961Z",
+        "name": "rider-source-backup-2027-01-01-1314.txt",
+        "parents": [
+          "0AM-4oM_n5gDWUk9PVA"
+        ],
+        "size": "776386",
+        "starred": false,
+        "trashed": false,
+        "webViewLink": "https://drive.google.com/file/d/1-lA0WvW3bdmP-MpWT_AYQHuS1yZzsbN4/view?usp=drivesdk"
+      }
+    ],
+    "incompleteSearch": false,
+    "kind": "drive#fileList"
+  }
+}

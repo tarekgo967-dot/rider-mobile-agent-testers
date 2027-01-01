@@ -1,0 +1,20 @@
+package dev.togo.rider.offlinemap;
+import java.util.List;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+/** Stub تجميع فقط: الحقول والغلافات الحقيقية في smali. */
+public class Assignments {
+    public static final Assignments INSTANCE = new Assignments();
+    public static String pendingAddress498;
+    public static String pendingDeliveryDate;
+    public static String pendingInvoiceNo;
+    public static String pendingAdminNote498;
+    public static String currentAdminNote91;
+    public static final class Result {
+        public Result(List orders, int dropped, int held, int pending,
+                      List heldReturns, List warehouse) {}
+        public Result(List orders, int dropped, int held, int pending,
+                      List heldReturns, List warehouse, int mask,
+                      DefaultConstructorMarker marker) {}
+        public List getOrders() { return null; }
+    }
+}
