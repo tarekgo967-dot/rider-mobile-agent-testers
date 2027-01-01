@@ -19,6 +19,8 @@ public final class R {
     public static final class id {
         public static int rider_update_card;
         public static int rider_update_button;
+        public static int surface_background;
+        public static int surface_content;
     }
     public static final class raw {
         public static int update_press;

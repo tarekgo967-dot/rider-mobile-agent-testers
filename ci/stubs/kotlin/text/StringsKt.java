@@ -56,6 +56,8 @@ public class StringsKt {
         int i = s.indexOf(d); return i < 0 ? (miss == null ? s : miss) : s.substring(0, i); }
     public static boolean contains$default(CharSequence s, char c, boolean ic, int m, Object o) {
         return s.toString().indexOf(c) >= 0; }
+    public static String substringBeforeLast$default(String s, char d, String miss, int m, Object o) {
+        int i = s.lastIndexOf(d); return i < 0 ? (miss == null ? s : miss) : s.substring(0, i); }
     public static String substringAfter(String s, char c, String miss) {
         int i = s.indexOf(c); return i < 0 ? miss : s.substring(i + 1); }
     public static boolean contains(CharSequence s, CharSequence o, boolean ic) {
