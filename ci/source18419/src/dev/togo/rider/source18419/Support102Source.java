@@ -61,7 +61,7 @@ public class Support102Source implements View.OnClickListener, Runnable,
     }
 
     private static String http(String url, String method, String body,
-            String token) {
+            String token) throws Exception {
         return SupportChatView.http(url, method, body, token);
     }
 
