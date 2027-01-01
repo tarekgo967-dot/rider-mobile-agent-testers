@@ -1,13 +1,12 @@
 package dev.togo.rider.offlinemap;
-import android.content.Context;
-/** Stub تجميع فقط. */
-public class Session {
+import dev.togo.rider.source18419.SessionSource;
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث SessionSource. */
+public class Session extends SessionSource {
     public static final Session INSTANCE = new Session();
-    public String subject(Context c) { return null; }
-    public String jwt(Context c) { return null; }
-    public String cookie(Context c) { return null; }
-    public void save(Context c, String token, String subject, String email) { }
-    public void saveCookie(Context c, String v) { }
-    public void saveJwt(Context c, String v) { }
-    public void saveSubject(Context c, String v) { }
+    public static class Renew {
+        public Renew(long renewAtMillis, long ttlSeconds, String basis) { }
+        public long getRenewAtMillis() { return 0L; }
+        public long getTtlSeconds() { return 0L; }
+        public String getBasis() { return null; }
+    }
 }
