@@ -187,13 +187,18 @@ public class Units18455Test {
         ok(ManeuverTypeNames.INSTANCE.getEXIT_ROUNDABOUT() == ManeuverType.EXIT_ROUNDABOUT, "names exit");
 
         // Companions: قيم عبر access$get*$cp
-        // LoginView clinit يستخدم Color.rgb (Stub في JVM) فتوقيعات فقط هنا
-        ok(LoginPage.Companion.getClass().getMethod("getAUTH_BG") != null, "login AUTH_BG sig");
-        ok(LoginPage.Companion.getClass().getMethod("getINK") != null, "login INK sig");
-        ok(LoginPage.Companion.getClass().getMethod("getBAD") != null, "login BAD sig");
-        eq(ProfilePage.Companion.getBG(), ProfileView.BG, "profile BG");
-        eq(ProfilePage.Companion.getORANGE(), ProfileView.ORANGE, "profile ORANGE");
-        eq(ProfilePage.Companion.getSUCCESS_INK(), ProfileView.SUCCESS_INK, "profile SUCCESS_INK");
+        // LoginView/ProfileView clinit يستخدم Color.rgb (Stub في JVM)
+        // فتوقيعات الـCompanion بالانعكاس بلا تهيئة الكلاس الخارجي
+        Class loginCompanion = Class.forName(
+                "dev.togo.rider.offlinemap.LoginPage$Companion");
+        ok(loginCompanion.getMethod("getAUTH_BG") != null, "login AUTH_BG sig");
+        ok(loginCompanion.getMethod("getINK") != null, "login INK sig");
+        ok(loginCompanion.getMethod("getBAD") != null, "login BAD sig");
+        Class profileCompanion = Class.forName(
+                "dev.togo.rider.offlinemap.ProfilePage$Companion");
+        ok(profileCompanion.getMethod("getBG") != null, "profile BG sig");
+        ok(profileCompanion.getMethod("getORANGE") != null, "profile ORANGE sig");
+        ok(profileCompanion.getMethod("getSUCCESS_INK") != null, "profile SUCCESS_INK sig");
         eq(UpdateController.Companion.getCHANNEL(),
            UpdateController.access$getCHANNEL$cp(), "update CHANNEL");
         ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient$Companion") != null, "data companion class");
