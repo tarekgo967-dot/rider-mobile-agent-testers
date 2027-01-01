@@ -6,6 +6,13 @@ import java.util.List;
 /** Stub تجميع فقط. */
 public class CollectionsKt {
     public static Object firstOrNull(List l) { return l.isEmpty() ? null : l.get(0); }
+    public static Object firstOrNull(Iterable iterable) {
+        java.util.Iterator it = iterable.iterator();
+        return it.hasNext() ? it.next() : null; }
+    public static List toList(Iterable iterable) {
+        List out = new ArrayList();
+        for (Object item : iterable) out.add(item);
+        return out; }
     public static List drop(Iterable iterable, int n) {
         List out = new ArrayList();
         int i = 0;
