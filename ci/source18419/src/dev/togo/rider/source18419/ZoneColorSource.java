@@ -50,7 +50,7 @@ public class ZoneColorSource {
         }
     }
 
-    private static void applyArray(JSONArray jSONArray, JSONArray jSONArray2) {
+    private static void applyArray(JSONArray jSONArray, JSONArray jSONArray2) throws org.json.JSONException {
         if (jSONArray != null) {
             int length = jSONArray.length();
             for (int i = 0; i < length; i++) {
@@ -59,7 +59,7 @@ public class ZoneColorSource {
         }
     }
 
-    private static void applyOrder(JSONObject jSONObject, JSONArray jSONArray) {
+    private static void applyOrder(JSONObject jSONObject, JSONArray jSONArray) throws org.json.JSONException {
         if (jSONObject == null || jSONArray == null) {
             return;
         }
