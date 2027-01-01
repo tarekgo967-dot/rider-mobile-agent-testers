@@ -3,4 +3,5 @@ package dev.togo.rider.offlinemap;
 public class RiderName {
     public static final RiderName INSTANCE = new RiderName();
     public String clean(String s) { return null; }
+    public String initial(String s) { return null; }
 }
