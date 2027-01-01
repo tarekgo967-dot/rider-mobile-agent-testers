@@ -51,8 +51,6 @@ public class Units18435Test {
             "Gateway BASE");
         ok(GatewaySource.ORIGIN.equals("https://localhost"),
             "Gateway ORIGIN");
-            "Gateway rpc denied not-a-read");
-            "Gateway mutateRpc denied not-a-write");
 
         ok(AuthSource.class.getSuperclass() == Object.class,
             "Auth superclass");
