@@ -339,7 +339,10 @@ public class BundledMapSourceSource implements Closeable {
                 if (tileData != null) {
                     data = plainTile(tileData);
                 }
-            } catch (IOException unused) {
+            } catch (Throwable th) {
+                if (!(th instanceof IOException)) {
+                    throw sneaky(th);
+                }
             }
             if (data != null) {
                 this.tileCache.put(Long.valueOf(
