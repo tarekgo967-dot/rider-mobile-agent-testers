@@ -228,7 +228,7 @@ public class TourSource extends FrameLayout {
             String target = s.getTarget();
             Rect rect = null;
             if (target != null && (function1 = this$0.targetBounds) != null) {
-                rect = function1.invoke(target);
+                rect = (Rect) function1.invoke(target);
             }
             this$0.hole = rect;
             String str = this$0.tag;
