@@ -288,6 +288,7 @@ public class SupportPageSource extends FrameLayout {
         imageView.setMinimumHeight(dp(48));
         imageView.setClickable(true);
         imageView.setContentDescription("رجوع");
+        imageView.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 SupportPageSource.header$lambda$6$lambda$5$lambda$4(SupportPageSource.this, view);
@@ -426,6 +427,7 @@ public class SupportPageSource extends FrameLayout {
         textView2.setPadding(0, dp(3), 0, 0);
         linearLayout.addView(textView2);
         linearLayout.setClickable(true);
+        linearLayout.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 SupportPageSource.openOrdersRow$lambda$26$lambda$25(SupportPageSource.this, view);
@@ -528,6 +530,7 @@ public class SupportPageSource extends FrameLayout {
                 textView3.setPadding(0, dp(14), 0, dp(14));
                 textView3.setClickable(true);
                 textView3.setContentDescription("طلب تعديل من الإدارة");
+                textView3.setOnClickListener(new View.OnClickListener() {
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
                         SupportPageSource.actions$lambda$37$lambda$35$lambda$34(SupportPageSource.this, order, view);
@@ -622,9 +625,10 @@ public class SupportPageSource extends FrameLayout {
         textView3.setBackground(block(ProfilePage.Companion.getORANGE(), 10.0f));
         textView3.setPadding(0, dp(14), 0, dp(14));
         textView3.setClickable(true);
+        textView3.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                SupportPageSource.form$lambda$49$lambda$45$lambda$44(editText, checkBox, this, textView2, editText2, order, str3, view);
+                SupportPageSource.form$lambda$49$lambda$45$lambda$44(editText, checkBox, SupportPageSource.this, textView2, editText2, order, str3, view);
             }
         });
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
@@ -639,6 +643,7 @@ public class SupportPageSource extends FrameLayout {
         textView4.setMinHeight(dp(44));
         textView4.setPadding(0, dp(12), 0, 0);
         textView4.setClickable(true);
+        textView4.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 SupportPageSource.form$lambda$49$lambda$48$lambda$47(SupportPageSource.this, view);
@@ -740,6 +745,7 @@ public class SupportPageSource extends FrameLayout {
         linearLayout.setClickable(true);
         String str = label;
         linearLayout.setContentDescription(str);
+        linearLayout.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 SupportPageSource.choiceSquare$lambda$61$lambda$57(SupportPageSource.this, kind, view);
@@ -781,9 +787,10 @@ public class SupportPageSource extends FrameLayout {
         linearLayout.setBackground(gradientDrawable);
         linearLayout.setPadding(dp(12), dp(12), dp(12), dp(12));
         linearLayout.setClickable(true);
+        linearLayout.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                SupportPageSource.rowButton$lambda$70$lambda$63(Function0.this, view);
+                SupportPageSource.rowButton$lambda$70$lambda$63(onClick, view);
             }
         });
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
