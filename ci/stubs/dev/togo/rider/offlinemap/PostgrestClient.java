@@ -4,4 +4,5 @@ import org.json.JSONObject;
 public class PostgrestClient {
     public PostgrestClient(String jwt) {}
     public GatewayClient.Answer rpc(String name, JSONObject body) { return null; }
+    public GatewayClient.Answer riderPost(String path, JSONObject body) { return null; }
 }

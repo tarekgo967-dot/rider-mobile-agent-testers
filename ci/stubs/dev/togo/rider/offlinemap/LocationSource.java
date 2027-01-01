@@ -11,4 +11,5 @@ public class LocationSource {
     }
     public LocationSource(Context context) {}
     public void requestOneShot(long timeoutMs, Function1 callback) {}
+    public Fix getLastFix() { return null; }
 }

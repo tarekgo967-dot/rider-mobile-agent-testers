@@ -1,6 +1,6 @@
 package dev.togo.rider.offlinemap;
-import android.widget.LinearLayout;
-/** Stub تجميع فقط. */
+/** Stub تجميع فقط: الحقول الستاتيك الحقيقية في smali. */
 public class Instapay102 {
-    public static void attach(SupportSheet sheet, LinearLayout parent) {}
+    public static boolean pollStarted;
+    public static boolean rejShown;
 }
