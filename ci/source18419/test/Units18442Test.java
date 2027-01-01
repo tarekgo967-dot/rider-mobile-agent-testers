@@ -324,10 +324,9 @@ public class Units18442Test {
         ShiftAlarmPlan.Job last = (ShiftAlarmPlan.Job) plan.getJobs().get(13);
         eq(Integer.valueOf(last.getId()), Integer.valueOf(9112), "alarm job 9112");
         ok(plan.getBinding().startsWith("u1/plan/p1/"), "alarm binding");
-        JSONObject invalid = new JSONObject(card.toString())
-            .put("plan_id", "other");
-        // JSONObject stub toString is map-like; rebuild instead
-        invalid = new JSONObject()
+        // 18443: JSONObject(String) بقى بيحلل JSON فعليًا في stub الاختبار،
+        // فبنبني invalid مباشرة بدل تمرير toString الخريطة.
+        JSONObject invalid = new JSONObject()
             .put("card_state", "upcoming").put("card_plan_id", "p1")
             .put("plan_id", "other")
             .put("card_starts_at", "2027-01-01T10:00:00Z")
