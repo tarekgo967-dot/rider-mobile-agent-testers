@@ -34,9 +34,9 @@ jobs:
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
           D8=$(find "$ANDROID_HOME/build-tools" -name d8 | sort | tail -1)
           mkdir -p dex
-          "$D8" --min-api 24 --lib "$ANDROID_JAR" --output dex $(find out/dev -name '*.class')
+          "$D8" --min-api 24 --lib "$ANDROID_JAR" --output dex $(find out/dev/togo/rider/source18419 -name '*.class')
           ls -l dex/classes.dex
           sha256sum dex/classes.dex
           strings dex/classes.dex | grep -E 'ShareHelper|BreakHelper|FoldedCardRules|DecideRules|SupportInstapayRules' | sort -u | head -20
       - uses: actions/upload-artifact@v4
-        with: {name: source18419-dex, path: dex/classes.dex}
+        with: {name: source18419-rules-dex, path: dex/classes.dex}
