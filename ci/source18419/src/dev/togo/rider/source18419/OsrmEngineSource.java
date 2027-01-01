@@ -1,0 +1,413 @@
+package dev.togo.rider.source18419;
+
+import android.util.Log;
+
+import dev.togo.rider.offlinemap.Nav053;
+import dev.togo.rider.offlinemap.routing.BrouterRoute;
+import dev.togo.rider.offlinemap.routing.LatLng;
+import dev.togo.rider.offlinemap.routing.Maneuver;
+import dev.togo.rider.offlinemap.routing.ManeuverType;
+import dev.togo.rider.offlinemap.routing.OsrmEngine;
+import dev.togo.rider.offlinemap.routing.RouteStep;
+import dev.togo.rider.offlinemap.routing.StepSource;
+import dev.togo.rider.offlinemap.routing.TurnSide;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+
+import kotlin.Pair;
+import kotlin.TuplesKt;
+import kotlin.collections.ArraysKt;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.ranges.RangesKt;
+import kotlin.text.StringsKt;
+
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * 18437: نقل وحدة OsrmEngine كاملة من smali إلى سورس Java مترجم،
+ * تكافؤ سطر بسطر. OsrmEngine في smali غلاف رفيع يرث OsrmEngineSource
+ * وبيحتفظ بـCompanion وclinit والكونستركتورات الثلاثة بنفس التوقيع؛
+ * Outcome وBrouterRoute وRouteStep وManeuver باقية smali زي ما هي،
+ * وDEFAULT_BASE_URL/TIMEOUT_MS موروثة بنفس القيم.
+ */
+public class OsrmEngineSource {
+    public static final String DEFAULT_BASE_URL =
+        "https://router.project-osrm.org";
+    private static final String TAG = "OsrmEngine";
+    public static final long TIMEOUT_MS = 8000L;
+
+    private final OkHttpClient client;
+    private final String baseUrl;
+
+    public OsrmEngineSource() {
+        this(null, null, 3, null);
+    }
+
+    public OsrmEngineSource(OkHttpClient client, String baseUrl) {
+        Intrinsics.checkNotNullParameter(client, "client");
+        Intrinsics.checkNotNullParameter(baseUrl, "baseUrl");
+        this.client = client;
+        this.baseUrl = baseUrl;
+    }
+
+    public OsrmEngineSource(OkHttpClient client, String baseUrl, int mask,
+            DefaultConstructorMarker marker) {
+        this((mask & 1) != 0 ? OsrmEngine.Companion.defaultClient() : client,
+            (mask & 2) != 0 ? "https://router.project-osrm.org"
+                : baseUrl);
+    }
+
+    public final OsrmEngine.Outcome route(LatLng from, LatLng to) {
+        OsrmEngine.Outcome outcome = routeOnce(from, to);
+        if (outcome instanceof OsrmEngine.Outcome.Ok) return outcome;
+        if (Nav053.bearingsSuffix().length() == 0) return outcome;
+        double speed = Nav053.speed;
+        Nav053.speed = 0.0;
+        outcome = routeOnce(from, to);
+        Nav053.speed = speed;
+        return outcome;
+    }
+
+    private OsrmEngine.Outcome routeOnce(LatLng from, LatLng to) {
+        Intrinsics.checkNotNullParameter(from, "from");
+        Intrinsics.checkNotNullParameter(to, "to");
+        String url = baseUrl + "/route/v1/driving/"
+            + from.getLng() + ',' + from.getLat() + ';'
+            + Nav053.gatePart()
+            + to.getLng() + ',' + to.getLat()
+            + "?overview=full&geometries=geojson&steps=true"
+            + Nav053.bearingsSuffix();
+        Request request = new Request.Builder().url(url)
+            .header("Accept", "application/json").build();
+        try {
+            String body;
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) {
+                    Log.w(TAG, "osrm-http code=" + response.code());
+                    return new OsrmEngine.Outcome.Failed(
+                        "osrm-http-" + response.code());
+                }
+                ResponseBody responseBody = response.body();
+                body = responseBody == null ? null
+                    : responseBody.string();
+                if (body == null) {
+                    return new OsrmEngine.Outcome.Failed("osrm-empty");
+                }
+            }
+            try {
+                return parse(body);
+            } catch (Throwable e) {
+                Log.w(TAG, "osrm-parse-failed "
+                    + e.getClass().getSimpleName() + ": "
+                    + e.getMessage());
+                return new OsrmEngine.Outcome.Failed("osrm-parse");
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "osrm-failed " + e.getClass().getSimpleName()
+                + ": " + e.getMessage());
+            return new OsrmEngine.Outcome.Failed("osrm-offline");
+        }
+    }
+
+    public final List alternatives(LatLng from, LatLng to) {
+        Intrinsics.checkNotNullParameter(from, "from");
+        Intrinsics.checkNotNullParameter(to, "to");
+        String url = baseUrl + "/route/v1/driving/"
+            + from.getLng() + ',' + from.getLat() + ';'
+            + to.getLng() + ',' + to.getLat()
+            + "?overview=full&geometries=geojson&steps=true"
+            + "&alternatives=true";
+        Request request = new Request.Builder().url(url)
+            .header("Accept", "application/json").build();
+        try {
+            try (Response response = client.newCall(request).execute()) {
+                if (!response.isSuccessful()) {
+                    Log.w(TAG, "osrm-alts-http code=" + response.code());
+                    return CollectionsKt.emptyList();
+                }
+                ResponseBody responseBody = response.body();
+                String body = responseBody == null ? null
+                    : responseBody.string();
+                if (body == null) return CollectionsKt.emptyList();
+                JSONObject json = new JSONObject(body);
+                if (!Intrinsics.areEqual(json.optString("code"), "Ok")) {
+                    return CollectionsKt.emptyList();
+                }
+                JSONArray routes = json.optJSONArray("routes");
+                if (routes == null) return CollectionsKt.emptyList();
+                Intrinsics.checkNotNull(routes);
+                ArrayList result = new ArrayList(routes.length());
+                for (int i = 0; i < routes.length(); i++) {
+                    JSONObject routeJson = routes.getJSONObject(i);
+                    Intrinsics.checkNotNullExpressionValue(routeJson,
+                        "getJSONObject(...)");
+                    BrouterRoute route = toRoute(routeJson);
+                    if (route != null) result.add(route);
+                }
+                Log.i(TAG, "osrm-alts routes=" + result.size());
+                return result;
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "osrm-alts-failed "
+                + e.getClass().getSimpleName());
+            return CollectionsKt.emptyList();
+        }
+    }
+
+    private OsrmEngine.Outcome parse(String body) throws Exception {
+        JSONObject json = new JSONObject(body);
+        String code = json.optString("code");
+        if (!Intrinsics.areEqual(code, "Ok")) {
+            Intrinsics.checkNotNull(code);
+            return new OsrmEngine.Outcome.Failed(
+                "osrm-" + code.toLowerCase(Locale.ROOT));
+        }
+        JSONArray routes = json.optJSONArray("routes");
+        if (routes == null || routes.length() == 0) {
+            return new OsrmEngine.Outcome.Failed("osrm-no-routes");
+        }
+        ArrayList parsed = new ArrayList(routes.length());
+        for (int i = 0; i < routes.length(); i++) {
+            JSONObject routeJson = routes.getJSONObject(i);
+            Intrinsics.checkNotNullExpressionValue(routeJson,
+                "getJSONObject(...)");
+            BrouterRoute route = toRoute(routeJson);
+            if (route != null) parsed.add(route);
+        }
+        if (parsed.isEmpty()) {
+            return new OsrmEngine.Outcome.Failed(
+                "osrm-unusable-route");
+        }
+        BrouterRoute primary = (BrouterRoute) parsed.get(0);
+        Log.i(TAG, "osrm-ok routes=" + parsed.size()
+            + " meters=" + (int) primary.getTotalMeters()
+            + " steps=" + primary.getSteps().size());
+        Intrinsics.checkNotNullExpressionValue(primary, "get(...)");
+        return new OsrmEngine.Outcome.Ok(primary,
+            CollectionsKt.drop(parsed, 1));
+    }
+
+    private BrouterRoute toRoute(JSONObject route) throws Exception {
+        JSONObject geometry = route.optJSONObject("geometry");
+        if (geometry == null) return null;
+        JSONArray coordinates = geometry.optJSONArray("coordinates");
+        if (coordinates == null) return null;
+        if (coordinates.length() < 2) return null;
+        ArrayList points = new ArrayList(coordinates.length());
+        for (int i = 0; i < coordinates.length(); i++) {
+            JSONArray point = coordinates.getJSONArray(i);
+            double lng = point.getDouble(0);
+            double lat = point.getDouble(1);
+            if (!Double.isInfinite(lat) && !Double.isNaN(lat)
+                    && !Double.isInfinite(lng) && !Double.isNaN(lng)) {
+                points.add(new LatLng(lat, lng));
+            }
+        }
+        if (points.size() < 2) return null;
+        double[] cumulative = new double[points.size()];
+        double total = 0.0;
+        for (int i = 1; i < points.size(); i++) {
+            LatLng previous = (LatLng) points.get(i - 1);
+            Intrinsics.checkNotNullExpressionValue(previous, "get(...)");
+            LatLng current = (LatLng) points.get(i);
+            Intrinsics.checkNotNullExpressionValue(current, "get(...)");
+            total += OsrmEngine.Companion.distanceMeters(previous, current);
+            cumulative[i] = total;
+        }
+        double totalMeters = ArraysKt.last(cumulative);
+        if (!(totalMeters > 0.0)) return null;
+        ArrayList steps = new ArrayList(4);
+        ArrayList anchors = new ArrayList(8);
+        JSONArray legs = route.optJSONArray("legs");
+        if (legs != null) {
+            double elapsed = 0.0;
+            for (int legIndex = 0; legIndex < legs.length();
+                    legIndex++) {
+                JSONObject leg = legs.optJSONObject(legIndex);
+                if (leg == null) continue;
+                JSONArray legSteps = leg.optJSONArray("steps");
+                if (legSteps == null) continue;
+                for (int stepIndex = 0; stepIndex < legSteps.length();
+                        stepIndex++) {
+                    JSONObject step = legSteps.optJSONObject(stepIndex);
+                    if (step == null) continue;
+                    double duration = step.optDouble("duration", 0.0);
+                    JSONObject maneuver = step.optJSONObject("maneuver");
+                    JSONArray location = maneuver == null ? null
+                        : maneuver.optJSONArray("location");
+                    int index = 0;
+                    if (location != null && location.length() >= 2) {
+                        index = nearestIndex(points,
+                            location.getDouble(1),
+                            location.getDouble(0));
+                    }
+                    double startMeters = index >= 0
+                            && index < points.size()
+                        ? cumulative[index] : totalMeters;
+                    String typeText = maneuver == null ? null
+                        : maneuver.optString("type");
+                    if (typeText == null) typeText = "";
+                    String modifierText = maneuver == null ? null
+                        : maneuver.optString("modifier");
+                    if (modifierText == null) modifierText = "";
+                    ManeuverType type = maneuverType(typeText,
+                        modifierText);
+                    String sideText = maneuver == null ? null
+                        : maneuver.optString("modifier");
+                    if (sideText == null) sideText = "";
+                    TurnSide side = sideOf(sideText);
+                    Integer exit = maneuver != null
+                            && maneuver.has("exit")
+                        ? Integer.valueOf(maneuver.optInt("exit"))
+                        : null;
+                    String name = step.optString("name");
+                    Intrinsics.checkNotNull(name);
+                    String roadName = !StringsKt.isBlank(name)
+                            && !Intrinsics.areEqual(name, "-")
+                        ? name : null;
+                    if (type != null) {
+                        Maneuver value = new Maneuver(type, side, exit,
+                            roadName);
+                        if (maneuver != null) {
+                            value.type498 = maneuver.optString("type");
+                            value.modifier498 =
+                                maneuver.optString("modifier");
+                        }
+                        steps.add(new RouteStep(startMeters,
+                            step.optDouble("distance", 0.0), duration,
+                            value));
+                    }
+                    anchors.add(TuplesKt.to(Integer.valueOf(index),
+                        Double.valueOf(elapsed)));
+                    elapsed += duration;
+                }
+            }
+        }
+        if (steps.isEmpty()) return null;
+        double[] seconds = new double[points.size()];
+        for (int i = 0; i < points.size(); i++) {
+            Pair before = null;
+            Pair after = null;
+            for (Object item : anchors) {
+                Pair anchor = (Pair) item;
+                int anchorIndex =
+                    ((Number) anchor.getFirst()).intValue();
+                if (anchorIndex <= i) before = anchor;
+                if (anchorIndex >= i && after == null) after = anchor;
+            }
+            double value;
+            if (before == null && after == null) {
+                value = 0.0;
+            } else if (before == null) {
+                Intrinsics.checkNotNull(after);
+                value = ((Number) after.getSecond()).doubleValue();
+            } else if (after == null) {
+                value = ((Number) before.getSecond()).doubleValue();
+            } else if (((Number) before.getFirst()).intValue()
+                    == ((Number) after.getFirst()).intValue()) {
+                value = ((Number) before.getSecond()).doubleValue();
+            } else {
+                double span = (double) (((Number) after.getFirst())
+                    .intValue()
+                    - ((Number) before.getFirst()).intValue());
+                double fraction = (double) (i
+                    - ((Number) before.getFirst()).intValue()) / span;
+                double beforeSeconds =
+                    ((Number) before.getSecond()).doubleValue();
+                value = beforeSeconds
+                    + (((Number) after.getSecond()).doubleValue()
+                        - beforeSeconds) * fraction;
+            }
+            seconds[i] = value;
+        }
+        double totalSeconds = RangesKt.coerceAtLeast(
+            ArraysKt.last(seconds), 0.0);
+        List sortedSteps = CollectionsKt.sortedWith(steps,
+            new Comparator() {
+                public int compare(Object a, Object b) {
+                    Double left = Double.valueOf(
+                        ((RouteStep) a).getStartMeters());
+                    Double right = Double.valueOf(
+                        ((RouteStep) b).getStartMeters());
+                    return left.compareTo(right);
+                }
+            });
+        return new BrouterRoute(points, cumulative, seconds,
+            sortedSteps, totalMeters, totalSeconds, StepSource.HINTS);
+    }
+
+    private int nearestIndex(List points, double lat, double lng) {
+        int best = 0;
+        double bestDistance = Double.MAX_VALUE;
+        for (int i = 0; i < points.size(); i++) {
+            double distance = OsrmEngine.Companion.distanceMeters(
+                (LatLng) points.get(i), new LatLng(lat, lng));
+            if (distance < bestDistance) {
+                best = i;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    private ManeuverType maneuverType(String type, String modifier) {
+        if ("depart".equals(type)) return ManeuverType.DEPART;
+        if ("arrive".equals(type)) return ManeuverType.ARRIVE;
+        if ("turn".equals(type) || "continue".equals(type)
+                || "new name".equals(type)) {
+            if (contains(modifier, "uturn")) {
+                return ManeuverType.UTURN;
+            }
+            if (contains(modifier, "slight")) {
+                return ManeuverType.SLIGHT;
+            }
+            if (contains(modifier, "sharp")) {
+                return ManeuverType.SHARP;
+            }
+            if (contains(modifier, "left")
+                    || contains(modifier, "right")) {
+                return ManeuverType.TURN;
+            }
+            return ManeuverType.STRAIGHT;
+        }
+        if ("end of road".equals(type)) {
+            return ManeuverType.END_OF_ROAD;
+        }
+        if ("fork".equals(type)) return ManeuverType.FORK;
+        if ("merge".equals(type)) return ManeuverType.MERGE;
+        if ("on ramp".equals(type)) return ManeuverType.ON_RAMP;
+        if ("off ramp".equals(type)) return ManeuverType.OFF_RAMP;
+        if ("roundabout".equals(type) || "rotary".equals(type)) {
+            return ManeuverType.ROUNDABOUT;
+        }
+        if ("exit roundabout".equals(type)
+                || "exit rotary".equals(type)) {
+            return ManeuverType.EXIT_ROUNDABOUT;
+        }
+        if ("roundabout turn".equals(type)) {
+            return ManeuverType.ROUNDABOUT;
+        }
+        return null;
+    }
+
+    private static boolean contains(String text, String part) {
+        return StringsKt.contains$default(text, part, false, 2, null);
+    }
+
+    private TurnSide sideOf(String modifier) {
+        if (contains(modifier, "left")) return TurnSide.LEFT;
+        if (contains(modifier, "right")) return TurnSide.RIGHT;
+        return TurnSide.NONE;
+    }
+}
