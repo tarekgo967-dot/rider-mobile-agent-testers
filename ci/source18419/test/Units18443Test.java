@@ -40,6 +40,14 @@ public class Units18443Test {
         m.setAccessible(true);
         return m;
     }
+    static float tokenFloat(Class<?> c, String name) throws Exception {
+        Field f = c.getField(name); f.setAccessible(true);
+        return f.getFloat(null);
+    }
+    static long tokenLong(Class<?> c, String name) throws Exception {
+        Field f = c.getField(name); f.setAccessible(true);
+        return f.getLong(null);
+    }
     public static class FakeActivity extends Activity {
         public String getPackageName() { return "dev.togo.rider.offlinemap"; }
     }
@@ -216,13 +224,13 @@ public class Units18443Test {
         // Tokens حرفيًا
         Class<?> tokens = Class.forName(
             "dev.togo.rider.source18419.UpdateCardCanvasSource$Tokens");
-        eq(Float.valueOf(tokens.getField("CARD_WIDTH_RATIO").getFloat(null)),
+        eq(Float.valueOf(tokenFloat(tokens, "CARD_WIDTH_RATIO")),
             Float.valueOf(0.623f), "Tokens ratio");
-        eq(Float.valueOf(tokens.getField("CARD_MAX_WIDTH").getFloat(null)),
+        eq(Float.valueOf(tokenFloat(tokens, "CARD_MAX_WIDTH")),
             Float.valueOf(280.0f), "Tokens max width");
-        eq(Float.valueOf(tokens.getField("CARD_HEIGHT").getFloat(null)),
+        eq(Float.valueOf(tokenFloat(tokens, "CARD_HEIGHT")),
             Float.valueOf(71.0f), "Tokens card height");
-        eq(Long.valueOf(tokens.getField("PRESS_MS").getLong(null)),
+        eq(Long.valueOf(tokenLong(tokens, "PRESS_MS")),
             Long.valueOf(100L), "Tokens press ms");
 
         System.out.println("Units18443Test OK " + n);
