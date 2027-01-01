@@ -7,6 +7,7 @@ import kotlin.jvm.functions.Function0;
 public class Dropdown extends FrameLayout {
     public enum Pointer { DIAMOND, NONE, TRAPEZOID }
     public Dropdown(Context context) { super(context); }
+    public static boolean viewContains(android.view.View view, float x, float y) { return false; }
     public boolean cardContains(float x, float y) { return false; }
     public LinearLayout getCard() { return null; }
     public LinearLayout getHeader() { return null; }
