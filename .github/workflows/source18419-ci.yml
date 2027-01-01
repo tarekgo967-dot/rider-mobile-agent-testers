@@ -214,6 +214,7 @@ jobs:
           java -cp "out:$ANDROID_JAR" Units18455Test > units18455.log 2>&1; code=$?; cat units18455.log; exit $code
       - name: Upload Units18455 log
         if: always()
+        uses: actions/upload-artifact@v4
         with: {name: units18455-log, path: units18455.log}
       - name: Build dex with d8
         run: |
