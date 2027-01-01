@@ -15,7 +15,7 @@ public class NavStationSource {
     protected final double lng;
     protected final int number;
     protected final boolean current;
-    protected final String zoneHex;
+    protected String zoneHex;
 
     protected NavStationSource(double lat, double lng, int number, boolean current) {
         this.lat = lat;
@@ -38,7 +38,7 @@ public class NavStationSource {
     }
 
     public static dev.togo.rider.offlinemap.nav.NavStation copy$default(dev.togo.rider.offlinemap.nav.NavStation self, double lat, double lng, int number, boolean current,
-            int mask, Object marker) {
+            int mask, Object markerObj) {
         if ((mask & 1) != 0) lat = self.lat;
         if ((mask & 2) != 0) lng = self.lng;
         if ((mask & 4) != 0) number = self.number;

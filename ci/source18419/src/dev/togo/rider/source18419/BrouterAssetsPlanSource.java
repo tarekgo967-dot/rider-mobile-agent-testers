@@ -32,7 +32,7 @@ public class BrouterAssetsPlanSource {
     }
 
     public static dev.togo.rider.offlinemap.routing.BrouterAssets.Plan copy$default(dev.togo.rider.offlinemap.routing.BrouterAssets.Plan self, List files, String marker,
-            int mask, Object marker) {
+            int mask, Object markerObj) {
         if ((mask & 1) != 0) files = self.files;
         if ((mask & 2) != 0) marker = self.marker;
         return self.copy(files, marker);
