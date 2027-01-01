@@ -12,7 +12,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import dev.togo.rider.offlinemap.Home103;
-import dev.togo.rider.offlinemap.Instapay102;
 import dev.togo.rider.offlinemap.Partial102;
 import dev.togo.rider.offlinemap.PostgrestClient;
 import dev.togo.rider.offlinemap.Session;
@@ -234,7 +233,7 @@ public final class Home103View implements DialogInterface.OnClickListener,
             View first = parent.getChildAt(0);
             if (first != null) parent.removeView(first);
             parent.addView(card(context, number, label, name, bold), 0);
-            Instapay102.attach(sheet, parent);
+            InstapayView.attach(sheet, parent, bold);
             moveChild(parent, 0, 2);
             moveChild(parent, 4, 3);
             moveChild(parent, 0, 0);
