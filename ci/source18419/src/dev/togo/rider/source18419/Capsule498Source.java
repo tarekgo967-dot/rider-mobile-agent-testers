@@ -75,7 +75,7 @@ public class Capsule498Source implements View.OnClickListener {
             if (!it.hasNext()) {
                 break;
             }
-            OrdersPage.Order order = (OrdersPage.Order) it.next();
+            OrdersPage$Order order = (OrdersPage$Order) it.next();
             if (str.equals(order.getId())) {
                 arrayList.add(order);
                 break;
@@ -86,7 +86,7 @@ public class Capsule498Source implements View.OnClickListener {
         }
         Iterator it2 = list.iterator();
         while (it2.hasNext()) {
-            OrdersPage.Order order2 = (OrdersPage.Order) it2.next();
+            OrdersPage$Order order2 = (OrdersPage$Order) it2.next();
             if (!str.equals(order2.getId())) {
                 arrayList.add(order2);
             }

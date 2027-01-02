@@ -8,9 +8,9 @@ import dev.togo.rider.offlinemap.MainActivity;
 public class MainActivityExternalSyntheticLambda44Source  implements java.lang.Runnable {
     public final AccountPage f$0;
     public final MainActivity f$1;
-    public final DataApiClient.Outcome f$2;
+    public final DataApiClient$Outcome f$2;
 
-    protected MainActivityExternalSyntheticLambda44Source(AccountPage f_0, MainActivity f_1, DataApiClient.Outcome f_2) {
+    protected MainActivityExternalSyntheticLambda44Source(AccountPage f_0, MainActivity f_1, DataApiClient$Outcome f_2) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

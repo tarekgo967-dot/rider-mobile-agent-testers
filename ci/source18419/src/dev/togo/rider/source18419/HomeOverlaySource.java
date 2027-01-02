@@ -192,7 +192,7 @@ public class HomeOverlaySource extends FrameLayout {
     private View pill;
     private FrameLayout pillArrowBox;
     private View pillArrowView;
-    private final HomeOverlay.ProgressBar pillBar;
+    private final HomeOverlay$ProgressBar pillBar;
     private final TextView pillDone;
     private final Handler pillHandler;
     private final TextView pillOf;
@@ -207,7 +207,7 @@ public class HomeOverlaySource extends FrameLayout {
     private boolean serverShiftOpen;
     private final MapSheet sheet;
     private long shiftEndsAtMillis;
-    private ShiftSheetView.Model shiftModel;
+    private ShiftSheetView$Model shiftModel;
     private boolean shiftOpen;
     private long shiftStartsAtMillis;
     private final TextView startNav;
@@ -316,7 +316,7 @@ public class HomeOverlaySource extends FrameLayout {
         this.pillTotal = new TextView(context2);
         this.alexandria900$delegate = LazyKt.lazy(new HomeOverlay$alexandria900$2((HomeOverlay) this, context2));
         this.ordersArabic500$delegate = LazyKt.lazy(new HomeOverlay$ordersArabic500$2((HomeOverlay) this, context2));
-        this.pillBar = new HomeOverlay.ProgressBar(context2);
+        this.pillBar = new HomeOverlay$ProgressBar(context2);
         TextView textView = new TextView(context2);
         textView.setTextSize(1, UiPatch.sp(11.0f));
         textView.setTypeface(Typefaces.INSTANCE.bold());
@@ -795,7 +795,7 @@ public class HomeOverlaySource extends FrameLayout {
     public final void showShiftCard() {
         renderShiftNow();
         MapSheet mapSheet = this.sheet;
-        ShiftSheetView.Model model = this.shiftModel;
+        ShiftSheetView$Model model = this.shiftModel;
         if (model == null) {
             model = ShiftCardText.INSTANCE.build(System.currentTimeMillis(), this.shiftStartsAtMillis, this.shiftEndsAtMillis, this.working);
         }
@@ -885,7 +885,7 @@ public class HomeOverlaySource extends FrameLayout {
         homeOverlay.toggleOrdersPeek(list, z);
     }
 
-    public final void toggleOrdersPeek(List<OrdersPeek.Row> rows, boolean pending) {
+    public final void toggleOrdersPeek(List<OrdersPeek$Row> rows, boolean pending) {
         int i;
         Intrinsics.checkNotNullParameter(rows, "rows");
         this.peek.setPillFraction(RangesKt.coerceIn(this.pillWidthPx / RangesKt.coerceAtLeast(getWidth() - dp(24), 1), 0.2f, 1.0f));
@@ -1035,7 +1035,7 @@ public class HomeOverlaySource extends FrameLayout {
         return this.peek.rowViews$app_release();
     }
 
-    public final void refreshOrdersPeek(List<OrdersPeek.Row> rows, boolean pending) {
+    public final void refreshOrdersPeek(List<OrdersPeek$Row> rows, boolean pending) {
         Intrinsics.checkNotNullParameter(rows, "rows");
         if (isOrdersPeekOpen()) {
             this.peek.show(rows, pending);
@@ -1151,7 +1151,7 @@ public class HomeOverlaySource extends FrameLayout {
     }
 
     public final void renderShiftNow() {
-        ShiftSheetView.Model build = ShiftCardText.INSTANCE.build(System.currentTimeMillis(), this.shiftStartsAtMillis, this.shiftEndsAtMillis, this.working || this.serverShiftOpen);
+        ShiftSheetView$Model build = ShiftCardText.INSTANCE.build(System.currentTimeMillis(), this.shiftStartsAtMillis, this.shiftEndsAtMillis, this.working || this.serverShiftOpen);
         this.shiftModel = build;
         if (sheetState() == MapSheet.State.SHIFT) {
             this.sheet.showShift(build);
@@ -1615,7 +1615,7 @@ public class HomeOverlaySource extends FrameLayout {
         layoutParams2.gravity = 8388629;
         Unit unit2 = Unit.INSTANCE;
         frameLayout.addView(pillArrow, layoutParams2);
-        HomeOverlay.ProgressBar progressBar = this.pillBar;
+        HomeOverlay$ProgressBar progressBar = this.pillBar;
         FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-1, dp(3));
         layoutParams3.gravity = 80;
         layoutParams3.setMarginStart(dp(17));
@@ -1934,7 +1934,7 @@ public class HomeOverlaySource extends FrameLayout {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.HomeOverlay بنفس الترتيب
-    public static dev.togo.rider.offlinemap.HomeOverlay.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.HomeOverlay.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.HomeOverlay$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.HomeOverlay$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

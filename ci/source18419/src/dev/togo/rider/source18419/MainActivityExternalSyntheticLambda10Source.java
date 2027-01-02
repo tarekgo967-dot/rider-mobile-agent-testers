@@ -7,9 +7,9 @@ import dev.togo.rider.offlinemap.RouteLegs;
 public class MainActivityExternalSyntheticLambda10Source  implements java.lang.Runnable {
     public final MainActivity f$0;
     public final String f$1;
-    public final RouteLegs.Plan f$2;
+    public final RouteLegs$Plan f$2;
 
-    protected MainActivityExternalSyntheticLambda10Source(MainActivity f_0, String f_1, RouteLegs.Plan f_2) {
+    protected MainActivityExternalSyntheticLambda10Source(MainActivity f_0, String f_1, RouteLegs$Plan f_2) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

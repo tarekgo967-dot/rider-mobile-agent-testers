@@ -87,8 +87,8 @@ public final class InstapayView implements View.OnClickListener, Runnable {
         owner.sheet = sheet;
         owner.orderId = orderId;
         if (context instanceof MainActivity) owner.act = (MainActivity) context;
-        OrdersPage.Order order = null;
-        OrdersPage.Order currentOrder = MainActivity.currentOrder;
+        OrdersPage$Order order = null;
+        OrdersPage$Order currentOrder = MainActivity.currentOrder;
         if (currentOrder != null && currentOrder.getId() != null
                 && currentOrder.getId().equals(orderId)) {
             order = currentOrder;
@@ -479,7 +479,7 @@ public final class InstapayView implements View.OnClickListener, Runnable {
                 body.put("device_at", format.format(new Date()));
                 Object gps = JSONObject.NULL;
                 if (act.location != null) {
-                    LocationSource.Fix fix = act.location.getLastFix();
+                    LocationSource$Fix fix = act.location.getLastFix();
                     if (fix != null) {
                         JSONObject gpsJson = new JSONObject();
                         gpsJson.put("lat", fix.getLat());
@@ -491,7 +491,7 @@ public final class InstapayView implements View.OnClickListener, Runnable {
                 body.put("gps", gps);
                 String jwt = Session.INSTANCE.jwt(act);
                 if (jwt == null) jwt = "";
-                GatewayClient.Answer answer = new PostgrestClient(jwt)
+                GatewayClient$Answer answer = new PostgrestClient(jwt)
                     .riderPost("/rider/rider_instapay_claim",
                         SmallUnitsView.homeWrap(body));
                 resultOk = answer.getOk();
@@ -529,7 +529,7 @@ public final class InstapayView implements View.OnClickListener, Runnable {
             try {
                 String jwt = Session.INSTANCE.jwt(act);
                 if (jwt == null || jwt.length() == 0) return;
-                GatewayClient.Answer answer = new PostgrestClient(jwt)
+                GatewayClient$Answer answer = new PostgrestClient(jwt)
                     .rpc("rider_instapay_claim_state", new JSONObject());
                 if (!answer.getOk() || answer.getData() == null) return;
                 JSONArray rows = answer.getData().optJSONArray("rows");

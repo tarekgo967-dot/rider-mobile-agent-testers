@@ -6,14 +6,14 @@ import dev.togo.rider.offlinemap.OrdersPage;
 /** 18473: نقل MainActivity$$ExternalSyntheticLambda3 حرفيًا؛ الغلاف بنفس الاسم رُفع علمه وكونستركتوره إلى public فقط، وحقول الالتقاط public لعبور الباكدجة، واسم $r8 فيه شرطة فجسم الواجهة حرفي في غلاف smali والسورس يحمل f$ والكونستركتور. */
 public class MainActivityExternalSyntheticLambda3Source  implements android.content.DialogInterface.OnClickListener {
     public final String f$0;
-    public final OrdersPage.Order f$1;
+    public final OrdersPage$Order f$1;
     public final boolean f$2;
     public final boolean f$3;
     public final MainActivity f$4;
     public final long f$5;
     public final long f$6;
 
-    protected MainActivityExternalSyntheticLambda3Source(String f_0, OrdersPage.Order f_1, boolean f_2, boolean f_3, MainActivity f_4, long f_5, long f_6) {
+    protected MainActivityExternalSyntheticLambda3Source(String f_0, OrdersPage$Order f_1, boolean f_2, boolean f_3, MainActivity f_4, long f_5, long f_6) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

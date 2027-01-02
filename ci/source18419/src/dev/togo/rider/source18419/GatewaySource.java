@@ -93,7 +93,7 @@ public class GatewaySource {
         return s;
     }
 
-    private GatewayClient.Answer post(String route, JSONObject body,
+    private GatewayClient$Answer post(String route, JSONObject body,
             String label) throws JSONException {
         String url = BASE + route;
         Log.i(TAG, "gateway-fetch start route=" + route + " label="
@@ -118,7 +118,7 @@ public class GatewaySource {
             if (text.length() > RESPONSE_LIMIT) {
                 Log.w(TAG, "gateway-refused route=" + route
                     + " reason=RESPONSE_LIMIT bytes=" + text.length());
-                return new GatewayClient.Answer(false, "PT413", null,
+                return new GatewayClient$Answer(false, "PT413", null,
                     null, text.length());
             }
             JSONObject parsed;
@@ -135,23 +135,23 @@ public class GatewaySource {
                 Log.w(TAG, "gateway-refused route=" + route + " label="
                     + label + " status=" + response.code() + " code="
                     + code + " body=" + StringsKt.take(text, 200));
-                return new GatewayClient.Answer(false, code, null, null,
+                return new GatewayClient$Answer(false, code, null, null,
                     text.length());
             }
             if (parsed == null) {
                 Log.w(TAG, "gateway-refused route=" + route
                     + " reason=INVALID_RESPONSE");
-                return new GatewayClient.Answer(false,
+                return new GatewayClient$Answer(false,
                     "INVALID_RESPONSE", null, null, text.length());
             }
             Long version = parsed.has("version")
                 ? Long.valueOf(parsed.optLong("version")) : null;
-            return new GatewayClient.Answer(true, null, parsed, version,
+            return new GatewayClient$Answer(true, null, parsed, version,
                 text.length());
         } catch (Exception e) {
             Log.w(TAG, "gateway-failed route=" + route + " label="
                 + label + " reason=" + e.getMessage());
-            return new GatewayClient.Answer(false, "OFFLINE", null, null,
+            return new GatewayClient$Answer(false, "OFFLINE", null, null,
                 0);
         }
     }
@@ -161,7 +161,7 @@ public class GatewaySource {
         return s;
     }
 
-    public GatewayClient.Answer leaderActionWrite(JSONObject p,
+    public GatewayClient$Answer leaderActionWrite(JSONObject p,
             String requestKey) throws JSONException {
         Intrinsics.checkNotNullParameter(p, "p");
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
@@ -170,7 +170,7 @@ public class GatewaySource {
         return mutateRpc("leader_v2_action", args, requestKey);
     }
 
-    public GatewayClient.Answer mutate(String operation,
+    public GatewayClient$Answer mutate(String operation,
             JSONObject payload, String requestKey) throws JSONException {
         Intrinsics.checkNotNullParameter(operation, "operation");
         Intrinsics.checkNotNullParameter(payload, "payload");
@@ -180,12 +180,12 @@ public class GatewaySource {
             .put("payload", payload)
             .put("requestKey", requestKey);
         Intrinsics.checkNotNull(body);
-        GatewayClient.Answer answer = post("/action", body,
+        GatewayClient$Answer answer = post("/action", body,
             "mutate:" + operation);
         if (!answer.getOk()) return answer;
         JSONObject data = answer.getData();
         if (data == null) {
-            return new GatewayClient.Answer(false, "WRITE_INVALID",
+            return new GatewayClient$Answer(false, "WRITE_INVALID",
                 null, null, answer.getBytes());
         }
         JSONObject error = data.optJSONObject("error");
@@ -194,14 +194,14 @@ public class GatewaySource {
             if (code.length() == 0) code = "GATEWAY_REJECTED";
             Log.w(TAG, "gateway-write-error op=" + operation + " code="
                 + code);
-            return new GatewayClient.Answer(false, code, null,
+            return new GatewayClient$Answer(false, code, null,
                 answer.getVersion(), answer.getBytes());
         }
-        return new GatewayClient.Answer(true, null, data,
+        return new GatewayClient$Answer(true, null, data,
             answer.getVersion(), answer.getBytes());
     }
 
-    public GatewayClient.Answer mutateRpc(String name, JSONObject args,
+    public GatewayClient$Answer mutateRpc(String name, JSONObject args,
             String requestKey) throws JSONException {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
@@ -213,21 +213,21 @@ public class GatewaySource {
             if (LEADER_READ_KINDS.contains(kind)) {
                 Log.w(TAG, "rpc-denied name=leader_v2_action"
                     + " reason=read-kind-on-write");
-                return new GatewayClient.Answer(false, "RPC_DENIED",
+                return new GatewayClient$Answer(false, "RPC_DENIED",
                     null, null, 0);
             }
         }
         if (!WRITES.contains(name)) {
             Log.w(TAG, "rpc-denied name=" + name
                 + " reason=not-a-write");
-            return new GatewayClient.Answer(false, "RPC_DENIED", null,
+            return new GatewayClient$Answer(false, "RPC_DENIED", null,
                 null, 0);
         }
         JSONObject payload = new JSONObject()
             .put("name", name)
             .put("args", args);
         Intrinsics.checkNotNull(payload);
-        GatewayClient.Answer answer = mutate("rpc", payload, requestKey);
+        GatewayClient$Answer answer = mutate("rpc", payload, requestKey);
         String code = answer.getCode();
         if (code == null) code = "-";
         Log.i(TAG, "gateway-write name=" + name + " ok="
@@ -235,13 +235,13 @@ public class GatewaySource {
         return answer;
     }
 
-    public GatewayClient.Answer riderPost(String route, JSONObject body) throws JSONException {
+    public GatewayClient$Answer riderPost(String route, JSONObject body) throws JSONException {
         Intrinsics.checkNotNullParameter(route, "route");
         Intrinsics.checkNotNullParameter(body, "body");
         return post(route, body, "rider:" + route);
     }
 
-    public GatewayClient.Answer rpc(String name, JSONObject args) throws JSONException {
+    public GatewayClient$Answer rpc(String name, JSONObject args) throws JSONException {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
         if (Intrinsics.areEqual(name, "leader_v2_action")) {
@@ -252,13 +252,13 @@ public class GatewaySource {
                 String shown = kind.length() == 0 ? "-" : kind;
                 Log.w(TAG, "rpc-denied name=leader_v2_action"
                     + " reason=not-a-read kind=" + shown);
-                return new GatewayClient.Answer(false, "RPC_DENIED",
+                return new GatewayClient$Answer(false, "RPC_DENIED",
                     null, null, 0);
             }
         } else if (!READS.contains(name)) {
             Log.w(TAG, "rpc-denied name=" + name
                 + " reason=not-a-read");
-            return new GatewayClient.Answer(false, "RPC_DENIED", null,
+            return new GatewayClient$Answer(false, "RPC_DENIED", null,
                 null, 0);
         }
         JSONObject payload = new JSONObject()
@@ -268,11 +268,11 @@ public class GatewaySource {
             .put("operation", "rpc")
             .put("payload", payload);
         Intrinsics.checkNotNull(body);
-        GatewayClient.Answer answer = post("/read", body, "rpc:" + name);
+        GatewayClient$Answer answer = post("/read", body, "rpc:" + name);
         if (!answer.getOk()) return answer;
         JSONObject data = answer.getData();
         if (data == null) {
-            return new GatewayClient.Answer(false, "READ_INVALID",
+            return new GatewayClient$Answer(false, "READ_INVALID",
                 null, null, answer.getBytes());
         }
         JSONObject error = data.optJSONObject("error");
@@ -280,7 +280,7 @@ public class GatewaySource {
             String code = error.optString("code");
             if (code.length() == 0) code = "GATEWAY_REJECTED";
             Log.w(TAG, "gateway-rpc-error fn=" + name + " code=" + code);
-            return new GatewayClient.Answer(false, code, null,
+            return new GatewayClient$Answer(false, code, null,
                 answer.getVersion(), answer.getBytes());
         }
         JSONObject object = data.optJSONObject("data");
@@ -318,11 +318,11 @@ public class GatewaySource {
         }
         Log.i(TAG, "gateway-rpc-ok fn=" + name + " version=" + version
             + " data=" + shape + " rows=" + rows + " keys=" + keys);
-        return new GatewayClient.Answer(true, null, wrapped,
+        return new GatewayClient$Answer(true, null, wrapped,
             answer.getVersion(), answer.getBytes());
     }
 
-    public GatewayClient.Answer setProfile(String courierId, String name,
+    public GatewayClient$Answer setProfile(String courierId, String name,
             String phone, double rate, boolean working) throws JSONException {
         Intrinsics.checkNotNullParameter(courierId, "courierId");
         JSONObject row = new JSONObject()
@@ -345,7 +345,7 @@ public class GatewaySource {
         return mutate("table", payload, key);
     }
 
-    public GatewayClient.Answer setWorking(String courierId,
+    public GatewayClient$Answer setWorking(String courierId,
             boolean working, String phone) throws JSONException {
         Intrinsics.checkNotNullParameter(courierId, "courierId");
         JSONObject row = new JSONObject()
@@ -365,7 +365,7 @@ public class GatewaySource {
         return mutate("table", payload, key);
     }
 
-    public GatewayClient.Answer shiftEnd(String requestKey,
+    public GatewayClient$Answer shiftEnd(String requestKey,
             String expectedShiftId, String clientAt) throws JSONException {
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
         Intrinsics.checkNotNullParameter(expectedShiftId,
@@ -380,27 +380,27 @@ public class GatewaySource {
         return mutateRpc("rider_v2_shift_end", args, requestKey);
     }
 
-    public GatewayClient.Answer state() throws JSONException {
-        GatewayClient.Answer manifest = post("/state/manifest",
+    public GatewayClient$Answer state() throws JSONException {
+        GatewayClient$Answer manifest = post("/state/manifest",
             new JSONObject(), "state:manifest");
         if (!manifest.getOk()) return manifest;
         JSONObject data = manifest.getData();
         if (data == null) {
-            return new GatewayClient.Answer(false, "STATE_INVALID",
+            return new GatewayClient$Answer(false, "STATE_INVALID",
                 null, null, manifest.getBytes());
         }
         long version = data.optLong("version", -1L);
         if (version < 0L) {
             Log.w(TAG, "state-invalid reason=no-version bytes="
                 + manifest.getBytes());
-            return new GatewayClient.Answer(false, "STATE_INVALID",
+            return new GatewayClient$Answer(false, "STATE_INVALID",
                 null, null, manifest.getBytes());
         }
         JSONObject inline = data.optJSONObject("snapshot");
         if (inline != null) {
             Log.i(TAG, "state-snapshot inline version=" + version
                 + " sections=" + inline.length());
-            return new GatewayClient.Answer(true, null, inline,
+            return new GatewayClient$Answer(true, null, inline,
                 Long.valueOf(version), manifest.getBytes());
         }
         JSONArray sections = data.optJSONArray("sections");
@@ -408,7 +408,7 @@ public class GatewaySource {
             Log.w(TAG, "state-invalid reason=no-sections version="
                 + version + " keys=" + data.length() + " bytes="
                 + manifest.getBytes());
-            return new GatewayClient.Answer(false, "STATE_INVALID",
+            return new GatewayClient$Answer(false, "STATE_INVALID",
                 null, null, manifest.getBytes());
         }
         JSONObject snapshot = new JSONObject();
@@ -420,7 +420,7 @@ public class GatewaySource {
             String kind = section.optString("kind");
             Intrinsics.checkNotNull(name);
             if (StringsKt.isBlank(name)) {
-                return new GatewayClient.Answer(false,
+                return new GatewayClient$Answer(false,
                     "STATE_MANIFEST_INVALID", null, null,
                     manifest.getBytes());
             }
@@ -434,7 +434,7 @@ public class GatewaySource {
                         ? JSONObject.NULL
                         : section.optString("digest"));
                 Intrinsics.checkNotNullExpressionValue(body, "put(...)");
-                GatewayClient.Answer answer = post("/state/section",
+                GatewayClient$Answer answer = post("/state/section",
                     body, "state:section:" + name);
                 if (!answer.getOk()) return answer;
                 JSONObject answerData = answer.getData();
@@ -458,18 +458,18 @@ public class GatewaySource {
                             : section.optString("digest"));
                     Intrinsics.checkNotNullExpressionValue(body,
                         "put(...)");
-                    GatewayClient.Answer answer = post("/state/section",
+                    GatewayClient$Answer answer = post("/state/section",
                         body, "state:section:" + name);
                     if (!answer.getOk()) return answer;
                     JSONObject answerData = answer.getData();
                     if (answerData == null) {
-                        return new GatewayClient.Answer(false,
+                        return new GatewayClient$Answer(false,
                             "STATE_SECTION_INVALID", null, null,
                             answer.getBytes());
                     }
                     JSONArray pageRows = answerData.optJSONArray("rows");
                     if (pageRows == null) {
-                        return new GatewayClient.Answer(false,
+                        return new GatewayClient$Answer(false,
                             "STATE_SECTION_INVALID", null, null,
                             answer.getBytes());
                     }
@@ -480,12 +480,12 @@ public class GatewaySource {
                     if (answerData.isNull("next_after")) break;
                     int next = answerData.optInt("next_after", -1);
                     if (next <= after) {
-                        return new GatewayClient.Answer(false,
+                        return new GatewayClient$Answer(false,
                             "STATE_CURSOR_INVALID", null, null,
                             answer.getBytes());
                     }
                     if (pages > 10000) {
-                        return new GatewayClient.Answer(false,
+                        return new GatewayClient$Answer(false,
                             "STATE_PAGE_LIMIT", null, null,
                             answer.getBytes());
                     }
@@ -522,17 +522,17 @@ public class GatewaySource {
             Log.i(TAG, "state-ok version=" + version + " sections="
                 + snapshot.length() + " pages=" + pages + " orders="
                 + (orders != null ? orders.length() : 0));
-            return new GatewayClient.Answer(true, null, snapshot,
+            return new GatewayClient$Answer(true, null, snapshot,
                 Long.valueOf(version), manifest.getBytes());
         }
         String shown = role.length() == 0 ? "-" : role;
         Log.w(TAG, "state-context-mismatch role=" + shown);
-        return new GatewayClient.Answer(false,
+        return new GatewayClient$Answer(false,
             "STATE_CONTEXT_MISMATCH", null, Long.valueOf(version),
             manifest.getBytes());
     }
 
-    public GatewayClient.Answer table(String table, String projection,
+    public GatewayClient$Answer table(String table, String projection,
             JSONArray filters, int limit, String single) throws JSONException {
         Intrinsics.checkNotNullParameter(table, "table");
         Intrinsics.checkNotNullParameter(projection, "projection");
@@ -550,27 +550,27 @@ public class GatewaySource {
             .put("operation", "table")
             .put("payload", payload);
         Intrinsics.checkNotNull(body);
-        GatewayClient.Answer answer = post("/read", body,
+        GatewayClient$Answer answer = post("/read", body,
             "table:" + table);
         if (!answer.getOk()) return answer;
         JSONObject data = answer.getData();
         if (data == null) {
-            return new GatewayClient.Answer(false, "READ_INVALID",
+            return new GatewayClient$Answer(false, "READ_INVALID",
                 null, null, answer.getBytes());
         }
         JSONObject error = data.optJSONObject("error");
         if (error != null) {
             String code = error.optString("code");
             if (code.length() == 0) code = "GATEWAY_REJECTED";
-            return new GatewayClient.Answer(false, code, null,
+            return new GatewayClient$Answer(false, code, null,
                 answer.getVersion(), answer.getBytes());
         }
-        return new GatewayClient.Answer(true, null, data,
+        return new GatewayClient$Answer(true, null, data,
             answer.getVersion(), answer.getBytes());
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.GatewayClient بنفس الترتيب
-    public static dev.togo.rider.offlinemap.GatewayClient.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.GatewayClient.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.GatewayClient$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.GatewayClient$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

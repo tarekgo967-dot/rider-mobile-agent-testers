@@ -39,8 +39,8 @@ public class ExpandableSurfaceSource extends FrameLayout {
     public static final float CURVE_X2 = 0.36f;
     public static final float CURVE_Y1 = 1.0f;
     public static final float CURVE_Y2 = 1.0f;
-    public static final ExpandableSurface.Companion Companion =
-            new ExpandableSurface.Companion(null);
+    public static final ExpandableSurface$Companion Companion =
+            new ExpandableSurface$Companion(null);
     public static final int DURATION_MS = 400;
     public static final int HEADER_DP = 43;
     public static final int PANEL_COLOR = -1;

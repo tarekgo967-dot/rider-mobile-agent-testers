@@ -44,7 +44,7 @@ public class BrouterAssetsSource {
     protected BrouterAssetsSource() {
     }
 
-    public final BrouterAssets.Plan plan(BrouterAssets.AssetSource source, File workDir) {
+    public final BrouterAssets$Plan plan(BrouterAssets.AssetSource source, File workDir) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(workDir, "workDir");
         List<String> list = source.list(SEGMENT_DIR);
@@ -65,7 +65,7 @@ public class BrouterAssetsSource {
         for (String str2 : PROFILE_FILES) {
             arrayList2.add(TuplesKt.to("brouter/profiles2/" + str2, new File(workDir, "profiles2/" + str2)));
         }
-        return new BrouterAssets.Plan(arrayList2, "1:" + sorted.size());
+        return new BrouterAssets$Plan(arrayList2, "1:" + sorted.size());
     }
 
         public static /* synthetic */ File ensure$default(BrouterAssets brouterAssets, BrouterAssets.AssetSource assetSource, File file, Function1 function1, int i, Object obj) {
@@ -84,7 +84,7 @@ public class BrouterAssetsSource {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(workDir, "workDir");
         Intrinsics.checkNotNullParameter(onProgress, "onProgress");
-        BrouterAssets.Plan plan = plan(source, workDir);
+        BrouterAssets$Plan plan = plan(source, workDir);
         File file = new File(workDir, MARKER_NAME);
         if (isComplete(plan, file)) {
             onProgress.invoke(100);
@@ -139,7 +139,7 @@ public class BrouterAssetsSource {
         return StringsKt.endsWith$default(name, ".rd5", false, 2, (Object) null);
     }
 
-    private final boolean isComplete(BrouterAssets.Plan plan, File marker) {
+    private final boolean isComplete(BrouterAssets$Plan plan, File marker) {
         if (!marker.isFile() || !Intrinsics.areEqual(StringsKt.trim((CharSequence) FilesKt.readText$default(marker, null, 1, null)).toString(), plan.getMarker())) {
             return false;
         }

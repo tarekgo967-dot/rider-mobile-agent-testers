@@ -95,7 +95,7 @@ public class BrouterEngineSource {
             } else {
                 str = "no-segments-dir";
             }
-            return new BrouterEngine.Result.Failed(str);
+            return new BrouterEngine$Result$Failed(str);
         }
         try {
             RoutingContext routingContext = new RoutingContext();
@@ -112,23 +112,23 @@ public class BrouterEngineSource {
             String errorMessage = routingEngine.getErrorMessage();
             OsmTrack foundTrack = routingEngine.getFoundTrack();
             if (routingEngine.isTerminated()) {
-                ok = new BrouterEngine.Result.Failed("timeout");
+                ok = new BrouterEngine$Result$Failed("timeout");
             } else if (foundTrack == null) {
                 if (errorMessage == null) {
                     errorMessage = "no-route";
                 }
-                ok = new BrouterEngine.Result.Failed(errorMessage);
+                ok = new BrouterEngine$Result$Failed(errorMessage);
             } else {
-                List<RouteBuilder.RawPoint> pointsOf = pointsOf(foundTrack);
+                List<RouteBuilder$RawPoint> pointsOf = pointsOf(foundTrack);
                 if (pointsOf.size() < 2) {
-                    ok = new BrouterEngine.Result.Failed("route-too-short");
+                    ok = new BrouterEngine$Result$Failed("route-too-short");
                 } else {
-                    ok = new BrouterEngine.Result.Ok(RouteBuilder.build$default(RouteBuilder.INSTANCE, pointsOf, hintsOf(foundTrack), 0.0d, 4, null));
+                    ok = new BrouterEngine$Result$Ok(RouteBuilder.build$default(RouteBuilder.INSTANCE, pointsOf, hintsOf(foundTrack), 0.0d, 4, null));
                 }
             }
             return ok;
         } catch (Throwable th) {
-            return new BrouterEngine.Result.Failed("routing-failed: " + th.getClass().getSimpleName() + ": " + th.getMessage());
+            return new BrouterEngine$Result$Failed("routing-failed: " + th.getClass().getSimpleName() + ": " + th.getMessage());
         }
     }
 
@@ -138,7 +138,7 @@ public class BrouterEngineSource {
         return StringsKt.endsWith$default(name, ".rd5", false, 2, (Object) null);
     }
 
-    private final List<RouteBuilder.RawPoint> pointsOf(OsmTrack track) {
+    private final List<RouteBuilder$RawPoint> pointsOf(OsmTrack track) {
         List<OsmPathElement> list = track.nodes;
         if (list == null) {
             return CollectionsKt.emptyList();
@@ -155,7 +155,7 @@ public class BrouterEngineSource {
                     if (latLng != null) {
                         d += RouteBuilder.INSTANCE.distanceMeters(latLng, latLng2);
                     }
-                    arrayList.add(new RouteBuilder.RawPoint(latLng2.getLat(), latLng2.getLng(), d, osmPathElement.getTime()));
+                    arrayList.add(new RouteBuilder$RawPoint(latLng2.getLat(), latLng2.getLng(), d, osmPathElement.getTime()));
                     latLng = latLng2;
                 }
             }
@@ -163,7 +163,7 @@ public class BrouterEngineSource {
         return arrayList;
     }
 
-    private final List<RouteBuilder.RawHint> hintsOf(OsmTrack track) {
+    private final List<RouteBuilder$RawHint> hintsOf(OsmTrack track) {
         VoiceHintList voiceHintList = track.voiceHints;
         if (voiceHintList == null) {
             return CollectionsKt.emptyList();
@@ -180,7 +180,7 @@ public class BrouterEngineSource {
             for (Object obj2 : list) {
                 VoiceHint voiceHint = obj2 instanceof VoiceHint ? (VoiceHint) obj2 : null;
                 if (voiceHint != null) {
-                    arrayList.add(new RouteBuilder.RawHint(voiceHint.getTime(), commandOf(voiceHint), voiceHint.getExitNumber(), 0, angleOf(voiceHint), nameOf(voiceHint), 8, null));
+                    arrayList.add(new RouteBuilder$RawHint(voiceHint.getTime(), commandOf(voiceHint), voiceHint.getExitNumber(), 0, angleOf(voiceHint), nameOf(voiceHint), 8, null));
                 }
             }
             return arrayList;

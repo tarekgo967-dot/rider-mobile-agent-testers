@@ -67,7 +67,7 @@ public class LocalTileArchiveSource implements Closeable {
         });
     }
 
-    private static LocalTileArchiveOpenedSource openChecked(AssetManager assets) throws IOException {
+    private static LocalTileArchive$Opened openChecked(AssetManager assets) throws IOException {
         Intrinsics.checkNotNullParameter(assets, "assets");
         return Companion.openAsset(assets);
     }
@@ -84,18 +84,18 @@ public class LocalTileArchiveSource implements Closeable {
         });
     }
 
-    private static LocalTileArchiveOpenedSource openFileChecked(File file) throws IOException {
+    private static LocalTileArchive$Opened openFileChecked(File file) throws IOException {
         Intrinsics.checkNotNullParameter(file, "file");
         return openFile(file);
     }
 
-    private static LocalTileArchiveOpenedSource openFile(File file) throws IOException {
+    private static LocalTileArchive$Opened openFile(File file) throws IOException {
         FileChannel channel = new FileInputStream(file).getChannel();
         Intrinsics.checkNotNullExpressionValue(channel, "getChannel(...)");
-        return new LocalTileArchiveOpenedSource(channel, 0L, file.length(), null);
+        return new LocalTileArchive$Opened(channel, 0L, file.length(), null);
     }
 
-    protected LocalTileArchiveSource(LocalTileArchiveOpenedSource opened,
+    protected LocalTileArchiveSource(LocalTileArchive$Opened opened,
             Function0 opener) throws IOException {
         this.opener = opener;
         this.channel = opened.getChannel();
@@ -120,7 +120,7 @@ public class LocalTileArchiveSource implements Closeable {
         this.root = directory(order.getLong(8), bounded(order.getLong(16)));
     }
 
-    public LocalTileArchiveSource(LocalTileArchiveOpenedSource opened,
+    public LocalTileArchiveSource(LocalTileArchive$Opened opened,
             Function0 opener, int mask, DefaultConstructorMarker marker)
             throws IOException {
         this(opened, (mask & 2) != 0 ? null : opener);
@@ -133,7 +133,7 @@ public class LocalTileArchiveSource implements Closeable {
                 this.header.getInt(114) / 1.0E7d};
     }
 
-    public final LocalTileArchive.Tile tile(int z, int x, int y) {
+    public final LocalTileArchive$Tile tile(int z, int x, int y) {
         try {
             return tileOnce(z, x, y);
         } catch (IOException unused) {
@@ -148,7 +148,7 @@ public class LocalTileArchiveSource implements Closeable {
         }
     }
 
-    private final LocalTileArchive.Tile tileOnce(int z, int x, int y) throws IOException {
+    private final LocalTileArchive$Tile tileOnce(int z, int x, int y) throws IOException {
         long tileId = Companion.tileId$app_release(z, x, y);
         Ref.ObjectRef ref = new Ref.ObjectRef();
         ref.element = this.root;
@@ -167,7 +167,7 @@ public class LocalTileArchiveSource implements Closeable {
                     throw new IOException("Tile bytes outside archive");
                 }
                 long offset = this.dataOffset + entry.getOffset();
-                return new LocalTileArchive.Tile(offset, read(offset, entry.getLength()));
+                return new LocalTileArchive$Tile(offset, read(offset, entry.getLength()));
             }
             if (entry.getOffset() < 0
                     || entry.getOffset() + entry.getLength() > this.leafLimit) {
@@ -299,8 +299,8 @@ public class LocalTileArchiveSource implements Closeable {
             return false;
         }
         try {
-            LocalTileArchiveOpenedSource opened =
-                    (LocalTileArchiveOpenedSource) opener.invoke();
+            LocalTileArchive$Opened opened =
+                    (LocalTileArchive$Opened) opener.invoke();
             FileChannel oldChannel = this.channel;
             Closeable oldHolder = this.holder;
             this.channel = opened.getChannel();

@@ -6,14 +6,14 @@ import dev.togo.rider.offlinemap.OrdersPage;
 /** 18473: نقل MainActivity$$ExternalSyntheticLambda47 حرفيًا؛ الغلاف بنفس الاسم رُفع علمه وكونستركتوره إلى public فقط، وحقول الالتقاط public لعبور الباكدجة، واسم $r8 فيه شرطة فجسم الواجهة حرفي في غلاف smali والسورس يحمل f$ والكونستركتور. */
 public class MainActivityExternalSyntheticLambda47Source  implements java.lang.Runnable {
     public final MainActivity f$0;
-    public final OrdersPage.Order f$1;
+    public final OrdersPage$Order f$1;
     public final long f$2;
     public final long f$3;
     public final String f$4;
     public final double[] f$5;
     public final String f$6;
 
-    protected MainActivityExternalSyntheticLambda47Source(MainActivity f_0, OrdersPage.Order f_1, long f_2, long f_3, String f_4, double[] f_5, String f_6) {
+    protected MainActivityExternalSyntheticLambda47Source(MainActivity f_0, OrdersPage$Order f_1, long f_2, long f_3, String f_4, double[] f_5, String f_6) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

@@ -290,7 +290,7 @@ public final class Home103View implements DialogInterface.OnClickListener,
             inner.put("at", format.format(new Date()));
             JSONObject outer = new JSONObject();
             outer.put("p", inner);
-            dev.togo.rider.offlinemap.GatewayClient.Answer answer =
+            dev.togo.rider.offlinemap.GatewayClient$Answer answer =
                 new PostgrestClient(jwt).rpc("rider_client_diag", outer);
             if (answer != null && answer.getOk() && act != null) {
                 act.getSharedPreferences("diag", 0).edit()

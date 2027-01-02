@@ -11,11 +11,11 @@ import kotlin.Unit;
 public class MainActivityConfirmDelivery3Source extends Lambda implements Function0 {
     public final String $orderId;
     public final MainActivity this$0;
-    public final OrdersPage.Order $order;
+    public final OrdersPage$Order $order;
     public final Long $due;
     public final Long $version;
 
-    protected MainActivityConfirmDelivery3Source(String orderId, MainActivity this_0, OrdersPage.Order order, Long due, Long version) {
+    protected MainActivityConfirmDelivery3Source(String orderId, MainActivity this_0, OrdersPage$Order order, Long due, Long version) {
         super(0);
         this.$orderId = orderId;
         this.this$0 = this_0;

@@ -24,7 +24,7 @@ public final class FirstView implements View.OnClickListener {
     public LinearLayout container;
     public Context ctx;
     public View lineView;
-    public OrdersPage.Order order;
+    public OrdersPage$Order order;
     public Typeface bold;
 
     public FirstView() {}
@@ -44,7 +44,7 @@ public final class FirstView implements View.OnClickListener {
     }
 
     public static void maybeButton(Context context, LinearLayout parent,
-                                   OrdersPage.Order order, Typeface bold) {
+                                   OrdersPage$Order order, Typeface bold) {
         if (!First102.known || First102.canOp || order.getDone()) return;
         HashSet planIds = First102.planIds;
         if (planIds == null) return;

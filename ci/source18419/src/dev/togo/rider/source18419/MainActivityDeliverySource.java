@@ -102,7 +102,7 @@ public final class MainActivityDeliverySource {
     }
 
     public static void confirmDelivery(MainActivity self) {
-        OrdersPage.Order order;
+        OrdersPage$Order order;
         String str;
         String str2;
         String str3 = MainActivity.access$getCurrentOrderId$p(self);
@@ -115,13 +115,13 @@ public final class MainActivityDeliverySource {
                 order = null;
                 break;
             } else {
-                order = (OrdersPage.Order) it.next();
-                if (Intrinsics.areEqual(((OrdersPage.Order) order).getId(), str3)) {
+                order = (OrdersPage$Order) it.next();
+                if (Intrinsics.areEqual(((OrdersPage$Order) order).getId(), str3)) {
                     break;
                 }
             }
         }
-        final OrdersPage.Order order2 = order;
+        final OrdersPage$Order order2 = order;
         if (order2 == null) {
             Nav053.log("deliver blocked reason=stale-current-order");
             Toast.makeText(self, "الطلب الحالي لم يعد متاحًا. حدّث وحاول مرة أخرى.", 0).show();
@@ -169,8 +169,8 @@ public final class MainActivityDeliverySource {
         }
     }
 
-    public static void sendDelivery(MainActivity self, OrdersPage.Order order, long version, long due) {
-        LocationSource.Fix lastKnown;
+    public static void sendDelivery(MainActivity self, OrdersPage$Order order, long version, long due) {
+        LocationSource$Fix lastKnown;
         if (MainActivityHelpersSource.withinDeliverySquare(self, order, order.getId(), "after-confirm")) {
             LocationSource locationSource = MainActivity.access$getLocation$p(self);
             if (locationSource == null || (lastKnown = locationSource.getLastFix()) == null) {
@@ -197,7 +197,7 @@ public final class MainActivityDeliverySource {
         }
     }
 
-    public static void sendDelivery$lambda$116(MainActivity this$0, OrdersPage.Order order, long j, long j2, String evidence, double[] gps, String key) throws org.json.JSONException {
+    public static void sendDelivery$lambda$116(MainActivity this$0, OrdersPage$Order order, long j, long j2, String evidence, double[] gps, String key) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(order, "$order");
         Intrinsics.checkNotNullParameter(evidence, "$evidence");
@@ -214,7 +214,7 @@ public final class MainActivityDeliverySource {
             this$0.runOnUiThread(new MainActivity$$ExternalSyntheticLambda23(this$0));
             return;
         }
-        final DataApiClient.Outcome deliver = new DataApiClient(ensureFresh).deliver(order.getId(), j, j2, evidence, gps, key);
+        final DataApiClient$Outcome deliver = new DataApiClient(ensureFresh).deliver(order.getId(), j, j2, evidence, gps, key);
         if (deliver.getOk()) {
             WriteKey.INSTANCE.clear(mainActivity, "rider_report", order.getId());
             PendingDelivery.INSTANCE.clear(mainActivity);
@@ -236,7 +236,7 @@ public final class MainActivityDeliverySource {
         }
     }
 
-    public static void sendDelivery$lambda$116$lambda$115(MainActivity this$0, DataApiClient.Outcome out, OrdersPage.Order order) {
+    public static void sendDelivery$lambda$116$lambda$115(MainActivity this$0, DataApiClient$Outcome out, OrdersPage$Order order) {
         String str;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(out, "$out");
@@ -271,7 +271,7 @@ public final class MainActivityDeliverySource {
         MainActivity.access$loadOrders(this$0);
     }
 
-    public static void showInvoice(MainActivity self, OrdersPage.Order order, long version, long due, boolean pickup, boolean exchange) {
+    public static void showInvoice(MainActivity self, OrdersPage$Order order, long version, long due, boolean pickup, boolean exchange) {
         if (Offline102.guard(self)) {
             return;
         }
@@ -321,7 +321,7 @@ public final class MainActivityDeliverySource {
         Ui102.sheet(self, pickup ? "مهمة استلام مرتجع" : "فاتورة الطلب", linearLayout, pickup ? "تأكيد استلام المرتجع" : "تأكيد التسليم", new MainActivity$$ExternalSyntheticLambda3(id, order, pickup, exchange, self, due, version), "رجوع", new MainActivity$$ExternalSyntheticLambda4(id), -15368131, 0);
     }
 
-    public static void showInvoice$lambda$107(String orderId, OrdersPage.Order order, boolean z, boolean z2, MainActivity this$0, long j, long j2, DialogInterface dialogInterface, int i) {
+    public static void showInvoice$lambda$107(String orderId, OrdersPage$Order order, boolean z, boolean z2, MainActivity this$0, long j, long j2, DialogInterface dialogInterface, int i) {
         Intrinsics.checkNotNullParameter(orderId, "$orderId");
         Intrinsics.checkNotNullParameter(order, "$order");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -367,7 +367,7 @@ public final class MainActivityDeliverySource {
         linearLayout.addView(linearLayout2, layoutParams);
     }
 
-    public static void askCashThenSend(MainActivity self, OrdersPage.Order order, long version, long due) {
+    public static void askCashThenSend(MainActivity self, OrdersPage$Order order, long version, long due) {
         String clean = RiderName.INSTANCE.clean(order.getCustomerName());
         if (clean == null) {
             clean = "—";
@@ -398,19 +398,19 @@ public final class MainActivityDeliverySource {
         Ui102.sheet(mainActivity, "تأكيد استلام النقدية", linearLayout, "تأكيد الاستلام", new MainActivity$$ExternalSyntheticLambda41(order, self, version, due), "إلغاء", new MainActivity$$ExternalSyntheticLambda42(order), -15368131, 0);
     }
 
-    public static void askCashThenSend$lambda$112(OrdersPage.Order order, MainActivity this$0, long j, long j2, DialogInterface dialogInterface, int i) {
+    public static void askCashThenSend$lambda$112(OrdersPage$Order order, MainActivity this$0, long j, long j2, DialogInterface dialogInterface, int i) {
         Intrinsics.checkNotNullParameter(order, "$order");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Log.i(MainActivity.TAG, "deliver cash-ask answer=ok id=" + order.getId());
         sendDelivery(this$0, order, j, j2);
     }
 
-    public static void askCashThenSend$lambda$113(OrdersPage.Order order, DialogInterface dialogInterface, int i) {
+    public static void askCashThenSend$lambda$113(OrdersPage$Order order, DialogInterface dialogInterface, int i) {
         Intrinsics.checkNotNullParameter(order, "$order");
         Log.i(MainActivity.TAG, "deliver cash-ask answer=cancel id=" + order.getId());
     }
 
-    public static void stampArrival(MainActivity self, LocationSource.Fix fix) {
+    public static void stampArrival(MainActivity self, LocationSource$Fix fix) {
         Object obj;
         self.nav053StampOthers(fix);
         String str = MainActivity.access$getCurrentOrderId$p(self);
@@ -424,12 +424,12 @@ public final class MainActivityDeliverySource {
                 break;
             } else {
                 obj = it.next();
-                if (Intrinsics.areEqual(((OrdersPage.Order) obj).getId(), str)) {
+                if (Intrinsics.areEqual(((OrdersPage$Order) obj).getId(), str)) {
                     break;
                 }
             }
         }
-        OrdersPage.Order order = (OrdersPage.Order) obj;
+        OrdersPage$Order order = (OrdersPage$Order) obj;
         if (order == null || order.getDone()) {
             return;
         }
@@ -458,7 +458,7 @@ public final class MainActivityDeliverySource {
             Log.i(MainActivity.access$getDATA_TAG$p(this$0), "stop-arrive skip reason=no-session order=" + orderId);
             return;
         }
-        DataApiClient.Outcome stopArrive = new DataApiClient(ensureFresh).stopArrive(orderId, at, key);
+        DataApiClient$Outcome stopArrive = new DataApiClient(ensureFresh).stopArrive(orderId, at, key);
         if (stopArrive.getOk()) {
             ArrivalStamp.INSTANCE.markSent(mainActivity, orderId, at);
         }
@@ -470,16 +470,16 @@ public final class MainActivityDeliverySource {
         Log.i(MainActivity.TAG, "stop-arrive done ok=" + ok + " code=" + error + " order=" + orderId);
     }
 
-    public static List<OrdersPage.Order> visitOrder(MainActivity self, List<OrdersPage.Order> orders, JSONObject state) {
+    public static List<OrdersPage$Order> visitOrder(MainActivity self, List<OrdersPage$Order> orders, JSONObject state) {
         String str;
         Object obj;
         if (orders.isEmpty()) {
             return orders;
         }
-        List<OrdersPage.Order> list = orders;
+        List<OrdersPage$Order> list = orders;
         ArrayList arrayList = new ArrayList();
         for (Object obj2 : list) {
-            if (true ^ ((OrdersPage.Order) obj2).getDone()) {
+            if (true ^ ((OrdersPage$Order) obj2).getDone()) {
                 arrayList.add(obj2);
             }
         }
@@ -487,12 +487,12 @@ public final class MainActivityDeliverySource {
         ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList2, 10));
         Iterator it = arrayList2.iterator();
         while (it.hasNext()) {
-            arrayList3.add(((OrdersPage.Order) it.next()).getId());
+            arrayList3.add(((OrdersPage$Order) it.next()).getId());
         }
         List locked = RouteOrder.INSTANCE.locked(state, arrayList3);
         ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
-        for (OrdersPage.Order order : list) {
-            arrayList4.add(new RouteOrder.Stop(order.getId(), order.getLat(), order.getLng()));
+        for (OrdersPage$Order order : list) {
+            arrayList4.add(new RouteOrder$Stop(order.getId(), order.getLat(), order.getLng()));
         }
         ArrayList arrayList5 = arrayList4;
         String str2 = null;
@@ -504,7 +504,7 @@ public final class MainActivityDeliverySource {
         // goto الحفظ في smali: obj3 يبقى إن وُجد طلب غير منجز
         boolean foundNext = false;
         if ((!StringsKt.isBlank(obj3)) && (!(list instanceof Collection) || !list.isEmpty())) {
-            for (OrdersPage.Order order2 : list) {
+            for (OrdersPage$Order order2 : list) {
                 if (Intrinsics.areEqual(order2.getId(), obj3) && !order2.getDone()) {
                     foundNext = true;
                     break;
@@ -528,12 +528,12 @@ public final class MainActivityDeliverySource {
                             break;
                         }
                         obj = it2.next();
-                        OrdersPage.Order order3 = (OrdersPage.Order) obj;
+                        OrdersPage$Order order3 = (OrdersPage$Order) obj;
                         if (Intrinsics.areEqual(order3.getLat(), navDestination.getLat()) && Intrinsics.areEqual(order3.getLng(), navDestination.getLng())) {
                             break;
                         }
                     }
-                    OrdersPage.Order order4 = (OrdersPage.Order) obj;
+                    OrdersPage$Order order4 = (OrdersPage$Order) obj;
                     if (order4 != null) {
                         str2 = order4.getId();
                     }
@@ -543,7 +543,7 @@ public final class MainActivityDeliverySource {
         } else {
             str = obj3;
         }
-        RouteOrder.Result order$default = RouteOrder.order$default(RouteOrder.INSTANCE, arrayList5, str, locked, null, 8, null);
+        RouteOrder$Result order$default = RouteOrder.order$default(RouteOrder.INSTANCE, arrayList5, str, locked, null, 8, null);
         String basis = order$default.getBasis();
         int size = orders.size();
         int withoutPosition = order$default.getWithoutPosition();
@@ -557,13 +557,13 @@ public final class MainActivityDeliverySource {
         }
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list, 10)), 16));
         for (Object obj4 : list) {
-            linkedHashMap.put(((OrdersPage.Order) obj4).getId(), obj4);
+            linkedHashMap.put(((OrdersPage$Order) obj4).getId(), obj4);
         }
         List ids = order$default.getIds();
         ArrayList arrayList6 = new ArrayList();
         Iterator it3 = ids.iterator();
         while (it3.hasNext()) {
-            OrdersPage.Order order5 = (OrdersPage.Order) linkedHashMap.get((String) it3.next());
+            OrdersPage$Order order5 = (OrdersPage$Order) linkedHashMap.get((String) it3.next());
             if (order5 != null) {
                 arrayList6.add(order5);
             }
@@ -571,14 +571,14 @@ public final class MainActivityDeliverySource {
         ArrayList arrayList7 = arrayList6;
         ArrayList arrayList8 = new ArrayList();
         for (Object obj5 : list) {
-            if (!order$default.getIds().contains(((OrdersPage.Order) obj5).getId())) {
+            if (!order$default.getIds().contains(((OrdersPage$Order) obj5).getId())) {
                 arrayList8.add(obj5);
             }
         }
         return CollectionsKt.plus((Collection) arrayList7, (Iterable) arrayList8);
     }
 
-    public static List<OrdersPeek.Row> peekRows(MainActivity self) {
+    public static List<OrdersPeek$Row> peekRows(MainActivity self) {
         int i;
         int i2;
         String str;
@@ -587,7 +587,7 @@ public final class MainActivityDeliverySource {
         ArrayList arrayList = new ArrayList();
         int i3 = 0;
         int i4 = 0;
-        for (OrdersPage.Order order : MainActivity.access$getStopOrders$p(self)) {
+        for (OrdersPage$Order order : MainActivity.access$getStopOrders$p(self)) {
             if (!order.getDone()) {
                 i4++;
                 Pair<String, String> pair = routeTravel.get(order.getId());
@@ -626,12 +626,12 @@ public final class MainActivityDeliverySource {
                     createListBuilder.add("بعد " + MainActivityHelpersSource.clockText(self, order.getNotBefore()));
                 }
                 Unit unit = Unit.INSTANCE;
-                arrayList.add(new OrdersPeek.Row(id, valueOf, str2, str3, str5, clean2, z, CollectionsKt.build(createListBuilder), false, 256, null));
+                arrayList.add(new OrdersPeek$Row(id, valueOf, str2, str3, str5, clean2, z, CollectionsKt.build(createListBuilder), false, 256, null));
             }
         }
-        ReturnPoint.Point load = ReturnPoint.INSTANCE.load(self);
+        ReturnPoint$Point load = ReturnPoint.INSTANCE.load(self);
         if (load != null) {
-            arrayList.add(new OrdersPeek.Row("return-point", null, ReturnPointObjectSource.TITLE, null, null, null, false, CollectionsKt.listOf("سنسألك عنه بعد كل تسليم — يُزال عند وصولك"), true, 64, null));
+            arrayList.add(new OrdersPeek$Row("return-point", null, ReturnPointObjectSource.TITLE, null, null, null, false, CollectionsKt.listOf("سنسألك عنه بعد كل تسليم — يُزال عند وصولك"), true, 64, null));
             Log.i(MainActivity.TAG, "peek-return row=true lat=" + load.getLat() + " lng=" + load.getLng());
         }
         int size = arrayList.size();
@@ -643,7 +643,7 @@ public final class MainActivityDeliverySource {
             Iterator it = arrayList2.iterator();
             i = 0;
             while (it.hasNext()) {
-                if (((OrdersPeek.Row) it.next()).getNumber() != null && (i = i + 1) < 0) {
+                if (((OrdersPeek$Row) it.next()).getNumber() != null && (i = i + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -654,7 +654,7 @@ public final class MainActivityDeliverySource {
             Iterator it2 = arrayList2.iterator();
             i2 = 0;
             while (it2.hasNext()) {
-                if (((OrdersPeek.Row) it2.next()).getNoLocation() && (i2 = i2 + 1) < 0) {
+                if (((OrdersPeek$Row) it2.next()).getNoLocation() && (i2 = i2 + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -662,7 +662,7 @@ public final class MainActivityDeliverySource {
         if (!z2 || !arrayList2.isEmpty()) {
             Iterator it3 = arrayList2.iterator();
             while (it3.hasNext()) {
-                if ((!((OrdersPeek.Row) it3.next()).getNotes().isEmpty()) && (i3 = i3 + 1) < 0) {
+                if ((!((OrdersPeek$Row) it3.next()).getNotes().isEmpty()) && (i3 = i3 + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -690,7 +690,7 @@ public final class MainActivityDeliverySource {
             Log.i(MainActivity.access$getDATA_TAG$p(this$0), "warehouse-receive skip reason=no-session");
             return;
         }
-        final DataApiClient.Outcome warehouseReceive = new DataApiClient(ensureFresh).warehouseReceive(orderId, j, key);
+        final DataApiClient$Outcome warehouseReceive = new DataApiClient(ensureFresh).warehouseReceive(orderId, j, key);
         if (warehouseReceive.getOk()) {
             WriteKey.INSTANCE.clear(mainActivity, "warehouse_receive", orderId);
         }
@@ -703,14 +703,14 @@ public final class MainActivityDeliverySource {
         this$0.runOnUiThread(new MainActivity$$ExternalSyntheticLambda40(this$0, warehouseReceive));
     }
 
-    public static void sendWarehouseReceive$lambda$88$lambda$87(MainActivity this$0, DataApiClient.Outcome out) {
+    public static void sendWarehouseReceive$lambda$88$lambda$87(MainActivity this$0, DataApiClient$Outcome out) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(out, "$out");
         Toast.makeText(this$0, out.getOk() ? "تم تسجيل الاستلام" : "لم يتم تسجيل الاستلام. حاول تاني.", 1).show();
         MainActivity.access$loadOrders(this$0);
     }
 
-    public static void confirmWarehouseReceive(MainActivity self, OrdersPage.Order order) {
+    public static void confirmWarehouseReceive(MainActivity self, OrdersPage$Order order) {
         String str;
         Long version = order.getVersion();
         String id = order.getId();
@@ -726,20 +726,20 @@ public final class MainActivityDeliverySource {
         }
     }
 
-    public static void confirmWarehouseReceive$lambda$85(MainActivity this$0, OrdersPage.Order order, Long l, DialogInterface dialogInterface, int i) {
+    public static void confirmWarehouseReceive$lambda$85(MainActivity this$0, OrdersPage$Order order, Long l, DialogInterface dialogInterface, int i) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(order, "$order");
         sendWarehouseReceive(this$0, order.getId(), l.longValue());
     }
 
-    public static void confirmWarehouseReceive$lambda$86(OrdersPage.Order order, DialogInterface dialogInterface, int i) {
+    public static void confirmWarehouseReceive$lambda$86(OrdersPage$Order order, DialogInterface dialogInterface, int i) {
         Intrinsics.checkNotNullParameter(order, "$order");
         Log.i(MainActivity.TAG, "warehouse-receive answer=cancel id=" + order.getId());
     }
 
     public static void askReturnPoint(MainActivity self) {
         MainActivity mainActivity = self;
-        final ReturnPoint.Point load = ReturnPoint.INSTANCE.load(mainActivity);
+        final ReturnPoint$Point load = ReturnPoint.INSTANCE.load(mainActivity);
         if (load == null) {
             return;
         }

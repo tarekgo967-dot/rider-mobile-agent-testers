@@ -5,11 +5,11 @@ import dev.togo.rider.offlinemap.MainActivity;
 
 /** 18473: نقل MainActivity$$ExternalSyntheticLambda57 حرفيًا؛ الغلاف بنفس الاسم رُفع علمه وكونستركتوره إلى public فقط، وحقول الالتقاط public لعبور الباكدجة، واسم $r8 فيه شرطة فجسم الواجهة حرفي في غلاف smali والسورس يحمل f$ والكونستركتور. */
 public class MainActivityExternalSyntheticLambda57Source  implements java.lang.Runnable {
-    public final DataApiClient.Outcome f$0;
+    public final DataApiClient$Outcome f$0;
     public final MainActivity f$1;
     public final String f$2;
 
-    protected MainActivityExternalSyntheticLambda57Source(DataApiClient.Outcome f_0, MainActivity f_1, String f_2) {
+    protected MainActivityExternalSyntheticLambda57Source(DataApiClient$Outcome f_0, MainActivity f_1, String f_2) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

@@ -23,7 +23,7 @@ public class BreakFlagSource {
     protected BreakFlagSource() {
     }
 
-    public final BreakFlag.State status(Context context) {
+    public final BreakFlag$State status(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         String stored = context.getSharedPreferences(PREFS, 0)
                 .getString(STATE, null);
@@ -42,7 +42,7 @@ public class BreakFlagSource {
                     } else {
                         Intrinsics.checkNotNull(pending);
                     }
-                    return new BreakFlag.State(v, paused, installation,
+                    return new BreakFlag$State(v, paused, installation,
                             generation, pending,
                             json.optBoolean("corrupt", false));
                 }
@@ -52,14 +52,14 @@ public class BreakFlagSource {
         }
         String uuid = UUID.randomUUID().toString();
         Intrinsics.checkNotNullExpressionValue(uuid, "toString(...)");
-        BreakFlag.State state = new BreakFlag.State(1, false, uuid, 0,
+        BreakFlag$State state = new BreakFlag$State(1, false, uuid, 0,
                 new JSONArray(), false);
         save(context, state);
         Log.i(TAG, "break-state init installation=" + state.getInstallation());
         return state;
     }
 
-    private final void save(Context context, BreakFlag.State state) {
+    private final void save(Context context, BreakFlag$State state) {
         try {
             context.getSharedPreferences(PREFS, 0).edit()
                     .putString(STATE, state.toJson().toString()).apply();
@@ -75,8 +75,8 @@ public class BreakFlagSource {
 
     public final void set(Context context, boolean on) {
         Intrinsics.checkNotNullParameter(context, "context");
-        BreakFlag.State current = status(context);
-        BreakFlag.State next = BreakFlag.State.copy$default(current, 0, on,
+        BreakFlag$State current = status(context);
+        BreakFlag$State next = BreakFlag$State.copy$default(current, 0, on,
                 null, current.getGeneration() + 1, null, false, 53, null);
         save(context, next);
         SharedPreferences.Editor edit = context
@@ -87,20 +87,20 @@ public class BreakFlagSource {
                 + next.getGeneration());
     }
 
-    public final BreakFlag.ManualEnd manualEnd(Context context) {
+    public final BreakFlag$ManualEnd manualEnd(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
-        BreakFlag.State current = status(context);
-        BreakFlag.State next = BreakFlag.State.copy$default(current, 0, false,
+        BreakFlag$State current = status(context);
+        BreakFlag$State next = BreakFlag$State.copy$default(current, 0, false,
                 null, current.getGeneration() + 1, new JSONArray(), false, 37,
                 null);
         try {
             save(context, next);
             Log.i(TAG, "break-manual-end ok paused=false generation="
                     + next.getGeneration());
-            return new BreakFlag.ManualEnd(false, false, null);
+            return new BreakFlag$ManualEnd(false, false, null);
         } catch (Exception e) {
             Log.w(TAG, "break-manual-end failed reason=" + e.getMessage());
-            return new BreakFlag.ManualEnd(current.getPaused(), false,
+            return new BreakFlag$ManualEnd(current.getPaused(), false,
                     "LOCAL_END_UNCONFIRMED");
         }
     }

@@ -36,7 +36,7 @@ public class LocationSourceSource {
     public static final String TAG = "RiderLocation";
 
     private final Context context;
-    private volatile LocationSource.Fix lastFix;
+    private volatile LocationSource$Fix lastFix;
     private String lastProvider;
     private LocationListener listener;
     private LocationManager manager;
@@ -46,7 +46,7 @@ public class LocationSourceSource {
         this.context = context;
     }
 
-    public final LocationSource.Fix getLastFix() { return lastFix; }
+    public final LocationSource$Fix getLastFix() { return lastFix; }
 
     public final boolean hasPermission() {
         return ContextCompat.checkSelfPermission(context,
@@ -67,7 +67,7 @@ public class LocationSourceSource {
         }
     }
 
-    public final LocationSource.Fix lastKnown() {
+    public final LocationSource$Fix lastKnown() {
         if (!hasPermission()) return null;
         Object service = context.getSystemService("location");
         LocationManager m = service instanceof LocationManager
@@ -89,7 +89,7 @@ public class LocationSourceSource {
         return best != null ? toFix(best) : null;
     }
 
-    public final LocationSource.Fix acceptFix(Location location) {
+    public final LocationSource$Fix acceptFix(Location location) {
         String provider = location.getProvider();
         if (provider == null) provider = "";
         double latitude = location.getLatitude();
@@ -98,7 +98,7 @@ public class LocationSourceSource {
         float accuracy = location.hasAccuracy() ? location.getAccuracy() : 1000.0f;
         Float bearing = location.hasBearing()
             ? Float.valueOf(location.getBearing()) : null;
-        LocationSource.Fix prev = lastFix;
+        LocationSource$Fix prev = lastFix;
         float speed = 0.0f;
         long dt = 0L;
         if (prev != null) {
@@ -130,7 +130,7 @@ public class LocationSourceSource {
             }
         }
         lastProvider = provider;
-        return new LocationSource.Fix(latitude, longitude, accuracy, speed,
+        return new LocationSource$Fix(latitude, longitude, accuracy, speed,
                                       bearing, time);
     }
 
@@ -230,7 +230,7 @@ public class LocationSourceSource {
     }
 
     private static final void requestOneShot$answer(AtomicBoolean settled,
-            LocationSource self, Function1 onFix, LocationSource.Fix fix) {
+            LocationSource self, Function1 onFix, LocationSource$Fix fix) {
         if (!settled.compareAndSet(false, true)) return;
         if (fix != null) ((LocationSourceSource) self).lastFix = fix;
         String detail = fix != null ? "ok acc=" + fix.getAccuracyMeters()
@@ -240,7 +240,7 @@ public class LocationSourceSource {
     }
 
     public static final void access$requestOneShot$answer(AtomicBoolean settled,
-            LocationSource self, Function1 onFix, LocationSource.Fix fix) {
+            LocationSource self, Function1 onFix, LocationSource$Fix fix) {
         requestOneShot$answer(settled, self, onFix, fix);
     }
 
@@ -322,7 +322,7 @@ public class LocationSourceSource {
             }
             public void onLocationChanged$orig110(Location location) {
                 Intrinsics.checkNotNullParameter(location, "location");
-                LocationSource.Fix fix = acceptFix(location);
+                LocationSource$Fix fix = acceptFix(location);
                 if (fix == null) return;
                 lastFix = fix;
                 Log.i(TAG, "fix lat=" + fix.getLat() + " lng=" + fix.getLng()
@@ -374,8 +374,8 @@ public class LocationSourceSource {
         return out;
     }
 
-    private final LocationSource.Fix toFix(Location location) {
-        return new LocationSource.Fix(
+    private final LocationSource$Fix toFix(Location location) {
+        return new LocationSource$Fix(
             location.getLatitude(), location.getLongitude(),
             location.hasAccuracy() ? location.getAccuracy() : Float.NaN,
             location.hasSpeed() ? location.getSpeed() : 0.0f,
@@ -383,18 +383,18 @@ public class LocationSourceSource {
             location.getTime());
     }
 
-    public static final LocationSource.Fix access$toFix(
+    public static final LocationSource$Fix access$toFix(
             LocationSource self, Location location) {
         return ((LocationSourceSource) self).toFix(location);
     }
 
     public static final void access$setLastFix$p(
-            LocationSource self, LocationSource.Fix fix) {
+            LocationSource self, LocationSource$Fix fix) {
         ((LocationSourceSource) self).lastFix = fix;
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.LocationSource بنفس الترتيب
-    public static dev.togo.rider.offlinemap.LocationSource.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.LocationSource.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.LocationSource$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.LocationSource$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

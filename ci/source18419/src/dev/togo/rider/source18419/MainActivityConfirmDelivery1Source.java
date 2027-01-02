@@ -12,12 +12,12 @@ public class MainActivityConfirmDelivery1Source extends Lambda implements Functi
         super(1);
     }
 
-    public final void invoke(LocationSource.Fix fix) {
+    public final void invoke(LocationSource$Fix fix) {
     }
 
     @Override
     public Object invoke(Object a0) {
-        invoke((LocationSource.Fix) a0);
+        invoke((LocationSource$Fix) a0);
         return Unit.INSTANCE;
     }
 

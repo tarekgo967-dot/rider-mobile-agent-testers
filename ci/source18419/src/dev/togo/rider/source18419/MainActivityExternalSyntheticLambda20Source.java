@@ -9,9 +9,9 @@ public class MainActivityExternalSyntheticLambda20Source  implements java.lang.R
     public final WalletPage f$0;
     public final WalletPage.Period f$1;
     public final MainActivity f$2;
-    public final DataApiClient.Outcome f$3;
+    public final DataApiClient$Outcome f$3;
 
-    protected MainActivityExternalSyntheticLambda20Source(WalletPage f_0, WalletPage.Period f_1, MainActivity f_2, DataApiClient.Outcome f_3) {
+    protected MainActivityExternalSyntheticLambda20Source(WalletPage f_0, WalletPage.Period f_1, MainActivity f_2, DataApiClient$Outcome f_3) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

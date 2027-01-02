@@ -35,7 +35,7 @@ public final class BootView implements View.OnClickListener {
     public static String checkReason(Context context) {
         try {
             String subject = Session.INSTANCE.subject(context);
-            PendingDelivery.Record record = PendingDelivery.INSTANCE.load(context);
+            PendingDelivery$Record record = PendingDelivery.INSTANCE.load(context);
             if (record != null) {
                 String saved = context
                     .getSharedPreferences("pending_delivery", 0)

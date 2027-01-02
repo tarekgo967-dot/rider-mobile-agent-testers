@@ -98,7 +98,7 @@ public class BundledMapSourceSource implements Closeable {
                 "fonts/Noto Sans Italic/1536-1791.pbf",
                 "sprites/ofm.json", "sprites/ofm.png",
                 "sprites/ofm@2x.json", "sprites/ofm@2x.png"});
-        INITIAL_VIEW_TILES = BundledMapSource.Companion.access$initialTiles(Companion);
+        INITIAL_VIEW_TILES = Companion.initialTiles();
     }
 
     private final LocalTileArchive archive;
@@ -237,7 +237,7 @@ public class BundledMapSourceSource implements Closeable {
             long tileId = LocalTileArchiveSource.Companion.tileId$app_release(z, x, y);
             byte[] data = (byte[]) this.tileCache.get(Long.valueOf(tileId));
             if (data == null) {
-                LocalTileArchive.Tile tile = this.archive.tile(z, x, y);
+                LocalTileArchive$Tile tile = this.archive.tile(z, x, y);
                 byte[] tileData = tile == null ? null : tile.getData();
                 data = tileData == null ? null : plainTile(tileData);
             }
@@ -331,7 +331,7 @@ public class BundledMapSourceSource implements Closeable {
             Triple tile = (Triple) it.next();
             byte[] data = null;
             try {
-                LocalTileArchive.Tile archiveTile = this.archive.tile(
+                LocalTileArchive$Tile archiveTile = this.archive.tile(
                         ((Integer) tile.getFirst()).intValue(),
                         ((Integer) tile.getSecond()).intValue(),
                         ((Integer) tile.getThird()).intValue());

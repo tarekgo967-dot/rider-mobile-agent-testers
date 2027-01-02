@@ -80,19 +80,19 @@ public class DataApiSource {
         return text;
     }
 
-    private static DataApiClient.Outcome outcome(
-            GatewayClient.Answer answer) {
-        return new DataApiClient.Outcome(answer.getOk(), answer.getCode(),
+    private static DataApiClient$Outcome outcome(
+            GatewayClient$Answer answer) {
+        return new DataApiClient$Outcome(answer.getOk(), answer.getCode(),
             answer.getData());
     }
 
-    private static String statusText(GatewayClient.Answer answer) {
+    private static String statusText(GatewayClient$Answer answer) {
         if (answer.getOk()) return "ok";
         String code = answer.getCode();
         return code == null ? "-" : code;
     }
 
-    private static void logAnswer(String name, GatewayClient.Answer answer,
+    private static void logAnswer(String name, GatewayClient$Answer answer,
             boolean withBody) {
         String line = "write-call name=" + name
             + " status=" + statusText(answer)
@@ -109,7 +109,7 @@ public class DataApiSource {
         Log.i(TAG, line);
     }
 
-    public final DataApiClient.Outcome claimSupport(String orderId,
+    public final DataApiClient$Outcome claimSupport(String orderId,
             String kind, String note, double[] gps) throws JSONException {
         Intrinsics.checkNotNullParameter(orderId, "orderId");
         Intrinsics.checkNotNullParameter(kind, "kind");
@@ -132,13 +132,13 @@ public class DataApiSource {
         Log.i(TAG, "write-call name=/rider/instapay-claim order=" + orderId
             + " kind=" + kind
             + " note_len=" + note.length());
-        GatewayClient.Answer answer = new PostgrestClient(jwt).riderPost(
+        GatewayClient$Answer answer = new PostgrestClient(jwt).riderPost(
             "/rider/rider_instapay_claim", Home104.wrap(body));
         logAnswer("/rider/instapay-claim", answer, false);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome courierState(String subject,
+    public final DataApiClient$Outcome courierState(String subject,
             String columns) throws JSONException {
         Intrinsics.checkNotNullParameter(subject, "subject");
         Intrinsics.checkNotNullParameter(columns, "columns");
@@ -148,26 +148,26 @@ public class DataApiSource {
         filter.put("value", subject);
         JSONArray filters = new JSONArray();
         filters.put(filter);
-        GatewayClient.Answer answer = new PostgrestClient(jwt).table(
+        GatewayClient$Answer answer = new PostgrestClient(jwt).table(
             "courier_state", columns, filters, 1, null);
         if (!answer.getOk()) {
             String code = answer.getCode();
             Log.w(TAG, "data-refused route=table:courier_state code="
                 + (code == null ? "-" : code));
-            return new DataApiClient.Outcome(false,
+            return new DataApiClient$Outcome(false,
                 code == null ? "GATEWAY_REJECTED" : code, null);
         }
         JSONObject data = answer.getData();
         JSONArray rows = data == null ? null : data.optJSONArray("rows");
         if (rows != null && rows.length() != 0) {
-            return new DataApiClient.Outcome(true, null,
+            return new DataApiClient$Outcome(true, null,
                 rows.optJSONObject(0));
         }
         Log.i(TAG, "data-no-row");
-        return new DataApiClient.Outcome(false, "NO_ROW", null);
+        return new DataApiClient$Outcome(false, "NO_ROW", null);
     }
 
-    public final DataApiClient.Outcome dayOpenIfNeeded(Context context)
+    public final DataApiClient$Outcome dayOpenIfNeeded(Context context)
             throws JSONException {
         Intrinsics.checkNotNullParameter(context, "context");
         SimpleDateFormat dayFormat = new SimpleDateFormat("yyyy-MM-dd",
@@ -183,9 +183,9 @@ public class DataApiSource {
         if (Intrinsics.areEqual(prefs.getString("day-open", null), day)) {
             Log.i(TAG, "day-open skipped reason=already-open day=" + day
                 + " at=" + at);
-            return new DataApiClient.Outcome(true, null, null);
+            return new DataApiClient$Outcome(true, null, null);
         }
-        GatewayClient.Answer answer = new PostgrestClient(jwt).mutateRpc(
+        GatewayClient$Answer answer = new PostgrestClient(jwt).mutateRpc(
             "rider_day_open", new JSONObject(),
             UUID.randomUUID().toString());
         String body = "-";
@@ -205,7 +205,7 @@ public class DataApiSource {
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome deliver(String orderId,
+    public final DataApiClient$Outcome deliver(String orderId,
             long expectedVersion, long collectionMinor, String evidence,
             double[] gps, String key) throws JSONException {
         Intrinsics.checkNotNullParameter(orderId, "orderId");
@@ -231,20 +231,20 @@ public class DataApiSource {
                 + " collected_minor=" + collectionMinor
                 + " gps=" + (gps == null ? "absent" : "present")
                 + " key=" + key);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .leaderActionWrite(body, key);
         logAnswer("leader_v2_action.rider_report", answer, true);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome rpc(String function,
+    public final DataApiClient$Outcome rpc(String function,
             JSONObject body) {
         Intrinsics.checkNotNullParameter(function, "function");
         Intrinsics.checkNotNullParameter(body, "body");
         return outcome(new PostgrestClient(jwt).rpc(function, body));
     }
 
-    public final DataApiClient.Outcome setWorking(String courierId,
+    public final DataApiClient$Outcome setWorking(String courierId,
             boolean working, String phone) throws JSONException {
         Intrinsics.checkNotNullParameter(courierId, "courierId");
         String phoneText = phone == null || StringsKt.isBlank(phone)
@@ -253,13 +253,13 @@ public class DataApiSource {
             + courierId
             + " working=" + working
             + " phone=" + phoneText);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .setWorking(courierId, working, phone);
         logAnswer("courier_state.upsert", answer, true);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome shiftAck(JSONObject p, String key)
+    public final DataApiClient$Outcome shiftAck(JSONObject p, String key)
             throws JSONException {
         Intrinsics.checkNotNullParameter(p, "p");
         Intrinsics.checkNotNullParameter(key, "key");
@@ -267,13 +267,13 @@ public class DataApiSource {
             + p.optString("plan_id")
             + " starts_at=" + p.optString("expected_starts_at")
             + " key=" + key);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .leaderActionWrite(p, key);
         logAnswer("leader_v2_action.rider_shift_ack", answer, false);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome shiftEnd(String expectedShiftId,
+    public final DataApiClient$Outcome shiftEnd(String expectedShiftId,
             String key) throws JSONException {
         Intrinsics.checkNotNullParameter(expectedShiftId,
             "expectedShiftId");
@@ -283,13 +283,13 @@ public class DataApiSource {
             + expectedShiftId
             + " at=" + at
             + " key=" + key);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .shiftEnd(key, expectedShiftId, at);
         logAnswer("rider_v2_shift_end", answer, true);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome shiftStart(JSONObject p, String key)
+    public final DataApiClient$Outcome shiftStart(JSONObject p, String key)
             throws JSONException {
         Log.i("RiderOverlay", p.toString());
         Intrinsics.checkNotNullParameter(p, "p");
@@ -300,14 +300,14 @@ public class DataApiSource {
                 + " starts_at=" + p.optString("expected_starts_at")
                 + " route_locked=" + p.has("ordered_order_ids")
                 + " key=" + key);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .leaderActionWrite(p, key);
         logAnswer("leader_v2_action.rider_shift_start", answer, true);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome state() throws JSONException {
-        GatewayClient.Answer answer = new PostgrestClient(jwt).state();
+    public final DataApiClient$Outcome state() throws JSONException {
+        GatewayClient$Answer answer = new PostgrestClient(jwt).state();
         String code = answer.getCode();
         Long version = answer.getVersion();
         Log.i(TAG, "orders-fetch state ok=" + answer.getOk()
@@ -317,7 +317,7 @@ public class DataApiSource {
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome stopArrive(String orderId,
+    public final DataApiClient$Outcome stopArrive(String orderId,
             String arrivedAtIso, String key) throws JSONException {
         Intrinsics.checkNotNullParameter(orderId, "orderId");
         Intrinsics.checkNotNullParameter(arrivedAtIso, "arrivedAtIso");
@@ -333,13 +333,13 @@ public class DataApiSource {
             + orderId
             + " at=" + arrivedAtIso
             + " key=" + key);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .leaderActionWrite(body, key);
         logAnswer("leader_v2_action.stop_arrive", answer, true);
         return outcome(answer);
     }
 
-    public final DataApiClient.Outcome warehouseReceive(String orderId,
+    public final DataApiClient$Outcome warehouseReceive(String orderId,
             long expectedVersion, String key) throws JSONException {
         Intrinsics.checkNotNullParameter(orderId, "orderId");
         Intrinsics.checkNotNullParameter(key, "key");
@@ -356,7 +356,7 @@ public class DataApiSource {
                 + orderId
                 + " version=" + expectedVersion
                 + " key=" + key);
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
             .leaderActionWrite(body, key);
         logAnswer("leader_v2_action.assignment_warehouse_receive", answer,
             true);
@@ -364,7 +364,7 @@ public class DataApiSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.DataApiClient بنفس الترتيب
-    public static dev.togo.rider.offlinemap.DataApiClient.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.DataApiClient.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.DataApiClient$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.DataApiClient$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

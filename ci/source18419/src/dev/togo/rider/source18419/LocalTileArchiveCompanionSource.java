@@ -17,13 +17,13 @@ import kotlin.jvm.internal.Intrinsics;
 public class LocalTileArchiveCompanionSource {
     protected LocalTileArchiveCompanionSource() { }
 
-    public final LocalTileArchiveOpenedSource openAsset(AssetManager assets)
+    public final LocalTileArchive$Opened openAsset(AssetManager assets)
             throws java.io.IOException {
         AssetFileDescriptor openFd = assets.openFd("egypt.pmtiles");
         Intrinsics.checkNotNullExpressionValue(openFd, "openFd(...)");
         FileChannel channel = new FileInputStream(openFd.getFileDescriptor()).getChannel();
         Intrinsics.checkNotNullExpressionValue(channel, "getChannel(...)");
-        return new LocalTileArchiveOpenedSource(channel, openFd.getStartOffset(),
+        return new LocalTileArchive$Opened(channel, openFd.getStartOffset(),
                 openFd.getLength(), openFd);
     }
 
