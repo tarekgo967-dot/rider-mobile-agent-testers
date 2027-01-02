@@ -1,8 +1,3 @@
-import dev.togo.rider.source18419.DownloadGuardSource;
-import dev.togo.rider.source18419.InstallSessionSource;
-import dev.togo.rider.source18419.UpdateCardTextSource;
-import dev.togo.rider.source18419.UpdateServiceCompanionSource;
-import dev.togo.rider.source18419.UpdateServiceSource;
 import dev.togo.rider.offlinemap.DownloadGuard;
 import dev.togo.rider.offlinemap.InstallSession;
 import dev.togo.rider.offlinemap.UpdateCardContent;

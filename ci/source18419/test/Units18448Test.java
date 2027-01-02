@@ -1,9 +1,3 @@
-import dev.togo.rider.source18419.ShiftAlarmReceiverSource;
-import dev.togo.rider.source18419.ShiftAlarmSource;
-import dev.togo.rider.source18419.ShiftCardSource;
-import dev.togo.rider.source18419.ShiftCountsCompanionSource;
-import dev.togo.rider.source18419.ShiftGateSource;
-import dev.togo.rider.source18419.ShiftSheetViewSource;
 import dev.togo.rider.offlinemap.OrderRow;
 import dev.togo.rider.offlinemap.ShiftAlarm;
 import dev.togo.rider.offlinemap.ShiftAlarmReceiver;

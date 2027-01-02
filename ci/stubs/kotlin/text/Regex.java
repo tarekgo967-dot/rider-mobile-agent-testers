@@ -1,5 +1,4 @@
 package kotlin.text;
-import kotlin.text.MatchResult.Destructured;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;

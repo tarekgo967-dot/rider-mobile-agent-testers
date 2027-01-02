@@ -7,5 +7,4 @@ public final class MapSheet$$ExternalSyntheticLambda0
     public MapSheet$$ExternalSyntheticLambda0(MapSheet sheet) {
         super(sheet);
     }
-    public void onClick(android.view.View view) {}
 }

@@ -16,7 +16,7 @@ public class MainActivity
     public void home102SignOut() {}
     public void home102Reload() {}
     public static HomeOverlay access$getHome$p(MainActivity a) { return null; }
-    public static java.util.List access$getStopOrders$p(MainActivity a) { return null; }
+    public static java.util.List<OrdersPage.Order> access$getStopOrders$p(MainActivity a) { return null; }
     public static void access$renderMapSheet(MainActivity a) { }
     public static class ShiftStart extends dev.togo.rider.source18419.ShiftStartSource {
         public ShiftStart(boolean ok, boolean reconciled, String error, String message) { super(ok, reconciled, error, message); }
@@ -446,4 +446,8 @@ public class MainActivity
     public static void access$r8$lambda$udAkxuo5HB1Ek7Rd6kxdh_HiJyg(dev.togo.rider.offlinemap.MainActivity a0, java.util.List a1) {  }
     public static void access$r8$lambda$vEzIAsHwlIwiZxZtIX5v_ipo0gc(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.MapInstaller a1, boolean a2, dev.togo.rider.offlinemap.MapPendingView a3) {  }
     public static void access$r8$lambda$p64vyScnft3x_Wptu_wSJFMEJ08(dev.togo.rider.offlinemap.DataApiClient.Outcome a0, dev.togo.rider.offlinemap.MainActivity a1) {  }
+
+    public boolean nav053AfterDelivery(String id) { return false; }
+    public void nav053StampOthers(dev.togo.rider.offlinemap.LocationSource.Fix fix) { }
+
 }

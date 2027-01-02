@@ -106,4 +106,8 @@ public class CollectionsKt {
         for (Object item : elements) out.add(item);
         return out;
     }
+
+    public static java.util.List createListBuilder() { return new java.util.ArrayList(); }
+    public static java.util.List build(java.util.List l) { return l; }
+
 }

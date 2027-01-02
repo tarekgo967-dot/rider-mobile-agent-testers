@@ -1,37 +1,3 @@
-import dev.togo.rider.offlinemap.Assignments;
-import dev.togo.rider.offlinemap.AuthClient;
-import dev.togo.rider.offlinemap.AuthDoor;
-import dev.togo.rider.offlinemap.BreakFlag;
-import dev.togo.rider.offlinemap.CrashLog;
-import dev.togo.rider.offlinemap.DeliveryGate;
-import dev.togo.rider.offlinemap.NextShift;
-import dev.togo.rider.offlinemap.PendingDelivery;
-import dev.togo.rider.offlinemap.RiderName;
-import dev.togo.rider.offlinemap.SessionGate;
-import dev.togo.rider.offlinemap.SessionRecovery;
-import dev.togo.rider.offlinemap.Signing;
-import dev.togo.rider.offlinemap.TogoApp;
-import dev.togo.rider.offlinemap.Typefaces;
-import dev.togo.rider.offlinemap.WaLink;
-import dev.togo.rider.offlinemap.WalletPage;
-import dev.togo.rider.offlinemap.WriteKey;
-import dev.togo.rider.source18419.AssignmentsSource;
-import dev.togo.rider.source18419.AuthClientCompanionSource;
-import dev.togo.rider.source18419.AuthDoorSource;
-import dev.togo.rider.source18419.BreakFlagSource;
-import dev.togo.rider.source18419.CrashLogSource;
-import dev.togo.rider.source18419.DeliveryGateSource;
-import dev.togo.rider.source18419.NextShiftCompanionSource;
-import dev.togo.rider.source18419.PendingDeliverySource;
-import dev.togo.rider.source18419.RiderNameSource;
-import dev.togo.rider.source18419.SessionGateSource;
-import dev.togo.rider.source18419.SessionRecoverySource;
-import dev.togo.rider.source18419.SigningSource;
-import dev.togo.rider.source18419.TogoAppSource;
-import dev.togo.rider.source18419.TypefacesSource;
-import dev.togo.rider.source18419.WaLinkSource;
-import dev.togo.rider.source18419.WalletPageCompanionSource;
-import dev.togo.rider.source18419.WriteKeySource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.Method;
@@ -54,15 +20,15 @@ public class Units18454Test {
 
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
-        ok(Class.forName("dev.togo.rider.offlinemap.WalletPage.Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.WalletPage$Companion")
                 .getSuperclass() == WalletPageCompanionSource.class,
            "WalletPage Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.NextShift.Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.NextShift$Companion")
                 .getSuperclass() == NextShiftCompanionSource.class,
            "NextShift Companion wrapper");
         ok(BreakFlag.class.getSuperclass() == BreakFlagSource.class,
            "BreakFlag wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.AuthClient.Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.AuthClient$Companion")
                 .getSuperclass() == AuthClientCompanionSource.class,
            "AuthClient Companion wrapper");
         ok(Signing.class.getSuperclass() == SigningSource.class,

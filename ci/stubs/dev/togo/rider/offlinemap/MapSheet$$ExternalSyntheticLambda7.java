@@ -6,5 +6,4 @@ public final class MapSheet$$ExternalSyntheticLambda7
         implements android.view.View.OnClickListener {
     public MapSheet$$ExternalSyntheticLambda7(
             kotlin.jvm.functions.Function0 fn) { super(fn); }
-    public void onClick(android.view.View view) {}
 }

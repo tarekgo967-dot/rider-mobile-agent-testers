@@ -8,4 +8,7 @@ public class MapsKt {
         Map out = new java.util.LinkedHashMap();
         for (kotlin.Pair p : pairs) out.put(p.getFirst(), p.getSecond());
         return out; }
+
+    public static int mapCapacity(int n) { return n; }
+
 }

@@ -1,19 +1,3 @@
-import dev.togo.rider.source18419.EtaFmtSource;
-import dev.togo.rider.source18419.NavBgServiceSource;
-import dev.togo.rider.source18419.NavCameraSource;
-import dev.togo.rider.source18419.NavRunnerCompanionSource;
-import dev.togo.rider.source18419.NavRunnerFailureBusySource;
-import dev.togo.rider.source18419.NavRunnerFailureNoDestinationSource;
-import dev.togo.rider.source18419.NavRunnerFailureNoFixSource;
-import dev.togo.rider.source18419.NavRunnerFailureNoRouteSource;
-import dev.togo.rider.source18419.NavRunnerFailureSource;
-import dev.togo.rider.source18419.NavRunnerSource;
-import dev.togo.rider.source18419.RouteWindowSource;
-import dev.togo.rider.source18419.WayNameIndexCompanionSource;
-import dev.togo.rider.source18419.WayNameIndexDecodedTileSource;
-import dev.togo.rider.source18419.WayNameIndexNamedRoadSource;
-import dev.togo.rider.source18419.WayNameIndexProtoSource;
-import dev.togo.rider.source18419.WayNameIndexSource;
 import dev.togo.rider.offlinemap.EtaFmt;
 import dev.togo.rider.offlinemap.LocalTileArchive;
 import dev.togo.rider.offlinemap.NavBgService;
@@ -57,17 +41,17 @@ public class Units18451Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
         ok(NavRunner.class.getSuperclass() == NavRunnerSource.class, "NavRunner wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.nav.NavRunner.Companion").getSuperclass() == NavRunnerCompanionSource.class, "NavRunner Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.nav.NavRunner$Companion").getSuperclass() == NavRunnerCompanionSource.class, "NavRunner Companion wrapper");
         ok(NavRunner.Failure.class.getSuperclass() == NavRunnerFailureSource.class, "Failure wrapper");
         ok(NavRunner.Failure.Busy.class.getSuperclass() == NavRunnerFailureBusySource.class, "Busy wrapper");
         ok(NavRunner.Failure.NoDestination.class.getSuperclass() == NavRunnerFailureNoDestinationSource.class, "NoDestination wrapper");
         ok(NavRunner.Failure.NoFix.class.getSuperclass() == NavRunnerFailureNoFixSource.class, "NoFix wrapper");
         ok(NavRunner.Failure.NoRoute.class.getSuperclass() == NavRunnerFailureNoRouteSource.class, "NoRoute wrapper");
         ok(WayNameIndex.class.getSuperclass() == WayNameIndexSource.class, "WayNameIndex wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex.Companion").getSuperclass() == WayNameIndexCompanionSource.class, "WayName Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex.Proto").getSuperclass() == WayNameIndexProtoSource.class, "Proto wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex.NamedRoad").getSuperclass() == WayNameIndexNamedRoadSource.class, "NamedRoad wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex.DecodedTile").getSuperclass() == WayNameIndexDecodedTileSource.class, "DecodedTile wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Companion").getSuperclass() == WayNameIndexCompanionSource.class, "WayName Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Proto").getSuperclass() == WayNameIndexProtoSource.class, "Proto wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$NamedRoad").getSuperclass() == WayNameIndexNamedRoadSource.class, "NamedRoad wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$DecodedTile").getSuperclass() == WayNameIndexDecodedTileSource.class, "DecodedTile wrapper");
         ok(NavBgService.class.getSuperclass() == NavBgServiceSource.class, "NavBgService wrapper");
         ok(NavBgServiceSource.class.getSuperclass() == android.app.Service.class, "NavBgService Service");
         ok(android.location.LocationListener.class.isAssignableFrom(NavBgService.class), "NavBgService LocationListener");
@@ -178,20 +162,20 @@ public class Units18451Test {
         WayNameIndex index = new WayNameIndex(new LocalTileArchive());
         eq(index.nameAt(30, 31, 40), null, "nameAt no tile");
         eq(WayNameIndex.nameAt$default(index, 30, 31, 0, 4, null), null, "nameAt$default no tile");
-        Class protoClass = Class.forName("dev.togo.rider.offlinemap.WayNameIndex.Proto");
+        Class protoClass = Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Proto");
         Constructor protoCtor = protoClass.getDeclaredConstructor(byte[].class);
         protoCtor.setAccessible(true);
         Object proto = protoCtor.newInstance(new byte[]{(byte) 0x96, 0x01});
         Method varint = protoClass.getMethod("varint");
         eq(varint.invoke(proto), Long.valueOf(150), "Proto varint 150");
-        Class roadClass = Class.forName("dev.togo.rider.offlinemap.WayNameIndex.NamedRoad");
+        Class roadClass = Class.forName("dev.togo.rider.offlinemap.WayNameIndex$NamedRoad");
         Constructor roadCtor = roadClass.getDeclaredConstructor(String.class, List.class);
         roadCtor.setAccessible(true);
         Object road = roadCtor.newInstance("شارع", Collections.singletonList(new double[]{0, 0, 10, 0}));
         eq(roadClass.getMethod("getName").invoke(road), "شارع", "NamedRoad name");
         close(((Double) roadClass.getMethod("distanceUnitsTo", double.class, double.class)
             .invoke(road, 5.0, 3.0)).doubleValue(), 3.0, "NamedRoad distance");
-        Class companionClass = Class.forName("dev.togo.rider.offlinemap.WayNameIndex.Companion");
+        Class companionClass = Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Companion");
         Constructor companionCtor = companionClass.getDeclaredConstructor(
             kotlin.jvm.internal.DefaultConstructorMarker.class);
         companionCtor.setAccessible(true);

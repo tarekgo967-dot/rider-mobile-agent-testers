@@ -1,9 +1,3 @@
-import dev.togo.rider.offlinemap.Dropdown;
-import dev.togo.rider.offlinemap.OrdersPeek;
-import dev.togo.rider.offlinemap.UiPatch;
-import dev.togo.rider.source18419.DropdownCompanionSource;
-import dev.togo.rider.source18419.DropdownSource;
-import dev.togo.rider.source18419.UiPatchSource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.Modifier;
@@ -28,10 +22,10 @@ public class Units18456Test {
            "Dropdown wrapper");
         ok(DropdownSource.class.getSuperclass()
                 == android.widget.FrameLayout.class, "DropdownSource FrameLayout");
-        ok(Class.forName("dev.togo.rider.offlinemap.Dropdown.Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.Dropdown$Companion")
                 .getSuperclass() == DropdownCompanionSource.class,
            "Dropdown Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.Dropdown.CardOutline")
+        ok(Class.forName("dev.togo.rider.offlinemap.Dropdown$CardOutline")
                 .getSuperclass() == DropdownSource.CardOutline.class,
            "Dropdown CardOutline wrapper");
         ok(DropdownSource.CardOutline.class.getSuperclass()

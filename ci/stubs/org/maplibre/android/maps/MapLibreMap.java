@@ -52,4 +52,15 @@ public class MapLibreMap {
     }
     // 18475 stub تجميع
     public void triggerRepaint() { }
+
+    public org.maplibre.android.maps.Style getStyle() { return null; }
+    public org.maplibre.android.maps.UiSettings getUiSettings() { return null; }
+    public void setCameraPosition(org.maplibre.android.camera.CameraPosition p) { }
+    public org.maplibre.android.camera.CameraPosition getCameraForLatLngBounds(org.maplibre.android.geometry.LatLngBounds b, int[] padding) { return null; }
+    public void addOnMapLongClickListener(OnMapLongClickListener l) { }
+    public interface OnMapLongClickListener { boolean onMapLongClick(org.maplibre.android.geometry.LatLng p); }
+    public void setMinZoomPreference(double z) { }
+    public void setMaxZoomPreference(double z) { }
+    public void setStyle(org.maplibre.android.maps.Style.Builder b, org.maplibre.android.maps.Style.OnStyleLoaded l) { }
+
 }

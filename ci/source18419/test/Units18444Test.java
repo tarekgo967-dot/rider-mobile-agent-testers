@@ -1,10 +1,3 @@
-import dev.togo.rider.offlinemap.OrderCard;
-import dev.togo.rider.offlinemap.OrdersPage;
-import dev.togo.rider.offlinemap.OrdersPage.Filter;
-import dev.togo.rider.offlinemap.OrdersPeek;
-import dev.togo.rider.source18419.OrderCardSource;
-import dev.togo.rider.source18419.OrdersPageSource;
-import dev.togo.rider.source18419.OrdersPeekSource;
 import android.content.Context;
 import android.view.View;
 import android.widget.DatePicker;

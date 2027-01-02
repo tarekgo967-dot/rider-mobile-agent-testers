@@ -9,4 +9,13 @@ public class MapView extends android.widget.FrameLayout {
         void onDidFinishRenderingFrame(boolean fully, double fps,
                 double frameTime);
     }
+
+    public void onCreate(android.os.Bundle b) { }
+    public void onStart() { } public void onResume() { } public void onPause() { }
+    public void onStop() { } public void onDestroy() { } public void onLowMemory() { }
+    public void onSaveInstanceState(android.os.Bundle b) { }
+    public void addOnDidFailLoadingMapListener(Object l) { }
+    public void addOnDidFinishRenderingFrameListener(Object l) { }
+    public void getMapAsync(Object l) { }
+
 }

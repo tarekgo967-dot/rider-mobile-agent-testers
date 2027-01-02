@@ -1,9 +1,3 @@
-import dev.togo.rider.source18419.RatingPageSource;
-import dev.togo.rider.source18419.ReturnPointPromptSource;
-import dev.togo.rider.source18419.RewardDialogSource;
-import dev.togo.rider.source18419.TourCompanionSource;
-import dev.togo.rider.source18419.TourSource;
-import dev.togo.rider.source18419.ZoneColorSource;
 import dev.togo.rider.offlinemap.NotificationCenter;
 import dev.togo.rider.offlinemap.RatingPage;
 import dev.togo.rider.offlinemap.ReturnPointPrompt;

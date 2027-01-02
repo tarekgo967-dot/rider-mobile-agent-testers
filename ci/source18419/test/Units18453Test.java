@@ -1,14 +1,3 @@
-import dev.togo.rider.source18419.ExpandableSurfaceCompanionSource;
-import dev.togo.rider.source18419.ExpandableSurfaceSource;
-import dev.togo.rider.source18419.FlowRowSource;
-import dev.togo.rider.source18419.MapInstallerCompanionSource;
-import dev.togo.rider.source18419.MapInstallerSource;
-import dev.togo.rider.source18419.MapPendingViewSource;
-import dev.togo.rider.source18419.SheetDragSource;
-import dev.togo.rider.source18419.StartupSplashViewCompanionSource;
-import dev.togo.rider.source18419.StartupSplashViewSource;
-import dev.togo.rider.source18419.StatusStripSource;
-import dev.togo.rider.source18419.SurfaceDrawableSource;
 import dev.togo.rider.offlinemap.ExpandableSurface;
 import dev.togo.rider.offlinemap.FlowRow;
 import dev.togo.rider.offlinemap.MapInstaller;
@@ -39,13 +28,13 @@ public class Units18453Test {
         // وراثة الغلافات
         ok(MapInstaller.class.getSuperclass() == MapInstallerSource.class,
            "MapInstaller wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.MapInstaller.Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.MapInstaller$Companion")
                 .getSuperclass() == MapInstallerCompanionSource.class,
            "MapInstaller Companion wrapper");
         ok(ExpandableSurface.class.getSuperclass()
                 == ExpandableSurfaceSource.class, "Expandable wrapper");
         ok(Class.forName(
-                "dev.togo.rider.offlinemap.ExpandableSurface.Companion")
+                "dev.togo.rider.offlinemap.ExpandableSurface$Companion")
                 .getSuperclass() == ExpandableSurfaceCompanionSource.class,
            "Expandable Companion wrapper");
         ok(SurfaceDrawable.class.getSuperclass()
@@ -57,7 +46,7 @@ public class Units18453Test {
         ok(StartupSplashView.class.getSuperclass()
                 == StartupSplashViewSource.class, "Startup wrapper");
         ok(Class.forName(
-                "dev.togo.rider.offlinemap.StartupSplashView.Companion")
+                "dev.togo.rider.offlinemap.StartupSplashView$Companion")
                 .getSuperclass() == StartupSplashViewCompanionSource.class,
            "Startup Companion wrapper");
         ok(MapPendingView.class.getSuperclass() == MapPendingViewSource.class,
