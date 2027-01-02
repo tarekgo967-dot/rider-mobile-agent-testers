@@ -234,7 +234,7 @@ public class NotificationsPageSource extends FrameLayout {
             ((ViewGroup.MarginLayoutParams) layoutParams).topMargin = (this$0.insetTop + this$0.dp(70)) - this$0.dp(7);
             this$0.surface.requestLayout();
             CappedScroll cappedScroll = this$0.scroll;
-            Intrinsics.checkNotNull(cappedScroll, "null cannot be cast to non-null type dev.togo.rider.offlinemap.NotificationsPageSource.CappedScroll");
+            Intrinsics.checkNotNull(cappedScroll, "null cannot be cast to non-null type dev.togo.rider.offlinemap.NotificationsPage.CappedScroll");
             cappedScroll.setMaxHeight(RangesKt.coerceAtLeast(((this$0.getResources().getDisplayMetrics().heightPixels - this$0.dp(200)) - this$0.insetTop) - insets2.bottom, this$0.dp(200)));
         }
         return insets;
