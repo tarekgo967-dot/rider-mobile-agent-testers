@@ -12,7 +12,7 @@ import dev.togo.rider.offlinemap.MainActivity;
 public final class BreakStartRunnable implements Runnable {
     private final MainActivity activity;
 
-    public BreakStartRunnable(MainActivity activity {
+    public BreakStartRunnable(MainActivity activity) {
         this.activity = activity;
     }
 

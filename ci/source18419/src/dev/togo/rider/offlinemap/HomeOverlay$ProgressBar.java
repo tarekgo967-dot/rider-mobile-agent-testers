@@ -16,7 +16,7 @@ public final class HomeOverlay$ProgressBar extends View {
     private final Paint paint;
     private int progress;
 
-    public HomeOverlay$ProgressBar(Context context {
+    public HomeOverlay$ProgressBar(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.paint = new Paint(1);

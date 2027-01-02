@@ -15,7 +15,7 @@ public final class MapSheet$PhoneClick
     private final Context ctx;
     private final String num;
 
-    public MapSheet$PhoneClick(Context ctx, String num {
+    public MapSheet$PhoneClick(Context ctx, String num) {
         this.ctx = ctx;
         this.num = num;
     }

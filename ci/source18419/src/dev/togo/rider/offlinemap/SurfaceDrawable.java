@@ -21,7 +21,7 @@ public final class SurfaceDrawable extends Drawable {
     private final RectF rect;
     private float topRadius;
 
-    public SurfaceDrawable(int color {
+    public SurfaceDrawable(int color) {
         Paint paint = new Paint(1);
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(color);

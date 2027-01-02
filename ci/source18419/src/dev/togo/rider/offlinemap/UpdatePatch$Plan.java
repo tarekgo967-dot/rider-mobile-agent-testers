@@ -16,7 +16,7 @@ public final class UpdatePatch$Plan {
     protected final String sha256;
     protected final long size;
 
-    public UpdatePatch$Plan(int from, String url, String sha256, long size {
+    public UpdatePatch$Plan(int from, String url, String sha256, long size) {
         Intrinsics.checkNotNullParameter(url, "url");
         Intrinsics.checkNotNullParameter(sha256, "sha256");
         this.from = from;

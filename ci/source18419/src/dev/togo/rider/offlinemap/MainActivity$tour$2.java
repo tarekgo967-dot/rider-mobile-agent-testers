@@ -14,7 +14,7 @@ import kotlin.text.StringsKt;
 public final class MainActivity$tour$2 extends Lambda implements Function1 {
     public final MainActivity this$0;
 
-    public MainActivity$tour$2(MainActivity this_0 {
+    public MainActivity$tour$2(MainActivity this_0) {
         super(1);
         this.this$0 = this_0;
     }

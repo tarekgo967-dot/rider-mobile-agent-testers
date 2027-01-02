@@ -13,7 +13,7 @@ import kotlin.jvm.internal.Lambda;
 public final class MainActivity$supportPage$5 extends Lambda implements Function4 {
     public final MainActivity this$0;
 
-    public MainActivity$supportPage$5(MainActivity this$0 {
+    public MainActivity$supportPage$5(MainActivity this$0) {
         super(4);
         this.this$0 = this$0;
     }

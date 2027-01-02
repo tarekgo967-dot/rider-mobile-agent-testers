@@ -15,7 +15,7 @@ public final class MainActivity$openLoginDoor$page$1$1 extends Lambda implements
     public final MainActivity this$0;
     public final LoginPage $it;
 
-    public MainActivity$openLoginDoor$page$1$1(MainActivity this$0, LoginPage it {
+    public MainActivity$openLoginDoor$page$1$1(MainActivity this$0, LoginPage it) {
         super(2);
         this.this$0 = this$0;
         this.$it = it;

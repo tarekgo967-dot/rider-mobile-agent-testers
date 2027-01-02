@@ -15,7 +15,7 @@ public final class MapSheet$showNext$detScroll$1$2
         extends ViewOutlineProvider {
     public final MapSheet this$0;
 
-    public MapSheet$showNext$detScroll$1$2(MapSheet this0 {
+    public MapSheet$showNext$detScroll$1$2(MapSheet this0) {
         this.this$0 = this0;
     }
 

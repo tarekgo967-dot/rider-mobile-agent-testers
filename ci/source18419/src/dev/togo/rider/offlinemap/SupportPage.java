@@ -77,7 +77,7 @@ public final class SupportPage extends FrameLayout {
     private boolean stateError;
     private int terms;
 
-    public SupportPage(Context context {
+    public SupportPage(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.logTag = "RiderSupport";

@@ -8,7 +8,7 @@ import kotlin.comparisons.ComparisonsKt;
  * الغلاف بنفس الاسم public final يرث هذا السورس. */
 public final class MapSheet$snapToLineBoundary$$inlined$sortedBy$1
         implements Comparator {
-    public MapSheet$snapToLineBoundary$$inlined$sortedBy$1( {
+    public MapSheet$snapToLineBoundary$$inlined$sortedBy$1() {
     }
 
     @Override

@@ -22,7 +22,7 @@ public final class MainActivity$openOrders$page$1$6 extends Lambda implements Fu
     public final MainActivity this$0;
     public final OrdersPage $it;
 
-    public MainActivity$openOrders$page$1$6(MainActivity this$0, OrdersPage it {
+    public MainActivity$openOrders$page$1$6(MainActivity this$0, OrdersPage it) {
         super(1);
         this.this$0 = this$0;
         this.$it = it;

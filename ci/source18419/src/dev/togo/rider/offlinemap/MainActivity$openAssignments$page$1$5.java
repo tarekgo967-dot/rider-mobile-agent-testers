@@ -17,7 +17,7 @@ public final class MainActivity$openAssignments$page$1$5 extends Lambda implemen
     public final MainActivity this$0;
     public final AssignmentsPage $view;
 
-    public MainActivity$openAssignments$page$1$5(MainActivity this$0, AssignmentsPage view {
+    public MainActivity$openAssignments$page$1$5(MainActivity this$0, AssignmentsPage view) {
         super(2);
         this.this$0 = this$0;
         this.$view = view;

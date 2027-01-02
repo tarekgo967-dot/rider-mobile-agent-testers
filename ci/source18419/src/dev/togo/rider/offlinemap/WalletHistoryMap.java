@@ -9,7 +9,7 @@ import org.json.JSONObject;
  * وحقول entries؛ استثناء put المفحوص RuntimeException.
  */
 public final class WalletHistoryMap {
-    public WalletHistoryMap( {
+    public WalletHistoryMap() {
     }
 
     public static final JSONObject map(JSONArray array) {

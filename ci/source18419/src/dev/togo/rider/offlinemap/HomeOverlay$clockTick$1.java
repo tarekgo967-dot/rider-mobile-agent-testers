@@ -11,7 +11,7 @@ import dev.togo.rider.offlinemap.MapSheet;
 public final class HomeOverlay$clockTick$1 implements Runnable {
     public final HomeOverlay this$0;
 
-    public HomeOverlay$clockTick$1(HomeOverlay homeOverlay {
+    public HomeOverlay$clockTick$1(HomeOverlay homeOverlay) {
         this.this$0 = homeOverlay;
     }
 

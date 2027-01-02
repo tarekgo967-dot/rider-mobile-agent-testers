@@ -15,7 +15,7 @@ public final class MapSheet$NoteMovement extends LinkMovementMethod {
     private long downTime;
     private MapSheet$PhoneSpan downSpan;
 
-    public MapSheet$NoteMovement( {
+    public MapSheet$NoteMovement() {
     }
 
     private MapSheet$PhoneSpan spanAt(TextView textView,

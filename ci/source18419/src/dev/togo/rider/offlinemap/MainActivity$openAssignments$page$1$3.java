@@ -18,7 +18,7 @@ import kotlin.text.Regex;
 public final class MainActivity$openAssignments$page$1$3 extends Lambda implements Function1 {
     public final MainActivity this$0;
 
-    public MainActivity$openAssignments$page$1$3(MainActivity this$0 {
+    public MainActivity$openAssignments$page$1$3(MainActivity this$0) {
         super(1);
         this.this$0 = this$0;
     }

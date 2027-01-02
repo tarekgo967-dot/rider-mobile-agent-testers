@@ -14,7 +14,7 @@ import kotlin.ranges.RangesKt;
 public final class MapSheet$TrimTopText extends TextView {
     private int trimTop;
 
-    public MapSheet$TrimTopText(Context context {
+    public MapSheet$TrimTopText(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
     }

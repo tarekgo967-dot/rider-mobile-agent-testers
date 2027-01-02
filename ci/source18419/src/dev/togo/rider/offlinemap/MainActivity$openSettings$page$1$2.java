@@ -18,7 +18,7 @@ public final class MainActivity$openSettings$page$1$2 extends Lambda implements 
     public final SettingsPage $it;
     public final MainActivity this$0;
 
-    public MainActivity$openSettings$page$1$2(SettingsPage it, MainActivity this$0 {
+    public MainActivity$openSettings$page$1$2(SettingsPage it, MainActivity this$0) {
         super(1);
         this.$it = it;
         this.this$0 = this$0;
