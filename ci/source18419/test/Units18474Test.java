@@ -80,12 +80,12 @@ public class Units18474Test {
         ok(Modifier.isPublic(MainActivity$jwtTick$1$$ExternalSyntheticLambda0.class.getModifiers()) && Modifier.isFinal(MainActivity$jwtTick$1$$ExternalSyntheticLambda0.class.getModifiers()), "MainActivity$jwtTick$1$$ExternalSyntheticLambda0 public final");
         ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda0.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$jwtTick$1$$ExternalSyntheticLambda0 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
         ok(Modifier.isPublic(MainActivityJwtTick1ExternalSyntheticLambda0Source.class.getDeclaredField("f$0").getModifiers()), "MainActivity$jwtTick$1$$ExternalSyntheticLambda0 field f$0 public");
-        ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda0.class.getDeclaredMethod("run") != null, "MainActivity$jwtTick$1$$ExternalSyntheticLambda0 run()");
+        ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda0.class.getMethod("run") != null, "MainActivity$jwtTick$1$$ExternalSyntheticLambda0 run()");
         ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda1.class.getSuperclass() == MainActivityJwtTick1ExternalSyntheticLambda1Source.class, "MainActivity$jwtTick$1$$ExternalSyntheticLambda1 extends MainActivityJwtTick1ExternalSyntheticLambda1Source");
         ok(Modifier.isPublic(MainActivity$jwtTick$1$$ExternalSyntheticLambda1.class.getModifiers()) && Modifier.isFinal(MainActivity$jwtTick$1$$ExternalSyntheticLambda1.class.getModifiers()), "MainActivity$jwtTick$1$$ExternalSyntheticLambda1 public final");
         ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$jwtTick$1$$ExternalSyntheticLambda1 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
         ok(Modifier.isPublic(MainActivityJwtTick1ExternalSyntheticLambda1Source.class.getDeclaredField("f$0").getModifiers()), "MainActivity$jwtTick$1$$ExternalSyntheticLambda1 field f$0 public");
-        ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda1.class.getDeclaredMethod("run") != null, "MainActivity$jwtTick$1$$ExternalSyntheticLambda1 run()");
+        ok(MainActivity$jwtTick$1$$ExternalSyntheticLambda1.class.getMethod("run") != null, "MainActivity$jwtTick$1$$ExternalSyntheticLambda1 run()");
         ok(MainActivity$jwtTick$1.class.getSuperclass() == MainActivityJwtTick1Source.class, "MainActivity$jwtTick$1 extends MainActivityJwtTick1Source");
         ok(Modifier.isPublic(MainActivity$jwtTick$1.class.getModifiers()) && Modifier.isFinal(MainActivity$jwtTick$1.class.getModifiers()), "MainActivity$jwtTick$1 public final");
         ok(MainActivity$jwtTick$1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$jwtTick$1 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
