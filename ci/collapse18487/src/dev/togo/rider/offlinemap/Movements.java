@@ -348,10 +348,6 @@ public final class Movements {
 
 
 
-        public final void setAt(java.lang.String a0) {
-            dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.setAt(this, a0);
-            return;
-        }
 
 
     }
