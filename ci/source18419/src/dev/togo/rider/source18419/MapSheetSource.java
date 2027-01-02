@@ -21,6 +21,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import dev.togo.rider.offlinemap.FlowRow;
 import dev.togo.rider.offlinemap.MainActivity;
 import dev.togo.rider.offlinemap.MapSheet;
 import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda1;
@@ -765,7 +766,7 @@ public class MapSheetSource extends LinearLayout {
         if ((i2 & 4) != 0) {
             z = false;
         }
-        return mapSheet.text(f, i, z);
+        return ((MapSheetSource) mapSheet).text(f, i, z);
     }
 
     private final TextView text(float size, int color, boolean bold) {
@@ -795,7 +796,7 @@ public class MapSheetSource extends LinearLayout {
         if ((i & 2) != 0) {
             z = false;
         }
-        return mapSheet.heading(str, z);
+        return ((MapSheetSource) mapSheet).heading(str, z);
     }
 
     private final TextView note(String text, boolean center) {
@@ -810,7 +811,7 @@ public class MapSheetSource extends LinearLayout {
         if ((i & 2) != 0) {
             z = false;
         }
-        return mapSheet.note(str, z);
+        return ((MapSheetSource) mapSheet).note(str, z);
     }
 
     private final TextView primary(String text, int colour) {
@@ -829,9 +830,9 @@ public class MapSheetSource extends LinearLayout {
 
     public static /* synthetic */ TextView primary$default(MapSheet mapSheet, String str, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
-            i = mapSheet.PRI;
+            i = ((MapSheetSource) mapSheet).PRI;
         }
-        return mapSheet.primary(str, i);
+        return ((MapSheetSource) mapSheet).primary(str, i);
     }
 
     private final TextView link(String text) {
@@ -888,7 +889,7 @@ public class MapSheetSource extends LinearLayout {
     }
 
     public static /* synthetic */ View fact$default(MapSheet mapSheet, String str, String str2, Boolean bool, boolean z, boolean z2, int i, Object obj) {
-        return mapSheet.fact(str, str2, bool, (i & 8) != 0 ? false : z, (i & 16) != 0 ? false : z2);
+        return ((MapSheetSource) mapSheet).fact(str, str2, bool, (i & 8) != 0 ? false : z, (i & 16) != 0 ? false : z2);
     }
 
     private final View fact(String label, String value, Boolean cash, boolean wide, boolean noBorder) {
@@ -1408,7 +1409,7 @@ public class MapSheetSource extends LinearLayout {
         layoutParams.topMargin = dp(8);
         layoutParams.bottomMargin = dp(8);
         linearLayout.setLayoutParams(layoutParams);
-        Map mapOf = MapsKt.mapOf(TuplesKt.to("postponed_pending_review", "العميل طلب التأجيل — البلاغ بانتظار مراجعة الدعم"), TuplesKt.to("absent_pending_review", "العميل لم يرد — البلاغ بانتظار مراجعة الدعم"), TuplesKt.to("escalated_pending_review", "الطلب مُصعّد — بانتظار مراجعة الدعم"), TuplesKt.to("unknown_pending_review", "البلاغ بانتظار مراجعة الدعم"));
+        Map mapOf = MapsKt.mapOf(new kotlin.Pair[]{TuplesKt.to("postponed_pending_review", "العميل طلب التأجيل — البلاغ بانتظار مراجعة الدعم"), TuplesKt.to("absent_pending_review", "العميل لم يرد — البلاغ بانتظار مراجعة الدعم"), TuplesKt.to("escalated_pending_review", "الطلب مُصعّد — بانتظار مراجعة الدعم"), TuplesKt.to("unknown_pending_review", "البلاغ بانتظار مراجعة الدعم")});
         TextView text = text(14.0f, -11914752, true);
         text.setText("طلب معلّق بانتظار الدعم");
         text.setGravity(17);
@@ -2362,8 +2363,8 @@ public class MapSheetSource extends LinearLayout {
         return this.state;
     }
 
-    public static final int access$dp(MapSheet sheet, int v) {
-        return sheet.dp(v);
+    public static int access$dp(MapSheet sheet, int v) {
+        return ((MapSheetSource) sheet).dp(v);
     }
 
     public static void $r8$lambda$7zelp1GFH2MjgYgV1zafpPKTk6k(
