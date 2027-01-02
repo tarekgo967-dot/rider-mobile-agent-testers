@@ -6,6 +6,8 @@ public final class R {
         public static int ic_eye;
         public static int ic_eye_off;
         public static int ic_call;
+        public static int ic_share;
+        public static int ic_headset;
         public static int ic_chevron_right;
         public static int ic_whatsapp;
         public static int ic_wallet_cash;

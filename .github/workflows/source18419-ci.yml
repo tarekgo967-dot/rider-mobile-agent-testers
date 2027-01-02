@@ -336,6 +336,14 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: {name: units18470-log, path: units18470.log}
+      - name: Test Units18471
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          java -cp "out:$ANDROID_JAR" Units18471Test > units18471.log 2>&1; code=$?; cat units18471.log; exit $code
+      - name: Upload Units18471 log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: units18471-log, path: units18471.log}
       - name: Build dex with d8
         run: |
           set -eux
