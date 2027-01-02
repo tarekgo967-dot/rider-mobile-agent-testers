@@ -18,6 +18,23 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: {name: compile-log, path: compile.log}
+      - name: All units report (18487)
+        if: always()
+        run: |
+          ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
+          : > all-units.log
+          for t in BreakHelperTest InstapayViewTest PartialSmallTest ShareHelperTest Source18419Test Ui102ViewTest UiButtonViewTest Units18426Test Units18427Test Units18429Test Units18430Test Units18431Test Units18432Test Units18433Test Units18434Test Units18435Test Units18436Test Units18437Test Units18438Test Units18439Test Units18440Test Units18441Test Units18442Test Units18443Test Units18444Test Units18445Test Units18446Test Units18447Test Units18448Test Units18449Test Units18450Test Units18451Test Units18452Test Units18453Test Units18454Test Units18455Test Units18456Test Units18457Test Units18458Test Units18459Test Units18460Test Units18461Test Units18462Test Units18463Test Units18464Test Units18465Test Units18466Test Units18467Test Units18468Test Units18469Test Units18470Test Units18471Test Units18472Test Units18473Test Units18474Test Units18475Test Units18476Test Units18477Test Units18478Test Units18479Test Units18480Test Units18481Test Units18482Test Units18483Test Units18484Test; do
+            if java -cp "out:$ANDROID_JAR" $t >> all-units.log 2>&1; then
+              echo "PASS $t" >> all-units.log
+            else
+              echo "FAIL $t" >> all-units.log
+            fi
+          done
+          grep -E "^(PASS|FAIL) " all-units.log || true
+      - name: Upload all units log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: all-units-log, path: all-units.log}
       - name: Test Source18419
         run: |
           ANDROID_JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort | tail -1)
