@@ -182,7 +182,7 @@ public class HomeOverlaySource extends FrameLayout {
     private int topInset;
     private final LinearLayout topRow;
     private boolean working;
-    private static final int INK = Color.rgb(17, 24, 39);
+    private static final int INK = -15658735; // Color.rgb(17,24,39) حرفيًا
 
 
     private final int dp(int value) {
