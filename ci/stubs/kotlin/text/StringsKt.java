@@ -86,9 +86,6 @@ public class StringsKt {
     public static String removeSuffix(String s, CharSequence suffix) {
         String p = suffix.toString();
         return s.endsWith(p) ? s.substring(0, s.length() - p.length()) : s; }
-    public static CharSequence trim(CharSequence s) {
-        return s.toString().trim();
-    }
     public static int indexOf$default(CharSequence s, char c,
             int startIndex, boolean ignoreCase, int mask, Object obj) {
         return s.toString().indexOf(c, startIndex);
