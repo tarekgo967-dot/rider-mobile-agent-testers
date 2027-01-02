@@ -297,22 +297,26 @@ public class NavSessionSource {
     }
 
     private final void navWeak101(double d, double d2, double d3, double d4, long j) {
-        double roadMetersByPin;
-        NavVoicePlayer navVoicePlayer;
-        NavVoicePlayer navVoicePlayer2 = this.voice;
-        if (navVoicePlayer2 != null) {
-            navVoicePlayer2.stop101();
+        NavVoicePlayer navVoicePlayer = this.voice;
+        if (navVoicePlayer != null) {
+            navVoicePlayer.stop101();
         }
         long currentTimeMillis = System.currentTimeMillis() - j;
-        if (currentTimeMillis >= 0 && currentTimeMillis <= 5000 && d3 <= 100.0d && d4 < 3.0d && !this.arrived) {
+        if (currentTimeMillis >= 0 && currentTimeMillis <= 5000
+                && d3 <= 100.0d && d4 < 3.0d && !this.arrived) {
+            double roadMetersByPin;
             BrouterRoute brouterRoute = this.route;
             if (brouterRoute != null) {
                 roadMetersByPin = brouterRoute.remainingMeters(this.lastMeters);
             } else {
                 NavDestination navDestination = this.fallbackTarget;
-                if (navDestination != null) {
-                    roadMetersByPin = SpeedModel.roadMetersByPin(navDestination.getLat(), navDestination.getLng());
+                if (navDestination == null) {
+                    this.arrLow101 = 0;
+                    tick();
+                    return;
                 }
+                roadMetersByPin = SpeedModel.roadMetersByPin(
+                        navDestination.getLat(), navDestination.getLng());
             }
             if (!Double.isNaN(roadMetersByPin) && roadMetersByPin <= 15.0d) {
                 int i = this.arrLow101 + 1;
@@ -322,11 +326,16 @@ public class NavSessionSource {
                     this.arrived = true;
                     this.fallbackArrived = true;
                     vibrateArrival();
-                    if (!this.muted && (navVoicePlayer = this.voice) != null) {
-                        NavVoicePlayer.say$default(navVoicePlayer, new String[]{"arrived"}, false, 2, (Object) null);
+                    NavVoicePlayer navVoicePlayer2;
+                    if (!this.muted
+                            && (navVoicePlayer2 = this.voice) != null) {
+                        NavVoicePlayer.say$default(navVoicePlayer2,
+                                new String[]{"arrived"}, false, 2,
+                                (Object) null);
                     }
                 }
                 tick();
+                return;
             }
         }
         this.arrLow101 = 0;
