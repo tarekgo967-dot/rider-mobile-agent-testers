@@ -6,4 +6,8 @@ public class HomeOverlay {
     public enum Strip { FAILED, AUTH }
     public void setStateStrip(Strip strip, String text, String action, Function0 fn) {}
     public void setCapsuleError() {}
+    public Integer bellCentreX() { return null; }
+    public android.view.View bellBadgeForShots$app_release() { return null; }
+    public void setBellBadge(String text) {}
+    public int topInsetPx() { return 0; }
 }

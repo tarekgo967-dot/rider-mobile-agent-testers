@@ -7,6 +7,10 @@ public class MainActivity extends android.app.Activity {
     public LocationSource location;
     public void home102SetOrders(List orders) {}
     public void ntSetItems(List items) {}
+    public HomeOverlay ntHome() { return null; }
+    public boolean ntHomeVisible() { return false; }
+    public boolean ntMenuOpen() { return false; }
+    public String ntShiftKey() { return null; }
     public void ntPageShow(List items, String error) {}
     public void home102CheckUpdate() {}
     public void home102SignOut() {}
