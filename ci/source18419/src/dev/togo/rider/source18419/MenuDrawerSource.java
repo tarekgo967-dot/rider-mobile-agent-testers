@@ -287,7 +287,7 @@ public class MenuDrawerSource extends FrameLayout {
          * مستدعٍ حي. عيب أصلي/مرقّع محفوظ وقراره لطارق. */
         this.content.addView(divider());
         this.content.addView(section("\u0627\u0644\u062a\u0646\u0642\u0644"));
-        for (final MenuPage menuPage : CollectionsKt.listOf((Object[]) new MenuPage[]{MenuPage.ORDERS, MenuPage.WALLET, MenuPage.ACCOUNT, MenuPage.PROFILE, MenuPage.SUPPORT, MenuPage.SETTINGS})) {
+        for (final MenuPage menuPage : (java.util.List<MenuPage>) (java.util.List) CollectionsKt.listOf((Object[]) new MenuPage[]{MenuPage.ORDERS, MenuPage.WALLET, MenuPage.ACCOUNT, MenuPage.PROFILE, MenuPage.SUPPORT, MenuPage.SETTINGS})) {
             View row$default = row$default(this, menuPage.getLabel(), menuPage.getIcon(), menuPage == this.current, false, new Function0() {
                 @Override
                 public Object invoke() {
@@ -319,7 +319,7 @@ public class MenuDrawerSource extends FrameLayout {
                 return Unit.INSTANCE;
             }
         }, 8, null);
-        for (final MenuPage menuPage2 : CollectionsKt.listOf((Object[]) new MenuPage[]{MenuPage.DESTINATION, MenuPage.ABOUT})) {
+        for (final MenuPage menuPage2 : (java.util.List<MenuPage>) (java.util.List) CollectionsKt.listOf((Object[]) new MenuPage[]{MenuPage.DESTINATION, MenuPage.ABOUT})) {
             View row$default2 = row$default(this, menuPage2.getLabel(), menuPage2.getIcon(), menuPage2 == this.current, false, new Function0() {
                 @Override
                 public Object invoke() {
@@ -637,7 +637,7 @@ public class MenuDrawerSource extends FrameLayout {
         frameLayout.setOnClickListener(new View.OnClickListener() { 
             @Override
             public final void onClick(View view) {
-                MenuDrawerSource.row$lambda$55(Function0.this, view);
+                MenuDrawerSource.row$lambda$55(onClick, view);
             }
         });
         if (active) {
