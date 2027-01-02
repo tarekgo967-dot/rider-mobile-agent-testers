@@ -405,8 +405,9 @@ public class Nt498Source {
         }
         ArrayList<Nt498$Group> arrayList = new ArrayList(linkedHashMap.values());
         for (Nt498$Group group2 : arrayList) {
-            group2.n = group2.all.get(0);
-            for (NotificationCenter.Item item2 : group2.all) {
+            group2.n = (NotificationCenter.Item) group2.all.get(0);
+            for (Object obj : group2.all) {
+                NotificationCenter.Item item2 = (NotificationCenter.Item) obj;
                 if (effRead(item2) == null || pend(item2)) {
                     group2.n = item2;
                     break;
@@ -438,7 +439,8 @@ public class Nt498Source {
         }
         Iterator<Nt498$Group> it = groupsOf(prepared(list2)).iterator();
         while (it.hasNext()) {
-            for (NotificationCenter.Item item : it.next().all) {
+            for (Object obj : it.next().all) {
+                NotificationCenter.Item item = (NotificationCenter.Item) obj;
                 if (effRead(item) == null || pend(item)) {
                     i++;
                     break;
@@ -1055,7 +1057,8 @@ public class Nt498Source {
         boolean z2 = false;
         boolean z3 = true;
         boolean z4 = true;
-        for (NotificationCenter.Item item2 : group.all) {
+        for (Object obj : group.all) {
+            NotificationCenter.Item item2 = (NotificationCenter.Item) obj;
             if (pend(item2)) {
                 z = true;
             }
