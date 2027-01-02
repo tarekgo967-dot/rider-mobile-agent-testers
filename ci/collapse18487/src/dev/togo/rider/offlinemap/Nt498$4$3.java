@@ -1,0 +1,27 @@
+package dev.togo.rider.offlinemap;
+
+import dev.togo.rider.offlinemap.NotificationCenter;
+import dev.togo.rider.offlinemap.Nt498;
+import dev.togo.rider.source18419.*;
+import java.util.Comparator;
+
+// 18485: انهيار الغلافات — كلاس حقيقي بنفس الاسم الكامل
+// (جسم Source + طرق/حقول الغلاف؛ smali/stub/Source محذوفة)
+public class Nt498$4$3 implements Comparator<NotificationCenter.Item> {
+
+    protected final Nt498$4 this$0;
+
+    public Nt498$4$3(Nt498$4 this$0) {
+        this.this$0 = this$0;
+    }
+
+    @Override
+    public int compare(NotificationCenter.Item item2, NotificationCenter.Item item3) {
+        boolean pend = Nt498.pend(item2);
+        boolean pend2 = Nt498.pend(item3);
+        if (pend != pend2) {
+            return (pend2 ? 1 : 0) - (pend ? 1 : 0);
+        }
+        return (item3.getCreatedAt() != null ? item3.getCreatedAt() : "").compareTo(item2.getCreatedAt() == null ? "" : item2.getCreatedAt());
+    }
+}
