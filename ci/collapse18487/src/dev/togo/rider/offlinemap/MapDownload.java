@@ -432,7 +432,7 @@ public final class MapDownload {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapDownload بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.MapDownload INSTANCE = new dev.togo.rider.offlinemap.MapDownload();
-    public final class Result {
+    public static final class Result {
 
         protected final boolean ok;
         protected final long bytes;

@@ -44,8 +44,5 @@ public final class MainActivity$startMap$20 extends Lambda implements Function0 
         return Unit.INSTANCE;
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

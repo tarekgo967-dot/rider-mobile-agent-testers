@@ -2890,7 +2890,7 @@ public final class MainActivity extends androidx.activity.ComponentActivity {
     private void collapseSuper$onStop() {
         super.onStop();
     }
-    public final class ShiftStart {
+    public static final class ShiftStart {
 
         protected final boolean ok;
         protected final boolean reconciled;

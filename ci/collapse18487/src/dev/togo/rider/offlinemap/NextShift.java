@@ -81,8 +81,8 @@ public final class NextShift {
     public static final java.lang.String TITLE = "\u0627\u0644\u0645\u0646\u0627\u0648\u0628\u0629 \u0627\u0644\u0642\u0627\u062f\u0645\u0629";
     public static final dev.togo.rider.offlinemap.NextShift.Companion Companion = new dev.togo.rider.offlinemap.NextShift.Companion(
                 (kotlin.jvm.internal.DefaultConstructorMarker) null);
-    private static final java.util.TimeZone zone = zone;
-    private static final java.util.Locale locale = locale;
+    private static final java.util.TimeZone zone = java.util.TimeZone.getTimeZone("Africa/Cairo");
+    private static final java.util.Locale locale = java.util.Locale.forLanguageTag("ar-EG-u-nu-latn");
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
     public static final java.util.Locale access$getLocale$cp() {
         java.util.Locale v0 = locale;
@@ -92,7 +92,7 @@ public final class NextShift {
         java.util.TimeZone v0 = zone;
         return v0;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

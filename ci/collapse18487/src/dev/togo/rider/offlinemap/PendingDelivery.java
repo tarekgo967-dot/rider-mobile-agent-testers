@@ -47,7 +47,7 @@ public final class PendingDelivery {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PendingDelivery بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.PendingDelivery INSTANCE = new dev.togo.rider.offlinemap.PendingDelivery();
-    public final class Record {
+    public static final class Record {
 
         protected final String orderId;
         protected final long version;

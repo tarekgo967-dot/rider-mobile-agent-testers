@@ -128,7 +128,7 @@ public final class NavBeacon extends View {
             canvas.drawCircle(cx, cy, dp(8.0f), core);
         }
     }
-        public enum Style {
+        public static enum Style {
             PULSE, HALO;
             private static final EnumEntries $ENTRIES =
                 EnumEntriesKt.enumEntries(values());

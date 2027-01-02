@@ -25,8 +25,5 @@ public final class MainActivity$tour$4 extends Lambda implements Function0 {
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.MainActivity$tour$4 INSTANCE = new dev.togo.rider.offlinemap.MainActivity$tour$4();
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

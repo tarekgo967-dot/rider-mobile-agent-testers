@@ -26,7 +26,7 @@ public class ReturnFix108 {
     private static String numText(double value) {
         return SmallUnits18427View.numText(value);
     }
-    public class Cb implements Function1 {
+    public static class Cb implements Function1 {
 
         private final LocationSource.Fix[] holder;
         private final CountDownLatch latch;

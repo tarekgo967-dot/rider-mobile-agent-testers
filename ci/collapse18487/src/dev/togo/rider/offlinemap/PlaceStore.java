@@ -119,7 +119,7 @@ public final class PlaceStore {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PlaceStore بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.PlaceStore INSTANCE = new dev.togo.rider.offlinemap.PlaceStore();
-    public final class Place {
+    public static final class Place {
 
         protected final double lat;
         protected final double lng;

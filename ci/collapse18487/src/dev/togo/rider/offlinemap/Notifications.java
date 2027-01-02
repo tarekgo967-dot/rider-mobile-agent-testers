@@ -90,7 +90,7 @@ public final class Notifications {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Notifications بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.Notifications INSTANCE = new dev.togo.rider.offlinemap.Notifications();
-    public final class PostResult {
+    public static final class PostResult {
 
         protected final boolean posted;
         protected final String reason;

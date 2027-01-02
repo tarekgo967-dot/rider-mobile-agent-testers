@@ -147,7 +147,7 @@ public final class NewOrderAlert {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.NewOrderAlert بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     private static final dev.togo.rider.offlinemap.NewOrderAlert.Companion Companion = new dev.togo.rider.offlinemap.NewOrderAlert.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

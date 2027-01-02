@@ -1227,7 +1227,7 @@ public final class ProfilePage extends FrameLayout {
         int v0 = SUCCESS_INK;
         return v0;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

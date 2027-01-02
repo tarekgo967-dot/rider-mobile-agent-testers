@@ -2464,7 +2464,7 @@ public final class MapSheet extends LinearLayout {
         settle$lambda$115$lambda$114((dev.togo.rider.offlinemap.MapSheet) a0, a1);
         return;
     }
-        public enum State {
+        public static enum State {
             NONE, NEXT, BREAK, PREPARING, DONE, NO_NEXT_ORDER, NO_SHIFT,
             NO_LOCATION, LOCK_GAP, RETURN_POINT, SHIFT;
             private static final kotlin.enums.EnumEntries $ENTRIES =
@@ -2473,7 +2473,7 @@ public final class MapSheet extends LinearLayout {
                 return $ENTRIES;
             }
         }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -2481,7 +2481,7 @@ public final class MapSheet extends LinearLayout {
             this();
         }
     }
-    public final class TrimTopText extends TextView {
+    public static final class TrimTopText extends TextView {
 
         private int trimTop;
 
@@ -2500,15 +2500,7 @@ public final class MapSheet extends LinearLayout {
         }
 
         @Override
-        protected void onMeasure(int widthMeasureSpec,
-                int heightMeasureSpec) {
-            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-            if (this.trimTop > 0) {
-                setMeasuredDimension(getMeasuredWidth(),
-                        RangesKt.coerceAtLeast(
-                                getMeasuredHeight() - this.trimTop, 1));
-            }
-        }
+
 
         @Override
         protected void onDraw(Canvas canvas) {
@@ -2523,7 +2515,7 @@ public final class MapSheet extends LinearLayout {
             canvas.restore();
         }
     }
-    public final class PhoneClick implements View.OnClickListener {
+    public static final class PhoneClick implements View.OnClickListener {
 
         private final Context ctx;
         private final String num;
@@ -2542,7 +2534,7 @@ public final class MapSheet extends LinearLayout {
                     0).show();
         }
     }
-    public final class PhoneSpan extends ClickableSpan {
+    public static final class PhoneSpan extends ClickableSpan {
 
         private final Context ctx;
         private final String num;
@@ -2564,20 +2556,7 @@ public final class MapSheet extends LinearLayout {
         }
 
         @Override
-        public void onClick(View view) {
-            if (!this.isPhone) {
-                copyNumber();
-                return;
-            }
-            try {
-                this.ctx.startActivity(new Intent(
-                        "android.intent.action.DIAL",
-                        Uri.parse("tel:" + this.num.replaceAll(
-                                "[^0-9+]", ""))));
-            } catch (Exception e) {
-                copyNumber();
-            }
-        }
+
 
         @Override
         public void updateDrawState(TextPaint textPaint) {
@@ -2586,7 +2565,7 @@ public final class MapSheet extends LinearLayout {
             textPaint.setUnderlineText(false);
         }
     }
-    public final class NoteMovement extends LinkMovementMethod {
+    public static final class NoteMovement extends LinkMovementMethod {
 
         private long downTime;
         private MapSheet.PhoneSpan downSpan;

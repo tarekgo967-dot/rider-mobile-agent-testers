@@ -126,7 +126,7 @@ public final class ReturnPoint {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.ReturnPoint بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.ReturnPoint INSTANCE = new dev.togo.rider.offlinemap.ReturnPoint();
-    public final class Point {
+    public static final class Point {
 
         protected final String id;
         protected final double lat;

@@ -1439,7 +1439,7 @@ public final class OrdersPage extends FrameLayout {
     public static final Calendar access$shiftDays(OrdersPage self, Calendar from, int days) {
         return ((OrdersPage) self).shiftDays(from, days);
     }
-        public enum Filter {
+        public static enum Filter {
             ACTIVE("المتبقي"), DONE("سجل التسليم");
             private final String label;
             Filter(String label) { this.label = label; }
@@ -1450,7 +1450,7 @@ public final class OrdersPage extends FrameLayout {
                 return $ENTRIES;
             }
         }
-    public final class Adjustment {
+    public static final class Adjustment {
 
         protected final boolean settlement;
         protected final String originalReference;
@@ -1538,7 +1538,7 @@ public final class OrdersPage extends FrameLayout {
             this(a0, a1, a2, a3, a4, (mask & 32) != 0 ? null : a5);
         }
     }
-    public final class AdminAssignment {
+    public static final class AdminAssignment {
 
         protected final String customerName;
         protected final String reference;
@@ -1600,7 +1600,7 @@ public final class OrdersPage extends FrameLayout {
                 + ")";
         }
     }
-    public final class Order {
+    public static final class Order {
 
         protected final String id;
         protected final String customerName;

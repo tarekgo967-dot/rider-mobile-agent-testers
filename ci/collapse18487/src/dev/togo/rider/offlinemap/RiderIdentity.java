@@ -117,7 +117,7 @@ public final class RiderIdentity {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RiderIdentity بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.RiderIdentity INSTANCE = new dev.togo.rider.offlinemap.RiderIdentity();
-    public final class Found {
+    public static final class Found {
 
         protected final String name;
         protected final String phone;

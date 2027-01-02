@@ -150,7 +150,7 @@ public final class NotificationCenter {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.NotificationCenter بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.NotificationCenter INSTANCE = new dev.togo.rider.offlinemap.NotificationCenter();
-    public final class Item {
+    public static final class Item {
 
         protected final String id;
         protected final String kind;
@@ -299,7 +299,7 @@ public final class NotificationCenter {
             this(a0, a1, a2, a3, a4, a5, a6, a7, (mask & 256) != 0 ? null : a8);
         }
     }
-    public final class Answer {
+    public static final class Answer {
 
         protected final boolean ok;
         protected final List items;

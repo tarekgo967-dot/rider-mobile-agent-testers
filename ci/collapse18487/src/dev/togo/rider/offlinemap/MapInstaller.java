@@ -277,7 +277,7 @@ public final class MapInstaller {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MapInstaller بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     private static final dev.togo.rider.offlinemap.MapInstaller.Companion Companion = new dev.togo.rider.offlinemap.MapInstaller.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

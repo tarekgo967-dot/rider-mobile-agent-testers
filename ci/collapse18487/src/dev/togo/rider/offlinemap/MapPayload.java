@@ -130,7 +130,7 @@ public final class MapPayload {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapPayload بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.MapPayload INSTANCE = new dev.togo.rider.offlinemap.MapPayload();
-    public final class Manifest {
+    public static final class Manifest {
 
         protected final String version;
         protected final long size;

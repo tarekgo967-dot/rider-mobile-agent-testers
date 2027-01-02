@@ -218,7 +218,7 @@ public final class Session {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Session بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.Session INSTANCE = new dev.togo.rider.offlinemap.Session();
-    public final class Renew {
+    public static final class Renew {
 
         protected final long ttlSeconds;
         protected final long renewAtMillis;

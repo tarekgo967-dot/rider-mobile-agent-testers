@@ -95,7 +95,7 @@ public final class PartPlan {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PartPlan بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.PartPlan INSTANCE = new dev.togo.rider.offlinemap.PartPlan();
-        public enum Action {
+        public static enum Action {
             KEEP, FETCH;
             private static final kotlin.enums.EnumEntries $ENTRIES =
                 kotlin.enums.EnumEntriesKt.enumEntries(values());
@@ -103,7 +103,7 @@ public final class PartPlan {
                 return $ENTRIES;
             }
         }
-    public final class Part {
+    public static final class Part {
 
         protected final String name;
         protected final long size;

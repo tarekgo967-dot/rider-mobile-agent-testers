@@ -240,37 +240,12 @@ public final class Movements {
         return sign + format + " ج.م";
     }
 
-    private static final class MutableDelivery {
-        private final String orderId;
-        private final String reference;
-        private String at = "";
-        private long collected;
-        private long wage;
 
-        MutableDelivery(String orderId, String reference) {
-            Intrinsics.checkNotNullParameter(orderId, "orderId");
-            Intrinsics.checkNotNullParameter(reference, "reference");
-            this.orderId = orderId;
-            this.reference = reference;
-        }
-
-        public final String getOrderId() { return orderId; }
-        public final String getReference() { return reference; }
-        public final String getAt() { return at; }
-        public final void setAt(String at) {
-            Intrinsics.checkNotNullParameter(at, "<set-?>");
-            this.at = at;
-        }
-        public final long getCollected() { return collected; }
-        public final void setCollected(long collected) { this.collected = collected; }
-        public final long getWage() { return wage; }
-        public final void setWage(long wage) { this.wage = wage; }
-    }
 
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Movements بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.Movements INSTANCE = new dev.togo.rider.offlinemap.Movements();
-    public final class Entry {
+    public static final class Entry {
 
         protected final String dateKey;
         protected final OrdersPage.Order order;
@@ -335,7 +310,7 @@ public final class Movements {
         }
     }
     @kotlin.Metadata(mv = {1, 9, 0}, k = 1, xi = 48, d1 = {"\000\032\n\002\030\002\n\002\020\000\n\000\n\002\020\016\n\002\010\010\n\002\020\t\n\002\010\n\010\002\030\0002\0020\001B\025\022\006\020\002\032\0020\003\022\006\020\004\032\0020\003\u00a2\006\002\020\005R\032\020\006\032\0020\003X\u0086\016\u00a2\006\016\n\000\032\004\010\007\020\010\"\004\010\t\020\nR\032\020\013\032\0020\014X\u0086\016\u00a2\006\016\n\000\032\004\010\r\020\016\"\004\010\017\020\020R\021\020\002\032\0020\003\u00a2\006\010\n\000\032\004\010\021\020\010R\021\020\004\032\0020\003\u00a2\006\010\n\000\032\004\010\022\020\010R\032\020\023\032\0020\014X\u0086\016\u00a2\006\016\n\000\032\004\010\024\020\016\"\004\010\025\020\020\u00a8\006\026"}, d2 = {"Ldev/togo/rider/offlinemap/Movements$MutableDelivery;", "", "orderId", "", "reference", "(Ljava/lang/String;Ljava/lang/String;)V", "at", "getAt", "()Ljava/lang/String;", "setAt", "(Ljava/lang/String;)V", "collected", "", "getCollected", "()J", "setCollected", "(J)V", "getOrderId", "getReference", "wage", "getWage", "setWage", "app_release"})
-    public final class MutableDelivery {
+    public static final class MutableDelivery {
 
         public String at;
         public long collected;
@@ -351,42 +326,22 @@ public final class Movements {
         }
 
         public MutableDelivery(String orderId, String reference) {
+            check18483(orderId, reference);
             this.orderId = orderId;
             this.reference = reference;
             this.at = "";
         }
         // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-        public final java.lang.String getAt() {
-            java.lang.String v0 = dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.getAt(this);
-            return v0;
-        }
-        public final long getCollected() {
-            long v0 = dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.getCollected(this);
-            return v0;
-        }
-        public final java.lang.String getOrderId() {
-            java.lang.String v0 = dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.getOrderId(this);
-            return v0;
-        }
-        public final java.lang.String getReference() {
-            java.lang.String v0 = dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.getReference(this);
-            return v0;
-        }
-        public final long getWage() {
-            long v0 = dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.getWage(this);
-            return v0;
-        }
+
+
+
+
+
         public final void setAt(java.lang.String a0) {
             dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.setAt(this, a0);
             return;
         }
-        public final void setCollected(long a0) {
-            dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.setCollected(this, a0);
-            return;
-        }
-        public final void setWage(long a0) {
-            dev.togo.rider.source18419.RemainingSmall18482Source.MovementsMutableDeliverySmall.setWage(this, a0);
-            return;
-        }
+
+
     }
 }

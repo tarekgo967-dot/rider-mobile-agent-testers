@@ -173,7 +173,7 @@ public final class RouteOrder {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RouteOrder بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.RouteOrder INSTANCE = new dev.togo.rider.offlinemap.RouteOrder();
-    public final class Result {
+    public static final class Result {
 
         protected final List ids;
         protected final String basis;
@@ -231,7 +231,7 @@ public final class RouteOrder {
                 + ")";
         }
     }
-    public final class Stop {
+    public static final class Stop {
 
         protected final String id;
         protected final Double lat;

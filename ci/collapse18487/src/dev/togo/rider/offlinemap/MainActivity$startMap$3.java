@@ -217,10 +217,7 @@ public final class MainActivity$startMap$3 extends Lambda implements Function0 {
         invoke$lambda$4$lambda$3(a0, a1);
         return;
     }
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
     public static void access$r8$lambda$DVW2i4LNnFAZ__eNfho2lutDTYQ(kotlin.jvm.functions.Function0 a0, dev.togo.rider.offlinemap.MainActivity.ShiftStart a1, dev.togo.rider.offlinemap.MainActivity a2, dev.togo.rider.offlinemap.HomeOverlay a3) {
         invoke$lambda$4$lambda$2(a0, a1, a2, a3);
         return;

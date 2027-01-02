@@ -25,8 +25,5 @@ public final class MainActivity$openWallet$page$1$4 extends Lambda implements Fu
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.MainActivity$openWallet$page$1$4 INSTANCE = new dev.togo.rider.offlinemap.MainActivity$openWallet$page$1$4();
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

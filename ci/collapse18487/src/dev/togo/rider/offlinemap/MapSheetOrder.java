@@ -75,7 +75,7 @@ public final class MapSheetOrder {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapSheetOrder بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.MapSheetOrder INSTANCE = new dev.togo.rider.offlinemap.MapSheetOrder();
-        public enum Card {
+        public static enum Card {
             BREAK, NO_SHIFT_ASSIGNED, NONE, SHIFT, PREPARING, NO_LOCATION,
             ORDER_LOCK_GAP, RETURN_POINT, DONE, NO_NEXT_ORDER, NEXT_STOP;
             private static final kotlin.enums.EnumEntries $ENTRIES =
@@ -84,7 +84,7 @@ public final class MapSheetOrder {
                 return $ENTRIES;
             }
         }
-    public final class Facts {
+    public static final class Facts {
 
         protected final boolean work;
         protected final boolean brk;

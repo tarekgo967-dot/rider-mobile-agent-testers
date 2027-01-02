@@ -546,7 +546,7 @@ public final class OrdersPeek extends FrameLayout {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.OrdersPeek بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.OrdersPeek.Companion Companion = new dev.togo.rider.offlinemap.OrdersPeek.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -554,7 +554,7 @@ public final class OrdersPeek extends FrameLayout {
             this();
         }
     }
-    public final class Row {
+    public static final class Row {
 
         protected final String id;
         protected final Integer number;

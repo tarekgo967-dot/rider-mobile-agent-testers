@@ -44,7 +44,7 @@ public final class SessionRecovery {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.SessionRecovery بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.SessionRecovery INSTANCE = new dev.togo.rider.offlinemap.SessionRecovery();
-        public enum Decision {
+        public static enum Decision {
             RETRY, SIGN_IN;
             private static final kotlin.enums.EnumEntries $ENTRIES =
                 kotlin.enums.EnumEntriesKt.enumEntries(values());
@@ -52,7 +52,7 @@ public final class SessionRecovery {
                 return $ENTRIES;
             }
         }
-    public final class Outcome {
+    public static final class Outcome {
 
         protected final SessionRecovery.Decision decision;
         protected final String jwt;

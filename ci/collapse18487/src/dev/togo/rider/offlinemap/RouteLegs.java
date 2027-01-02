@@ -108,7 +108,7 @@ public final class RouteLegs {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RouteLegs بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.RouteLegs INSTANCE = new dev.togo.rider.offlinemap.RouteLegs();
-    public final class Plan {
+    public static final class Plan {
 
         protected final List distances;
         protected final List seconds;
