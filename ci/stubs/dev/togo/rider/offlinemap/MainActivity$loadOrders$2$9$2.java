@@ -1,7 +1,7 @@
 package dev.togo.rider.offlinemap;
-import kotlin.jvm.functions.Function0;
-/** Stub تجميع فقط. */
-public class MainActivity$loadOrders$2$9$2 implements Function0 {
-    public MainActivity$loadOrders$2$9$2(MainActivity a) {}
-    public Object invoke() { return null; }
+/** Stub تجميع فقط: الغلاف الحقيقي smali يرث MainActivityLoadOrders292Source (18474). */
+public final class MainActivity$loadOrders$2$9$2
+        extends dev.togo.rider.source18419.MainActivityLoadOrders292Source {
+    public final void invoke() { super.invoke(); }
+    public MainActivity$loadOrders$2$9$2(MainActivity this_0) { super(this_0); }
 }
