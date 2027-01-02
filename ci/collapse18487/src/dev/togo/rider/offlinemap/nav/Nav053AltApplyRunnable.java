@@ -1,0 +1,23 @@
+package dev.togo.rider.offlinemap.nav;
+
+import dev.togo.rider.offlinemap.nav.NavSession;
+import dev.togo.rider.source18419.*;
+import java.util.List;
+
+// 18485: انهيار الغلافات — كلاس حقيقي بنفس الاسم الكامل
+// (جسم Source + طرق/حقول الغلاف؛ smali/stub/Source محذوفة)
+public final class Nav053AltApplyRunnable implements Runnable {
+
+    private final List list;
+    private final NavSession session;
+
+    public Nav053AltApplyRunnable(NavSession session, List list) {
+        this.session = session;
+        this.list = list;
+    }
+
+    @Override
+    public void run() {
+        this.session.nav053ApplyAlternatives(this.list);
+    }
+}
