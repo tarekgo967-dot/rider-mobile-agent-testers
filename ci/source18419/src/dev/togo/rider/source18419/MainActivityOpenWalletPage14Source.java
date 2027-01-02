@@ -20,4 +20,9 @@ public class MainActivityOpenWalletPage14Source extends Lambda implements Functi
         Log.i("RiderOfflineMap", "wallet-day-picker");
         return Unit.INSTANCE;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MainActivity$openWallet$page$1$4 بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MainActivity$openWallet$page$1$4 clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MainActivity$openWallet$page$1$4();
+    }
 }

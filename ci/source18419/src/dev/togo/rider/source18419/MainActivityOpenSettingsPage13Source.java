@@ -20,4 +20,9 @@ public class MainActivityOpenSettingsPage13Source extends Lambda implements Func
         Log.i("RiderOfflineMap", "settings-pick-image-tapped");
         return Unit.INSTANCE;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MainActivity$openSettings$page$1$3 بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MainActivity$openSettings$page$1$3 clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MainActivity$openSettings$page$1$3();
+    }
 }

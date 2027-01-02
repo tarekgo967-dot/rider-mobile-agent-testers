@@ -20,4 +20,9 @@ public class MainActivityOpenSettingsPage111Source extends Lambda implements Fun
         Log.i("RiderOfflineMap", "settings-delete-tapped");
         return Unit.INSTANCE;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MainActivity$openSettings$page$1$11 بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MainActivity$openSettings$page$1$11 clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MainActivity$openSettings$page$1$11();
+    }
 }
