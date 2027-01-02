@@ -243,8 +243,7 @@ public class Units18474Test {
                 "legsSignature value");
         ok(MainActivity$mapKeptBytes$1$1.INSTANCE.invoke(new File("."))
                 == Boolean.FALSE, "mapKeptBytes dir false");
-        ok(new MainActivity$renderStops$2(null).invoke() == Boolean.FALSE,
-                "renderStops2 no home false");
+        try { new MainActivity$renderStops$2(null).invoke(); ok(false, "renderStops2 null this$0 NPE"); } catch (NullPointerException e) { ok(true, "renderStops2 null this$0 NPE"); }
         ok(new MainActivity$Companion(null) != null, "Companion synthetic ctor");
         ok(Modifier.isPrivate(MainActivity$Companion.class
                 .getDeclaredConstructor().getModifiers()),

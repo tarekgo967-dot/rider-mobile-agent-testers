@@ -19,7 +19,7 @@ public class Units18469Test {
 
     public static void main(String[] args) throws Exception {
         Class<?> src = dev.togo.rider.offlinemap.HomeOverlay.class;
-        ok(HomeOverlay.class.getSuperclass() == src, "wrapper extends source");
+        ok(HomeOverlay.class == src && HomeOverlay.class.getSuperclass() == android.widget.FrameLayout.class, "collapsed single class");
         ok(Modifier.isPublic(HomeOverlay.class.getModifiers())
            && Modifier.isFinal(HomeOverlay.class.getModifiers()),
            "wrapper public final");

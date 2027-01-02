@@ -25,7 +25,7 @@ public class Units18471Test {
     public static void main(String[] args) throws Exception {
         // وراثة وأعلام
         ok(MapSheet.class.getSuperclass() == android.widget.LinearLayout.class,
-           "MapSheet extends MapSheetSource");
+           "MapSheet extends LinearLayout");
         ok(dev.togo.rider.offlinemap.MapSheet.class.getSuperclass()
            == android.widget.LinearLayout.class,
            "MapSheetSource extends LinearLayout");
@@ -33,14 +33,14 @@ public class Units18471Test {
            && Modifier.isFinal(MapSheet.class.getModifiers()),
            "MapSheet public final");
         ok(Modifier.isPublic(dev.togo.rider.offlinemap.MapSheet.class.getModifiers())
-           && !Modifier.isFinal(dev.togo.rider.offlinemap.MapSheet.class.getModifiers()),
-           "MapSheetSource public non-final");
+           && Modifier.isFinal(dev.togo.rider.offlinemap.MapSheet.class.getModifiers()),
+           "MapSheet collapsed public final");
         ok(MapSheet.class.getDeclaredConstructor(
                 android.content.Context.class) != null,
            "MapSheet ctor Context");
-        ok(Modifier.isProtected(dev.togo.rider.offlinemap.MapSheet.class
+        ok(Modifier.isPublic(dev.togo.rider.offlinemap.MapSheet.class
                 .getDeclaredConstructor(android.content.Context.class)
-                .getModifiers()), "source ctor protected");
+                .getModifiers()), "collapsed ctor public");
         ok(MapSheet.Companion != null, "Companion present");
         // حقول smali الـ46 (Companion في الغلاف، الباقي في السورس)
         String[] fields = {"TAG", "invNow", "BG", "INK", "LINE",

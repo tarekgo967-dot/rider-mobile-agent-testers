@@ -19,7 +19,7 @@ public class Units18466Test {
             "dev.togo.rider.offlinemap.Nt498", false,
             Units18466Test.class.getClassLoader());
         // الغلاف يرث السورس، final، كونستركتور private وحيد
-        ok(Nt498.class.getSuperclass() == src, "wrapper extends source");
+        ok(Nt498.class == src && Nt498.class.getSuperclass() == java.lang.Object.class, "collapsed single class");
         ok(Modifier.isFinal(Nt498.class.getModifiers()), "wrapper final");
         ok(Modifier.isPublic(Nt498.class.getModifiers()), "wrapper public");
         Constructor<?>[] ctors = Nt498.class.getDeclaredConstructors();

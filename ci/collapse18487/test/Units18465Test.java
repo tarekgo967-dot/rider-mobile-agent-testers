@@ -69,7 +69,7 @@ public class Units18465Test {
         };
         eq(wrap.length, 35, "35 class wrappers + Cb interface");
         for (Object[] w : wrap) {
-            ok(((Class<?>) w[0]).getSuperclass() == w[1],
+            ok(w[0] == w[1],
                "superclass " + ((Class<?>) w[0]).getSimpleName());
         }
         ok(Nt498$Cb.class.isInterface(), "Cb interface");

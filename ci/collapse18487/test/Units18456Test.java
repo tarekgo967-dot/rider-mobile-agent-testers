@@ -26,7 +26,7 @@ public class Units18456Test {
                 .getSuperclass() == java.lang.Object.class,
            "Dropdown Companion wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.Dropdown$CardOutline")
-                .getSuperclass() == dev.togo.rider.offlinemap.Dropdown.CardOutline.class,
+                .getSuperclass() == android.view.ViewOutlineProvider.class,
            "Dropdown CardOutline wrapper");
         ok(dev.togo.rider.offlinemap.Dropdown.CardOutline.class.getSuperclass()
                 == android.view.ViewOutlineProvider.class,

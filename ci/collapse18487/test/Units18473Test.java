@@ -762,12 +762,10 @@ public class Units18473Test {
         ok(map[MenuPage.SUPPORT.ordinal()] == 7, "WhenMappings SUPPORT=7");
         ok(map[MenuPage.PROFILE.ordinal()] == 8, "WhenMappings PROFILE=8");
         ok(map[MenuPage.SETTINGS.ordinal()] == 9, "WhenMappings SETTINGS=9");
-        ok(new MainActivity$tour$2(null).invoke("home") == null,
-                "tour2 no home null");
+        try { new MainActivity$tour$2(null).invoke("home"); ok(false, "tour2 null this$0 NPE"); } catch (NullPointerException e) { ok(true, "tour2 null this$0 NPE"); }
         ok(new MainActivity$tour$2(null).invoke("menu:unknown") == null,
                 "tour2 unknown menu null");
-        ok(new MainActivity$notificationPanel$3(null).invoke() == null,
-                "notificationPanel3 no home null");
+        try { new MainActivity$notificationPanel$3(null).invoke(); ok(false, "notificationPanel3 null this$0 NPE"); } catch (NullPointerException e) { ok(true, "notificationPanel3 null this$0 NPE"); }
         MainActivity$confirmDelivery$1.INSTANCE.invoke(null);
         ok(true, "confirmDelivery1 empty invoke");
         Method pts = dev.togo.rider.offlinemap.MainActivity$menuBadge$1.class

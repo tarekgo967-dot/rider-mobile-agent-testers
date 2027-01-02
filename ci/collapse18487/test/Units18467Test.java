@@ -17,7 +17,7 @@ public class Units18467Test {
 
     public static void main(String[] args) throws Exception {
         Class<?> src = dev.togo.rider.offlinemap.nav.NavSession.class;
-        ok(NavSession.class.getSuperclass() == src, "wrapper extends source");
+        ok(NavSession.class == src, "collapsed single class");
         ok(Modifier.isFinal(NavSession.class.getModifiers())
            && Modifier.isPublic(NavSession.class.getModifiers()),
            "wrapper public final");

@@ -46,7 +46,7 @@ public class Units18470Test {
         };
         ok(pairs.length == 23, "23 wrappers");
         for (Class<?>[] p : pairs) {
-            ok(p[0].getSuperclass() == p[1],
+            ok(p[0] == p[1],
                p[0].getSimpleName() + " extends source");
             ok(Modifier.isPublic(p[0].getModifiers())
                && Modifier.isFinal(p[0].getModifiers()),

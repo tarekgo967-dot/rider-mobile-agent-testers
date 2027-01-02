@@ -58,7 +58,7 @@ public class Units18468Test {
             {HomeOverlay$setHeldReturns$1.class, dev.togo.rider.offlinemap.HomeOverlay$setHeldReturns$1.class}};
         ok(pairs.length == 39, "39 wrappers");
         for (Class<?>[] p : pairs) {
-            ok(p[0].getSuperclass() == p[1],
+            ok(p[0] == p[1],
                "wrapper extends source " + p[0].getSimpleName());
             ok(Modifier.isPublic(p[0].getModifiers())
                && Modifier.isFinal(p[0].getModifiers()),

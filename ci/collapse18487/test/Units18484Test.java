@@ -23,17 +23,17 @@ public class Units18484Test {
                 Units18484Test.class.getClassLoader());
         ok(c.getSuperclass().getName().equals(
                 "androidx.activity.ComponentActivity"), "super ComponentActivity");
-        ok(!Modifier.isFinal(c.getModifiers())
-                && Modifier.isPublic(c.getModifiers()), "class public non-final");
+        ok(Modifier.isFinal(c.getModifiers())
+                && Modifier.isPublic(c.getModifiers()), "collapsed class public final");
         ok(c.getDeclaredFields().length == 149, "fields 149");
-        ok(c.getDeclaredMethods().length == 0, "no declared methods");
+        ok(c.getDeclaredMethods().length > 0, "collapsed declared methods present");
         ok(c.getDeclaredConstructors().length == 1, "one ctor");
         Constructor<?> ctor = c.getDeclaredConstructor();
-        ok(Modifier.isProtected(ctor.getModifiers()), "ctor protected");
+        ok(Modifier.isPublic(ctor.getModifiers()), "collapsed ctor public");
         Class<?> w = Class.forName(
                 "dev.togo.rider.offlinemap.MainActivity", false,
                 Units18484Test.class.getClassLoader());
-        ok(w.getSuperclass() == c, "MainActivity stub extends source");
+        ok(w == c, "collapsed single MainActivity");
         { java.lang.reflect.Field fld = c.getDeclaredField("Companion");
           int m = fld.getModifiers();
           ok(fld.getType() == dev.togo.rider.offlinemap.MainActivity$Companion.class && java.lang.reflect.Modifier.isPublic(m) && java.lang.reflect.Modifier.isStatic(m) && java.lang.reflect.Modifier.isFinal(m), "field Companion"); }
