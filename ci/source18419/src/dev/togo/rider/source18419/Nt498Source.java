@@ -583,7 +583,7 @@ public class Nt498Source {
         }
         if (z || System.currentTimeMillis() - at >= 60000) {
             loading = true;
-            new Nt498$4()).start();
+            new Thread(new Nt498$4()).start();
         }
     }
 
@@ -647,7 +647,7 @@ public class Nt498Source {
                 }
                 return;
             }
-            new Nt498$5(str2, item, str, z, cb)).start();
+            new Thread(new Nt498$5(str2, item, str, z, cb)).start();
         }
     }
 
