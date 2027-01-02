@@ -16,7 +16,7 @@ public final class AuthClient extends dev.togo.rider.source18419.AuthSource {
         public Result(boolean ok, String error, String code, String token) { super(ok, error, code, token); }
         public Result(boolean ok, String error, String code, String token, int mask,
                 kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super(ok, error, code, token);
+            super(ok, error, code, token, mask, marker);
         }
     }
     public static class Identity extends dev.togo.rider.source18419.AuthIdentitySource {

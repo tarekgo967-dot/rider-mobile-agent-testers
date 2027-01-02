@@ -6,5 +6,5 @@ public class InstallSession extends InstallSessionSource {
     public static final String ACTION = "dev.togo.rider.offlinemap.INSTALL_STATUS";
     public static final String TAG = "RiderUpdate";
     public static final InstallSession INSTANCE = new InstallSession();
-    private InstallSession() { super(); }
+    public InstallSession() { super(); }
 }

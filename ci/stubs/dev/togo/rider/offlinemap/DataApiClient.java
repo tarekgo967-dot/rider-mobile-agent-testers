@@ -7,7 +7,7 @@ public class DataApiClient extends DataApiSource {
         public Outcome(boolean ok, String error, org.json.JSONObject row) { super(ok, error, row); }
         public Outcome(boolean ok, String error, org.json.JSONObject row, int mask,
                 kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super(ok, error, row);
+            super(ok, error, row, mask, marker);
         }
     }
     public static class Companion

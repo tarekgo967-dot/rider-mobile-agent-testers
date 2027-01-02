@@ -4,7 +4,7 @@ package dev.togo.rider.offlinemap;
 public final class AuthDoor
         extends dev.togo.rider.source18419.AuthDoorSource {
     public static final AuthDoor INSTANCE = new AuthDoor();
-    private AuthDoor() { super(); }
+    public AuthDoor() { super(); }
     public enum Step {
         IGNORE, OPEN_DOOR, STAY_WITH_STRIP;
         private static final kotlin.enums.EnumEntries $ENTRIES =

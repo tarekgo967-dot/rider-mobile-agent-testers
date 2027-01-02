@@ -10,7 +10,7 @@ import kotlin.enums.EnumEntriesKt;
  * مش synthetic (فرق ميتاداتا بس). */
 public class DownloadGuard extends DownloadGuardSource {
     public static final DownloadGuard INSTANCE = new DownloadGuard();
-    private DownloadGuard() { super(); }
+    public DownloadGuard() { super(); }
     public enum Failure {
         OVERSIZE, RANGE_MISMATCH, NETWORK, SIZE, SHA, STORE;
         private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());

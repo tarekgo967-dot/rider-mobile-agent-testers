@@ -6,7 +6,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class Assignments
         extends dev.togo.rider.source18419.AssignmentsSource {
     public static final Assignments INSTANCE = new Assignments();
-    private Assignments() { super(); }
+    public Assignments() { super(); }
     public static final class Result
             extends dev.togo.rider.source18419.AssignmentsResultSource {
         public Result(List orders, int dropped, int held, int pending,
@@ -16,7 +16,7 @@ public final class Assignments
         public Result(List orders, int dropped, int held, int pending,
                       List heldReturns, List warehouse, int mask,
                       DefaultConstructorMarker marker) {
-            super(orders, dropped, held, pending, heldReturns, warehouse);
+            super(orders, dropped, held, pending, heldReturns, warehouse, mask, marker);
         }
     }
 }

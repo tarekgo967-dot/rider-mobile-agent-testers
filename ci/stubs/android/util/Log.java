@@ -12,4 +12,6 @@ public class Log {
     public static int d(String tag, String msg, Throwable tr) { return 0; }
     public static int v(String tag, String msg) { return 0; }
     public static int v(String tag, String msg, Throwable tr) { return 0; }
+    public static String getStackTraceString(Throwable tr) { return ""; }
+    public static boolean isLoggable(String tag, int level) { return false; }
 }

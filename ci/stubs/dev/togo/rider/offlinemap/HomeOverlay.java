@@ -35,4 +35,13 @@ public final class HomeOverlay
             return $ENTRIES;
         }
     }
+    // 18482 stub تجميع: $r8/access$ بتوقيعات smali
+    public static void $r8$lambda$duSU1wetJya_bsMKsXtzzdVNimU(dev.togo.rider.offlinemap.HomeOverlay a0, android.view.View a1) {  }
+    public static boolean $r8$lambda$kRR7spwmG0stcaYiaiRrzMReClg(dev.togo.rider.offlinemap.HomeOverlay a0, android.view.View a1) { return false; }
+    public static void access$r8$lambda$lm_jjughl1ptGaRVY0jpeHjt_U8(dev.togo.rider.offlinemap.HomeOverlay a0) {  }
+    public static void access$r8$lambda$CghefwAMPKDk_wnnW655_UThToI(dev.togo.rider.offlinemap.HomeOverlay a0, android.view.View a1) {  }
+    public static void access$r8$lambda$9_vf0WRciDH_15BO48jjWFhGbEg(dev.togo.rider.offlinemap.HomeOverlay a0, android.view.View a1) {  }
+    public static android.view.WindowInsets access$r8$lambda$DxgvhML_LMNjP1a5LAWV6fOupTc(dev.togo.rider.offlinemap.HomeOverlay a0, android.view.View a1, android.view.WindowInsets a2) { return null; }
+    public static void access$r8$lambda$ig5z47_LgRmTk44S1iIvlZnbFaI(dev.togo.rider.offlinemap.HomeOverlay a0) {  }
+    public static void access$r8$lambda$fx9fLRoE_blUXDhvlUq7KLOTsiI(dev.togo.rider.offlinemap.HomeOverlay a0, android.view.View a1) {  }
 }
