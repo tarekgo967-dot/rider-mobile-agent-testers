@@ -625,7 +625,8 @@ public class HomeOverlaySource extends FrameLayout {
             return;
         }
         if (on) {
-            view.animate().setInterpolator(new LinearInterpolator()).setDuration(800L).rotationBy(-360.0f).withEndAction(new HomeOverlay$$ExternalSyntheticLambda3(view) else {
+            view.animate().setInterpolator(new LinearInterpolator()).setDuration(800L).rotationBy(-360.0f).withEndAction(new HomeOverlay$$ExternalSyntheticLambda3(view)).start();
+        } else {
             view.animate().cancel();
             view.setRotation(0.0f);
         }
@@ -1185,7 +1186,8 @@ public class HomeOverlaySource extends FrameLayout {
         } else {
             this.stripButton.setVisibility(0);
             this.stripButton.setText(str);
-            this.stripButton.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda2(kind, action, onAction)
+            this.stripButton.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda2(kind, action, onAction));
+        }
         this.stateStrip.setVisibility(0);
         Log.i("RiderOverlay", "state-strip on kind=" + kind + " text=" + message + " action=" + action);
     }
@@ -1437,7 +1439,8 @@ public class HomeOverlaySource extends FrameLayout {
         imageView.setPadding(dp(12), dp(12), dp(12), dp(12));
         imageView.setLayoutParams(new LinearLayout.LayoutParams(dp(58), dp(58)));
         if (onClick != null) {
-            imageView.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda15(onClick)
+            imageView.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda15(onClick));
+        }
         return imageView;
     }
 
