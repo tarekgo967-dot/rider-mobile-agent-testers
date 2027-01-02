@@ -22,6 +22,6 @@ public final class LoginPage extends dev.togo.rider.source18419.LoginView {
         }
     }
 
-    public static void render$default(LoginPage p, String a, String b, Object c, int mask, Object marker) { }
+    public static void render$default(LoginPage p, String a, String b, String c, int mask, Object marker) { }
 
 }

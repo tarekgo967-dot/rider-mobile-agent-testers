@@ -73,6 +73,6 @@ public class WalletPage extends dev.togo.rider.source18419.WalletView {
         }
     }
 
-    public static void render$default(WalletPage p, Summary s, Period per, String a, Object b, int mask, Object marker) { }
+    public static void render$default(WalletPage p, Summary s, Period per, String a, java.util.Calendar b, int mask, Object marker) { }
 
 }
