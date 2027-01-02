@@ -25,6 +25,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -394,7 +395,7 @@ public class NotificationsPageSource extends FrameLayout {
                 }
             }
             NotificationCenter.Item shown = firstUnread != null
-                    ? firstUnread : CollectionsKt.first(group);
+                    ? firstUnread : (NotificationCenter.Item) CollectionsKt.first(group);
             boolean allAcknowledged = true;
             for (NotificationCenter.Item entry : group) {
                 if (entry.getAcknowledgedAt() == null) {

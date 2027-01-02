@@ -144,7 +144,13 @@ public class NotificationCenterSource {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(event, "event");
         Intrinsics.checkNotNullParameter(requestKey, "requestKey");
-        JSONObject put = new JSONObject().put("p", new JSONObject().put("notification_id", id).put("event", event));
+        JSONObject put;
+        try {
+            put = new JSONObject().put("p", new JSONObject()
+                    .put("notification_id", id).put("event", event));
+        } catch (org.json.JSONException e) {
+            throw new RuntimeException(e);
+        }
         Intrinsics.checkNotNullExpressionValue(put, "put(...)");
         return client.mutateRpc("rider_v2_notification_mark", put, requestKey);
     }
