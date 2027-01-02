@@ -1875,7 +1875,7 @@ public final class HomeOverlay extends FrameLayout {
         buildLocate$lambda$78$lambda$77((dev.togo.rider.offlinemap.HomeOverlay) a0, a1);
         return;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -1883,7 +1883,7 @@ public final class HomeOverlay extends FrameLayout {
             this();
         }
     }
-    public final class ProgressBar extends View {
+    public static final class ProgressBar extends View {
 
         private final Paint paint;
         private int progress;
@@ -1922,7 +1922,7 @@ public final class HomeOverlay extends FrameLayout {
             }
         }
     }
-        public enum Strip {
+        public static enum Strip {
             FAILED, AUTH;
             private static final kotlin.enums.EnumEntries $ENTRIES =
                 kotlin.enums.EnumEntriesKt.enumEntries(values());

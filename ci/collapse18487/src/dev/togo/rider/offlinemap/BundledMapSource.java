@@ -377,7 +377,7 @@ public final class BundledMapSource implements Closeable {
     public void close() {
         this.archive.close();
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() { }
 

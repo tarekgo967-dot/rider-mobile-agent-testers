@@ -163,7 +163,7 @@ public class Instapay102 implements View.OnClickListener, Runnable {
         delegate.run();
         delegateOut(delegate);
     }
-    public class RejOk implements android.content.DialogInterface.OnClickListener {
+    public static class RejOk implements android.content.DialogInterface.OnClickListener {
 
         public dev.togo.rider.offlinemap.Instapay102 owner;
 

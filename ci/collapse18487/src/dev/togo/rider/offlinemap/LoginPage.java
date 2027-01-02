@@ -354,7 +354,7 @@ public final class LoginPage extends FrameLayout {
         dev.togo.rider.source18419.RemainingDefaults18482Source.LoginPageDefault.render$default(a0, a1, a2, a3, a4, a5);
         return;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

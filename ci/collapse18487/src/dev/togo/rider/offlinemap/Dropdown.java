@@ -683,7 +683,7 @@ public final class Dropdown extends FrameLayout {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.Dropdown بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.Dropdown.Companion Companion = new dev.togo.rider.offlinemap.Dropdown.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-        public enum Pointer {
+        public static enum Pointer {
             TRAPEZOID, DIAMOND, NONE;
             private static final kotlin.enums.EnumEntries $ENTRIES =
                 kotlin.enums.EnumEntriesKt.enumEntries(values());
@@ -691,7 +691,7 @@ public final class Dropdown extends FrameLayout {
                 return $ENTRIES;
             }
         }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -699,7 +699,7 @@ public final class Dropdown extends FrameLayout {
             this();
         }
     }
-    public final class CardOutline extends ViewOutlineProvider {
+    public static final class CardOutline extends ViewOutlineProvider {
 
             private final int radiusPx;
 

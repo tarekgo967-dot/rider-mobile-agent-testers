@@ -25,8 +25,5 @@ public final class MainActivity$notificationPanel$2 extends Lambda implements Fu
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.MainActivity$notificationPanel$2 INSTANCE = new dev.togo.rider.offlinemap.MainActivity$notificationPanel$2();
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

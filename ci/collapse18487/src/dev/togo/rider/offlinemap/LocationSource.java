@@ -390,14 +390,14 @@ public final class LocationSource {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.LocationSource بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     private static final dev.togo.rider.offlinemap.LocationSource.Companion Companion = new dev.togo.rider.offlinemap.LocationSource.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {}
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker a0) {
             this();
         }
     }
-    public final class Fix {
+    public static final class Fix {
 
         protected final double lat;
         protected final double lng;

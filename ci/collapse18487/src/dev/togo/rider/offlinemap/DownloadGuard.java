@@ -96,7 +96,7 @@ public final class DownloadGuard {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.DownloadGuard بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.DownloadGuard INSTANCE = new dev.togo.rider.offlinemap.DownloadGuard();
-        public enum Failure {
+        public static enum Failure {
             OVERSIZE, RANGE_MISMATCH, NETWORK, SIZE, SHA, STORE;
             private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
             public static EnumEntries getEntries() { return $ENTRIES; }

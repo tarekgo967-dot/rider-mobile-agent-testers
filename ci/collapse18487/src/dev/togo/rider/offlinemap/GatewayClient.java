@@ -572,7 +572,7 @@ public final class GatewayClient {
         dev.togo.rider.offlinemap.GatewayClient.Answer v0 = dev.togo.rider.source18419.RemainingDefaults18482Source.GatewayClientDefault.table$default(a0, a1, a2, a3, a4, a5, a6, a7);
         return v0;
     }
-    public final class Answer {
+    public static final class Answer {
 
         protected final boolean ok;
         protected final String code;
@@ -642,7 +642,7 @@ public final class GatewayClient {
                 + ")";
         }
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

@@ -28,8 +28,5 @@ public final class HomeOverlay$sheet$1$7 extends Lambda implements Function0 {
         return Unit.INSTANCE;
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

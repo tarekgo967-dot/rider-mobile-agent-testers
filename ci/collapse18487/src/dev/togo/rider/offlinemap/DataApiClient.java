@@ -367,7 +367,7 @@ public final class DataApiClient {
         dev.togo.rider.offlinemap.DataApiClient.Outcome v0 = dev.togo.rider.source18419.RemainingDefaults18482Source.DataApiClientDefault.rpc$default(a0, a1, a2, a3, a4);
         return v0;
     }
-    public final class Outcome {
+    public static final class Outcome {
 
         protected final boolean ok;
         protected final String error;
@@ -427,7 +427,7 @@ public final class DataApiClient {
             this(a0, (mask & 2) != 0 ? null : a1, (mask & 4) != 0 ? null : a2);
         }
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

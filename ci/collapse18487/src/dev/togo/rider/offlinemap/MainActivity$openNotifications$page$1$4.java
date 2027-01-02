@@ -39,8 +39,5 @@ public final class MainActivity$openNotifications$page$1$4 extends Lambda implem
         return Unit.INSTANCE;
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

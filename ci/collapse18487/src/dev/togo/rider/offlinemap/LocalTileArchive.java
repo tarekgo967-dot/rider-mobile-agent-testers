@@ -329,7 +329,7 @@ public final class LocalTileArchive implements Closeable {
         } catch (IOException unused) {
         }
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() { }
 
@@ -376,7 +376,7 @@ public final class LocalTileArchive implements Closeable {
             return v0;
         }
     }
-    public final class Opened {
+    public static final class Opened {
 
         private final long archiveLength;
         private final FileChannel channel;
@@ -416,7 +416,7 @@ public final class LocalTileArchive implements Closeable {
         public final long getOffset() { return this.offset; }
         public final long getRun() { return this.run; }
     }
-    public final class Tile {
+    public static final class Tile {
 
         protected final long offset;
         protected final byte[] data;
@@ -427,7 +427,7 @@ public final class LocalTileArchive implements Closeable {
             this.data = data;
         }
 
-        public final long getOffset() { return offset; }
+
         public final long component1() { return offset; }
         public final byte[] getData() { return data; }
         public final byte[] component2() { return data; }

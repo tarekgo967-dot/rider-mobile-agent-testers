@@ -110,7 +110,7 @@ public final class BreakFlag {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.BreakFlag بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.BreakFlag INSTANCE = new dev.togo.rider.offlinemap.BreakFlag();
-    public final class State {
+    public static final class State {
 
         protected final int v;
         protected final boolean paused;
@@ -210,7 +210,7 @@ public final class BreakFlag {
                 + ")";
         }
     }
-    public final class ManualEnd {
+    public static final class ManualEnd {
 
         protected final boolean paused;
         protected final boolean workPermission;

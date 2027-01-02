@@ -462,7 +462,7 @@ public final class AuthClient {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.AuthClient بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.AuthClient.Companion Companion = new dev.togo.rider.offlinemap.AuthClient.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -541,7 +541,7 @@ public final class AuthClient {
             this();
         }
     }
-    public final class Result {
+    public static final class Result {
 
         protected final boolean ok;
         protected final String error;
@@ -609,7 +609,7 @@ public final class AuthClient {
             this(a0, (mask & 2) != 0 ? null : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3);
         }
     }
-    public final class Identity {
+    public static final class Identity {
 
         protected final String jwt;
         protected final String subject;

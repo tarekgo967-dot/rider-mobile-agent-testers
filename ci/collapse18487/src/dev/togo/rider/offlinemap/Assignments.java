@@ -93,7 +93,7 @@ public final class Assignments {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Assignments بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.Assignments INSTANCE = new dev.togo.rider.offlinemap.Assignments();
-    public final class Result {
+    public static final class Result {
 
         protected final List orders;
         protected final int dropped;

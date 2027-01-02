@@ -32,8 +32,5 @@ public final class MainActivity$askReturnPoint$prompt$1$2 extends Lambda impleme
         return Unit.INSTANCE;
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

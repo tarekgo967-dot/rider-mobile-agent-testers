@@ -37,10 +37,7 @@ public final class MainActivity$openProfile$page$1$3 extends Lambda implements F
         dialog.dismiss();
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
     public static void access$r8$lambda$JtxOeEudPLexC3qkSdXyjG_jOBc(android.content.DialogInterface a0, int a1) {
         invoke$lambda$0(a0, a1);
         return;

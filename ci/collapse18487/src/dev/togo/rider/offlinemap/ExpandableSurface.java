@@ -432,7 +432,7 @@ public final class ExpandableSurface extends FrameLayout {
         canvas.drawRoundRect(new RectF(f - f2, top, f + f2,
                 this.notchHeightPx + top), dp(3), dp(3), this.notchPaint);
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -440,7 +440,7 @@ public final class ExpandableSurface extends FrameLayout {
             this();
         }
     }
-        public enum Style {
+        public static enum Style {
             CARD(-15656921, 48, 24),
             PANEL(-1, 22, 22);
             private final int color;
@@ -462,7 +462,7 @@ public final class ExpandableSurface extends FrameLayout {
                 EnumEntriesKt.enumEntries(values());
             public static EnumEntries getEntries() { return $ENTRIES; }
         }
-        public enum Motion {
+        public static enum Motion {
             MORPH, SCALE;
             private static final EnumEntries $ENTRIES =
                 EnumEntriesKt.enumEntries(values());

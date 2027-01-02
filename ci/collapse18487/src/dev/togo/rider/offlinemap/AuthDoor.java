@@ -30,7 +30,7 @@ public final class AuthDoor {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.AuthDoor بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.AuthDoor INSTANCE = new dev.togo.rider.offlinemap.AuthDoor();
-        public enum Step {
+        public static enum Step {
             IGNORE, OPEN_DOOR, STAY_WITH_STRIP;
             private static final kotlin.enums.EnumEntries $ENTRIES =
                 kotlin.enums.EnumEntriesKt.enumEntries(values());
