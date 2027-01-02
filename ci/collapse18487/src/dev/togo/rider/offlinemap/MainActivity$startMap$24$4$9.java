@@ -1,0 +1,47 @@
+package dev.togo.rider.offlinemap;
+
+import android.graphics.PointF;
+import dev.togo.rider.offlinemap.MainActivity;
+import dev.togo.rider.source18419.*;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+import org.maplibre.android.geometry.LatLng;
+import org.maplibre.android.maps.MapLibreMap;
+
+// 18485: انهيار الغلافات — كلاس حقيقي بنفس الاسم الكامل
+// (جسم Source + طرق/حقول الغلاف؛ smali/stub/Source محذوفة)
+public final class MainActivity$startMap$24$4$9 extends Lambda implements Function2 {
+
+    public final MainActivity this$0;
+    public final MapLibreMap $map;
+
+    public MainActivity$startMap$24$4$9(MainActivity this_0, MapLibreMap map) {
+        super(2);
+        this.this$0 = this_0;
+        this.$map = map;
+    }
+
+    public final PointF invoke(double d, double d2) {
+        // runCatching + getOrNull في الأصل بُسّطت لtry/catch
+        // مكافئة: نجاح يرجع نسخة PointF وفشل يرجع null
+        try {
+            PointF screenLocation = this.$map.getProjection()
+                    .toScreenLocation(new LatLng(d, d2));
+            Intrinsics.checkNotNullExpressionValue(screenLocation,
+                    "toScreenLocation(...)");
+            return new PointF(screenLocation.x, screenLocation.y);
+        } catch (Throwable th) {
+            ResultKt.createFailure(th);
+            return null;
+        }
+    }
+
+    @Override
+    public Object invoke(Object a0, Object a1) {
+        return invoke(((Number) a0).doubleValue(),
+                ((Number) a1).doubleValue());
+    }
+}
