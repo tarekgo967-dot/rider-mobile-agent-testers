@@ -394,7 +394,7 @@ public final class LocalTileArchive implements Closeable {
         public final long getDataStart() { return this.dataStart; }
         public final Closeable getHolder() { return this.holder; }
     }
-    static final class Entry {
+    public static final class Entry {
 
         private final long id;
         private final int length;

@@ -364,7 +364,7 @@ public final class WayNameIndex {
             this();
         }
     }
-    static final class Proto {
+    public static final class Proto {
 
         private int at;
         private final byte[] bytes;
@@ -447,7 +447,7 @@ public final class WayNameIndex {
             }
         }
     }
-    static final class NamedRoad {
+    public static final class NamedRoad {
 
         private final List lines;
         private final String name;
@@ -510,7 +510,7 @@ public final class WayNameIndex {
             return Math.sqrt((a * a) + (b * b));
         }
     }
-    static final class DecodedTile {
+    public static final class DecodedTile {
 
         private final int extent;
         private final List roads;
