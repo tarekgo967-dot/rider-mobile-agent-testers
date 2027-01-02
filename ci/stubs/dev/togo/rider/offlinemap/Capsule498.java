@@ -1,10 +1,7 @@
 package dev.togo.rider.offlinemap;
-import android.content.Context;
-import android.widget.FrameLayout;
-/** Stub تجميع فقط: التوقيعات الحقيقية من smali. */
-public class Capsule498 {
-    public static String afterTime(String s) { return s; }
-    public static String appointment(String s) { return s; }
-    public static FrameLayout iconButton(Context c, int kind, String phone) { return null; }
-    public static Integer zoneColor(String id) { return null; }
+/** Stub تجميع فقط: الغلاف الحقيقي يرث Capsule498Source (18462)
+ * ويحتفظ بالكونستركتور الخاص (I)؛ الدوال الـstatic موروثة. */
+public class Capsule498
+        extends dev.togo.rider.source18419.Capsule498Source {
+    private Capsule498(int mode) { super(mode); }
 }

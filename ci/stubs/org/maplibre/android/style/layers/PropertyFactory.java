@@ -15,4 +15,9 @@ public class PropertyFactory {
         return null;
     }
     public static PropertyValue symbolZOrder(String value) { return null; }
+    public static PropertyValue lineColor(int color) { return null; }
+    public static PropertyValue lineWidth(Float width) { return null; }
+    public static PropertyValue lineOpacity(Float opacity) { return null; }
+    public static PropertyValue lineJoin(String join) { return null; }
+    public static PropertyValue lineCap(String cap) { return null; }
 }

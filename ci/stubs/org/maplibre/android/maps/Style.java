@@ -10,6 +10,12 @@ public class Style {
     public org.maplibre.android.style.sources.Source getSource(String id) {
         return null;
     }
+    public <T extends org.maplibre.android.style.sources.Source> T
+            getSourceAs(String id) {
+        return null;
+    }
+    public void addLayerBelow(org.maplibre.android.style.layers.Layer layer,
+            String belowLayerId) { }
     public boolean removeLayer(String id) { return false; }
     public boolean removeSource(String id) { return false; }
 }
