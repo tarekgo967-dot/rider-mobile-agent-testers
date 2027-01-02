@@ -100,8 +100,8 @@ public class Units18483Test {
         ok(dev.togo.rider.offlinemap.Movements.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.Movements clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.NewOrderAlert.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.NewOrderAlert clinit18483Companion");
         ok(dev.togo.rider.offlinemap.NextShift.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.NextShift clinit18483Companion");
-        ok(dev.togo.rider.offlinemap.NextShift.class.getDeclaredMethod("clinit18483Zone") != null, "dev.togo.rider.offlinemap.NextShift clinit18483Zone");
-        ok(dev.togo.rider.offlinemap.NextShift.class.getDeclaredMethod("clinit18483Locale") != null, "dev.togo.rider.offlinemap.NextShift clinit18483Locale");
+        ok(dev.togo.rider.offlinemap.NextShift.class.getDeclaredMethod("access$getZone$cp") != null, "dev.togo.rider.offlinemap.NextShift clinit18483Zone");
+        ok(dev.togo.rider.offlinemap.NextShift.class.getDeclaredMethod("access$getLocale$cp") != null, "dev.togo.rider.offlinemap.NextShift clinit18483Locale");
         ok(dev.togo.rider.offlinemap.NotificationCenter.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.NotificationCenter clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.Notifications.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.Notifications clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.OrderStops.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.OrderStops clinit18483INSTANCE");
@@ -150,7 +150,7 @@ public class Units18483Test {
         ok(dev.togo.rider.offlinemap.UpdateService.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.UpdateService clinit18483Companion");
         ok(dev.togo.rider.offlinemap.WaLink.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.WaLink clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.WayNameIndex.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.WayNameIndex clinit18483Companion");
-        ok(dev.togo.rider.offlinemap.WayNameIndex.class.getDeclaredMethod("clinit18483Zooms") != null, "dev.togo.rider.offlinemap.WayNameIndex clinit18483Zooms");
+        ok(dev.togo.rider.offlinemap.WayNameIndex.class.getDeclaredMethod("access$getZOOMS$cp") != null, "dev.togo.rider.offlinemap.WayNameIndex clinit18483Zooms");
         ok(dev.togo.rider.offlinemap.WriteKey.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.WriteKey clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.nav.ArrivalRule.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.nav.ArrivalRule clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.nav.HeadingArrow.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.nav.HeadingArrow clinit18483INSTANCE");

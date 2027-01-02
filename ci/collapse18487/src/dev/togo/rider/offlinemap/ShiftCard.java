@@ -351,6 +351,8 @@ public final class ShiftCard extends LinearLayout {
         public final int getCount() { return count; }
 
         public final List getRows() { return rows; }
+        public final int component1() { return count; }
+        public final List component2() { return rows; }
 
         public final ShiftCard.Orders copy(int count, List rows) {
             Intrinsics.checkNotNullParameter(rows, "rows");
@@ -414,7 +416,12 @@ public final class ShiftCard extends LinearLayout {
 
         public final ShiftCard.Badge getBadge() { return badge; }
 
+        public final String component1() { return title; }
+        public final int component2() { return titleColor; }
+        public final String component3() { return subtitle; }
+        public final ShiftCard.Badge component4() { return badge; }
         public final ShiftCard.Orders getOrders() { return orders; }
+        public final ShiftCard.Orders component5() { return orders; }
 
         public final String getFooter() { return footer; }
         public final String component6() { return footer; }

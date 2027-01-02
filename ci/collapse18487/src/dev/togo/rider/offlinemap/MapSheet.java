@@ -2500,6 +2500,17 @@ public final class MapSheet extends LinearLayout {
         }
 
         @Override
+        protected void onMeasure(int widthMeasureSpec,
+                int heightMeasureSpec) {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+            if (this.trimTop > 0) {
+                setMeasuredDimension(getMeasuredWidth(),
+                        RangesKt.coerceAtLeast(
+                                getMeasuredHeight() - this.trimTop, 1));
+            }
+        }
+
+        @Override
         protected void onDraw(Canvas canvas) {
             Intrinsics.checkNotNullParameter(canvas, "canvas");
             if (this.trimTop <= 0) {
