@@ -296,60 +296,15 @@ public class HomeOverlaySource extends FrameLayout {
         textView.setVisibility(8);
         this.bellBadge = textView;
         MapSheet mapSheet = new MapSheet(context2);
-        mapSheet.setOnDeliverClick(new HomeOverlay$sheet$1$1((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnShareClick(new HomeOverlay$sheet$1$2((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnSupportClick(new HomeOverlay$sheet$1$3((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnCallClick(new HomeOverlay$sheet$1$4((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnEndShiftClick(new HomeOverlay$sheet$1$5((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnBreakStartClick(new HomeOverlay$sheet$1$6((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnStartWorkClick(new HomeOverlay$sheet$1$7((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnBreakEndClick(new HomeOverlay$sheet$1$8((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        mapSheet.setOnRefreshClick(new HomeOverlay$sheet$1$9((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
+        mapSheet.setOnDeliverClick(new HomeOverlay$sheet$1$1((HomeOverlay) this));
+        mapSheet.setOnShareClick(new HomeOverlay$sheet$1$2((HomeOverlay) this));
+        mapSheet.setOnSupportClick(new HomeOverlay$sheet$1$3((HomeOverlay) this));
+        mapSheet.setOnCallClick(new HomeOverlay$sheet$1$4((HomeOverlay) this));
+        mapSheet.setOnEndShiftClick(new HomeOverlay$sheet$1$5((HomeOverlay) this));
+        mapSheet.setOnBreakStartClick(new HomeOverlay$sheet$1$6((HomeOverlay) this));
+        mapSheet.setOnStartWorkClick(new HomeOverlay$sheet$1$7((HomeOverlay) this));
+        mapSheet.setOnBreakEndClick(new HomeOverlay$sheet$1$8((HomeOverlay) this));
+        mapSheet.setOnRefreshClick(new HomeOverlay$sheet$1$9((HomeOverlay) this));
         this.sheet = mapSheet;
         this.pillHandler = new Handler(Looper.getMainLooper());
         this.restorePillBackground = new HomeOverlay$$ExternalSyntheticLambda0((HomeOverlay) this);
@@ -366,8 +321,7 @@ public class HomeOverlaySource extends FrameLayout {
         textView2.setBackground(gradientDrawable2);
         textView2.setElevation(dp(60));
         textView2.setMaxLines(6);
-        textView2.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda8((HomeOverlay) this)
-        });
+        textView2.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda8((HomeOverlay) this));
         this.toastView = textView2;
         int dp2 = dp(12);
         TextView textView3 = new TextView(context2);
@@ -397,8 +351,7 @@ public class HomeOverlaySource extends FrameLayout {
         textView4.setPadding(dp(0), 0, dp(0), 0);
         textView4.setVisibility(8);
         textView4.setClickable(true);
-        textView4.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda11((HomeOverlay) this)
-        });
+        textView4.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda11((HomeOverlay) this));
         this.startNav = textView4;
         textView4.setRotation(-90.0f);
         LinearLayout linearLayout2 = new LinearLayout(context2);
@@ -484,30 +437,10 @@ public class HomeOverlaySource extends FrameLayout {
         textView9.setVisibility(8);
         this.coverageLine = textView9;
         OrdersPeek ordersPeek = new OrdersPeek(context2);
-        ordersPeek.setOnRowTap(new HomeOverlay$peek$1$1((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        ordersPeek.setOnNumberTap(new HomeOverlay$peek$1$2((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        ordersPeek.setOnCall(new HomeOverlay$peek$1$3((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
-        ordersPeek.setOnWhatsApp(new HomeOverlay$peek$1$4((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        });
+        ordersPeek.setOnRowTap(new HomeOverlay$peek$1$1((HomeOverlay) this));
+        ordersPeek.setOnNumberTap(new HomeOverlay$peek$1$2((HomeOverlay) this));
+        ordersPeek.setOnCall(new HomeOverlay$peek$1$3((HomeOverlay) this));
+        ordersPeek.setOnWhatsApp(new HomeOverlay$peek$1$4((HomeOverlay) this));
         this.peek = ordersPeek;
         this.state = ShiftState.NONE;
         setWillNotDraw(false);
@@ -521,8 +454,7 @@ public class HomeOverlaySource extends FrameLayout {
         layoutParams3.topMargin = dp(72);
         Unit unit3 = Unit.INSTANCE;
         addView(textView9, layoutParams3);
-        ordersPeek.setOnCardLayout(new HomeOverlay$3((HomeOverlay) this)
-        });
+        ordersPeek.setOnCardLayout(new HomeOverlay$3((HomeOverlay) this));
         View buildLocate = buildLocate();
         FrameLayout.LayoutParams layoutParams4 = new FrameLayout.LayoutParams(dp(44), dp(44));
         layoutParams4.gravity = 85;
@@ -530,10 +462,8 @@ public class HomeOverlaySource extends FrameLayout {
         layoutParams4.bottomMargin = dp(12);
         Unit unit4 = Unit.INSTANCE;
         addView(buildLocate, layoutParams4);
-        mapSheet.setOnFoldChange(new HomeOverlay$5((HomeOverlay) this)
-        });
-        mapSheet.addOnLayoutChangeListener(new HomeOverlay$$ExternalSyntheticLambda13((HomeOverlay) this)
-        });
+        mapSheet.setOnFoldChange(new HomeOverlay$5((HomeOverlay) this));
+        mapSheet.addOnLayoutChangeListener(new HomeOverlay$$ExternalSyntheticLambda13((HomeOverlay) this));
         int dp3 = dp(44);
         FrameLayout.LayoutParams layoutParams5 = new FrameLayout.LayoutParams(dp3, dp3);
         layoutParams5.gravity = 85;
@@ -695,8 +625,7 @@ public class HomeOverlaySource extends FrameLayout {
             return;
         }
         if (on) {
-            view.animate().setInterpolator(new LinearInterpolator()).setDuration(800L).rotationBy(-360.0f).withEndAction(new HomeOverlay$$ExternalSyntheticLambda3(view)).start();
-        } else {
+            view.animate().setInterpolator(new LinearInterpolator()).setDuration(800L).rotationBy(-360.0f).withEndAction(new HomeOverlay$$ExternalSyntheticLambda3(view) else {
             view.animate().cancel();
             view.setRotation(0.0f);
         }
@@ -901,8 +830,7 @@ public class HomeOverlaySource extends FrameLayout {
 
     public final void hideMapSheet() {
         this.sheet.hide();
-        post(new HomeOverlay$$ExternalSyntheticLambda5((HomeOverlay) this)
-        });
+        post(new HomeOverlay$$ExternalSyntheticLambda5((HomeOverlay) this));
     }
 
     public static final void hideMapSheet$lambda$11(HomeOverlaySource this$0) {
@@ -1036,8 +964,7 @@ public class HomeOverlaySource extends FrameLayout {
         } else {
             j = message.length() > 36 ? 3200L : 1400L;
         }
-        HomeOverlayExternalSyntheticLambda4Source homeOverlayExternalSyntheticLambda4Source = new HomeOverlay$$ExternalSyntheticLambda4((HomeOverlay) this)
-        };
+        HomeOverlayExternalSyntheticLambda4Source homeOverlayExternalSyntheticLambda4Source = new HomeOverlay$$ExternalSyntheticLambda4((HomeOverlay) this);
         this.toastHide = homeOverlayExternalSyntheticLambda4Source;
         postDelayed(homeOverlayExternalSyntheticLambda4Source, j);
         Log.i("RiderOverlay", "toast shown ms=" + j + " label=" + (label != null) + " text=" + message);
@@ -1258,8 +1185,7 @@ public class HomeOverlaySource extends FrameLayout {
         } else {
             this.stripButton.setVisibility(0);
             this.stripButton.setText(str);
-            this.stripButton.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda2(kind, action, onAction));
-        }
+            this.stripButton.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda2(kind, action, onAction)
         this.stateStrip.setVisibility(0);
         Log.i("RiderOverlay", "state-strip on kind=" + kind + " text=" + message + " action=" + action);
     }
@@ -1511,8 +1437,7 @@ public class HomeOverlaySource extends FrameLayout {
         imageView.setPadding(dp(12), dp(12), dp(12), dp(12));
         imageView.setLayoutParams(new LinearLayout.LayoutParams(dp(58), dp(58)));
         if (onClick != null) {
-            imageView.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda15(onClick));
-        }
+            imageView.setOnClickListener(new HomeOverlay$$ExternalSyntheticLambda15(onClick)
         return imageView;
     }
 
@@ -1529,12 +1454,7 @@ public class HomeOverlaySource extends FrameLayout {
     private final void buildTopRow() {
         View view;
         this.topRow.setLayoutDirection(1);
-        View iconButton$default = iconButton$default((HomeOverlay) this, R.drawable.ic_menu, new HomeOverlay$buildTopRow$menuBtn$1((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        }, 0, 4, null);
+        View iconButton$default = iconButton$default((HomeOverlay) this, R.drawable.ic_menu, new HomeOverlay$buildTopRow$menuBtn$1((HomeOverlay) this), 0, 4, null);
         this.menuView = iconButton$default;
         this.topRow.addView(iconButton$default, new LinearLayout.LayoutParams(dp(48), dp(48)));
         View buildPill = buildPill();
@@ -1552,12 +1472,7 @@ public class HomeOverlaySource extends FrameLayout {
         linearLayout2.addView(buildPill, layoutParams);
         this.topRow.addView(new View(getContext()), new LinearLayout.LayoutParams(0, dp(1), 0.0f));
         FrameLayout frameLayout = new FrameLayout(getContext());
-        frameLayout.addView(iconButton(R.drawable.ic_bell, new HomeOverlay$buildTopRow$bellBox$1$1((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        }, 11), new FrameLayout.LayoutParams(dp(48), dp(48)));
+        frameLayout.addView(iconButton(R.drawable.ic_bell, new HomeOverlay$buildTopRow$bellBox$1$1((HomeOverlay) this), 11), new FrameLayout.LayoutParams(dp(48), dp(48)));
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
         TextView textView = this.bellBadge;
@@ -1575,12 +1490,7 @@ public class HomeOverlaySource extends FrameLayout {
         layoutParams3.setMarginStart(dp(8));
         Unit unit3 = Unit.INSTANCE;
         linearLayout3.addView(frameLayout2, layoutParams3);
-        View iconButton = iconButton(R.drawable.ic_autorenew, new HomeOverlay$buildTopRow$refresh$1((HomeOverlay) this)
-
-            public final void invoke() {
-                super.invoke();
-            }
-        }, 9);
+        View iconButton = iconButton(R.drawable.ic_autorenew, new HomeOverlay$buildTopRow$refresh$1((HomeOverlay) this), 9);
         this.refreshView = iconButton;
         ViewGroup viewGroup = iconButton instanceof ViewGroup ? (ViewGroup) iconButton : null;
         if (viewGroup == null || (view = viewGroup.getChildAt(0)) == null) {
