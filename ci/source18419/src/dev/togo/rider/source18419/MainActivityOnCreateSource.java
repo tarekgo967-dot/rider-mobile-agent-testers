@@ -190,7 +190,7 @@ public final class MainActivityOnCreateSource {
         startupSplashView.setId(R.id.rider_startup_splash);
         MainActivity.access$setSplash$p(self, startupSplashView);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setBackgroundColor(StartupSplashView.Companion.getGROUND());
+        frameLayout2.setBackgroundColor(StartupSplashView$Companion.getGROUND());
         frameLayout2.addView(startupSplashView, new FrameLayout.LayoutParams(-1, -1));
         MainActivity.access$setRoot$p(self, frameLayout2);
         self.setContentView(frameLayout2);

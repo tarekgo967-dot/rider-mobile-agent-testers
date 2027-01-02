@@ -125,10 +125,10 @@ public final class MainActivityNavSource {
             return;
         }
         MainActivity mainActivity = self;
-        PlaceStore.Place load = PlaceStore.INSTANCE.load(mainActivity, "home");
-        PlaceStore.Place load2 = PlaceStore.INSTANCE.load(mainActivity, "work");
+        PlaceStore$Place load = PlaceStore.INSTANCE.load(mainActivity, "home");
+        PlaceStore$Place load2 = PlaceStore.INSTANCE.load(mainActivity, "work");
         mapMarkers.setPlaces(load != null ? TuplesKt.to(Double.valueOf(load.getLat()), Double.valueOf(load.getLng())) : null, load2 != null ? TuplesKt.to(Double.valueOf(load2.getLat()), Double.valueOf(load2.getLng())) : null, PlaceStore.INSTANCE.active(mainActivity));
-        ReturnPoint.Point load3 = ReturnPoint.INSTANCE.load(mainActivity);
+        ReturnPoint$Point load3 = ReturnPoint.INSTANCE.load(mainActivity);
         mapMarkers.setReturnPoint(load3 != null ? Double.valueOf(load3.getLat()) : null, load3 != null ? Double.valueOf(load3.getLng()) : null, load3 != null ? load3.getId() : null);
         boolean z = load != null;
         boolean z2 = load2 != null;
@@ -140,7 +140,7 @@ public final class MainActivityNavSource {
     }
 
     public static void onLocationFix(MainActivity self,
-            LocationSource.Fix fix) {
+            LocationSource$Fix fix) {
         // أُعيد من smali حرفيًا (فشل jadx كليًا في هذه method)
         SpeedModel.init(self, Session.INSTANCE.subject(self));
         SpeedModel.feedFix(fix.getLat(), fix.getLng(),
@@ -174,7 +174,7 @@ public final class MainActivityNavSource {
             if (!(stopOrders instanceof Collection)
                     || !stopOrders.isEmpty()) {
                 for (Object obj : stopOrders) {
-                    if (!((OrdersPage.Order) obj).getDone()) {
+                    if (!((OrdersPage$Order) obj).getDone()) {
                         rebuildRouteLegs(self);
                         break;
                     }
@@ -261,15 +261,15 @@ public final class MainActivityNavSource {
         }
     }
 
-    public static void rebuildRouteLegs$lambda$145$lambda$144(MainActivity this$0, String sig, RouteLegs.Plan plan) {
+    public static void rebuildRouteLegs$lambda$145$lambda$144(MainActivity this$0, String sig, RouteLegs$Plan plan) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(sig, "$sig");
         Intrinsics.checkNotNullParameter(plan, "$plan");
         MainActivity.access$setLegsBusy$p(this$0, false);
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(this$0);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(this$0);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            OrdersPage.Order order = (OrdersPage.Order) obj;
+            OrdersPage$Order order = (OrdersPage$Order) obj;
             if (!order.getDone() && order.getLat() != null && order.getLng() != null) {
                 arrayList.add(obj);
             }
@@ -316,7 +316,7 @@ public final class MainActivityNavSource {
         Intrinsics.checkNotNullParameter(stops, "$stops");
         Intrinsics.checkNotNullParameter(sig, "$sig");
         ArrayList arrayList = stops;
-        final RouteLegs.Plan plan = OsrmTable.plan(arrayList);
+        final RouteLegs$Plan plan = OsrmTable.plan(arrayList);
         if (MainActivity.access$getRoutePlanHasOrigin$p(this$0)) {
             List distances = plan.getDistances();
             if (!distances.isEmpty() && arrayList.size() >= 2 && (d = (Double) distances.get(0)) != null) {
@@ -330,16 +330,16 @@ public final class MainActivityNavSource {
     }
 
     public static void rebuildRouteLegs$orig110(MainActivity self) {
-        LocationSource.Fix lastKnown;
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        LocationSource$Fix lastKnown;
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            OrdersPage.Order order = (OrdersPage.Order) obj;
+            OrdersPage$Order order = (OrdersPage$Order) obj;
             if (!order.getDone() && order.getLat() != null && order.getLng() != null) {
                 arrayList.add(obj);
             }
         }
-        ArrayList<OrdersPage.Order> arrayList2 = arrayList;
+        ArrayList<OrdersPage$Order> arrayList2 = arrayList;
         LocationSource locationSource = MainActivity.access$getLocation$p(self);
         if (locationSource == null || (lastKnown = locationSource.getLastFix()) == null) {
             LocationSource locationSource2 = MainActivity.access$getLocation$p(self);
@@ -365,7 +365,7 @@ public final class MainActivityNavSource {
             Intrinsics.checkNotNull(lastKnown);
             arrayList3.add(new LatLng(lastKnown.getLat(), lastKnown.getLng()));
         }
-        for (OrdersPage.Order order2 : arrayList2) {
+        for (OrdersPage$Order order2 : arrayList2) {
             Double lat = order2.getLat();
             Intrinsics.checkNotNull(lat);
             double doubleValue = lat.doubleValue();
@@ -394,12 +394,12 @@ public final class MainActivityNavSource {
                 break;
             } else {
                 obj = it.next();
-                if (!((OrdersPage.Order) obj).getDone()) {
+                if (!((OrdersPage$Order) obj).getDone()) {
                     break;
                 }
             }
         }
-        OrdersPage.Order order = (OrdersPage.Order) obj;
+        OrdersPage$Order order = (OrdersPage$Order) obj;
         String id = order != null ? order.getId() : null;
         MainActivity mainActivity = this$0;
         // save$default بmask 0x60 من smali (فقده jadx: r23)
@@ -420,7 +420,7 @@ public final class MainActivityNavSource {
     }
 
     public static void locate(MainActivity self) {
-        LocationSource.Fix lastKnown;
+        LocationSource$Fix lastKnown;
         LocationSource locationSource = MainActivity.access$getLocation$p(self);
         if (locationSource == null || (lastKnown = locationSource.getLastFix()) == null) {
             LocationSource locationSource2 = MainActivity.access$getLocation$p(self);
@@ -476,7 +476,7 @@ public final class MainActivityNavSource {
         return start;
     }
 
-    public static void updateNearButton(MainActivity self, LocationSource.Fix fix, OrdersPage.Order order) {
+    public static void updateNearButton(MainActivity self, LocationSource$Fix fix, OrdersPage$Order order) {
         Double lat = order.getLat();
         Double lng = order.getLng();
         if (lat == null || lng == null) {
@@ -520,10 +520,10 @@ public final class MainActivityNavSource {
         if (jSONObject == null || !jSONObject.optBoolean("route_locked", false)) {
             return false;
         }
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            if (true ^ ((OrdersPage.Order) obj).getDone()) {
+            if (true ^ ((OrdersPage$Order) obj).getDone()) {
                 arrayList.add(obj);
             }
         }
@@ -531,7 +531,7 @@ public final class MainActivityNavSource {
         ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList2, 10));
         Iterator it = arrayList2.iterator();
         while (it.hasNext()) {
-            arrayList3.add(((OrdersPage.Order) it.next()).getId());
+            arrayList3.add(((OrdersPage$Order) it.next()).getId());
         }
         ArrayList arrayList4 = arrayList3;
         if (arrayList4.isEmpty()) {
@@ -558,7 +558,7 @@ public final class MainActivityNavSource {
         String d;
         LocationSource locationSource = MainActivity.access$getLocation$p(self);
         Double d2 = null;
-        LocationSource.Fix lastFix = locationSource != null ? locationSource.getLastFix() : null;
+        LocationSource$Fix lastFix = locationSource != null ? locationSource.getLastFix() : null;
         Long valueOf = lastFix != null ? Long.valueOf(System.currentTimeMillis() - lastFix.getTimeMillis()) : null;
         if (lastFix != null) {
             Float valueOf2 = Float.valueOf(lastFix.getAccuracyMeters());
@@ -683,7 +683,7 @@ public final class MainActivityNavSource {
         return true;
     }
 
-    public static NavDestination nav053DestinationFor(MainActivity self, OrdersPage.Order order, String str) {
+    public static NavDestination nav053DestinationFor(MainActivity self, OrdersPage$Order order, String str) {
         double doubleValue = order.getLat().doubleValue();
         double doubleValue2 = order.getLng().doubleValue();
         String id = order.getId();
@@ -695,7 +695,7 @@ public final class MainActivityNavSource {
         return new NavDestination(doubleValue, doubleValue2, MainActivity.access$stationsFor(self, id, doubleValue, doubleValue2), str, id, clean);
     }
 
-    public static void nav053EnsureStartButton(MainActivity self, OrdersPage.Order order) {
+    public static void nav053EnsureStartButton(MainActivity self, OrdersPage$Order order) {
         if (order != null) {
             try {
                 if (Nav053.navRunning) {
@@ -727,9 +727,9 @@ public final class MainActivityNavSource {
     }
 
     public static void nav053NavNext(MainActivity self, String str) {
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         for (int i = 0; i < list.size(); i++) {
-            OrdersPage.Order order = list.get(i);
+            OrdersPage$Order order = list.get(i);
             if (!order.getDone()) {
                 String id = order.getId();
                 if ((str == null || !str.equals(id)) && order.getLat() != null && order.getLng() != null) {
@@ -772,9 +772,9 @@ public final class MainActivityNavSource {
                         Nav053.log("snapshot adopt: destination already set");
                         return;
                     }
-                    List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+                    List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
                     for (int i = 0; i < list.size(); i++) {
-                        OrdersPage.Order order = list.get(i);
+                        OrdersPage$Order order = list.get(i);
                         if (optString.equals(order.getId())) {
                             if (order.getDone() || order.getLat() == null) {
                                 return;
@@ -799,13 +799,13 @@ public final class MainActivityNavSource {
             double lng = navDestination.getLng();
             String str = null;
             String str2 = null;
-            List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+            List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
             int i = 0;
             while (true) {
                 if (i >= list.size()) {
                     break;
                 }
-                OrdersPage.Order order = list.get(i);
+                OrdersPage$Order order = list.get(i);
                 if (sid.equals(order.getId())) {
                     str = order.getAddress();
                     str2 = order.getBuilding();
@@ -850,8 +850,8 @@ public final class MainActivityNavSource {
         }
     }
 
-    public static void nav053StampOthers(MainActivity self, LocationSource.Fix fix) {
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+    public static void nav053StampOthers(MainActivity self, LocationSource$Fix fix) {
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         String str = MainActivity.access$getCurrentOrderId$p(self);
         HashMap<String, Long> hashMap = MainActivity.access$getArrivalCandidates$p(self);
         for (int i = 0; i < list.size(); i++) {
@@ -865,9 +865,9 @@ public final class MainActivityNavSource {
             startNavigationTo(self, navDestination);
             return;
         }
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         for (int i = 0; i < list.size(); i++) {
-            OrdersPage.Order order = list.get(i);
+            OrdersPage$Order order = list.get(i);
             if (!order.getDone() && order.getLat() != null && order.getLng() != null) {
                 MainActivity.access$setCurrentOrderId$p(self, order.getId());
                 startNavigationTo(self, nav053DestinationFor(self, order, "gon-first"));

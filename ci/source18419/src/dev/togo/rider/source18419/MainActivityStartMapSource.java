@@ -419,7 +419,7 @@ public final class MainActivityStartMapSource {
             LocationSource locationSource = new LocationSource(context);
             mainActivity.location = locationSource;
             if (locationSource.hasPermission()) {
-                LocationSource.Fix lastKnown = locationSource.lastKnown();
+                LocationSource$Fix lastKnown = locationSource.lastKnown();
                 if (lastKnown != null) {
                     MainActivityNavSource.onLocationFix(mainActivity, lastKnown);
                 }

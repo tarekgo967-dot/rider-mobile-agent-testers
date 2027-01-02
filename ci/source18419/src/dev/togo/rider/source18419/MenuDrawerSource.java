@@ -38,7 +38,7 @@ import kotlin.jvm.internal.Intrinsics;
  * نفس الصفوف والترتيب والأيقونات والألوان والمقاسات والأنيميشن
  * واللوجات (drawer-open/drawer-close) والشارة والتقييم.
  * MenuDrawer في smali غلاف يرث هذا السورس ويحتفظ بـCompanion
- * وclinit والكونستركتور؛ Companion جسمه في MenuDrawerCompanionSource
+ * وclinit والكونستركتور؛ Companion جسمه في MenuDrawer$Companion
  * و22 مرجع access$getX$cp بنفس الأسماء هنا. اللامبدات الخمس
  * ExternalSynthetic وأربع لامبدات build وbadgeClick$1 اتحذفت وحلّت
  * محلها مجهول Java بنفس السلوك. jadx فكّ الكلاس (738 سطرًا) واتحقق
@@ -761,7 +761,7 @@ public class MenuDrawerSource extends FrameLayout {
     public static final int access$getBADGE$cp() { return BADGE; }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MenuDrawer بنفس الترتيب
-    public static dev.togo.rider.offlinemap.MenuDrawer.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.MenuDrawer.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.MenuDrawer$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.MenuDrawer$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

@@ -61,7 +61,7 @@ public final class MainActivityRenderMapSheetSource {
                 .iterator();
         while (it.hasNext()) {
             obj = it.next();
-            OrdersPage.Order order = (OrdersPage.Order) obj;
+            OrdersPage$Order order = (OrdersPage$Order) obj;
             if (!order.getDone()
                     && (MainActivity.access$getCurrentOrderId$p(self)
                             == null
@@ -73,20 +73,20 @@ public final class MainActivityRenderMapSheetSource {
             }
             obj = null;
         }
-        OrdersPage.Order next = (OrdersPage.Order) obj;
+        OrdersPage$Order next = (OrdersPage$Order) obj;
         if (next == null) {
             Object obj2 = null;
             Iterator it2 = MainActivity.access$getStopOrders$p(self)
                     .iterator();
             while (it2.hasNext()) {
                 obj2 = it2.next();
-                OrdersPage.Order order = (OrdersPage.Order) obj2;
+                OrdersPage$Order order = (OrdersPage$Order) obj2;
                 if (!order.getDone() && order.getLat() != null) {
                     break;
                 }
                 obj2 = null;
             }
-            next = (OrdersPage.Order) obj2;
+            next = (OrdersPage$Order) obj2;
         }
         List stopOrders = MainActivity.access$getStopOrders$p(self);
         int left;
@@ -97,7 +97,7 @@ public final class MainActivityRenderMapSheetSource {
             Iterator it3 = stopOrders.iterator();
             int count = 0;
             while (it3.hasNext()) {
-                if (!((OrdersPage.Order) it3.next()).getDone()
+                if (!((OrdersPage$Order) it3.next()).getDone()
                         && ++count < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
@@ -128,7 +128,7 @@ public final class MainActivityRenderMapSheetSource {
             Iterator it4 = stopOrders.iterator();
             int count = 0;
             while (it4.hasNext()) {
-                if (((OrdersPage.Order) it4.next()).getDone()
+                if (((OrdersPage$Order) it4.next()).getDone()
                         && ++count < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
@@ -137,7 +137,7 @@ public final class MainActivityRenderMapSheetSource {
         }
         ArrayList remaining = new ArrayList();
         for (Object item : stopOrders) {
-            if (!((OrdersPage.Order) item).getDone()) {
+            if (!((OrdersPage$Order) item).getDone()) {
                 remaining.add(item);
             }
         }
@@ -145,7 +145,7 @@ public final class MainActivityRenderMapSheetSource {
         if (!remaining.isEmpty()) {
             noLocationAll = true;
             for (Object item : remaining) {
-                OrdersPage.Order order = (OrdersPage.Order) item;
+                OrdersPage$Order order = (OrdersPage$Order) item;
                 if (order.getLat() != null
                         && order.getLng() != null) {
                     noLocationAll = false;
@@ -155,7 +155,7 @@ public final class MainActivityRenderMapSheetSource {
         }
         NavDestination destination =
                 MainActivity.access$getCurrentDestination$p(self);
-        MapSheetOrder.Facts facts = new MapSheetOrder.Facts(work, brk,
+        MapSheetOrder$Facts facts = new MapSheetOrder$Facts(work, brk,
                 shiftKnown, hasData, booting, loadError,
                 membershipLag, hasNextStop, left, done,
                 Intrinsics.areEqual(destination != null
@@ -175,7 +175,7 @@ public final class MainActivityRenderMapSheetSource {
                 homeOverlay.showBreakCard();
                 return;
             case 2:
-                if (NextShift.Companion.of(
+                if (NextShift$Companion.of(
                         MainActivity.access$getOrdersLoadedFrom$p(self)
                                 != null,
                         MainActivity.access$getCanOperateNow$p(self),
@@ -295,7 +295,7 @@ public final class MainActivityRenderMapSheetSource {
                         MainActivity.access$getRouteWaitReason$p(self);
                 String notBefore = next.getNotBefore();
                 String eta = "";
-                RouteLegs.Plan plan =
+                RouteLegs$Plan plan =
                         MainActivity.access$getRoutePlan$p(self);
                 if (plan == null) {
                     MainActivityNavSource.rebuildRouteLegs(self);
@@ -304,8 +304,8 @@ public final class MainActivityRenderMapSheetSource {
                         && stopOrders != null) {
                     ArrayList located = new ArrayList();
                     for (Object item : stopOrders) {
-                        OrdersPage.Order order =
-                                (OrdersPage.Order) item;
+                        OrdersPage$Order order =
+                                (OrdersPage$Order) item;
                         if (!order.getDone() && order.getLat() != null
                                 && order.getLng() != null) {
                             located.add(item);
@@ -319,7 +319,7 @@ public final class MainActivityRenderMapSheetSource {
                                         self))
                             && !located.isEmpty()
                             && Intrinsics.areEqual(
-                                ((OrdersPage.Order) located.get(0))
+                                ((OrdersPage$Order) located.get(0))
                                         .getId(), next.getId())
                             && (orNull = CollectionsKt.getOrNull(
                                     plan.getDistances(), 0)) != null) {

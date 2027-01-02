@@ -259,15 +259,15 @@ public class MapSheetSource extends LinearLayout {
         Matcher matcher = Pattern.compile("(?<!\\d)(?:(?:\\+20|0020)1[0125]\\d{8}|01[0125]\\d{8})(?!\\d)").matcher(obj);
         while (matcher.find()) {
             String group = matcher.group();
-            spannableString.setSpan(new MapSheet.PhoneSpan(context, group, true), matcher.start(), matcher.end(), 33);
+            spannableString.setSpan(new MapSheet$PhoneSpan(context, group, true), matcher.start(), matcher.end(), 33);
         }
         Matcher matcher2 = Pattern.compile("تليفون بديل\\s*:\\s*([+0-9][0-9 \\-]{6,}[0-9])").matcher(obj);
         while (matcher2.find()) {
             String group2 = matcher2.group(1);
             int start = matcher2.start(1);
             int end = matcher2.end(1);
-            if (spannableString.getSpans(start, end, MapSheet.PhoneSpan.class).length <= 0) {
-                spannableString.setSpan(new MapSheet.PhoneSpan(context, group2, true), start, end, 33);
+            if (spannableString.getSpans(start, end, MapSheet$PhoneSpan.class).length <= 0) {
+                spannableString.setSpan(new MapSheet$PhoneSpan(context, group2, true), start, end, 33);
             }
         }
         Matcher matcher3 = Pattern.compile("\\d[\\d,\\.]*\\d|\\d+").matcher(obj);
@@ -276,13 +276,13 @@ public class MapSheetSource extends LinearLayout {
             if (group3.length() >= 3) {
                 int start2 = matcher3.start();
                 int end2 = matcher3.end();
-                if (spannableString.getSpans(start2, end2, MapSheet.PhoneSpan.class).length <= 0) {
-                    spannableString.setSpan(new MapSheet.PhoneSpan(context, group3, false), start2, end2, 33);
+                if (spannableString.getSpans(start2, end2, MapSheet$PhoneSpan.class).length <= 0) {
+                    spannableString.setSpan(new MapSheet$PhoneSpan(context, group3, false), start2, end2, 33);
                 }
             }
         }
         textView.setText(spannableString);
-        textView.setMovementMethod(new MapSheet.NoteMovement());
+        textView.setMovementMethod(new MapSheet$NoteMovement());
         textView.setHighlightColor(0);
         textView.setClickable(true);
         textView.setFocusable(true);
@@ -1298,7 +1298,7 @@ public class MapSheetSource extends LinearLayout {
         }
         Context context = getContext();
         Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
-        MapSheet.TrimTopText trimTopText = new MapSheet.TrimTopText(context);
+        MapSheet$TrimTopText trimTopText = new MapSheet$TrimTopText(context);
         trimTopText.setTextSize(1, 18.0f);
         trimTopText.setTypeface(Typefaces.INSTANCE.bold());
         trimTopText.setTextColor(this.INK);
@@ -1341,7 +1341,7 @@ public class MapSheetSource extends LinearLayout {
         View fact$default3 = fact$default((MapSheet) this, FoldedCardRules.paymentTitle(), dueText, Boolean.valueOf(cash), false, true, 8, null);
         rowWeight91(fact$default3);
         linearLayout2.addView(fact$default3);
-        OrdersPage.Order order = MainActivity.currentOrder;
+        OrdersPage$Order order = MainActivity.currentOrder;
         if (false) {
             // كتلة ميتة في smali بعد goto (fact الموعد) محفوظة حرفيًا
             View fact$default4 = fact$default((MapSheet) this, "الموعد",
@@ -1520,7 +1520,7 @@ public class MapSheetSource extends LinearLayout {
         }
     }
 
-    public final void showShift(ShiftSheetView.Model model) {
+    public final void showShift(ShiftSheetView$Model model) {
         Intrinsics.checkNotNullParameter(model, "model");
         this.state = MapSheet.State.SHIFT;
         this.content.removeAllViews();
@@ -2459,7 +2459,7 @@ public class MapSheetSource extends LinearLayout {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MapSheet بنفس الترتيب
-    public static dev.togo.rider.offlinemap.MapSheet.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.MapSheet.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.MapSheet$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.MapSheet$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

@@ -31,20 +31,20 @@ public final class MainActivityOpenShiftSource {
     private MainActivityOpenShiftSource() {
     }
 
-    public static MainActivity.ShiftStart openShift(MainActivity self,
+    public static MainActivity$ShiftStart openShift(MainActivity self,
             String jwt) throws org.json.JSONException {
         if (Offline102.isStale()) {
-            return new MainActivity.ShiftStart(false, false,
+            return new MainActivity$ShiftStart(false, false,
                     "STALE_OFFLINE",
                     "البيانات قديمة وقد تكون الإدارة غيّرتها. التسليم والتحصيل وتغيير الترتيب يحتاجون اتصالًا وتأكيد الخادم.",
                     2, null);
         }
-        DataApiClient.Outcome state = new DataApiClient(jwt).state();
+        DataApiClient$Outcome state = new DataApiClient(jwt).state();
         if (!state.getOk()) {
             String error = state.getError();
             Log.w(MainActivity.TAG, "shift-start refused reason=state code="
                     + (error != null ? error : "-"));
-            return new MainActivity.ShiftStart(false, false,
+            return new MainActivity$ShiftStart(false, false,
                     state.getError(), "تعذر تأكيد حالة المناوبة الآن.",
                     2, null);
         }
@@ -55,7 +55,7 @@ public final class MainActivityOpenShiftSource {
                 || !workPermission.has("can_operate")) {
             Log.w(MainActivity.TAG,
                     "shift-start refused reason=no-work-permission");
-            return new MainActivity.ShiftStart(false, false,
+            return new MainActivity$ShiftStart(false, false,
                     "WS_UNKNOWN", "تعذر تأكيد حالة المناوبة الآن.",
                     2, null);
         }
@@ -72,7 +72,7 @@ public final class MainActivityOpenShiftSource {
                     "shift-start reconciled already-open can_operate="
                     + canOperate + " open_shift_id="
                     + (openShiftId.length() == 0 ? "-" : openShiftId));
-            return new MainActivity.ShiftStart(true, true, null, null,
+            return new MainActivity$ShiftStart(true, true, null, null,
                     12, null);
         }
         String planId = MainActivityHelpersSource.text(self,
@@ -94,7 +94,7 @@ public final class MainActivityOpenShiftSource {
                 || StringsKt.isBlank(endsAt)) {
             Log.w(MainActivity.TAG,
                     "shift-start refused reason=plan-incomplete");
-            return new MainActivity.ShiftStart(false, false,
+            return new MainActivity$ShiftStart(false, false,
                     "WS_UNKNOWN", "بيانات المناوبة غير مكتملة.",
                     2, null);
         }
@@ -109,7 +109,7 @@ public final class MainActivityOpenShiftSource {
                     .put("reason", "تأكيد استلام المناوبة من التطبيق")
                     .put("request_key", keyFor);
             Intrinsics.checkNotNull(ack);
-            DataApiClient.Outcome shiftAck =
+            DataApiClient$Outcome shiftAck =
                     new DataApiClient(jwt).shiftAck(ack, keyFor);
             String ackError = shiftAck.getError();
             Log.i(MainActivity.TAG, "shift-ack ok=" + shiftAck.getOk()
@@ -130,7 +130,7 @@ public final class MainActivityOpenShiftSource {
         if (!workPermission.optBoolean("can_start", false)) {
             Log.w(MainActivity.TAG,
                     "shift-start refused reason=not-ready");
-            return new MainActivity.ShiftStart(false, false,
+            return new MainActivity$ShiftStart(false, false,
                     "WS_NOT_READY", "بدء المناوبة غير متاح الآن.",
                     2, null);
         }
@@ -196,7 +196,7 @@ public final class MainActivityOpenShiftSource {
                 }
             }
             LocationSource location = self.location;
-            LocationSource.Fix lastKnown = location != null
+            LocationSource$Fix lastKnown = location != null
                     ? location.getLastFix() : null;
             if (lastKnown == null) {
                 LocationSource location2 = self.location;
@@ -216,7 +216,7 @@ public final class MainActivityOpenShiftSource {
                         + " route_locked=true");
             } else {
                 if (First102.applyFirst(orderIds) != 0) {
-                    return new MainActivity.ShiftStart(false, false,
+                    return new MainActivity$ShiftStart(false, false,
                             "طلب البداية المختار موقعه غير مؤكد. اختر طلبًا مؤكدًا أو تواصل مع الدعم.",
                             null, 2, null);
                 }
@@ -237,7 +237,7 @@ public final class MainActivityOpenShiftSource {
                         .put("fix_at", ArrivalStamp.INSTANCE
                                 .isoFromMillis(
                                         lastKnown.getTimeMillis())));
-                PlaceStore.Place home =
+                PlaceStore$Place home =
                         PlaceStore.INSTANCE.load(self, "home");
                 if (home != null) {
                     start.put("expected_home", new JSONObject()
@@ -257,12 +257,12 @@ public final class MainActivityOpenShiftSource {
                 planId, "plan=" + planId + ";" + startsAt);
         start.put("request_key", keyFor);
         Intrinsics.checkNotNull(start);
-        DataApiClient.Outcome shiftStart =
+        DataApiClient$Outcome shiftStart =
                 new DataApiClient(jwt).shiftStart(start, keyFor);
         if (shiftStart.getOk()) {
             WriteKey.INSTANCE.clear(self, "shift_start", planId);
         }
-        return new MainActivity.ShiftStart(shiftStart.getOk(), false,
+        return new MainActivity$ShiftStart(shiftStart.getOk(), false,
                 shiftStart.getError(),
                 shiftStart.getOk() ? null : "لم يبدأ العمل. جرّب تاني.",
                 2, null);

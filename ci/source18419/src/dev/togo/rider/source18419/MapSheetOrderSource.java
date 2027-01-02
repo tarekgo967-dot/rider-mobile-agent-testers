@@ -16,7 +16,7 @@ public class MapSheetOrderSource {
     protected MapSheetOrderSource() {
     }
 
-    public final MapSheetOrder.Card choose(MapSheetOrder.Facts f) {
+    public final MapSheetOrder.Card choose(MapSheetOrder$Facts f) {
         Intrinsics.checkNotNullParameter(f, "f");
         if (f.getWork() && f.getBrk() && !f.getHasNextStop()) {
             return MapSheetOrder.Card.BREAK;

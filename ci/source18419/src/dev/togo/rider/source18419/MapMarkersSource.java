@@ -21,7 +21,7 @@ import kotlin.jvm.internal.Intrinsics;
  * وشنطة ورجوع) ومنطق التسليح/المسح (retmk-arm/retmk-clear بنفس
  * نصوص اللوج و5000ms) والرؤية. الغلاف MapMarkers في smali يرث
  * هذا السورس ويحتفظ بـCompanion وclinit والكونستركتور بنفس
- * التوقيعات؛ Companion فارغ جسمه في MapMarkersCompanionSource.
+ * التوقيعات؛ Companion فارغ جسمه في MapMarkers$Companion.
  * jadx فكّ الكلاس (253 سطرًا) واتحقق ضد smali tree161.
  */
 public class MapMarkersSource extends View {
@@ -255,7 +255,7 @@ public class MapMarkersSource extends View {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MapMarkers بنفس الترتيب
-    public static dev.togo.rider.offlinemap.MapMarkers.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.MapMarkers.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.MapMarkers$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.MapMarkers$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

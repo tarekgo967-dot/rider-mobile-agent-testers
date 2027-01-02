@@ -44,7 +44,7 @@ public class MainActivityStartMap3Source extends Lambda implements Function0 {
         if (location != null) {
             FreshFix freshFix = new FreshFix();
             location.requestOneShot(10000L, freshFix);
-            LocationSource.Fix await = freshFix.await();
+            LocationSource$Fix await = freshFix.await();
             if (await != null) {
                 LocationSource.access$setLastFix$p(location, await);
             }
@@ -119,7 +119,7 @@ public class MainActivityStartMap3Source extends Lambda implements Function0 {
                             == null) {
                 jwt = "";
             }
-            DataApiClient.Outcome dayOpen =
+            DataApiClient$Outcome dayOpen =
                     new DataApiClient(jwt).dayOpenIfNeeded(app);
             boolean ok = dayOpen.getOk();
             String error = dayOpen.getError();
@@ -128,10 +128,10 @@ public class MainActivityStartMap3Source extends Lambda implements Function0 {
             }
             Log.i("RiderOfflineMap",
                     "day-open ok=" + ok + " code=" + error);
-            MainActivity.ShiftStart started =
+            MainActivity$ShiftStart started =
                     MainActivity.access$openShift(this$0, jwt);
             if (started.getOk()) {
-                DataApiClient.Outcome working =
+                DataApiClient$Outcome working =
                         new DataApiClient(jwt).setWorking(subject, true,
                                 phone);
                 String workingError = working.getError();
@@ -160,7 +160,7 @@ public class MainActivityStartMap3Source extends Lambda implements Function0 {
     // private في الأصل؛ رُفع علمها public فقط ليفوّض لها $r8 في الغلاف
     public static final void invoke$lambda$4$lambda$2(
             kotlin.jvm.functions.Function0 finishStart,
-            MainActivity.ShiftStart started, MainActivity this$0,
+            MainActivity$ShiftStart started, MainActivity this$0,
             HomeOverlay homeOverlay) {
         Intrinsics.checkNotNullParameter(finishStart, "$finishStart");
         Intrinsics.checkNotNullParameter(started, "$started");

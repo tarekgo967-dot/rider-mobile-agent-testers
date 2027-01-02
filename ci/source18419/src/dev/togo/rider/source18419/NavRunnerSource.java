@@ -117,16 +117,16 @@ public class NavRunnerSource {
 
     public final boolean start(final NavDestination destination) {
         if (destination == null || destination.getStations().isEmpty()) {
-            fail(new NavRunner.Failure.NoDestination());
+            fail(new NavRunner$Failure$NoDestination());
             return false;
         }
-        LocationSource.Fix invoke = (LocationSource.Fix) this.fixProvider.invoke();
+        LocationSource$Fix invoke = (LocationSource$Fix) this.fixProvider.invoke();
         if (invoke == null) {
-            fail(new NavRunner.Failure.NoFix());
+            fail(new NavRunner$Failure$NoFix());
             return false;
         }
         if (!this.busy.compareAndSet(false, true)) {
-            fail(new NavRunner.Failure.Busy());
+            fail(new NavRunner$Failure$Busy());
             return false;
         }
         final LatLng latLng = new LatLng(invoke.getLat(), invoke.getLng());
@@ -166,7 +166,7 @@ public class NavRunnerSource {
             } catch (Throwable th) {
                 Log.w(TAG, "nav-router-assets failed " + th.getClass().getSimpleName()
                         + ": " + th.getMessage());
-                self.fail(new NavRunner.Failure.NoRoute("router-assets"));
+                self.fail(new NavRunner$Failure$NoRoute("router-assets"));
                 return;
             }
             try {
@@ -176,17 +176,17 @@ public class NavRunnerSource {
                         to.getLat(), to.getLng());
                 OsrmEngine.Outcome route = new OsrmEngine(null, null, 3, null).route(from, to);
                 BrouterRoute brouterRoute;
-                if (route instanceof OsrmEngine.Outcome.Ok) {
+                if (route instanceof OsrmEngine$Outcome$Ok) {
                     brouterRoute = Nav053.mergeGateSteps(
-                            ((OsrmEngine.Outcome.Ok) route).getPrimary());
-                    ((OsrmEngine.Outcome.Ok) route).getAlternatives();
+                            ((OsrmEngine$Outcome$Ok) route).getPrimary());
+                    ((OsrmEngine$Outcome$Ok) route).getAlternatives();
                     Log.i(TAG, "osrm ok routes="
-                            + (((OsrmEngine.Outcome.Ok) route).getAlternatives().size() + 1)
+                            + (((OsrmEngine$Outcome$Ok) route).getAlternatives().size() + 1)
                             + " ms=" + (System.currentTimeMillis() - currentTimeMillis));
                 } else {
-                    if (route instanceof OsrmEngine.Outcome.Failed) {
+                    if (route instanceof OsrmEngine$Outcome$Failed) {
                         Log.w(TAG, "osrm fail reason="
-                                + ((OsrmEngine.Outcome.Failed) route).getReason()
+                                + ((OsrmEngine$Outcome$Failed) route).getReason()
                                 + " ms=" + (System.currentTimeMillis() - currentTimeMillis));
                     }
                     brouterRoute = null;
@@ -197,22 +197,22 @@ public class NavRunnerSource {
                 }
                 BrouterEngine engine = new BrouterEngine(self.workDir);
                 BrouterEngine.Result result = brouterRoute != null
-                        ? new BrouterEngine.Result.Ok(brouterRoute)
+                        ? new BrouterEngine$Result$Ok(brouterRoute)
                         : Nav053.brouterRoute(engine, from, to);
-                if (result instanceof BrouterEngine.Result.Failed) {
+                if (result instanceof BrouterEngine$Result$Failed) {
                     Log.w(TAG, "nav-route failed reason="
-                            + ((BrouterEngine.Result.Failed) result).getReason());
-                    self.fail(new NavRunner.Failure.NoRoute(
-                            ((BrouterEngine.Result.Failed) result).getReason()));
-                } else if (result instanceof BrouterEngine.Result.Ok) {
+                            + ((BrouterEngine$Result$Failed) result).getReason());
+                    self.fail(new NavRunner$Failure$NoRoute(
+                            ((BrouterEngine$Result$Failed) result).getReason()));
+                } else if (result instanceof BrouterEngine$Result$Ok) {
                     final WayNameIndex lookup = (WayNameIndex) self.wayNames.invoke();
                     final BrouterRoute named;
                     if (lookup == null) {
                         Log.w(TAG, "nav-route names unavailable: instructions go out without streets");
-                        named = ((BrouterEngine.Result.Ok) result).getRoute();
+                        named = ((BrouterEngine$Result$Ok) result).getRoute();
                     } else {
                         named = RouteNamer.named$default(RouteNamer.INSTANCE,
-                                ((BrouterEngine.Result.Ok) result).getRoute(), 0.0d,
+                                ((BrouterEngine$Result$Ok) result).getRoute(), 0.0d,
                                 new Function2() {
                                     @Override
                                     public Object invoke(Object d, Object d2) {
@@ -263,7 +263,7 @@ public class NavRunnerSource {
             } catch (Throwable th) {
                 Log.w(TAG, "nav-route crashed " + th.getClass().getSimpleName()
                         + ": " + th.getMessage());
-                self.fail(new NavRunner.Failure.NoRoute("crash"));
+                self.fail(new NavRunner$Failure$NoRoute("crash"));
             }
         } finally {
             self.busy.set(false);
@@ -288,7 +288,7 @@ public class NavRunnerSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.NavRunner بنفس الترتيب
-    public static dev.togo.rider.offlinemap.nav.NavRunner.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.nav.NavRunner.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.nav.NavRunner$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.nav.NavRunner$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

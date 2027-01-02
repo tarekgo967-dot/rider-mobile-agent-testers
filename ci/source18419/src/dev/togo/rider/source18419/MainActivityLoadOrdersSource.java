@@ -160,11 +160,11 @@ public final class MainActivityLoadOrdersSource {
     }
 
     public static void loadOrders$lambda$234$lambda$233(
-            MainActivity self, DataApiClient.Outcome outcome,
-            String str, List list, Assignments.Result result,
+            MainActivity self, DataApiClient$Outcome outcome,
+            String str, List list, Assignments$Result result,
             JSONObject jSONObject, boolean z, Integer num,
             boolean z2, Integer num2, boolean z3,
-            DataApiClient.Outcome outcome2) {
+            DataApiClient$Outcome outcome2) {
         try {
             loadOrders$lambda$234$lambda$233$orig110(self, outcome,
                     str, list, result, jSONObject, z, num, z2, num2,
@@ -228,12 +228,12 @@ public final class MainActivityLoadOrdersSource {
             Fetch92.onNoSession(self);
             return;
         }
-        DataApiClient.Outcome state = new DataApiClient(jwt).state();
+        DataApiClient$Outcome state = new DataApiClient(jwt).state();
         JSONObject stateOf = Assignments.INSTANCE.stateOf(
                 state.getRow());
         ZoneColor.apply(stateOf);
         SpeedModel.applyState(stateOf);
-        Assignments.Result parsed =
+        Assignments$Result parsed =
                 Assignments.INSTANCE.parseDetailed(stateOf);
         List log = Movements.INSTANCE.of(stateOf);
         Integer today = (Integer) Movements.INSTANCE.counts(log)
@@ -273,12 +273,12 @@ public final class MainActivityLoadOrdersSource {
                 new JSONObject());
         Intrinsics.checkNotNullExpressionValue(counterParams,
                 "put(...)");
-        DataApiClient.Outcome counter = new DataApiClient(jwt)
+        DataApiClient$Outcome counter = new DataApiClient(jwt)
                 .rpc("rider_success_counter", counterParams);
         JSONObject cardParams = new JSONObject().put("p",
                 new JSONObject());
         Intrinsics.checkNotNullExpressionValue(cardParams, "put(...)");
-        DataApiClient.Outcome card = new DataApiClient(jwt)
+        DataApiClient$Outcome card = new DataApiClient(jwt)
                 .rpc("rider_shift_card", cardParams);
         // runCatching shift-card كما الأصل: أي Throwable يتحول
         // Failure ثم log بعدها والباقي يكمل.
@@ -375,7 +375,7 @@ public final class MainActivityLoadOrdersSource {
                 new JSONObject());
         Intrinsics.checkNotNullExpressionValue(ratingParams,
                 "put(...)");
-        DataApiClient.Outcome rating = new DataApiClient(jwt)
+        DataApiClient$Outcome rating = new DataApiClient(jwt)
                 .rpc("rider_weekly_rating_score", ratingParams);
         if (rating.getOk()) {
             JSONObject ratingState =
@@ -460,11 +460,11 @@ public final class MainActivityLoadOrdersSource {
     }
 
     public static void loadOrders$lambda$234$lambda$233$orig110(
-            MainActivity self, DataApiClient.Outcome outcome,
-            String jwt, List log, Assignments.Result parsed,
+            MainActivity self, DataApiClient$Outcome outcome,
+            String jwt, List log, Assignments$Result parsed,
             JSONObject state, boolean totalKnown, Integer total,
             boolean monthKnown, Integer month,
-            boolean counterAvailable, DataApiClient.Outcome counter) {
+            boolean counterAvailable, DataApiClient$Outcome counter) {
         Intrinsics.checkNotNullParameter(self, "this$0");
         Intrinsics.checkNotNullParameter(outcome, "$outcome");
         Intrinsics.checkNotNullParameter(log, "$log");
@@ -483,7 +483,7 @@ public final class MainActivityLoadOrdersSource {
                             10));
             Iterator previousIt = previous.iterator();
             while (previousIt.hasNext()) {
-                previousIds.add(((OrdersPage.Order) previousIt.next())
+                previousIds.add(((OrdersPage$Order) previousIt.next())
                         .getId());
             }
             Set previousSet = CollectionsKt.toSet(previousIds);
@@ -496,7 +496,7 @@ public final class MainActivityLoadOrdersSource {
                 int count = 0;
                 while (ordersIt.hasNext()) {
                     if (!previousSet.contains(
-                                ((OrdersPage.Order) ordersIt.next())
+                                ((OrdersPage$Order) ordersIt.next())
                                         .getId())
                             && ++count < 0) {
                         CollectionsKt.throwCountOverflow();
@@ -520,7 +520,7 @@ public final class MainActivityLoadOrdersSource {
                 while (visitIt.hasNext()) {
                     Object item = visitIt.next();
                     if (activeIds.contains(
-                            ((OrdersPage.Order) item).getId())) {
+                            ((OrdersPage$Order) item).getId())) {
                         kept.add(item);
                     }
                 }
@@ -828,7 +828,7 @@ public final class MainActivityLoadOrdersSource {
                                 resultOrders, 10));
                 Iterator resultIt = resultOrders.iterator();
                 while (resultIt.hasNext()) {
-                    resultIds.add(((OrdersPage.Order) resultIt.next())
+                    resultIds.add(((OrdersPage$Order) resultIt.next())
                             .getId());
                 }
                 Set resultSet = CollectionsKt.toSet(resultIds);

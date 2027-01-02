@@ -60,7 +60,7 @@ public class MainActivityStartMap63Source extends Lambda implements Function3 {
         }
         LocationSource location =
                 MainActivity.access$getLocation$p(this$0);
-        LocationSource.Fix fix = location != null
+        LocationSource$Fix fix = location != null
                 ? location.getLastFix() : null;
         if (fix == null) {
             LocationSource location2 =
@@ -73,7 +73,7 @@ public class MainActivityStartMap63Source extends Lambda implements Function3 {
                     Float.isNaN(fix.getAccuracyMeters())
                             ? 0.0d : fix.getAccuracyMeters()};
         }
-        DataApiClient.Outcome outcome =
+        DataApiClient$Outcome outcome =
                 new DataApiClient(jwt).claimSupport(id, kind, note,
                         gps);
         String error = outcome.getError();
@@ -89,7 +89,7 @@ public class MainActivityStartMap63Source extends Lambda implements Function3 {
 
     // private في الأصل؛ رُفع علمها public فقط ليفوّض لها $r8 في الغلاف
     public static final void invoke$lambda$2$lambda$1(
-            DataApiClient.Outcome outcome, MainActivity this$0) {
+            DataApiClient$Outcome outcome, MainActivity this$0) {
         Intrinsics.checkNotNullParameter(outcome, "$outcome");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Toast.makeText(this$0, outcome.getOk()

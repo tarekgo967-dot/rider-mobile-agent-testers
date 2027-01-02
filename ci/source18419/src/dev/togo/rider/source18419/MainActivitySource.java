@@ -39,7 +39,7 @@ public class MainActivitySource
     protected static final long STARTUP_TIMEOUT_MS = 0x1770L;
     public static final java.lang.String TAG = "RiderOfflineMap";
     protected static final long WATCHDOG_MS = 0x7d0L;
-    public static dev.togo.rider.offlinemap.OrdersPage.Order currentOrder;
+    public static dev.togo.rider.offlinemap.OrdersPage$Order currentOrder;
     protected final java.lang.String DATA_TAG;
     protected final double MAP_REGION_LAT_MAX;
     protected final double MAP_REGION_LAT_MIN;
@@ -64,8 +64,8 @@ public class MainActivitySource
     protected java.lang.String currentOrderId;
     protected boolean defaultCameraApplied;
     protected boolean defaultCameraReapplied;
-    protected java.util.List<dev.togo.rider.offlinemap.Movements.Entry> deliveryLog;
-    protected dev.togo.rider.offlinemap.OrdersPage.Order demoOrderRow;
+    protected java.util.List<dev.togo.rider.offlinemap.Movements$Entry> deliveryLog;
+    protected dev.togo.rider.offlinemap.OrdersPage$Order demoOrderRow;
     protected dev.togo.rider.offlinemap.DestinationSheet dest;
     protected volatile long firstFullFrameNs;
     protected int followLogs;
@@ -103,7 +103,7 @@ public class MainActivitySource
     protected final java.util.concurrent.atomic.AtomicBoolean notificationsLoadedOnce;
     protected dev.togo.rider.offlinemap.NotificationsPage notificationsPage;
     protected java.lang.String openShiftId;
-    protected java.util.List<dev.togo.rider.offlinemap.OrdersPage.AdminAssignment> ordersAdmin;
+    protected java.util.List<dev.togo.rider.offlinemap.OrdersPage$AdminAssignment> ordersAdmin;
     protected java.util.Calendar ordersDate;
     protected java.lang.String ordersError;
     protected dev.togo.rider.offlinemap.OrdersPage.Filter ordersFilter;
@@ -139,7 +139,7 @@ public class MainActivitySource
     protected boolean routeHold;
     protected java.lang.String routeHoldStatus;
     protected long routeOriginRetryAt;
-    protected dev.togo.rider.offlinemap.RouteLegs.Plan routePlan;
+    protected dev.togo.rider.offlinemap.RouteLegs$Plan routePlan;
     protected boolean routePlanHasOrigin;
     protected java.lang.String routePlanSig;
     protected java.lang.String routeWaitReason;
@@ -164,7 +164,7 @@ public class MainActivitySource
     protected final java.util.List<java.lang.Integer> startupHistory;
     protected java.lang.String startupInfo;
     protected final java.util.List<java.lang.String> startupTimeline;
-    protected java.util.List<dev.togo.rider.offlinemap.OrdersPage.Order> stopOrders;
+    protected java.util.List<dev.togo.rider.offlinemap.OrdersPage$Order> stopOrders;
     protected long styleMs;
     protected boolean styleReady;
     protected java.lang.Integer successMonth;

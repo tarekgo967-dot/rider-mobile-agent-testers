@@ -27,8 +27,8 @@ public class NavCameraSource {
         return current + ((target - current) * RangesKt.coerceIn(dtSeconds * 1.5d, 0.0d, 1.0d));
     }
 
-    public final NavCamera.Padding paddingFor(int viewHeightPx, int sheetTopPx, float density) {
-        return new NavCamera.Padding(MathKt.roundToInt(viewHeightPx * 0.4d), RangesKt.coerceAtLeast((viewHeightPx - sheetTopPx) + MathKt.roundToInt(density * 10.0f), 0), 0, 0);
+    public final NavCamera$Padding paddingFor(int viewHeightPx, int sheetTopPx, float density) {
+        return new NavCamera$Padding(MathKt.roundToInt(viewHeightPx * 0.4d), RangesKt.coerceAtLeast((viewHeightPx - sheetTopPx) + MathKt.roundToInt(density * 10.0f), 0), 0, 0);
     }
 
     public final double smoothBearing(double current, double target, double dtSeconds, double speedMetersPerSecond) {

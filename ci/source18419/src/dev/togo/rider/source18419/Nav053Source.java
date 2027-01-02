@@ -157,12 +157,12 @@ public class Nav053Source {
         }
         LatLng latLng3 = new LatLng(gateLat, gateLng);
         BrouterEngine.Result route$default = BrouterEngine.route$default(brouterEngine, latLng, latLng3, 0L, 4, null);
-        if (!(route$default instanceof BrouterEngine.Result.Ok)) {
+        if (!(route$default instanceof BrouterEngine$Result$Ok)) {
             return route$default;
         }
-        BrouterRoute route = ((BrouterEngine.Result.Ok) route$default).getRoute();
+        BrouterRoute route = ((BrouterEngine$Result$Ok) route$default).getRoute();
         BrouterEngine.Result route$default2 = BrouterEngine.route$default(brouterEngine, latLng3, latLng2, 0L, 4, null);
-        return route$default2 instanceof BrouterEngine.Result.Ok ? new BrouterEngine.Result.Ok(mergeRoutes(route, ((BrouterEngine.Result.Ok) route$default2).getRoute())) : route$default2;
+        return route$default2 instanceof BrouterEngine$Result$Ok ? new BrouterEngine$Result$Ok(mergeRoutes(route, ((BrouterEngine$Result$Ok) route$default2).getRoute())) : route$default2;
     }
 
     public static void clearSnapshot(Context context) {
@@ -244,7 +244,7 @@ public class Nav053Source {
         }
     }
 
-    public static void learnGate(Context context, OrdersPage.Order order, double d, double d2) {
+    public static void learnGate(Context context, OrdersPage$Order order, double d, double d2) {
         if (order != null) {
             try {
                 String norm = norm(order.getAddress());
@@ -410,8 +410,8 @@ public class Nav053Source {
         speed = 0.0d;
         OsrmEngine.Outcome route = new OsrmEngine().route(new LatLng(d, d2), new LatLng(d3, d4));
         speed = d5;
-        if (route instanceof OsrmEngine.Outcome.Ok) {
-            return ((OsrmEngine.Outcome.Ok) route).getPrimary().getTotalMeters();
+        if (route instanceof OsrmEngine$Outcome$Ok) {
+            return ((OsrmEngine$Outcome$Ok) route).getPrimary().getTotalMeters();
         }
         return -1.0d;
     }
@@ -528,7 +528,7 @@ public class Nav053Source {
         }
     }
 
-    public static void stampOne(Context context, OrdersPage.Order order, LocationSource.Fix fix, String str, HashMap hashMap, MainActivity mainActivity) {
+    public static void stampOne(Context context, OrdersPage$Order order, LocationSource$Fix fix, String str, HashMap hashMap, MainActivity mainActivity) {
         String decide;
         try {
             if (order.getDone()) {

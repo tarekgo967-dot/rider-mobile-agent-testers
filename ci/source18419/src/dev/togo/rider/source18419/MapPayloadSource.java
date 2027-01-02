@@ -32,7 +32,7 @@ public class MapPayloadSource {
         return !archiveValid;
     }
 
-    public final MapPayload.Manifest parse(String json) {
+    public final MapPayload$Manifest parse(String json) {
         Intrinsics.checkNotNullParameter(json, "json");
         try {
             JSONObject root = new JSONObject(json);
@@ -50,7 +50,7 @@ public class MapPayloadSource {
                 long size = partObject.optLong("size", 0L);
                 String sha256 = partObject.optString("sha256", "");
                 Intrinsics.checkNotNullExpressionValue(sha256, "optString(...)");
-                parts.add(new PartPlan.Part(name, size, sha256));
+                parts.add(new PartPlan$Part(name, size, sha256));
             }
             String version = root.optString("version", "");
             Intrinsics.checkNotNullExpressionValue(version, "optString(...)");
@@ -59,7 +59,7 @@ public class MapPayloadSource {
             Intrinsics.checkNotNullExpressionValue(sha256, "optString(...)");
             String partsBase = root.optString("partsBase", "");
             Intrinsics.checkNotNullExpressionValue(partsBase, "optString(...)");
-            MapPayload.Manifest manifest = new MapPayload.Manifest(version,
+            MapPayload$Manifest manifest = new MapPayload$Manifest(version,
                 size, sha256, partsBase, parts);
             if (manifest.getVersion().trim().isEmpty()
                     || manifest.getSize() <= 0
@@ -68,7 +68,7 @@ public class MapPayloadSource {
                 return null;
             }
             for (Object item : manifest.getParts()) {
-                PartPlan.Part part = (PartPlan.Part) item;
+                PartPlan$Part part = (PartPlan$Part) item;
                 if (part.getSize() <= 0 || part.getSha256().trim().isEmpty()) {
                     return null;
                 }
@@ -111,14 +111,14 @@ public class MapPayloadSource {
         }
     }
 
-    public final String markerText(MapPayload.Manifest manifest) {
+    public final String markerText(MapPayload$Manifest manifest) {
         Intrinsics.checkNotNullParameter(manifest, "manifest");
         return manifest.getVersion() + " " + manifest.getSize() + " "
             + manifest.getSha256();
     }
 
     public final boolean needsRefresh(boolean archiveValid,
-            String installedVersion, MapPayload.Manifest remote) {
+            String installedVersion, MapPayload$Manifest remote) {
         Intrinsics.checkNotNullParameter(installedVersion, "installedVersion");
         return archiveValid && remote != null && installedVersion.length() > 0
             && !Intrinsics.areEqual(installedVersion, remote.getVersion());

@@ -88,7 +88,7 @@ public final class MainActivitySupportSource {
         DataApiClient dataApiClient = new DataApiClient(ensureFresh);
         JSONObject put = new JSONObject().put("p", new JSONObject());
         Intrinsics.checkNotNullExpressionValue(put, "put(...)");
-        final DataApiClient.Outcome rpc = dataApiClient.rpc("trip_support_state", put);
+        final DataApiClient$Outcome rpc = dataApiClient.rpc("trip_support_state", put);
         String str2 = MainActivity.access$getDATA_TAG$p(this$0);
         boolean ok = rpc.getOk();
         String error = rpc.getError();
@@ -99,7 +99,7 @@ public final class MainActivitySupportSource {
         this$0.runOnUiThread(new MainActivity$$ExternalSyntheticLambda22(rpc, page));
     }
 
-    public static void loadSupportState$lambda$44$lambda$43(DataApiClient.Outcome out, SupportPage page) {
+    public static void loadSupportState$lambda$44$lambda$43(DataApiClient$Outcome out, SupportPage page) {
         Intrinsics.checkNotNullParameter(out, "$out");
         Intrinsics.checkNotNullParameter(page, "$page");
         if (out.getOk()) {

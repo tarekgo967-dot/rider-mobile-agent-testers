@@ -15,9 +15,9 @@ public class MovementsSortedByDescending1Source
 
     public final int compare(Object a0, Object a1) {
         Comparable second = (Comparable)
-                ((Movements.Entry) a1).getDateKey();
+                ((Movements$Entry) a1).getDateKey();
         Comparable first = (Comparable)
-                ((Movements.Entry) a0).getDateKey();
+                ((Movements$Entry) a0).getDateKey();
         return ComparisonsKt.compareValues(second, first);
     }
 }

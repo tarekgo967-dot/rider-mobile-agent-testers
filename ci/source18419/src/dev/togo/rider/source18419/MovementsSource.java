@@ -95,11 +95,11 @@ public class MovementsSource {
                 if (isBlank(originalCustomer)) {
                     originalCustomer = blankToNull(m.optString("original_customer", ""));
                 }
-                adjustments.add(new Movements.Entry(dateKey,
-                    new OrdersPage.Order(id, customerName, orderRef, null, null,
+                adjustments.add(new Movements$Entry(dateKey,
+                    new OrdersPage$Order(id, customerName, orderRef, null, null,
                         null, null, true, null, null, null, null, null, null,
                         null, null, null, null, null, null,
-                        new OrdersPage.Adjustment(settlement, originalRef,
+                        new OrdersPage$Adjustment(settlement, originalRef,
                             originalCustomer, cairoDateTime(at), signedEgp(wage),
                             custody != 0 ? signedEgp(custody) : null),
                         false, null, null, 15728480, null),
@@ -126,8 +126,8 @@ public class MovementsSource {
         Intrinsics.checkNotNullExpressionValue(deliveryValues, "<get-values>(...)");
         for (Object value : deliveryValues) {
             MutableDelivery delivery = (MutableDelivery) value;
-            result.add(new Movements.Entry(dateKey(delivery.getAt()),
-                new OrdersPage.Order(delivery.getOrderId(), null,
+            result.add(new Movements$Entry(dateKey(delivery.getAt()),
+                new OrdersPage$Order(delivery.getOrderId(), null,
                     delivery.getReference(), null, null, egp(delivery.getCollected()),
                     egp(delivery.getWage()), true, null, null, null, null, null,
                     null, null, null, null, null, null, null, null, false, null,
@@ -137,8 +137,8 @@ public class MovementsSource {
         result.addAll(adjustments);
         Collections.sort(result, new Comparator() {
             @Override public int compare(Object a, Object b) {
-                return ((Movements.Entry) b).getDateKey()
-                    .compareTo(((Movements.Entry) a).getDateKey());
+                return ((Movements$Entry) b).getDateKey()
+                    .compareTo(((Movements$Entry) a).getDateKey());
             }
         });
         return result;
@@ -148,7 +148,7 @@ public class MovementsSource {
         Intrinsics.checkNotNullParameter(entries, "entries");
         HashMap result = new HashMap();
         for (Object item : entries) {
-            Movements.Entry entry = (Movements.Entry) item;
+            Movements$Entry entry = (Movements$Entry) item;
             if (entry.getOrder().getAdjustment() == null) {
                 Integer count = (Integer) result.get(entry.getDateKey());
                 if (count == null) count = Integer.valueOf(0);

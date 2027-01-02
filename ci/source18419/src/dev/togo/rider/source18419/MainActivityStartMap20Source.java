@@ -20,7 +20,7 @@ public class MainActivityStartMap20Source extends Lambda implements Function0 {
 
     @Override
     public final Object invoke() {
-        BreakFlag.ManualEnd manualEnd =
+        BreakFlag$ManualEnd manualEnd =
                 BreakFlag.INSTANCE.manualEnd(this.this$0);
         boolean paused = manualEnd.getPaused();
         boolean workPermission = manualEnd.getWorkPermission();

@@ -52,7 +52,7 @@ public class MapDownloadSource {
     protected MapDownloadSource() {
     }
 
-    public final MapDownload.Result download(String partsBase, List parts,
+    public final MapDownload$Result download(String partsBase, List parts,
             long total, String finalSha, File partsDir, File target,
             OkHttpClient client, Function3 onProgress, Function1 onLog) {
         Intrinsics.checkNotNullParameter(partsBase, "partsBase");
@@ -64,7 +64,7 @@ public class MapDownloadSource {
         Intrinsics.checkNotNullParameter(onProgress, "onProgress");
         Intrinsics.checkNotNullParameter(onLog, "onLog");
         if (parts.isEmpty() || total <= 0L || StringsKt.isBlank(finalSha)) {
-            return new MapDownload.Result(false, 0L, "", 0, 0, 0,
+            return new MapDownload$Result(false, 0L, "", 0, 0, 0,
                 "manifest-incomplete");
         }
         GATE.lock();
@@ -77,7 +77,7 @@ public class MapDownloadSource {
                     + StringsKt.take(existing, 12));
                 onProgress.invoke(Integer.valueOf(parts.size()),
                     Integer.valueOf(parts.size()), Integer.valueOf(100));
-                return new MapDownload.Result(true, target.length(),
+                return new MapDownload$Result(true, target.length(),
                     existing, 0, 0, 0, "already");
             }
             return downloadOnce(partsBase, parts, total, finalSha, partsDir,
@@ -87,7 +87,7 @@ public class MapDownloadSource {
         }
     }
 
-    public static MapDownload.Result download$default(MapDownload self,
+    public static MapDownload$Result download$default(MapDownload self,
             String partsBase, List parts, long total, String finalSha,
             File partsDir, File target, OkHttpClient client,
             Function3 onProgress, Function1 onLog, int mask, Object marker) {
@@ -113,7 +113,7 @@ public class MapDownloadSource {
             target, client, onProgress, onLog);
     }
 
-    protected final MapDownload.Result downloadOnce(String partsBase,
+    protected final MapDownload$Result downloadOnce(String partsBase,
             List parts, long total, String finalSha, File partsDir,
             File target, OkHttpClient client, Function3 onProgress,
             Function1 onLog) {
@@ -128,7 +128,7 @@ public class MapDownloadSource {
                 int index = 0;
                 for (Object item : parts) {
                     index++;
-                    PartPlan.Part part = (PartPlan.Part) item;
+                    PartPlan$Part part = (PartPlan$Part) item;
                     File file = partFile(partsDir, index);
                     if (file.isFile() && !StringsKt.equals(
                             shaOrEmpty(file), part.getSha256(), true)) {
@@ -152,13 +152,13 @@ public class MapDownloadSource {
                         index++;
                         partFile(partsDir, index).delete();
                     }
-                    return new MapDownload.Result(true,
+                    return new MapDownload$Result(true,
                         ((Number) pair.getFirst()).longValue(),
                         (String) pair.getSecond(), fetched, kept, round, "");
                 }
             }
         }
-        return new MapDownload.Result(false, 0L, "", fetched, kept, round,
+        return new MapDownload$Result(false, 0L, "", fetched, kept, round,
             "verify-failed");
     }
 
@@ -170,7 +170,7 @@ public class MapDownloadSource {
         int index = 0;
         for (Object item : parts) {
             index++;
-            PartPlan.Part part = (PartPlan.Part) item;
+            PartPlan$Part part = (PartPlan$Part) item;
             File file = partFile(dir, index);
             long existing = file.isFile() ? file.length() : -1L;
             if (PartPlan.INSTANCE.action(part, existing)
@@ -233,7 +233,7 @@ public class MapDownloadSource {
         int i = 0;
         for (Object item : parts) {
             i++;
-            PartPlan.Part part = (PartPlan.Part) item;
+            PartPlan$Part part = (PartPlan$Part) item;
             File file = partFile(dir, i);
             long length = file.isFile() ? file.length() : -1L;
             done.put(part.getName(), Long.valueOf(length));

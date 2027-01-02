@@ -40,8 +40,8 @@ public class MainActivityStartMap7Source extends Lambda implements Function0 {
                 if (stopOrders != null) {
                     Iterator it = stopOrders.iterator();
                     while (it.hasNext()) {
-                        OrdersPage.Order order =
-                                (OrdersPage.Order) it.next();
+                        OrdersPage$Order order =
+                                (OrdersPage$Order) it.next();
                         String id = order.getId();
                         if (id != null
                                 && currentOrderId.equals(id)) {

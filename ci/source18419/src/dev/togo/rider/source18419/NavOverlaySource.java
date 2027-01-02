@@ -62,13 +62,13 @@ import kotlin.text.StringsKt;
  * بنفس السلوك (إغلاق/كتم/نظرة عامة 18380/نقر بديل/دوران).
  */
 public class NavOverlaySource extends FrameLayout {
-    private final NavOverlay.PillView altPill;
+    private final NavOverlay$PillView altPill;
     private final LinearLayout altRow;
-    private final NavOverlay.BannerView banner;
+    private final NavOverlay$BannerView banner;
     private int bannerInsetPx;
     private final Typeface digitsFace;
-    private final NavOverlay.MarkersView markers;
-    private final NavOverlay.ControlView mute;
+    private final NavOverlay$MarkersView markers;
+    private final NavOverlay$ControlView mute;
     private Function1 onAlternative;
     private Function0 onClose;
     private Function1 onFollowMode;
@@ -76,11 +76,11 @@ public class NavOverlaySource extends FrameLayout {
     private Function0 onRecenter;
     private Function1 onVisible;
     private Typeface overlayTypeface;
-    private final NavOverlay.ControlView overview;
+    private final NavOverlay$ControlView overview;
     private Function2 project;
     private ValueAnimator rotationAnimator;
     private float shownRotation;
-    private final NavOverlay.ControlView speed;
+    private final NavOverlay$ControlView speed;
     private NavState state;
     private final StatusStrip statusPill;
     private TextView streetPill;
@@ -174,9 +174,9 @@ public class NavOverlaySource extends FrameLayout {
         Typeface create = Typeface.create(Typeface.SANS_SERIF, 1);
         Intrinsics.checkNotNullExpressionValue(create, "create(...)");
         this.digitsFace = create;
-        NavOverlay.BannerView bannerView = new NavOverlay.BannerView((NavOverlay) this, context);
+        NavOverlay$BannerView bannerView = new NavOverlay$BannerView((NavOverlay) this, context);
         this.banner = bannerView;
-        NavOverlay.PillView pillView = new NavOverlay.PillView((NavOverlay) this, context);
+        NavOverlay$PillView pillView = new NavOverlay$PillView((NavOverlay) this, context);
         this.altPill = pillView;
         pillView.setVisibility(8);
         LinearLayout linearLayout = new LinearLayout(context);
@@ -188,13 +188,13 @@ public class NavOverlaySource extends FrameLayout {
         this.overlayTypeface = DEFAULT2;
         StatusStrip statusStrip = new StatusStrip(context);
         this.statusPill = statusStrip;
-        NavOverlay.MarkersView markersView = new NavOverlay.MarkersView((NavOverlay) this, context);
+        NavOverlay$MarkersView markersView = new NavOverlay$MarkersView((NavOverlay) this, context);
         this.markers = markersView;
-        NavOverlay.ControlView controlView = new NavOverlay.ControlView((NavOverlay) this, context);
+        NavOverlay$ControlView controlView = new NavOverlay$ControlView((NavOverlay) this, context);
         this.mute = controlView;
-        NavOverlay.ControlView controlView2 = new NavOverlay.ControlView((NavOverlay) this, context);
+        NavOverlay$ControlView controlView2 = new NavOverlay$ControlView((NavOverlay) this, context);
         this.speed = controlView2;
-        NavOverlay.ControlView controlView3 = new NavOverlay.ControlView((NavOverlay) this, context);
+        NavOverlay$ControlView controlView3 = new NavOverlay$ControlView((NavOverlay) this, context);
         this.overview = controlView3;
         this.state = new NavState(false, false, 0.0d, null, null, 0.0d, null, null, null, null, null, false, false, false, null, null, 0.0d, 0.0d, null, false, 0.0d, 2097151, null);
         setWillNotDraw(true);
@@ -358,7 +358,7 @@ public class NavOverlaySource extends FrameLayout {
         return this.banner.currentInstruction();
     }
 
-    public final TurnIcon.Shape turnIconShape(ManeuverType type, TurnSide side) {
+    public final TurnIcon$Shape turnIconShape(ManeuverType type, TurnSide side) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(side, "side");
         return TurnIcon.INSTANCE.shape(type, side);
@@ -596,7 +596,7 @@ public class NavOverlaySource extends FrameLayout {
         int controlSizeDp = (int) (NavStyle.INSTANCE.controlSizeDp() * f);
         int controlGapDp = (int) (NavStyle.INSTANCE.controlGapDp() * f);
         int controlInsetDp = (int) (NavStyle.INSTANCE.controlInsetDp() * f);
-        List listOf = CollectionsKt.listOf((Object[]) new NavOverlay.ControlView[]{this.mute, this.speed, this.overview});
+        List listOf = CollectionsKt.listOf((Object[]) new NavOverlay$ControlView[]{this.mute, this.speed, this.overview});
         int size = safeAreaBottomPx - ((listOf.size() * controlSizeDp) + ((listOf.size() - 1) * controlGapDp));
         int i19 = 0;
         for (Object obj : listOf) {
@@ -604,7 +604,7 @@ public class NavOverlaySource extends FrameLayout {
             if (i19 < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            NavOverlay.ControlView controlView = (NavOverlay.ControlView) obj;
+            NavOverlay$ControlView controlView = (NavOverlay$ControlView) obj;
             int i21 = (i19 * (controlSizeDp + controlGapDp)) + size;
             controlView.measure(View.MeasureSpec.makeMeasureSpec(controlSizeDp, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(controlSizeDp, View.MeasureSpec.EXACTLY));
             int i22 = (w - controlInsetDp) - controlSizeDp;
@@ -703,7 +703,7 @@ public class NavOverlaySource extends FrameLayout {
         if (step == null || (turnSide = step.getSide()) == null) {
             turnSide = TurnSide.NONE;
         }
-        TurnIcon.Shape shape = TurnIcon.INSTANCE.shape(straight, turnSide);
+        TurnIcon$Shape shape = TurnIcon.INSTANCE.shape(straight, turnSide);
         float f = size / 64.0f;
         Paint paint = new Paint(1);
         paint.setColor(-1);

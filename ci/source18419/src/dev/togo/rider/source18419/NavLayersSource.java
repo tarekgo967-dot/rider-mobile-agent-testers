@@ -89,7 +89,7 @@ public class NavLayersSource {
         ArrayList arrayList = new ArrayList();
         Iterator it = stops.iterator();
         while (it.hasNext()) {
-            StopPins.Stop stop = (StopPins.Stop) it.next();
+            StopPins$Stop stop = (StopPins$Stop) it.next();
             arrayList.add(new LatLng(stop.getLat(), stop.getLng()));
         }
         homePins = arrayList;

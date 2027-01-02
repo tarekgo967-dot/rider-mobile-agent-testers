@@ -189,7 +189,7 @@ public final class MainActivityNotificationsSource {
         page.render(null, "مفيش جلسة. سجّل الدخول تاني.");
     }
 
-    public static void loadAccount$lambda$79$lambda$76(AccountPage page, MainActivity this$0, DataApiClient.Outcome summary) {
+    public static void loadAccount$lambda$79$lambda$76(AccountPage page, MainActivity this$0, DataApiClient$Outcome summary) {
         Intrinsics.checkNotNullParameter(page, "$page");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(summary, "$summary");
@@ -222,14 +222,14 @@ public final class MainActivityNotificationsSource {
         JSONObject put = new JSONObject().put("p", new JSONObject().put("kind", "wallet_summary").put("period", "month"));
         DataApiClient dataApiClient = new DataApiClient(jwt);
         Intrinsics.checkNotNull(put);
-        final DataApiClient.Outcome rpc = dataApiClient.rpc("leader_v2_action", put);
+        final DataApiClient$Outcome rpc = dataApiClient.rpc("leader_v2_action", put);
         if (!rpc.getOk()) {
             Log.w(MainActivity.TAG, "account-refused code=" + rpc.getError());
             MainActivityPagesSource.logPageEmpty(this$0, "account", MainActivityHelpersSource.emptyReason(this$0, rpc.getError()));
             this$0.runOnUiThread(new MainActivity$$ExternalSyntheticLambda44(page, this$0, rpc));
             return;
         }
-        final WalletPage.Summary parse = WalletPage.Companion.parse(rpc.getRow(), null);
+        final WalletPage.Summary parse = WalletPage$Companion.parse(rpc.getRow(), null);
         Long[] lArr = new Long[7];
         lArr[0] = parse != null ? parse.getIncome() : null;
         lArr[1] = parse != null ? parse.getBonus() : null;
@@ -297,11 +297,11 @@ public final class MainActivityNotificationsSource {
             return;
         }
         DataApiClient dataApiClient = new DataApiClient(jwt2);
-        DataApiClient.Outcome rpc = dataApiClient.rpc("rider_wallet_history", new JSONObject().put("p_limit", 1000).put("p_offset", 0));
-        DataApiClient.Outcome rpc2 = dataApiClient.rpc("rider_accounting_periods", new JSONObject());
+        DataApiClient$Outcome rpc = dataApiClient.rpc("rider_wallet_history", new JSONObject().put("p_limit", 1000).put("p_offset", 0));
+        DataApiClient$Outcome rpc2 = dataApiClient.rpc("rider_accounting_periods", new JSONObject());
         JSONObject put = new JSONObject().put("p", new JSONObject().put("kind", "wallet_summary").put("period", period.getKey()));
         Intrinsics.checkNotNull(put);
-        final DataApiClient.Outcome rpc3 = dataApiClient.rpc("leader_v2_action", put);
+        final DataApiClient$Outcome rpc3 = dataApiClient.rpc("leader_v2_action", put);
         if (!rpc3.getOk()) {
             Log.w(MainActivity.TAG, "wallet-refused step=summary code=" + rpc3.getError());
             MainActivityPagesSource.logPageEmpty(this$0, "wallet", MainActivityHelpersSource.emptyReason(this$0, rpc3.getError()));
@@ -310,7 +310,7 @@ public final class MainActivityNotificationsSource {
         }
         JSONObject put2 = new JSONObject().put("p", new JSONObject().put("kind", "wallet_ledger").put("period", period.getKey()).put("limit", 200));
         Intrinsics.checkNotNull(put2);
-        DataApiClient.Outcome rpc4 = dataApiClient.rpc("leader_v2_action", put2);
+        DataApiClient$Outcome rpc4 = dataApiClient.rpc("leader_v2_action", put2);
         if (!rpc4.getOk()) {
             Log.w(MainActivity.TAG, "wallet-refused step=ledger code=" + rpc4.getError());
             MainActivityPagesSource.logPageEmpty(this$0, "wallet", MainActivityHelpersSource.emptyReason(this$0, rpc4.getError()));
@@ -325,7 +325,7 @@ public final class MainActivityNotificationsSource {
         }
         String firstArchivedId = PeriodList.firstArchivedId(jSONArray);
         if (firstArchivedId == null && (jwt = Session.INSTANCE.jwt(this$0)) == null) {
-            DataApiClient.Outcome rpc5 = new DataApiClient(jwt).rpc("rider_period_archive", new JSONObject().put("p_period", firstArchivedId));
+            DataApiClient$Outcome rpc5 = new DataApiClient(jwt).rpc("rider_period_archive", new JSONObject().put("p_period", firstArchivedId));
             if (rpc5.getOk() && (row2 = rpc5.getRow()) == null) {
                 PeriodList.setDetail(ArchiveText.text(row2));
             }
@@ -334,7 +334,7 @@ public final class MainActivityNotificationsSource {
         if (rpc.getOk() && (row = rpc.getRow()) == null && (optJSONArray = row.optJSONArray("rows")) == null) {
             jSONObject = WalletHistoryMap.map(optJSONArray);
         }
-        WalletPage.Companion companion = WalletPage.Companion;
+        WalletPage$Companion companion = WalletPage$Companion;
         JSONObject row4 = rpc3.getRow();
         JSONObject row5 = rpc4.getOk() ? rpc4.getRow() : null;
         if (jSONObject == null) {
@@ -351,7 +351,7 @@ public final class MainActivityNotificationsSource {
         WalletPage.render$default(page, null, period, "مفيش جلسة. سجّل الدخول تاني.", null, 8, null);
     }
 
-    public static void loadWallet$lambda$84$lambda$82(WalletPage page, WalletPage.Period period, MainActivity this$0, DataApiClient.Outcome summary) {
+    public static void loadWallet$lambda$84$lambda$82(WalletPage page, WalletPage.Period period, MainActivity this$0, DataApiClient$Outcome summary) {
         Intrinsics.checkNotNullParameter(page, "$page");
         Intrinsics.checkNotNullParameter(period, "$period");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -382,7 +382,7 @@ public final class MainActivityNotificationsSource {
         if (str == null || StringsKt.isBlank(str)) {
             return;
         }
-        GatewayClient.Answer mark = NotificationCenter.INSTANCE.mark(new PostgrestClient(ensureFresh), id, event, WriteKey.INSTANCE.keyFor(mainActivity, "notif_mark", id + ":" + event, "id=" + id + ";ev=" + event));
+        GatewayClient$Answer mark = NotificationCenter.INSTANCE.mark(new PostgrestClient(ensureFresh), id, event, WriteKey.INSTANCE.keyFor(mainActivity, "notif_mark", id + ":" + event, "id=" + id + ";ev=" + event));
         boolean ok = mark.getOk();
         String code = mark.getCode();
         if (code == null) {

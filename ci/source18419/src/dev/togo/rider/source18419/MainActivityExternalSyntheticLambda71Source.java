@@ -9,19 +9,19 @@ import org.json.JSONObject;
 /** 18473: نقل MainActivity$$ExternalSyntheticLambda71 حرفيًا؛ الغلاف بنفس الاسم رُفع علمه وكونستركتوره إلى public فقط، وحقول الالتقاط public لعبور الباكدجة، واسم $r8 فيه شرطة فجسم الواجهة حرفي في غلاف smali والسورس يحمل f$ والكونستركتور. */
 public class MainActivityExternalSyntheticLambda71Source  implements java.lang.Runnable {
     public final MainActivity f$0;
-    public final DataApiClient.Outcome f$1;
+    public final DataApiClient$Outcome f$1;
     public final String f$2;
     public final List f$3;
-    public final Assignments.Result f$4;
+    public final Assignments$Result f$4;
     public final JSONObject f$5;
     public final boolean f$10;
     public final Integer f$7;
     public final boolean f$6;
     public final Integer f$9;
     public final boolean f$8;
-    public final DataApiClient.Outcome f$11;
+    public final DataApiClient$Outcome f$11;
 
-    protected MainActivityExternalSyntheticLambda71Source(MainActivity f_0, DataApiClient.Outcome f_1, String f_2, List f_3, Assignments.Result f_4, JSONObject f_5, boolean f_10, Integer f_7, boolean f_6, Integer f_9, boolean f_8, DataApiClient.Outcome f_11) {
+    protected MainActivityExternalSyntheticLambda71Source(MainActivity f_0, DataApiClient$Outcome f_1, String f_2, List f_3, Assignments$Result f_4, JSONObject f_5, boolean f_10, Integer f_7, boolean f_6, Integer f_9, boolean f_8, DataApiClient$Outcome f_11) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

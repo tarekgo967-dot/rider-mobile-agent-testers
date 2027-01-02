@@ -45,7 +45,7 @@ public class MainActivityStartMap2Source extends Lambda implements Function0 {
                 CollectionsKt.collectionSizeOrDefault(stopOrders, 10));
         Iterator it = stopOrders.iterator();
         while (it.hasNext()) {
-            arrayList.add(((OrdersPage.Order) it.next()).getId());
+            arrayList.add(((OrdersPage$Order) it.next()).getId());
         }
         MainActivity.access$setRefreshBefore$p(this.this$0,
                 CollectionsKt.toSet(arrayList));

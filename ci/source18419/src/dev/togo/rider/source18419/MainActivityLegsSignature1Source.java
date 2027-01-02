@@ -13,14 +13,14 @@ public class MainActivityLegsSignature1Source extends Lambda implements Function
         super(1);
     }
 
-    public final CharSequence invoke(OrdersPage.Order it) {
+    public final CharSequence invoke(OrdersPage$Order it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.getId() + "@" + it.getLat() + "," + it.getLng();
     }
 
     @Override
     public Object invoke(Object a0) {
-        return invoke((OrdersPage.Order) a0);
+        return invoke((OrdersPage$Order) a0);
     }
 
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MainActivity$legsSignature$1 بنفس الترتيب

@@ -88,7 +88,7 @@ public final class MainActivityHelpersSource {
         return Movements.INSTANCE.counts(MainActivity.access$getDeliveryLog$p(self));
     }
 
-    public static String dueText(MainActivity self, OrdersPage.Order order) {
+    public static String dueText(MainActivity self, OrdersPage$Order order) {
         Long dueMinor = order.getDueMinor();
         if (dueMinor == null) {
             return "المبلغ غير متحقق، حدّث الطلب";
@@ -185,7 +185,7 @@ public final class MainActivityHelpersSource {
         return 1792;
     }
 
-    public static String legsSignature(MainActivity self, List<OrdersPage.Order> ordered) {
+    public static String legsSignature(MainActivity self, List<OrdersPage$Order> ordered) {
         return CollectionsKt.joinToString$default(ordered, "|", null, null, 0, null, MainActivity$legsSignature$1.INSTANCE, 30, null);
     }
 
@@ -346,7 +346,7 @@ public final class MainActivityHelpersSource {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            OrdersPage.Order order = (OrdersPage.Order) obj;
+            OrdersPage$Order order = (OrdersPage$Order) obj;
             if (!order.getDone()) {
                 linkedHashMap.put(order.getId(), Integer.valueOf(i2));
             }
@@ -357,14 +357,14 @@ public final class MainActivityHelpersSource {
 
     public static Map<String, Pair<String, String>> routeTravel(MainActivity self) {
         Pair pair;
-        RouteLegs.Plan plan = MainActivity.access$getRoutePlan$p(self);
+        RouteLegs$Plan plan = MainActivity.access$getRoutePlan$p(self);
         if (plan == null) {
             return MapsKt.emptyMap();
         }
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            OrdersPage.Order order = (OrdersPage.Order) obj;
+            OrdersPage$Order order = (OrdersPage$Order) obj;
             if (!order.getDone() && order.getLat() != null && order.getLng() != null) {
                 arrayList.add(obj);
             }
@@ -383,7 +383,7 @@ public final class MainActivityHelpersSource {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            OrdersPage.Order order2 = (OrdersPage.Order) obj2;
+            OrdersPage$Order order2 = (OrdersPage$Order) obj2;
             if (!MainActivity.access$getRoutePlanHasOrigin$p(self)) {
                 i--;
             }
@@ -421,23 +421,23 @@ public final class MainActivityHelpersSource {
         int i2 = 0;
         if (!Intrinsics.areEqual((Object) MainActivity.access$getCanOperateNow$p(self), (Object) false) || MainActivity.access$getOpenShiftId$p(self) == null) {
         }
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         if ((list instanceof Collection) && list.isEmpty()) {
             i = 0;
         } else {
             Iterator it = list.iterator();
             i = 0;
             while (it.hasNext()) {
-                if (((OrdersPage.Order) it.next()).getDone() && (i = i + 1) < 0) {
+                if (((OrdersPage$Order) it.next()).getDone() && (i = i + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
         }
-        List<OrdersPage.Order> list2 = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list2 = MainActivity.access$getStopOrders$p(self);
         if (!(list2 instanceof Collection) || !list2.isEmpty()) {
             Iterator it2 = list2.iterator();
             while (it2.hasNext()) {
-                if ((!((OrdersPage.Order) it2.next()).getDone()) && (i2 = i2 + 1) < 0) {
+                if ((!((OrdersPage$Order) it2.next()).getDone()) && (i2 = i2 + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -454,10 +454,10 @@ public final class MainActivityHelpersSource {
 
     public static List<NavStation> stationsFor(MainActivity self, String orderId, double lat, double lng) {
         String str = orderId;
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            OrdersPage.Order order = (OrdersPage.Order) obj;
+            OrdersPage$Order order = (OrdersPage$Order) obj;
             if (!order.getDone() && order.getLat() != null && order.getLng() != null) {
                 arrayList.add(obj);
             }
@@ -470,7 +470,7 @@ public final class MainActivityHelpersSource {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            OrdersPage.Order order2 = (OrdersPage.Order) obj2;
+            OrdersPage$Order order2 = (OrdersPage$Order) obj2;
             String zoneColor = order2.getZoneColor();
             Double lat2 = order2.getLat();
             Intrinsics.checkNotNull(lat2);
@@ -528,8 +528,8 @@ public final class MainActivityHelpersSource {
         return walletReason(mainActivity, str, str2);
     }
 
-    public static boolean withinDeliverySquare(MainActivity self, OrdersPage.Order order, String orderId, String whenLabel) {
-        LocationSource.Fix lastKnown;
+    public static boolean withinDeliverySquare(MainActivity self, OrdersPage$Order order, String orderId, String whenLabel) {
+        LocationSource$Fix lastKnown;
         LocationSource locationSource = MainActivity.access$getLocation$p(self);
         if (locationSource == null || (lastKnown = locationSource.getLastFix()) == null) {
             LocationSource locationSource2 = MainActivity.access$getLocation$p(self);

@@ -74,18 +74,18 @@ public class MapInstallerSource {
 
     public final String manifestUrl() {
         return StringsKt.substringBeforeLast$default(
-                UpdateController.Companion.getCHANNEL(), '/',
+                UpdateController$Companion.getCHANNEL(), '/',
                 (String) null, 2, (Object) null) + "/map.json";
     }
 
-    public final MapPayload.Manifest fetchManifest() {
+    public final MapPayload$Manifest fetchManifest() {
         String manifestUrl = manifestUrl();
         int i = 0;
         while (i < 2) {
             i++;
             Log.i("RiderMap", "map-manifest start url=" + manifestUrl
                     + " attempt=" + i);
-            MapPayload.Manifest fetchManifestOnce =
+            MapPayload$Manifest fetchManifestOnce =
                     fetchManifestOnce(manifestUrl);
             if (fetchManifestOnce != null) {
                 return fetchManifestOnce;
@@ -95,7 +95,7 @@ public class MapInstallerSource {
         return null;
     }
 
-    private final MapPayload.Manifest fetchManifestOnce(String url) {
+    private final MapPayload$Manifest fetchManifestOnce(String url) {
         try {
             Response execute = this.client.newCall(
                     new Request.Builder().url(url).build()).execute();
@@ -110,7 +110,7 @@ public class MapInstallerSource {
                 if (string == null) {
                     string = "";
                 }
-                MapPayload.Manifest parse =
+                MapPayload$Manifest parse =
                         MapPayload.INSTANCE.parse(string);
                 int i = 0;
                 boolean z = parse != null;
@@ -143,12 +143,12 @@ public class MapInstallerSource {
                     Long.valueOf(this.archive.length() / MEGABYTE));
             return true;
         }
-        final MapPayload.Manifest fetchManifest = fetchManifest();
+        final MapPayload$Manifest fetchManifest = fetchManifest();
         if (fetchManifest == null) {
             Log.w("RiderMap", "map-ensure-failed reason=no-manifest");
             return false;
         }
-        MapDownload.Result download = MapDownload.INSTANCE.download(
+        MapDownload$Result download = MapDownload.INSTANCE.download(
                 fetchManifest.getPartsBase(), fetchManifest.getParts(),
                 fetchManifest.getSize(), fetchManifest.getSha256(),
                 this.partsDir, this.archive, this.client,
@@ -219,7 +219,7 @@ public class MapInstallerSource {
         Intrinsics.checkNotNullParameter(onDone, "onDone");
         if (ready()) {
             String installedVersion = installedVersion();
-            MapPayload.Manifest fetchManifest = fetchManifest();
+            MapPayload$Manifest fetchManifest = fetchManifest();
             if (fetchManifest == null) {
                 return;
             }
@@ -234,7 +234,7 @@ public class MapInstallerSource {
                     + installedVersion + " remote="
                     + fetchManifest.getVersion() + " bytes="
                     + fetchManifest.getSize());
-            MapDownload.Result download = MapDownload.download$default(
+            MapDownload$Result download = MapDownload.download$default(
                     MapDownload.INSTANCE, fetchManifest.getPartsBase(),
                     fetchManifest.getParts(), fetchManifest.getSize(),
                     fetchManifest.getSha256(), this.partsDir, this.archive,
@@ -260,7 +260,7 @@ public class MapInstallerSource {
         }
     }
 
-    private final void writeMarker(MapPayload.Manifest manifest) {
+    private final void writeMarker(MapPayload$Manifest manifest) {
         try {
             File file = new File(this.dir, "egypt.pmtiles.ok.part");
             FilesKt.writeText$default(file,
@@ -280,7 +280,7 @@ public class MapInstallerSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MapInstaller بنفس الترتيب
-    public static dev.togo.rider.offlinemap.MapInstaller.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.MapInstaller.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.MapInstaller$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.MapInstaller$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

@@ -225,7 +225,7 @@ public class NavStateSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.NavState بنفس الترتيب
-    public static dev.togo.rider.offlinemap.nav.NavState.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.nav.NavState.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.nav.NavState$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.nav.NavState$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

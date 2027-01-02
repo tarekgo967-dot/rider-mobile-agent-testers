@@ -55,7 +55,7 @@ public class MainActivityStartMap62Source extends Lambda implements Function1 {
         if (jwt == null) {
             jwt = "";
         }
-        GatewayClient.Answer answer = new PostgrestClient(jwt)
+        GatewayClient$Answer answer = new PostgrestClient(jwt)
                 .riderPost("/rider/rider_instapay_channel",
                         new JSONObject());
         JSONObject data = answer.getData();

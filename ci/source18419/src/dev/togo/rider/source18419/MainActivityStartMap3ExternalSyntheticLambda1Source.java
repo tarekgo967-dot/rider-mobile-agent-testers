@@ -7,11 +7,11 @@ import kotlin.jvm.functions.Function0;
 /** 18475: نقل MainActivity$startMap$3$$ExternalSyntheticLambda1 حرفيًا من smali tree174 (نصف startMap الأول)؛ الغلاف بنفس الاسم والتوقيعات، رفع علم فقط (package->public للغلاف/الكونستركتور حيث كان package) وحقول الالتقاط public في السورس لعبور الباكدجة، ووصول الرئيسي عبر access$ العامة كما الأصل. الخريطة بلا أي تغيير محرك/بلاطات/ستايل/سلوك. */
 public class MainActivityStartMap3ExternalSyntheticLambda1Source  implements java.lang.Runnable {
     public final kotlin.jvm.functions.Function0 f$0;
-    public final MainActivity.ShiftStart f$1;
+    public final MainActivity$ShiftStart f$1;
     public final MainActivity f$2;
     public final HomeOverlay f$3;
 
-    protected MainActivityStartMap3ExternalSyntheticLambda1Source(kotlin.jvm.functions.Function0 f_0, MainActivity.ShiftStart f_1, MainActivity f_2, HomeOverlay f_3) {
+    protected MainActivityStartMap3ExternalSyntheticLambda1Source(kotlin.jvm.functions.Function0 f_0, MainActivity$ShiftStart f_1, MainActivity f_2, HomeOverlay f_3) {
         this.f$0 = f_0;
         this.f$1 = f_1;
         this.f$2 = f_2;

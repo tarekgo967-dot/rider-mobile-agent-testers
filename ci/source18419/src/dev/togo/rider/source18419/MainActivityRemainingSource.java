@@ -181,7 +181,7 @@ public final class MainActivityRemainingSource {
         Partial102.enrich(put, str3);
         Object obj = str5;
         if (!ReturnFix108.enrich108(mainActivity, put, str3, str2, ensureFresh)) {
-            mainActivity.runOnUiThread(new MainActivity$$ExternalSyntheticLambda70(new DataApiClient.Outcome(false, "ENRICH108", (JSONObject) null), mainActivity));
+            mainActivity.runOnUiThread(new MainActivity$$ExternalSyntheticLambda70(new DataApiClient$Outcome(false, "ENRICH108", (JSONObject) null), mainActivity));
             return;
         }
         if (str5 == null) {
@@ -191,7 +191,7 @@ public final class MainActivityRemainingSource {
         DataApiClient dataApiClient = new DataApiClient(ensureFresh);
         JSONObject put3 = new JSONObject().put("p", put2);
         Intrinsics.checkNotNullExpressionValue(put3, "put(...)");
-        DataApiClient.Outcome rpc = dataApiClient.rpc("trip_support_decide", put3);
+        DataApiClient$Outcome rpc = dataApiClient.rpc("trip_support_decide", put3);
         String str7 = MainActivity.access$getDATA_TAG$p(mainActivity);
         boolean ok = rpc.getOk();
         String error = rpc.getError();
@@ -202,7 +202,7 @@ public final class MainActivityRemainingSource {
         mainActivity.runOnUiThread(new MainActivity$$ExternalSyntheticLambda70(rpc, mainActivity));
     }
 
-    public static void decide$lambda$46$lambda$45(DataApiClient.Outcome outcome, MainActivity mainActivity) {
+    public static void decide$lambda$46$lambda$45(DataApiClient$Outcome outcome, MainActivity mainActivity) {
         Intrinsics.checkNotNullParameter(outcome, "$out");
         Intrinsics.checkNotNullParameter(mainActivity, "this$0");
         if (outcome.getOk()) {
@@ -245,7 +245,7 @@ public final class MainActivityRemainingSource {
         }
     }
 
-    public static void holdKindSend(MainActivity self, OrdersPage.Order order, boolean pickup) {
+    public static void holdKindSend(MainActivity self, OrdersPage$Order order, boolean pickup) {
         String jobKind = order.getJobKind();
         if (jobKind == null) {
             jobKind = "-";
@@ -266,7 +266,7 @@ public final class MainActivityRemainingSource {
     }
 
     public static void navToRet(MainActivity self) {
-        ReturnPoint.Point load = ReturnPoint.INSTANCE.load((Context) self);
+        ReturnPoint$Point load = ReturnPoint.INSTANCE.load((Context) self);
         if (load == null) {
             Log.i(MainActivity.TAG, "ret-nav skip reason=no-point");
             return;
@@ -313,12 +313,12 @@ public final class MainActivityRemainingSource {
                 break;
             } else {
                 obj = it.next();
-                if (Intrinsics.areEqual(((OrdersPage.Order) obj).getId(), id)) {
+                if (Intrinsics.areEqual(((OrdersPage$Order) obj).getId(), id)) {
                     break;
                 }
             }
         }
-        OrdersPage.Order order = (OrdersPage.Order) obj;
+        OrdersPage$Order order = (OrdersPage$Order) obj;
         if (order == null) {
             return;
         }
@@ -333,7 +333,7 @@ public final class MainActivityRemainingSource {
         Stations106.confirm((Context) self, "تغيير الوجهة", "الذهاب إلى " + clean + " أولًا؟", new MainActivity$$ExternalSyntheticLambda45(self, order, clean, id));
     }
 
-    public static void pickStopFromPeek$lambda$171(MainActivity mainActivity, OrdersPage.Order order, String str, String str2, DialogInterface dialogInterface, int i) throws org.json.JSONException {
+    public static void pickStopFromPeek$lambda$171(MainActivity mainActivity, OrdersPage$Order order, String str, String str2, DialogInterface dialogInterface, int i) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(mainActivity, "this$0");
         Intrinsics.checkNotNullParameter(order, "$order");
         Intrinsics.checkNotNullParameter(str, "$who");
@@ -430,7 +430,7 @@ public final class MainActivityRemainingSource {
         HomeOverlay homeOverlay2 = MainActivity.access$getHome$p(self);
         if (homeOverlay2 != null) {
             if (!homeOverlay2.isOrdersPeekOpen() || ((homeOverlay = MainActivity.access$getHome$p(self)) != null && homeOverlay.peekAutoOpened)) {
-                List<OrdersPeek.Row> peekRows = MainActivityDeliverySource.peekRows(self);
+                List<OrdersPeek$Row> peekRows = MainActivityDeliverySource.peekRows(self);
                 Log.i(MainActivity.TAG, "peek-refresh rows=" + peekRows.size() + " pending=" + (MainActivity.access$getOrdersLoadedFrom$p(self) == null));
                 HomeOverlay homeOverlay3 = MainActivity.access$getHome$p(self);
                 if (homeOverlay3 != null) {
@@ -450,7 +450,7 @@ public final class MainActivityRemainingSource {
     public static void renderShiftOrNextCard(MainActivity self, HomeOverlay homeOverlay) {
         if (MainActivity.access$getOpenShiftId$p(self) == null) {
             if (!Boolean.TRUE.equals(MainActivity.access$getCanOperateNow$p(self))) {
-                if (NextShift.Companion.of(true, Boolean.FALSE, (String) null, false, false, MainActivity.access$getShiftCardStartMillis$p(self), MainActivity.access$getShiftCardEndMillis$p(self), MainActivity.access$getShiftCardServerNowMillis$p(self), MainActivity.access$getShiftCardCheckedAtMillis$p(self), MainActivity.access$getPlannedOrdersCount$p(self), System.currentTimeMillis()) != null) {
+                if (NextShift$Companion.of(true, Boolean.FALSE, (String) null, false, false, MainActivity.access$getShiftCardStartMillis$p(self), MainActivity.access$getShiftCardEndMillis$p(self), MainActivity.access$getShiftCardServerNowMillis$p(self), MainActivity.access$getShiftCardCheckedAtMillis$p(self), MainActivity.access$getPlannedOrdersCount$p(self), System.currentTimeMillis()) != null) {
                     homeOverlay.showShiftCard();
                     return;
                 }
@@ -470,20 +470,20 @@ public final class MainActivityRemainingSource {
     public static void reorderStopOrders(MainActivity self, String str) throws org.json.JSONException {
         Style style;
         Capsule498.setPicked(str);
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (true) {
             if (!it.hasNext()) {
                 break;
             }
-            OrdersPage.Order order = (OrdersPage.Order) it.next();
+            OrdersPage$Order order = (OrdersPage$Order) it.next();
             if (Intrinsics.areEqual(order.getId(), str)) {
                 arrayList.add(order);
                 break;
             }
         }
-        for (OrdersPage.Order order2 : list) {
+        for (OrdersPage$Order order2 : list) {
             if (!Intrinsics.areEqual(order2.getId(), str)) {
                 arrayList.add(order2);
             }
@@ -613,7 +613,7 @@ public final class MainActivityRemainingSource {
     }
 
     public static void toggleOrdersPeek(MainActivity self) {
-        List<OrdersPeek.Row> peekRows = MainActivityDeliverySource.peekRows(self);
+        List<OrdersPeek$Row> peekRows = MainActivityDeliverySource.peekRows(self);
         boolean z = MainActivity.access$getOrdersLoadedFrom$p(self) == null;
         int size = peekRows.size();
         HomeOverlay homeOverlay = MainActivity.access$getHome$p(self);
@@ -857,7 +857,7 @@ public final class MainActivityRemainingSource {
         boolean z2 = ((grantResults.length == 0) ^ true) && grantResults[0] == 0;
         Log.i(MainActivity.TAG, "location-permission granted=" + z2);
         if (z2 && (locationSource = self.location) != null) {
-            LocationSource.Fix lastKnown = locationSource.lastKnown();
+            LocationSource$Fix lastKnown = locationSource.lastKnown();
             if (lastKnown != null) {
                 MainActivityNavSource.onLocationFix(self, lastKnown);
             }

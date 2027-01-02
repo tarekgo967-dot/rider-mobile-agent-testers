@@ -40,23 +40,6 @@ import dev.togo.rider.offlinemap.Instapay102;
 import dev.togo.rider.offlinemap.LocationSource;
 import dev.togo.rider.offlinemap.LoginPage;
 import dev.togo.rider.offlinemap.MainActivity;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda17;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda18;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda30;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda31;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda32;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda34;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda35;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda39;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda57;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda58;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda66;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda69;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda9;
-import dev.togo.rider.offlinemap.MainActivity$onAuthExpired$2;
-import dev.togo.rider.offlinemap.MainActivity$sessionGone$outcome$1;
-import dev.togo.rider.offlinemap.MainActivity$showLoginIfNeeded$outcome$1;
-import dev.togo.rider.offlinemap.MainActivity$showLoginIfNeeded$page$1$1;
 import dev.togo.rider.offlinemap.NewOrderAlert;
 import dev.togo.rider.offlinemap.Offline102;
 import dev.togo.rider.offlinemap.OrdersPage;
@@ -112,11 +95,11 @@ public final class MainActivitySessionSource {
         Intrinsics.checkNotNullParameter(identifier, "$identifier");
         Intrinsics.checkNotNullParameter(password, "$password");
         Intrinsics.checkNotNullParameter(page, "$page");
-        final AuthClient.Result signIn = new AuthClient(this$0).signIn(identifier, password);
+        final AuthClient$Result signIn = new AuthClient(this$0).signIn(identifier, password);
         this$0.runOnUiThread(new MainActivity$$ExternalSyntheticLambda69(signIn, this$0, page, identifier));
     }
 
-    public static void attemptLogin$lambda$62$lambda$61(AuthClient.Result result, MainActivity this$0, LoginPage page, String identifier) {
+    public static void attemptLogin$lambda$62$lambda$61(AuthClient$Result result, MainActivity this$0, LoginPage page, String identifier) {
         InputMethodManager inputMethodManager;
         Intrinsics.checkNotNullParameter(result, "$result");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -140,7 +123,7 @@ public final class MainActivitySessionSource {
             if (homeOverlay != null) {
                 homeOverlay.clearStateStrip();
             }
-            PendingDelivery.Record load = PendingDelivery.INSTANCE.load(this$0);
+            PendingDelivery$Record load = PendingDelivery.INSTANCE.load(this$0);
             if (load != null) {
                 Log.i(MainActivity.TAG, "pending-delivery after-login id=" + load.getOrderId() + " due_minor=" + load.getDueMinor() + " action=rider-confirms");
             }
@@ -230,12 +213,12 @@ public final class MainActivitySessionSource {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(why, "$why");
         MainActivity mainActivity = this$0;
-        AuthClient.Identity readIdentity = new AuthClient(mainActivity).readIdentity(mainActivity);
+        AuthClient$Identity readIdentity = new AuthClient(mainActivity).readIdentity(mainActivity);
         Log.i(MainActivity.TAG, "session-touch why=" + why + " status=" + readIdentity.getStatus() + " jwt=" + (readIdentity.getJwt() != null));
         if (readIdentity.getJwt() != null) {
             long currentTimeMillis = System.currentTimeMillis();
             Log.i(MainActivity.TAG, "session-life why=" + why + " " + Session.INSTANCE.life(readIdentity.getJwt(), Session.INSTANCE.sessionExpiry(mainActivity), currentTimeMillis));
-            Session.Renew renew = Session.INSTANCE.renew(readIdentity.getJwt(), Session.INSTANCE.jwtArrival(mainActivity), currentTimeMillis);
+            Session$Renew renew = Session.INSTANCE.renew(readIdentity.getJwt(), Session.INSTANCE.jwtArrival(mainActivity), currentTimeMillis);
             Log.i(MainActivity.TAG, renew.line(currentTimeMillis) + " why=" + why);
             sharedPreferences.edit().putLong("session-ttl-ms", renew.getTtlSeconds() * 1000).putLong("session-renew-at", renew.getRenewAtMillis()).putString("session-touch", str).apply();
         }
@@ -286,7 +269,7 @@ public final class MainActivitySessionSource {
             homeOverlay.setStartNavVisible(false);
         }
         MainActivity.access$setCurrentDestination$p(self, null);
-        PendingDelivery.Record load = PendingDelivery.INSTANCE.load(mainActivity);
+        PendingDelivery$Record load = PendingDelivery.INSTANCE.load(mainActivity);
         if (load != null) {
             Log.i(MainActivity.TAG, "pending-delivery kept id=" + load.getOrderId() + " due_minor=" + load.getDueMinor() + " at=" + load.getAtMillis() + " reason=auth-expired");
         }
@@ -330,7 +313,7 @@ public final class MainActivitySessionSource {
             Log.i(MainActivity.access$getDATA_TAG$p(this$0), "shift-end skip reason=no-session");
             return;
         }
-        final DataApiClient.Outcome shiftEnd = new DataApiClient(ensureFresh).shiftEnd(str, key);
+        final DataApiClient$Outcome shiftEnd = new DataApiClient(ensureFresh).shiftEnd(str, key);
         boolean ok = shiftEnd.getOk();
         String error = shiftEnd.getError();
         if (error == null) {
@@ -340,7 +323,7 @@ public final class MainActivitySessionSource {
         this$0.runOnUiThread(new MainActivity$$ExternalSyntheticLambda57(shiftEnd, this$0, str));
     }
 
-    public static void endShift$lambda$90$lambda$89(DataApiClient.Outcome out, MainActivity this$0, String str) {
+    public static void endShift$lambda$90$lambda$89(DataApiClient$Outcome out, MainActivity this$0, String str) {
         Intrinsics.checkNotNullParameter(out, "$out");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         if (out.getOk()) {
@@ -423,7 +406,7 @@ public final class MainActivitySessionSource {
         List list;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         MainActivity mainActivity = this$0;
-        AuthClient.Identity readIdentity = new AuthClient(mainActivity).readIdentity(mainActivity);
+        AuthClient$Identity readIdentity = new AuthClient(mainActivity).readIdentity(mainActivity);
         String str = MainActivity.access$getDATA_TAG$p(this$0);
         String status = readIdentity.getStatus();
         String jwt = readIdentity.getJwt();
@@ -445,7 +428,7 @@ public final class MainActivitySessionSource {
         SessionGate.INSTANCE.ensureFresh(mainActivity);
         String str2 = subject2;
         if (str2 != null && str2.length() != 0) {
-            DataApiClient.Outcome courierState$default = DataApiClient.courierState$default(new DataApiClient(jwt2), subject2, null, 2, null);
+            DataApiClient$Outcome courierState$default = DataApiClient.courierState$default(new DataApiClient(jwt2), subject2, null, 2, null);
             if (!courierState$default.getOk()) {
                 Log.w(MainActivity.access$getDATA_TAG$p(this$0), "data-courier-state-failed code=" + courierState$default.getError());
                 courierState$default = new DataApiClient(jwt2).courierState(subject2, "working");
@@ -497,7 +480,7 @@ public final class MainActivitySessionSource {
                 Log.i(MainActivity.access$getDATA_TAG$p(this$0), "courier-state-kept-local working=" + RiderProfile.INSTANCE.working(mainActivity));
             }
         }
-        DataApiClient.Outcome state = new DataApiClient(jwt2).state();
+        DataApiClient$Outcome state = new DataApiClient(jwt2).state();
         JSONObject row2 = state.getRow();
         JSONObject optJSONObject = row2 != null ? row2.optJSONObject("work_permission") : null;
         boolean z2 = true;
@@ -616,7 +599,7 @@ public final class MainActivitySessionSource {
 
     public static void sessionGone$orig112(MainActivity self, String str) {
         Log.i(MainActivity.TAG, "session-gone source=" + str + " action=retry");
-        SessionRecovery.Outcome decide = SessionRecovery.INSTANCE.decide(str, new MainActivity$sessionGone$outcome$1(self));
+        SessionRecovery$Outcome decide = SessionRecovery.INSTANCE.decide(str, new MainActivity$sessionGone$outcome$1(self));
         MainActivity.access$setAuthExpiredShown$p(self, false);
         if (decide.getDecision() == SessionRecovery.Decision.RETRY) {
             MainActivity.access$startReadPoll(self);
@@ -635,7 +618,7 @@ public final class MainActivitySessionSource {
         LoginPage loginPage = MainActivity.access$getLoginPage$p(self);
         if (loginPage == null) {
             loginPage = new LoginPage(self);
-            loginPage.setOnLogin(new MainActivityOpenLoginDoorPage11Source(self, loginPage));
+            loginPage.setOnLogin(new MainActivity$openLoginDoor$page$1$1(self, loginPage));
             FrameLayout frameLayout = MainActivity.access$getRoot$p(self);
             if (frameLayout == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("root");
@@ -650,14 +633,14 @@ public final class MainActivitySessionSource {
     }
 
     public static boolean endShiftGuard498(MainActivity self) {
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         if (list == null) {
             return false;
         }
         StringBuilder sb = new StringBuilder();
         int i = 0;
         for (int i2 = 0; i2 < list.size(); i2++) {
-            OrdersPage.Order order = list.get(i2);
+            OrdersPage$Order order = list.get(i2);
             if (!order.getDone() && (i = i + 1) <= 3) {
                 sb.append("\n• ");
                 String customerName = order.getCustomerName();

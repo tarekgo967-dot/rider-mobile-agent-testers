@@ -411,10 +411,10 @@ public final class MainActivityPagesSource {
             assignmentsPage.setOnMap(new MainActivity$openAssignments$page$1$5(self, assignmentsPage));
             assignmentsPage.setOnReport(new MainActivity$openAssignments$page$1$6(self, assignmentsPage));
         }
-        List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list = MainActivity.access$getStopOrders$p(self);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            if (true ^ ((OrdersPage.Order) obj).getDone()) {
+            if (true ^ ((OrdersPage$Order) obj).getDone()) {
                 arrayList.add(obj);
             }
         }
@@ -423,11 +423,11 @@ public final class MainActivityPagesSource {
         int i = 0;
         assignmentsPage.render(arrayList2, str, MainActivity.access$getOrdersLoadedFrom$p(self) == null && str == null);
         assignmentsPage.open();
-        List<OrdersPage.Order> list2 = MainActivity.access$getStopOrders$p(self);
+        List<OrdersPage$Order> list2 = MainActivity.access$getStopOrders$p(self);
         if (!(list2 instanceof Collection) || !list2.isEmpty()) {
             Iterator it = list2.iterator();
             while (it.hasNext()) {
-                if ((!((OrdersPage.Order) it.next()).getDone()) && (i = i + 1) < 0) {
+                if ((!((OrdersPage$Order) it.next()).getDone()) && (i = i + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -577,15 +577,15 @@ public final class MainActivityPagesSource {
         MainActivity.access$loadWallet(self, WalletPage.Period.MONTH);
     }
 
-    public static List<OrdersPage.Order> pageOrders(MainActivity self, OrdersPage.Filter filter) {
+    public static List<OrdersPage$Order> pageOrders(MainActivity self, OrdersPage.Filter filter) {
         if (filter != OrdersPage.Filter.DONE) {
             return MainActivity.access$getStopOrders$p(self);
         }
         String ordersDayKey = MainActivityHelpersSource.ordersDayKey(self);
-        List<Movements.Entry> list = MainActivity.access$getDeliveryLog$p(self);
+        List<Movements$Entry> list = MainActivity.access$getDeliveryLog$p(self);
         ArrayList arrayList = new ArrayList();
         for (Object obj : list) {
-            if (Intrinsics.areEqual(((Movements.Entry) obj).getDateKey(), ordersDayKey)) {
+            if (Intrinsics.areEqual(((Movements$Entry) obj).getDateKey(), ordersDayKey)) {
                 arrayList.add(obj);
             }
         }
@@ -593,7 +593,7 @@ public final class MainActivityPagesSource {
         ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList2, 10));
         Iterator it = arrayList2.iterator();
         while (it.hasNext()) {
-            arrayList3.add(((Movements.Entry) it.next()).getOrder());
+            arrayList3.add(((Movements$Entry) it.next()).getOrder());
         }
         return arrayList3;
     }
@@ -617,10 +617,10 @@ public final class MainActivityPagesSource {
         MainActivity mainActivity = self;
         String name = RiderProfile.INSTANCE.name(mainActivity);
         String phone = RiderProfile.INSTANCE.phone(mainActivity);
-        PlaceStore.Place load = PlaceStore.INSTANCE.load(mainActivity, "home");
-        SettingsPage.Place place = load != null ? new SettingsPage.Place(load.getLat(), load.getLng()) : null;
-        PlaceStore.Place load2 = PlaceStore.INSTANCE.load(mainActivity, "work");
-        page.render(name, phone, place, load2 != null ? new SettingsPage.Place(load2.getLat(), load2.getLng()) : null, PlaceStore.INSTANCE.active(mainActivity));
+        PlaceStore$Place load = PlaceStore.INSTANCE.load(mainActivity, "home");
+        SettingsPage$Place place = load != null ? new SettingsPage$Place(load.getLat(), load.getLng()) : null;
+        PlaceStore$Place load2 = PlaceStore.INSTANCE.load(mainActivity, "work");
+        page.render(name, phone, place, load2 != null ? new SettingsPage$Place(load2.getLat(), load2.getLng()) : null, PlaceStore.INSTANCE.active(mainActivity));
         boolean z = PlaceStore.INSTANCE.load(mainActivity, "home") != null;
         boolean z2 = PlaceStore.INSTANCE.load(mainActivity, "work") != null;
         String active = PlaceStore.INSTANCE.active(mainActivity);

@@ -19,7 +19,7 @@ public class MainActivityStartMap24415Source extends Lambda implements Function0
     public final Object invoke() {
         LocationSource location =
                 MainActivity.access$getLocation$p(this.this$0);
-        LocationSource.Fix lastFix =
+        LocationSource$Fix lastFix =
                 location != null ? location.getLastFix() : null;
         if (lastFix != null) {
             return lastFix;
