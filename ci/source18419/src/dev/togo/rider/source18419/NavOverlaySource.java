@@ -246,11 +246,11 @@ public class NavOverlaySource extends FrameLayout {
     }
 
     public static final Typeface access$getTypeface$p(NavOverlay navOverlay) {
-        return navOverlay.typeface;
+        return ((NavOverlaySource) navOverlay).typeface;
     }
 
     public static final float access$smoothRotation(NavOverlay navOverlay, float f) {
-        return navOverlay.smoothRotation(f);
+        return ((NavOverlaySource) navOverlay).smoothRotation(f);
     }
 
     public final int getBannerInsetPx() {
@@ -509,7 +509,7 @@ public class NavOverlaySource extends FrameLayout {
 
     private static final void renderAlternatives$lambda$5$lambda$4$lambda$3(NavOverlay this$0, int i, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Function1 function1 = this$0.onAlternative;
+        Function1 function1 = ((NavOverlaySource) this$0).onAlternative;
         if (function1 != null) {
             function1.invoke(Integer.valueOf(i));
         }
@@ -683,7 +683,7 @@ public class NavOverlaySource extends FrameLayout {
         Intrinsics.checkNotNullParameter(a, "a");
         Object animatedValue = a.getAnimatedValue();
         Intrinsics.checkNotNull(animatedValue, "null cannot be cast to non-null type kotlin.Float");
-        this$0.shownRotation = f + ((Float) animatedValue).floatValue();
+        ((NavOverlaySource) this$0).shownRotation = f + ((Float) animatedValue).floatValue();
         this$0.invalidate();
     }
 
@@ -691,7 +691,7 @@ public class NavOverlaySource extends FrameLayout {
         if ((i & 32) != 0) {
             z = false;
         }
-        navOverlay.drawTurnGlyph(canvas, routeStepView, f, f2, f3, z);
+        ((NavOverlaySource) navOverlay).drawTurnGlyph(canvas, routeStepView, f, f2, f3, z);
     }
 
     private final void drawTurnGlyph(Canvas canvas, RouteStepView step, float cx, float cy, float size, boolean arrived) {
@@ -760,7 +760,7 @@ public class NavOverlaySource extends FrameLayout {
         if ((i & 16) != 0) {
             z = true;
         }
-        navOverlay.drawArriveGlyph(canvas, f, f2, f3, z);
+        ((NavOverlaySource) navOverlay).drawArriveGlyph(canvas, f, f2, f3, z);
     }
 
     private final void drawArriveGlyph(Canvas canvas, float cx, float cy, float size, boolean arrived) {
@@ -783,11 +783,11 @@ public class NavOverlaySource extends FrameLayout {
 
     public static final Typeface access$getDigitsFace$p(
             NavOverlay navOverlay) {
-        return navOverlay.digitsFace;
+        return ((NavOverlaySource) navOverlay).digitsFace;
     }
 
     public static final NavState access$getState$p(NavOverlay navOverlay) {
-        return navOverlay.state;
+        return ((NavOverlaySource) navOverlay).state;
     }
 
     public static void $r8$lambda$EICURzJOFoajhcLaZo4bP67TkDA(
