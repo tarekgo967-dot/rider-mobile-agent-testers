@@ -201,7 +201,7 @@ public final class MainActivityNotificationsSource {
         page.render(summary, null);
     }
 
-    public static void loadAccount$lambda$79$orig110(MainActivity this$0, AccountPage page) {
+    public static void loadAccount$lambda$79$orig110(MainActivity this$0, AccountPage page) throws org.json.JSONException {
         int i;
         String str;
         String str2;
@@ -277,7 +277,7 @@ public final class MainActivityNotificationsSource {
         new Thread(new MainActivity$$ExternalSyntheticLambda67(self, period, walletPage)).start();
     }
 
-    public static void loadWallet$lambda$84(MainActivity this$0, WalletPage.Period period, WalletPage page) {
+    public static void loadWallet$lambda$84(MainActivity this$0, WalletPage.Period period, WalletPage page) throws org.json.JSONException {
         List entries;
         JSONObject row;
         JSONArray optJSONArray;
