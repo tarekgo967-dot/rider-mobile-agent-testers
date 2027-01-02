@@ -17,6 +17,12 @@ public class MapLibreMap {
             OnCameraMoveStartedListener l) { }
     public org.maplibre.android.camera.CameraPosition
             getCameraPosition() { return null; }
+    public org.maplibre.android.camera.CameraPosition
+            getCameraForLatLngBounds(
+                    org.maplibre.android.geometry.LatLngBounds bounds,
+                    int[] padding, double bearing, double tilt) {
+        return null;
+    }
     public void moveCamera(
             org.maplibre.android.camera.CameraUpdate update) { }
     public interface OnMapClickListener {

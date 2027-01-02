@@ -12,7 +12,7 @@ import org.maplibre.android.geometry.LatLng;
  * السورس، وthis$0 public لعبور الباكدجة (رفع علم فقط)،
  * وinvoke(DD) وbridge بنفس التوقيعين. */
 public class NavSessionStart2Source extends Lambda
-        implements Function2<Double, Double, PointF> {
+        implements Function2 {
     public final NavSession this$0;
 
     protected NavSessionStart2Source(NavSession navSession) {
@@ -30,7 +30,8 @@ public class NavSessionStart2Source extends Lambda
     }
 
     @Override
-    public PointF invoke(Double lat, Double lng) {
-        return invoke(lat.doubleValue(), lng.doubleValue());
+    public Object invoke(Object lat, Object lng) {
+        return invoke(((Number) lat).doubleValue(),
+                ((Number) lng).doubleValue());
     }
 }

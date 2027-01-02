@@ -28,10 +28,6 @@ public class CollectionsKt {
         return out;
     }
     public static List emptyList() { return Collections.emptyList(); }
-    public static Object first(List list) { return list.get(0); }
-    public static Object getOrNull(List list, int index) {
-        return index >= 0 && index < list.size() ? list.get(index) : null;
-    }
     public static List listOf(Object item) { return Collections.singletonList(item); }
     public static List listOfNotNull(Object[] items) {
         List out = new ArrayList();

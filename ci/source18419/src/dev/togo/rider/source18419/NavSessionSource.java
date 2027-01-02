@@ -135,7 +135,7 @@ public class NavSessionSource {
     private boolean muted;
     private int offRouteFixes;
     private final OffRouteGate offRouteGate;
-    private Function1<? super String, Unit> onReroute;
+    private Function1 onReroute;
     private final NavOverlay overlay;
     private int padBottom101;
     private int padCounter101;
@@ -416,7 +416,7 @@ public class NavSessionSource {
                     NavLayers.INSTANCE.updateAlternatives(style, arrayList);
                 }
                 Nav053.log("alternatives refreshed every 40s like 498");
-                push$default(this, null, null, 0.0d, null, 14, null);
+                push$default((NavSession) this, null, null, 0.0d, null, 14, null);
             }
         } catch (Throwable unused) {
         }
@@ -493,7 +493,7 @@ public class NavSessionSource {
                     try {
                         long j2 = this.lf101;
                         if (j2 == 0 || j - j2 >= 45000000) {
-                            double max = this.lf101 == 0 ? 0.016d : Math.max(Math.min((j - r2) / 1.0E9d, 0.2d), 0.0d);
+                            double max = this.lf101 == 0 ? 0.016d : Math.max(Math.min((j - j2) / 1.0E9d, 0.2d), 0.0d);
                             if (this.route != null && !this.far101 && this.sdpSet101) {
                                 this.lf101 = j;
                                 double d3 = this.smoothSpeedMps;
@@ -611,7 +611,7 @@ public class NavSessionSource {
                 this.pauseRunnable101 = runnable;
             }
             handler.postDelayed(runnable, 20000L);
-            push$default(this, null, null, 0.0d, null, 14, null);
+            push$default((NavSession) this, null, null, 0.0d, null, 14, null);
         }
     }
 
@@ -801,11 +801,11 @@ public class NavSessionSource {
         this(mapLibreMap, navOverlay, (i & 4) != 0 ? null : navVoicePlayer);
     }
 
-    public final Function1<String, Unit> getOnReroute() {
+    public final Function1 getOnReroute() {
         return this.onReroute;
     }
 
-    public final void setOnReroute(Function1<? super String, Unit> function1) {
+    public final void setOnReroute(Function1 function1) {
         this.onReroute = function1;
     }
 
@@ -905,12 +905,12 @@ public class NavSessionSource {
 
     private static final void cameraListener$lambda$1(NavSession this$0) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.overlay.refreshMarkers();
+        ((NavSessionSource) this$0).overlay.refreshMarkers();
     }
 
     private static final void cameraIdleListener$lambda$2(NavSession this$0) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.overlay.refreshMarkers();
+        ((NavSessionSource) this$0).overlay.refreshMarkers();
     }
 
     public final void installLayers(Style style) {
@@ -972,7 +972,7 @@ public class NavSessionSource {
             List<BrouterRoute> list = alternatives;
             int i = 10;
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
-            Iterator<T> it = list.iterator();
+            Iterator it = list.iterator();
             while (it.hasNext()) {
                 List points = ((BrouterRoute) it.next()).getPoints();
                 ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(points, i));
@@ -1014,7 +1014,7 @@ public class NavSessionSource {
         if (stations.isEmpty()) {
             Log.w("NavSession", "nav-start without stations: no pins will draw");
         }
-        push$default(this, null, null, 0.0d, null, 14, null);
+        push$default((NavSession) this, null, null, 0.0d, null, 14, null);
         boolean z = this.follow;
         String format = String.format("%.1f", Arrays.copyOf(new Object[]{Double.valueOf(this.bearing)}, 1));
         Intrinsics.checkNotNullExpressionValue(format, "format(...)");
@@ -1044,7 +1044,7 @@ public class NavSessionSource {
         if (this.style != null) {
             drawRoute(brouterRoute);
         }
-        push$default(this, null, null, 0.0d, null, 14, null);
+        push$default((NavSession) this, null, null, 0.0d, null, 14, null);
         return true;
     }
 
@@ -1254,7 +1254,7 @@ public class NavSessionSource {
                             navSession = this;
                             d = speedMps;
                             navSession.vibrateMillis(120L, "nav-offroute-vibrate");
-                            Function1<? super String, Unit> function1 = navSession.onReroute;
+                            Function1 function1 = navSession.onReroute;
                             if (function1 != null) {
                                 function1.invoke("deviation drift=" + MathKt.roundToInt(project$default.getOffRouteMeters()) + "m");
                             }
@@ -1372,13 +1372,13 @@ public class NavSessionSource {
             mapLibreMap.moveCamera(newCameraPosition);
         } catch (Throwable th) {
         }
-        push$default(this, null, null, 0.0d, null, 14, null);
+        push$default((NavSession) this, null, null, 0.0d, null, 14, null);
     }
 
     public final void toggleMute() {
         setMuted(!this.muted);
         Log.i("NavSession", "nav-mute muted=" + this.muted);
-        push$default(this, null, null, 0.0d, null, 14, null);
+        push$default((NavSession) this, null, null, 0.0d, null, 14, null);
     }
 
     public final void setFollow(boolean on) {
@@ -1391,7 +1391,7 @@ public class NavSessionSource {
         cancelPause101();
         boolean z = this.follow;
         if (on && z == on) {
-            push$default(this, null, null, 0.0d, null, 14, null);
+            push$default((NavSession) this, null, null, 0.0d, null, 14, null);
             return;
         }
         if (on) {
@@ -1412,7 +1412,7 @@ public class NavSessionSource {
         } else {
             overview();
         }
-        push$default(this, null, null, 0.0d, null, 14, null);
+        push$default((NavSession) this, null, null, 0.0d, null, 14, null);
         boolean z2 = this.follow;
         String format = String.format("%.1f", Arrays.copyOf(new Object[]{Double.valueOf(this.bearing)}, 1));
         Intrinsics.checkNotNullExpressionValue(format, "format(...)");
@@ -1633,9 +1633,9 @@ public class NavSessionSource {
     static /* synthetic */ void push$default(NavSession navSession, Double d, Double d2, double d3, Double d4, int i, Object obj) {
         Double d5 = (i & 2) != 0 ? null : d2;
         if ((i & 4) != 0) {
-            d3 = navSession.lastSpeedMps;
+            d3 = ((NavSessionSource) navSession).lastSpeedMps;
         }
-        navSession.push(d, d5, d3, (i & 8) != 0 ? null : d4);
+        ((NavSessionSource) navSession).push(d, d5, d3, (i & 8) != 0 ? null : d4);
     }
 
     private final void push(Double mapBearing, Double meters, double speedMps, Double heading) {
@@ -1729,8 +1729,8 @@ public class NavSessionSource {
             Log.i("RiderNav", "nav-banner skip=depart shown=" + ((routeStep3 == null || (maneuver3 = routeStep3.getManeuver()) == null) ? turnSide : maneuver3.getType()) + " at=" + ((int) doubleValue));
         }
         String str4 = this.customer;
-        RouteStepView of = routeStep3 != null ? RouteStepView.Companion.of(routeStep3) : turnSide;
-        RouteStepView of2 = routeStep4 != null ? RouteStepView.Companion.of(routeStep4) : turnSide;
+        RouteStepView of = routeStep3 != null ? RouteStepView.Companion.of(routeStep3) : null;
+        RouteStepView of2 = routeStep4 != null ? RouteStepView.Companion.of(routeStep4) : null;
         double startMeters2 = routeStep4 != null ? routeStep4.getStartMeters() - doubleValue : Double.NaN;
         if (this.arrived) {
             arrayList = CollectionsKt.emptyList();
@@ -1751,7 +1751,7 @@ public class NavSessionSource {
             arrayList = arrayList2;
         }
         if (this.arrived || routeStep4 == null || routeStep4.getStartMeters() - doubleValue > 300.0d || d >= 400.0d) {
-            r38 = turnSide;
+            r38 = null;
         } else {
             String instructionWithRoad = NavFormat.INSTANCE.instructionWithRoad(RouteStepView.Companion.of(routeStep4));
             String[] strArr = new String[2];
@@ -1809,6 +1809,6 @@ public class NavSessionSource {
     }
 
     public static final MapLibreMap access$getMap$p(NavSession navSession) {
-        return navSession.map;
+        return ((NavSessionSource) navSession).map;
     }
 }

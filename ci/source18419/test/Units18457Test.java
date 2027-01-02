@@ -410,27 +410,19 @@ public class Units18457Test {
         eq(fm2.ascent, -20, "NtLineSpan half ascent");
         eq(fm2.descent, 8, "NtLineSpan half descent");
 
-        // AltApply: تمرير القائمة حرفيًا
-        final java.util.List[] applied = new java.util.List[1];
-        NavSession session = new NavSession() {
-            @Override public void nav053ApplyAlternatives(java.util.List l) {
-                applied[0] = l;
-            }
-        };
+        // AltApply/AltRunnable (كيّف في 18467: NavSession بقى
+        // غلافًا final يرث NavSessionSource فلا anonymous override؛
+        // جلسة مخصصة بـUnsafe بلا route: dest null وapply بلا
+        // route لا يغيّر شيئًا إلا إطفاء altBusy)
+        NavSession session = (NavSession) unsafe
+                .allocateInstance(NavSession.class);
         java.util.List list = Collections.singletonList("alt");
+        Nav053.altBusy = true;
         new Nav053AltApplyRunnable(session, list).run();
-        ok(applied[0] == list, "AltApply passes list");
-        // AltRunnable: بلا وجهة يطفي altBusy
+        ok(!Nav053.altBusy, "AltApply no-route clears altBusy");
         Nav053.altBusy = true;
-        new Nav053AltRunnable(new NavSession()).run();
+        new Nav053AltRunnable(session).run();
         ok(!Nav053.altBusy, "AltRunnable null dest clears altBusy");
-        Nav053.altBusy = true;
-        new Nav053AltRunnable(new NavSession() {
-            @Override public double[] nav053DestLatLng() {
-                throw new RuntimeException("boom");
-            }
-        }).run();
-        ok(!Nav053.altBusy, "AltRunnable throwable clears altBusy");
 
         System.out.println("Units18457Test OK " + n + " checks");
     }
