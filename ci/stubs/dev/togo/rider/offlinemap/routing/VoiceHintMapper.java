@@ -3,7 +3,7 @@ import dev.togo.rider.source18419.VoiceHintSource;
 /** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث VoiceHintSource. */
 public class VoiceHintMapper extends VoiceHintSource {
     public static final VoiceHintMapper INSTANCE = new VoiceHintMapper();
-    private VoiceHintMapper() { super(); }
+    public VoiceHintMapper() { super(); }
     public static Maneuver map$default(VoiceHintMapper self, String command,
             int exitNumber, Double angleDegrees, String roadName, int mask,
             Object marker) {

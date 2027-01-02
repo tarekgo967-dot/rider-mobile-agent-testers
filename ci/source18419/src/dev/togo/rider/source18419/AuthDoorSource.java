@@ -29,4 +29,9 @@ public class AuthDoorSource {
         return Intrinsics.areEqual(reason, "SIGNED_OUT")
                 ? AuthDoor.Step.OPEN_DOOR : AuthDoor.Step.STAY_WITH_STRIP;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.AuthDoor بنفس الترتيب
+    public static dev.togo.rider.offlinemap.AuthDoor clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.AuthDoor();
+    }
 }

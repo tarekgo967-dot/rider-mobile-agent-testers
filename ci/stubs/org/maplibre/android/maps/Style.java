@@ -1,6 +1,8 @@
 package org.maplibre.android.maps;
 /** Stub تجميع فقط: توقيعات MapLibre الحقيقية من smali (18457). */
 public class Style {
+    // 18473 stub تجميع
+    public interface OnStyleLoaded { void onStyleLoaded(Style style); }
     public void addImage(String name, android.graphics.Bitmap bitmap) { }
     public void addLayer(org.maplibre.android.style.layers.Layer layer) { }
     public void addSource(org.maplibre.android.style.sources.Source source) { }

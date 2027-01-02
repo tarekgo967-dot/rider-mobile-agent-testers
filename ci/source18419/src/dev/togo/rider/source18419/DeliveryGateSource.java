@@ -75,4 +75,9 @@ public class DeliveryGateSource {
         return two * 6371000.0d
                 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0d - a));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.DeliveryGate بنفس الترتيب
+    public static dev.togo.rider.offlinemap.DeliveryGate clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.DeliveryGate();
+    }
 }

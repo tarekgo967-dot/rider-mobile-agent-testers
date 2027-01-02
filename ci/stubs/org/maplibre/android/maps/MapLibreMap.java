@@ -46,4 +46,10 @@ public class MapLibreMap {
     // 18472 stub تجميع
     public void animateCamera(
             org.maplibre.android.camera.CameraUpdate update) { }
+    // 18473 stub تجميع
+    public interface OnMapLongClickListener {
+        boolean onMapLongClick(org.maplibre.android.geometry.LatLng point);
+    }
+    // 18475 stub تجميع
+    public void triggerRepaint() { }
 }

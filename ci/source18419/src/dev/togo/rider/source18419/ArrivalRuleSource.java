@@ -26,4 +26,9 @@ public class ArrivalRuleSource {
     public final boolean justArrived(double remainingMeters, double speedMetersPerSecond, boolean wasArrived) {
         return (wasArrived || Double.isInfinite(remainingMeters) || Double.isNaN(remainingMeters) || remainingMeters < 0.0d || remainingMeters > limit(speedMetersPerSecond)) ? false : true;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.ArrivalRule بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.ArrivalRule clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.ArrivalRule();
+    }
 }

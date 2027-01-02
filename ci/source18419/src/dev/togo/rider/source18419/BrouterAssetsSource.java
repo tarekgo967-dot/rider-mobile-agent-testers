@@ -230,4 +230,9 @@ public class BrouterAssetsSource {
         file.delete();
         throw new IllegalStateException("cannot write router marker");
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.BrouterAssets بنفس الترتيب
+    public static dev.togo.rider.offlinemap.routing.BrouterAssets clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.routing.BrouterAssets();
+    }
 }

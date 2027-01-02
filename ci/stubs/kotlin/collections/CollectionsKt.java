@@ -84,4 +84,26 @@ public class CollectionsKt {
         boolean changed = false;
         for (Object e : elements) changed |= c.add(e);
         return changed; }
+    // 18474 stub تجميع
+    public static Object lastOrNull(List l) {
+        return l.isEmpty() ? null : l.get(l.size() - 1);
+    }
+    // 18475 stub تجميع
+    public static java.util.Set toSet(Iterable iterable) {
+        java.util.Set out = new java.util.LinkedHashSet();
+        for (Object item : iterable) out.add(item);
+        return out;
+    }
+    public static List plus(java.util.Collection collection,
+            Object element) {
+        List out = new ArrayList(collection);
+        out.add(element);
+        return out;
+    }
+    public static List plus(java.util.Collection collection,
+            Iterable elements) {
+        List out = new ArrayList(collection);
+        for (Object item : elements) out.add(item);
+        return out;
+    }
 }

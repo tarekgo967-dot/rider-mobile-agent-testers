@@ -91,4 +91,9 @@ public class AssignmentsSource {
     public final JSONObject stateOf(JSONObject response) {
         return AssignmentsView.stateOf(response);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Assignments بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Assignments clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.Assignments();
+    }
 }

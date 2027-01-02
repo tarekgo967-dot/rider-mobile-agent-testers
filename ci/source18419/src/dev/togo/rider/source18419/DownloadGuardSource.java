@@ -103,4 +103,9 @@ public class DownloadGuardSource {
                 throw new NoWhenBranchMatchedException();
         }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.DownloadGuard بنفس الترتيب
+    public static dev.togo.rider.offlinemap.DownloadGuard clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.DownloadGuard();
+    }
 }
