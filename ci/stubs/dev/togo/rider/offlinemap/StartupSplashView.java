@@ -8,9 +8,4 @@ public final class StartupSplashView
     public StartupSplashView(Context context, Bitmap logo) {
         super(context, logo);
     }
-    public static final class Companion
-            extends dev.togo.rider.source18419.StartupSplashViewCompanionSource {
-        private Companion() { super(); }
-        public Companion(DefaultConstructorMarker marker) { super(); }
-    }
 }

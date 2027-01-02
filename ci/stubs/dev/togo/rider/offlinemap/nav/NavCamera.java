@@ -3,7 +3,4 @@ package dev.togo.rider.offlinemap.nav;
 public final class NavCamera extends dev.togo.rider.source18419.NavCameraSource {
     public static final NavCamera INSTANCE = new NavCamera();
     public NavCamera() { super(); }
-    public static final class Padding extends dev.togo.rider.source18419.NavCameraPaddingSource {
-        public Padding(int top, int bottom, int left, int right) { super(top, bottom, left, right); }
-    }
 }

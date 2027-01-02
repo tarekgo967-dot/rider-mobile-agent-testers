@@ -14,15 +14,8 @@ public class WalletPage extends dev.togo.rider.source18419.WalletView {
     public boolean dismissSheet(String source) { return false; }
     public boolean isPageOpen() { return false; }
     public Period getCurrentPeriod() { return Period.TODAY; }
-    public static final Companion Companion = new Companion(null);
-    /** Stub تجميع: الغلاف الحقيقي يرث WalletPageCompanionSource (18454). */
-    public static final class Companion
-            extends dev.togo.rider.source18419.WalletPageCompanionSource {
-        private Companion() { super(); }
-        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super();
-        }
-    }
+    public static final WalletPage$Companion Companion = new WalletPage$Companion(null);
+    /** Stub تجميع: الغلاف الحقيقي يرث WalletPage$Companion (18454). */
     /** Period enum سورس بنفس الاسم الكامل (يُdex صراحة، 18454). */
     public enum Period {
         TODAY("today", "اليوم"),
@@ -43,9 +36,6 @@ public class WalletPage extends dev.togo.rider.source18419.WalletView {
         public static kotlin.enums.EnumEntries getEntries() {
             return $ENTRIES;
         }
-    }
-    public static class Entry extends dev.togo.rider.source18419.WalletEntrySource {
-        public Entry(String kind, boolean historical, String day, long amount, long balance) { super(kind, historical, day, amount, balance); }
     }
     public static class Summary
             extends dev.togo.rider.source18419.WalletSummarySource {

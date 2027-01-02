@@ -11,7 +11,4 @@ public class ShiftAlarmPlan extends dev.togo.rider.source18419.ShiftAlarmPlanSou
         }
         public Plan() { super(false, false, null, java.util.Collections.emptyList()); }
     }
-    public static class Job extends dev.togo.rider.source18419.AlarmJobSource {
-        public Job(int id, long atMillis, long expiresMillis, String title) { super(id, atMillis, expiresMillis, title); }
-    }
 }

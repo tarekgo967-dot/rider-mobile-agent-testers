@@ -5,13 +5,8 @@ import java.util.List;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 /** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث NavStateSource. */
 public class NavState extends NavStateSource {
-    public static final Companion Companion = new Companion();
+    public static final NavState$Companion Companion = new NavState$Companion();
     public static final long ROTATION_MS = 330L;
-    public static class Companion
-            extends dev.togo.rider.source18419.NavStateCompanionSource {
-        private Companion() { super(); }
-        public Companion(DefaultConstructorMarker marker) { super(); }
-    }
     public NavState() {
         this(false, false, Double.NaN, null, null, Double.NaN, null, null,
             Collections.emptyList(), null, "0", false, true, false, null,

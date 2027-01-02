@@ -13,7 +13,4 @@ public final class SessionRecovery
             return $ENTRIES;
         }
     }
-    public static class Outcome extends dev.togo.rider.source18419.SessionRecoveryOutcomeSource {
-        public Outcome(Decision decision, String jwt) { super(decision, jwt); }
-    }
 }

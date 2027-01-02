@@ -1,6 +1,6 @@
 package dev.togo.rider.offlinemap;
 import android.content.Context;
-import dev.togo.rider.source18419.ShiftSheetModelSource;
+import dev.togo.rider.offlinemap.ShiftSheetView$Model;
 import dev.togo.rider.source18419.ShiftSheetViewSource;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
@@ -15,8 +15,5 @@ public class ShiftSheetView extends ShiftSheetViewSource {
         BEFORE, LATE, RUNNING;
         private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
         public static EnumEntries getEntries() { return $ENTRIES; }
-    }
-    public static class Model extends ShiftSheetModelSource {
-        public Model(Phase phase, String status, String appointment) { super(phase, status, appointment); }
     }
 }

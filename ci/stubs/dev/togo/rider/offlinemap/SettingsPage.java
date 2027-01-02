@@ -13,7 +13,4 @@ public class SettingsPage extends dev.togo.rider.source18419.SettingsView {
             boolean danger, int mask, Object o) {}
     public static void setPlaceStatus$default(SettingsPage p, String key,
             String text, boolean danger, int mask, Object o) {}
-    public static class Place extends dev.togo.rider.source18419.SettingsPlaceSource {
-        public Place(double lat, double lng) { super(lat, lng); }
-    }
 }

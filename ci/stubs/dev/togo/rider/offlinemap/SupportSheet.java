@@ -3,17 +3,9 @@ package dev.togo.rider.offlinemap;
  * (18458) ويحتفظ بـCompanion وclinit والكونستركتور. */
 public final class SupportSheet
         extends dev.togo.rider.source18419.SupportSheetSource {
-    public static final Companion Companion = new Companion(
+    public static final SupportSheet$Companion Companion = new SupportSheet$Companion(
             (kotlin.jvm.internal.DefaultConstructorMarker) null);
     public SupportSheet(android.content.Context context) {
         super(context);
-    }
-    public static final class Companion extends
-            dev.togo.rider.source18419.SupportSheetCompanionSource {
-        private Companion() { super(); }
-        public Companion(
-                kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super();
-        }
     }
 }

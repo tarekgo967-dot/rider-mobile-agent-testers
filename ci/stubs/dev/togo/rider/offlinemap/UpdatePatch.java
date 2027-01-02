@@ -4,7 +4,4 @@ import dev.togo.rider.source18419.UpdatePatchSource;
 public class UpdatePatch extends UpdatePatchSource {
     public static final UpdatePatch INSTANCE = new UpdatePatch();
     public UpdatePatch() { super(); }
-    public static class Plan extends dev.togo.rider.source18419.UpdatePatchPlanSource {
-        public Plan(int from, String url, String sha256, long size) { super(from, url, sha256, size); }
-    }
 }

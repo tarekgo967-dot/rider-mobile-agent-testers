@@ -3,7 +3,4 @@ package dev.togo.rider.offlinemap.nav.voice;
 public class ProgressPhrase extends dev.togo.rider.source18419.ProgressPhraseObjectSource {
     public static final ProgressPhrase INSTANCE = new ProgressPhrase();
     public ProgressPhrase() { super(); }
-    public static class Phrase extends dev.togo.rider.source18419.ProgressPhraseSource {
-        public Phrase(java.util.List keys, double roundedMeters) { super(keys, roundedMeters); }
-    }
 }
