@@ -14,7 +14,7 @@ public final class OsrmEngine$Outcome$Ok extends dev.togo.rider.offlinemap.routi
     protected final dev.togo.rider.offlinemap.routing.BrouterRoute primary;
     protected final List alternatives;
 
-    public OsrmEngine$Outcome$Ok(dev.togo.rider.offlinemap.routing.BrouterRoute primary, List alternatives {
+    public OsrmEngine$Outcome$Ok(dev.togo.rider.offlinemap.routing.BrouterRoute primary, List alternatives) {
         super((kotlin.jvm.internal.DefaultConstructorMarker) null);
         Intrinsics.checkNotNullParameter(primary, "primary");
         Intrinsics.checkNotNullParameter(alternatives, "alternatives");

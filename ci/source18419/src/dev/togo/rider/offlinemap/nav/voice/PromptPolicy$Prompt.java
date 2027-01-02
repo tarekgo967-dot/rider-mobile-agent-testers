@@ -16,7 +16,7 @@ public final class PromptPolicy$Prompt {
     protected final double atMeters;
     protected final long offeredAt;
 
-    public PromptPolicy$Prompt(String route, String step, int level, double atMeters, long offeredAt {
+    public PromptPolicy$Prompt(String route, String step, int level, double atMeters, long offeredAt) {
         Intrinsics.checkNotNullParameter(route, "route");
         Intrinsics.checkNotNullParameter(step, "step");
         this.route = route;

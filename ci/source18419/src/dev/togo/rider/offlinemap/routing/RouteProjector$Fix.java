@@ -16,7 +16,7 @@ public final class RouteProjector$Fix {
     protected final double lat;
     protected final double lng;
 
-    public RouteProjector$Fix(int segmentIndex, double offRouteMeters, double routeMeters, double lat, double lng {
+    public RouteProjector$Fix(int segmentIndex, double offRouteMeters, double routeMeters, double lat, double lng) {
         this.segmentIndex = segmentIndex;
         this.offRouteMeters = offRouteMeters;
         this.routeMeters = routeMeters;

@@ -15,7 +15,7 @@ public final class RouteStep {
     protected final double durationSeconds;
     protected final dev.togo.rider.offlinemap.routing.Maneuver maneuver;
 
-    public RouteStep(double startMeters, double distanceMeters, double durationSeconds, dev.togo.rider.offlinemap.routing.Maneuver maneuver {
+    public RouteStep(double startMeters, double distanceMeters, double durationSeconds, dev.togo.rider.offlinemap.routing.Maneuver maneuver) {
         Intrinsics.checkNotNullParameter(maneuver, "maneuver");
         this.startMeters = startMeters;
         this.distanceMeters = distanceMeters;

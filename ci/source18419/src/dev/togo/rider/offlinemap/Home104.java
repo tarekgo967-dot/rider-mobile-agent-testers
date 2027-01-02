@@ -9,7 +9,7 @@ import org.json.JSONObject;
  * الغلاف فقط بنفس توقيعي clean وwrap.
  */
 public class Home104 {
-    public Home104( {
+    public Home104() {
     }
 
     public static String clean(String str) {

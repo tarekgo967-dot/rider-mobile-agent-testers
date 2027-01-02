@@ -14,7 +14,7 @@ public final class ProgressPhrase$Phrase {
     protected final List keys;
     protected final double roundedMeters;
 
-    public ProgressPhrase$Phrase(List keys, double roundedMeters {
+    public ProgressPhrase$Phrase(List keys, double roundedMeters) {
         Intrinsics.checkNotNullParameter(keys, "keys");
         this.keys = keys;
         this.roundedMeters = roundedMeters;

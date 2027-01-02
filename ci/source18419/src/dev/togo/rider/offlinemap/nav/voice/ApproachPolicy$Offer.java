@@ -16,7 +16,7 @@ public final class ApproachPolicy$Offer {
     protected final long offeredAt;
     protected final long epoch;
 
-    public ApproachPolicy$Offer(String leg, int quarter, int remainingMeters, long offeredAt, long epoch {
+    public ApproachPolicy$Offer(String leg, int quarter, int remainingMeters, long offeredAt, long epoch) {
         Intrinsics.checkNotNullParameter(leg, "leg");
         this.leg = leg;
         this.quarter = quarter;

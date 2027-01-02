@@ -26,7 +26,7 @@ public class Ui102
     public boolean keepOpen;
     public DialogInterface.OnClickListener okL;
 
-    public Ui102(int action {
+    public Ui102(int action) {
         this.action = action;
     }
 

@@ -126,7 +126,7 @@ public final class NavOverlay$ControlView extends View {
         return true;
     }
 
-        public NavOverlay$ControlView(NavOverlay navOverlay, Context context {
+        public NavOverlay$ControlView(NavOverlay navOverlay, Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.this$0 = navOverlay;

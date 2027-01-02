@@ -13,7 +13,7 @@ import kotlin.jvm.internal.Intrinsics;
  * والـsynthetic؛ RouteStepView نفسه غلاف سورس 18441.
  */
 public final class RouteStepView$Companion {
-    private RouteStepView$Companion( {
+    private RouteStepView$Companion() {
     }
 
     public final RouteStepView of(RouteStep step) {

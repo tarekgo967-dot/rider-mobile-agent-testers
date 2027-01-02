@@ -15,7 +15,7 @@ public final class RouteBuilder$RawPoint {
     protected final double meters;
     protected final double seconds;
 
-    public RouteBuilder$RawPoint(double lat, double lng, double meters, double seconds {
+    public RouteBuilder$RawPoint(double lat, double lng, double meters, double seconds) {
         this.lat = lat;
         this.lng = lng;
         this.meters = meters;

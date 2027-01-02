@@ -20,7 +20,7 @@ public class Offline102 implements Runnable {
     public Context ctx;
     public List orders;
 
-    public Offline102( {
+    public Offline102() {
     }
 
     public static void clearCache(Context context) {

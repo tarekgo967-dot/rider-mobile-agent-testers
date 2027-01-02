@@ -18,7 +18,7 @@ public final class Maneuver {
     public String modifier498;
     public String type498;
 
-    public Maneuver(dev.togo.rider.offlinemap.routing.ManeuverType type, dev.togo.rider.offlinemap.routing.TurnSide side, Integer exit, String roadName {
+    public Maneuver(dev.togo.rider.offlinemap.routing.ManeuverType type, dev.togo.rider.offlinemap.routing.TurnSide side, Integer exit, String roadName) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(side, "side");
         this.type = type;

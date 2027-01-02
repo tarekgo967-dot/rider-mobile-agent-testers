@@ -11,7 +11,7 @@ import dev.togo.rider.offlinemap.Nt498;
  * أخرى). الرئيسي Nt498 لا ينقل في هذا البناء. */
 public class Nt498$1 implements Runnable {
 
-    public Nt498$1( {
+    public Nt498$1() {
     }
 
     @Override

@@ -17,7 +17,7 @@ public final class RouteBuilder$RawHint {
     protected final Double angleDegrees;
     protected final String roadName;
 
-    public RouteBuilder$RawHint(double seconds, String command, int exit, int nodeIndex, Double angleDegrees, String roadName {
+    public RouteBuilder$RawHint(double seconds, String command, int exit, int nodeIndex, Double angleDegrees, String roadName) {
         this.seconds = seconds;
         this.command = command;
         this.exit = exit;

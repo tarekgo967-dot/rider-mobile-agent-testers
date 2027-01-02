@@ -23,7 +23,7 @@ public final class BrouterRoute {
     private final double totalMeters;
     private final double totalSeconds;
 
-    public BrouterRoute(List points, double[] cumulativeMeters, double[] seconds, List steps, double d, double d2, StepSource stepSource {
+    public BrouterRoute(List points, double[] cumulativeMeters, double[] seconds, List steps, double d, double d2, StepSource stepSource) {
         Intrinsics.checkNotNullParameter(points, "points");
         Intrinsics.checkNotNullParameter(cumulativeMeters, "cumulativeMeters");
         Intrinsics.checkNotNullParameter(seconds, "seconds");

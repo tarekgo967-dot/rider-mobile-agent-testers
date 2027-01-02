@@ -13,7 +13,7 @@ public final class LatLng {
     protected final double lat;
     protected final double lng;
 
-    public LatLng(double lat, double lng {
+    public LatLng(double lat, double lng) {
         this.lat = lat;
         this.lng = lng;
     }

@@ -28,7 +28,7 @@ public class First102 implements View.OnClickListener {
     public View lineView;
     public OrdersPage$Order order;
 
-    public First102( {
+    public First102() {
     }
 
     public static int applyFirst(List list) {

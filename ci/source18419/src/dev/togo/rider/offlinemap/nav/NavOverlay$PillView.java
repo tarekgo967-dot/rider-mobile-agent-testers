@@ -60,7 +60,7 @@ public final class NavOverlay$PillView extends View {
         return d * 24.0f;
     }
 
-        public NavOverlay$PillView(NavOverlay navOverlay, Context context {
+        public NavOverlay$PillView(NavOverlay navOverlay, Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.this$0 = navOverlay;

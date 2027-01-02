@@ -14,7 +14,7 @@ public final class BrouterAssets$Plan {
     protected final List files;
     protected final String marker;
 
-    public BrouterAssets$Plan(List files, String marker {
+    public BrouterAssets$Plan(List files, String marker) {
         Intrinsics.checkNotNullParameter(files, "files");
         Intrinsics.checkNotNullParameter(marker, "marker");
         this.files = files;

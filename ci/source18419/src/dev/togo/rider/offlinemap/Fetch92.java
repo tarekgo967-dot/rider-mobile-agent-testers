@@ -14,7 +14,7 @@ public class Fetch92 implements Runnable {
     public MainActivity act;
     public int mode;
 
-    public Fetch92( {
+    public Fetch92() {
     }
 
     public static String cacheTime(Context context) {

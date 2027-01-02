@@ -10,7 +10,7 @@ import kotlin.jvm.internal.Intrinsics;
  * والـsynthetic بـDefaultConstructorMarker بنفس التوقيعين.
  */
 public final class SpokenOnce$Companion {
-    public SpokenOnce$Companion( {
+    public SpokenOnce$Companion() {
     }
 
     public /* synthetic */ SpokenOnce$Companion(

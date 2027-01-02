@@ -12,7 +12,7 @@ import kotlin.jvm.internal.Intrinsics;
 public final class BrouterEngine$Result$Failed extends dev.togo.rider.offlinemap.routing.BrouterEngine.Result {
     protected final String reason;
 
-    public BrouterEngine$Result$Failed(String reason {
+    public BrouterEngine$Result$Failed(String reason) {
         super((kotlin.jvm.internal.DefaultConstructorMarker) null);
         Intrinsics.checkNotNullParameter(reason, "reason");
         this.reason = reason;

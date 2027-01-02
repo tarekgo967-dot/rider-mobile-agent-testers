@@ -5,7 +5,7 @@ package dev.togo.rider.offlinemap.nav;
  * سورس Java مترجم. الغلاف بنفس الاسم والكونستركتورين.
  */
 public final class NavRunner$Companion {
-    private NavRunner$Companion( {
+    private NavRunner$Companion() {
     }
 
     public NavRunner$Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

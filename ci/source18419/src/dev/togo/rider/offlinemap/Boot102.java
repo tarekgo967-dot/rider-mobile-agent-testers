@@ -19,7 +19,7 @@ public class Boot102 implements View.OnClickListener {
     public View menu;
     public String reason;
 
-    public Boot102(int action {
+    public Boot102(int action) {
         this.action = action;
     }
 

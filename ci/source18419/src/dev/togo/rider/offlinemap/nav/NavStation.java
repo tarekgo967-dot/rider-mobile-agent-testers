@@ -17,7 +17,7 @@ public final class NavStation {
     protected final boolean current;
     protected String zoneHex;
 
-    public NavStation(double lat, double lng, int number, boolean current {
+    public NavStation(double lat, double lng, int number, boolean current) {
         this.lat = lat;
         this.lng = lng;
         this.number = number;

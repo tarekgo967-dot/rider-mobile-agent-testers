@@ -13,7 +13,7 @@ import android.text.style.LineHeightSpan;
 public final class NtLineSpan implements LineHeightSpan {
     private final float factor;
 
-    public NtLineSpan(float factor {
+    public NtLineSpan(float factor) {
         this.factor = factor;
     }
 

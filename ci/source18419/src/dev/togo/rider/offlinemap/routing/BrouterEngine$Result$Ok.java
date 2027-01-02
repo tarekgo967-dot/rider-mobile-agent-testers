@@ -12,7 +12,7 @@ import kotlin.jvm.internal.Intrinsics;
 public final class BrouterEngine$Result$Ok extends dev.togo.rider.offlinemap.routing.BrouterEngine.Result {
     protected final dev.togo.rider.offlinemap.routing.BrouterRoute route;
 
-    public BrouterEngine$Result$Ok(dev.togo.rider.offlinemap.routing.BrouterRoute route {
+    public BrouterEngine$Result$Ok(dev.togo.rider.offlinemap.routing.BrouterRoute route) {
         super((kotlin.jvm.internal.DefaultConstructorMarker) null);
         Intrinsics.checkNotNullParameter(route, "route");
         this.route = route;

@@ -17,7 +17,7 @@ public final class WalletPage$Entry {
     protected final long amount;
     protected final long balance;
 
-    public WalletPage$Entry(String kind, boolean historical, String day, long amount, long balance {
+    public WalletPage$Entry(String kind, boolean historical, String day, long amount, long balance) {
         Intrinsics.checkNotNullParameter(kind, "kind");
         Intrinsics.checkNotNullParameter(day, "day");
         this.kind = kind;

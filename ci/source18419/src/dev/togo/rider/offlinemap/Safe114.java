@@ -9,7 +9,7 @@ import android.view.View;
  * الأصل. الغلاف في smali يرث هذا السورس.
  */
 public final class Safe114 {
-    public Safe114( {
+    public Safe114() {
     }
 
     public static void attach(View view) {

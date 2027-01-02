@@ -56,7 +56,7 @@ public final class NavOverlay$MarkersView extends View {
     private NavState state;
     protected final NavOverlay this$0;
 
-        public NavOverlay$MarkersView(NavOverlay navOverlay, Context context {
+        public NavOverlay$MarkersView(NavOverlay navOverlay, Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.this$0 = navOverlay;

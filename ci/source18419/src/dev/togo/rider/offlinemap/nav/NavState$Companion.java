@@ -21,7 +21,7 @@ import kotlin.text.StringsKt;
  * الخاص والـsynthetic؛ NavState نفسه غلاف سورس سابق.
  */
 public final class NavState$Companion {
-    private NavState$Companion( {
+    private NavState$Companion() {
     }
 
     public static /* synthetic */ NavState of$default(

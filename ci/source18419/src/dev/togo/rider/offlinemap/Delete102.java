@@ -24,7 +24,7 @@ public class Delete102 implements View.OnClickListener,
     public EditText edit;
     public boolean ok;
 
-    public Delete102( {
+    public Delete102() {
     }
 
     public static void open(MainActivity mainActivity) {

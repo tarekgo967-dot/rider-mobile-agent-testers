@@ -9,7 +9,7 @@ import dev.togo.rider.source18419.NavVoicePlayerSource;
  * كما في الأصل.
  */
 public final class NavVoicePlayer$Companion {
-    private NavVoicePlayer$Companion( {
+    private NavVoicePlayer$Companion() {
     }
 
     public NavVoicePlayer$Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

@@ -12,7 +12,7 @@ import kotlin.jvm.internal.Intrinsics;
 public final class OsrmEngine$Outcome$Failed extends dev.togo.rider.offlinemap.routing.OsrmEngine.Outcome {
     protected final String reason;
 
-    public OsrmEngine$Outcome$Failed(String reason {
+    public OsrmEngine$Outcome$Failed(String reason) {
         super((kotlin.jvm.internal.DefaultConstructorMarker) null);
         Intrinsics.checkNotNullParameter(reason, "reason");
         this.reason = reason;

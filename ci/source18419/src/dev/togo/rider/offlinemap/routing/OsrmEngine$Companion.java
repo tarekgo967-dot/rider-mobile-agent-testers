@@ -14,7 +14,7 @@ import okhttp3.OkHttpClient;
  * يرث OsrmEngine$Companion وبيحتفظ بالكونستركتورين بنفس التوقيع.
  */
 public final class OsrmEngine$Companion {
-    private OsrmEngine$Companion( {
+    private OsrmEngine$Companion() {
     }
 
     public final OkHttpClient defaultClient() {

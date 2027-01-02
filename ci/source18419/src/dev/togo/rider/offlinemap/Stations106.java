@@ -11,7 +11,7 @@ import dev.togo.rider.offlinemap.Typefaces;
  * الغلاف فقط بنفس توقيع confirm وTypefaces.bold().
  */
 public class Stations106 {
-    public Stations106( {
+    public Stations106() {
     }
 
     public static void confirm(Context context, String str, String str2,

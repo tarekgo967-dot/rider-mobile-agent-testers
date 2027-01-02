@@ -19,7 +19,7 @@ import kotlin.jvm.internal.Intrinsics;
 public final class AndroidAssetSource implements BrouterAssets.AssetSource {
     private final Context context;
 
-    public AndroidAssetSource(Context context {
+    public AndroidAssetSource(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         this.context = context;
     }
