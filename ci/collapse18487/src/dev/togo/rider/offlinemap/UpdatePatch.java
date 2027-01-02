@@ -392,7 +392,7 @@ public final class UpdatePatch {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.UpdatePatch بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.UpdatePatch INSTANCE = new dev.togo.rider.offlinemap.UpdatePatch();
-    public final class Plan {
+    public static final class Plan {
 
         protected final int from;
         protected final String url;

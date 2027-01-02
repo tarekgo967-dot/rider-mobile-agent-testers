@@ -73,7 +73,7 @@ public final class PromptPolicy {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.voice.PromptPolicy بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.nav.voice.PromptPolicy INSTANCE = new dev.togo.rider.offlinemap.nav.voice.PromptPolicy();
-    public final class Prompt {
+    public static final class Prompt {
 
         protected final String route;
         protected final String step;

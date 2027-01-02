@@ -230,7 +230,7 @@ public final class BrouterEngine {
             i++;
         }
     }
-    public abstract class Result {
+    public static abstract class Result {
 
         private Result() {
         }
@@ -238,7 +238,7 @@ public final class BrouterEngine {
         public Result(DefaultConstructorMarker marker) {
             this();
         }
-        public final class Ok extends dev.togo.rider.offlinemap.routing.BrouterEngine.Result {
+        public static final class Ok extends dev.togo.rider.offlinemap.routing.BrouterEngine.Result {
 
             protected final dev.togo.rider.offlinemap.routing.BrouterRoute route;
 
@@ -279,7 +279,7 @@ public final class BrouterEngine {
                     + ")";
             }
         }
-        public final class Failed extends dev.togo.rider.offlinemap.routing.BrouterEngine.Result {
+        public static final class Failed extends dev.togo.rider.offlinemap.routing.BrouterEngine.Result {
 
             protected final String reason;
 

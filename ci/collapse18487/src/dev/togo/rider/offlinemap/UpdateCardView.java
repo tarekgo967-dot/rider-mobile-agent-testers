@@ -299,7 +299,7 @@ public final class UpdateCardView extends FrameLayout {
     public final UpdateCardContent current() {
         return this.canvas.current();
     }
-    public final class CanvasView extends View {
+    public static final class CanvasView extends View {
 
         private RectF buttonBounds;
         private final Paint buttonPaint;

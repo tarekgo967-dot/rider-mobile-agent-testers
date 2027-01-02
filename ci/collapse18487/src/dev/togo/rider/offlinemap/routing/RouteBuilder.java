@@ -238,7 +238,7 @@ public final class RouteBuilder {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.RouteBuilder بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.routing.RouteBuilder INSTANCE = new dev.togo.rider.offlinemap.routing.RouteBuilder();
-    public final class RawHint {
+    public static final class RawHint {
 
         protected final double seconds;
         protected final String command;
@@ -322,7 +322,7 @@ public final class RouteBuilder {
             this(a0, a1, a2, (mask & 8) != 0 ? -1 : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? null : a5);
         }
     }
-    public final class RawPoint {
+    public static final class RawPoint {
 
         protected final double lat;
         protected final double lng;

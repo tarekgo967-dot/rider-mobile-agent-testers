@@ -737,7 +737,7 @@ public final class SettingsPage extends FrameLayout {
         dev.togo.rider.source18419.RemainingDefaults18482Source.SettingsPageDefault.setStatus$default(a0, a1, a2, a3, a4);
         return;
     }
-    public final class Place {
+    public static final class Place {
 
         protected final double lat;
         protected final double lng;

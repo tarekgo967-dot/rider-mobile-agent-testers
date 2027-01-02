@@ -98,8 +98,5 @@ public final class SupportSheet$showReason$send$1 extends Lambda
         this.this$0.close();
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    public final void invoke() {
-        invoke();
-        return;
-    }
+
 }

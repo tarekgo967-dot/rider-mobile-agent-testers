@@ -232,12 +232,12 @@ public final class ShiftSheetView extends LinearLayout {
         android.view.WindowInsets p0 = _init_$lambda$14((dev.togo.rider.offlinemap.ShiftSheetView) a0, a1, a2);
         return p0;
     }
-        public enum Phase {
+        public static enum Phase {
             BEFORE, LATE, RUNNING;
             private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
             public static EnumEntries getEntries() { return $ENTRIES; }
         }
-    public final class Model {
+    public static final class Model {
 
         protected final ShiftSheetView.Phase phase;
         protected final String status;

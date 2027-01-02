@@ -179,7 +179,7 @@ public final class StartupSplashView extends View {
             }
         });
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

@@ -384,7 +384,7 @@ public final class StopPins {
         boolean p0 = install$lambda$2(a0, a1, a2, a3);
         return p0;
     }
-    public final class Stop {
+    public static final class Stop {
 
         protected final String id;
         protected final double lat;

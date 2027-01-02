@@ -112,7 +112,7 @@ public final class ShiftAlarmPlan {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.ShiftAlarmPlan بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.ShiftAlarmPlan INSTANCE = new dev.togo.rider.offlinemap.ShiftAlarmPlan();
-    public final class Plan {
+    public static final class Plan {
 
         protected final boolean cancel;
         protected final boolean invalid;
@@ -185,7 +185,7 @@ public final class ShiftAlarmPlan {
             this(false, false, null, null, 0xf, null);
         }
     }
-    public final class Job {
+    public static final class Job {
 
         protected final int id;
         protected final long atMillis;

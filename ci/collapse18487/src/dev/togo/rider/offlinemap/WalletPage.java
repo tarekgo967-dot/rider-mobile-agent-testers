@@ -923,7 +923,7 @@ public final class WalletPage extends FrameLayout {
         dev.togo.rider.source18419.RemainingDefaults18482Source.WalletPageDefault.render$default(a0, a1, a2, a3, a4, a5, a6);
         return;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -1031,7 +1031,7 @@ public final class WalletPage extends FrameLayout {
             this();
         }
     }
-        public enum Period {
+        public static enum Period {
             TODAY("today", "اليوم"),
             YESTERDAY("yesterday", "أمس"),
             WEEK("week", "هذا الأسبوع"),
@@ -1051,7 +1051,7 @@ public final class WalletPage extends FrameLayout {
                 return $ENTRIES;
             }
         }
-    public final class Entry {
+    public static final class Entry {
 
         protected final String kind;
         protected final boolean historical;
@@ -1125,7 +1125,7 @@ public final class WalletPage extends FrameLayout {
                 + ")";
         }
     }
-    public final class Summary {
+    public static final class Summary {
 
         protected final String from;
         protected final String to;
@@ -1169,15 +1169,15 @@ public final class WalletPage extends FrameLayout {
         }
 
         public final String getFrom() { return from; }
-        public final String component1() { return from; }
+
         public final String getTo() { return to; }
-        public final String component2() { return to; }
+
         public final Long getIncome() { return income; }
-        public final Long component3() { return income; }
+
         public final Long getBonus() { return bonus; }
-        public final Long component4() { return bonus; }
+
         public final Long getPaidOut() { return paidOut; }
-        public final Long component5() { return paidOut; }
+
         public final Long getSettlement() { return settlement; }
         public final Long component6() { return settlement; }
         public final Long getCollection() { return collection; }

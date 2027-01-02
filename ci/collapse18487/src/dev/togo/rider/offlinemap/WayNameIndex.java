@@ -352,7 +352,7 @@ public final class WayNameIndex {
         int[] v0 = ZOOMS;
         return v0;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

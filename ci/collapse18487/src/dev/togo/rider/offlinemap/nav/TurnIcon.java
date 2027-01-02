@@ -126,7 +126,7 @@ public final class TurnIcon {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.TurnIcon بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.nav.TurnIcon INSTANCE = new dev.togo.rider.offlinemap.nav.TurnIcon();
-        public enum Kind {
+        public static enum Kind {
             ARROW, ROUNDABOUT, UTURN, PIN;
             private static final kotlin.enums.EnumEntries $ENTRIES =
                 kotlin.enums.EnumEntriesKt.enumEntries(values());
@@ -134,7 +134,7 @@ public final class TurnIcon {
                 return $ENTRIES;
             }
         }
-    public final class Shape {
+    public static final class Shape {
 
         protected final dev.togo.rider.offlinemap.nav.TurnIcon.Kind kind;
         protected final List leg;

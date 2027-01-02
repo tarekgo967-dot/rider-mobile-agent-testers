@@ -273,7 +273,7 @@ public final class NavVoicePlayer {
         boolean p0 = start$lambda$3(a0, (dev.togo.rider.offlinemap.nav.voice.NavVoicePlayer) a1, a2, a3, a4);
         return p0;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

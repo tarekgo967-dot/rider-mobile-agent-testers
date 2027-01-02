@@ -507,7 +507,7 @@ public final class SupportSheet extends FrameLayout {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.SupportSheet بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.SupportSheet.Companion Companion = new dev.togo.rider.offlinemap.SupportSheet.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

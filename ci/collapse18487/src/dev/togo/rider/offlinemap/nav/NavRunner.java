@@ -280,7 +280,7 @@ public final class NavRunner {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.NavRunner بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     private static final dev.togo.rider.offlinemap.nav.NavRunner.Companion Companion = new dev.togo.rider.offlinemap.nav.NavRunner.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -288,7 +288,7 @@ public final class NavRunner {
             this();
         }
     }
-    public abstract class Failure {
+    public static abstract class Failure {
 
         private final String code;
         private final String message;
@@ -308,25 +308,25 @@ public final class NavRunner {
         public Failure(java.lang.String a0, java.lang.String a1, kotlin.jvm.internal.DefaultConstructorMarker a2) {
             this(a0, a1);
         }
-        public final class Busy extends NavRunner.Failure {
+        public static final class Busy extends NavRunner.Failure {
 
             public Busy() {
                 super("busy", "فيه توجيه شغال بالفعل", null);
             }
         }
-        public final class NoDestination extends NavRunner.Failure {
+        public static final class NoDestination extends NavRunner.Failure {
 
             public NoDestination() {
                 super("no-destination", "مفيش محطة للتوجيه", null);
             }
         }
-        public final class NoFix extends NavRunner.Failure {
+        public static final class NoFix extends NavRunner.Failure {
 
             public NoFix() {
                 super("no-fix", "بانتظار إشارة GPS", null);
             }
         }
-        public final class NoRoute extends NavRunner.Failure {
+        public static final class NoRoute extends NavRunner.Failure {
 
             private final String detail;
 

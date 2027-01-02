@@ -406,7 +406,7 @@ public final class OsrmEngine {
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.routing.OsrmEngine بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.routing.OsrmEngine.Companion Companion = new dev.togo.rider.offlinemap.routing.OsrmEngine.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -429,7 +429,7 @@ public final class OsrmEngine {
             this();
         }
     }
-    public abstract class Outcome {
+    public static abstract class Outcome {
 
         private Outcome() {
         }
@@ -437,7 +437,7 @@ public final class OsrmEngine {
         public Outcome(DefaultConstructorMarker marker) {
             this();
         }
-        public final class Ok extends dev.togo.rider.offlinemap.routing.OsrmEngine.Outcome {
+        public static final class Ok extends dev.togo.rider.offlinemap.routing.OsrmEngine.Outcome {
 
             protected final dev.togo.rider.offlinemap.routing.BrouterRoute primary;
             protected final List alternatives;
@@ -488,7 +488,7 @@ public final class OsrmEngine {
                     + ")";
             }
         }
-        public final class Failed extends dev.togo.rider.offlinemap.routing.OsrmEngine.Outcome {
+        public static final class Failed extends dev.togo.rider.offlinemap.routing.OsrmEngine.Outcome {
 
             protected final String reason;
 

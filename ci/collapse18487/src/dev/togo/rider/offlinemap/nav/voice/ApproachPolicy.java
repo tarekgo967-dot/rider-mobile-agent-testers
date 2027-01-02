@@ -130,7 +130,7 @@ public final class ApproachPolicy {
             }
         }
     }
-    public final class Offer {
+    public static final class Offer {
 
         protected final String leg;
         protected final int quarter;

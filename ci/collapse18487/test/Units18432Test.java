@@ -1,6 +1,6 @@
 import dev.togo.rider.offlinemap.WalletPage;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.AccountPage;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.AssignmentsPage;
+import dev.togo.rider.offlinemap.AccountPage;
+import dev.togo.rider.offlinemap.AssignmentsPage;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;

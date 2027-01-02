@@ -1,5 +1,5 @@
 import dev.togo.rider.offlinemap.WalletPage;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.WalletPage;
+import dev.togo.rider.offlinemap.WalletPage;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;

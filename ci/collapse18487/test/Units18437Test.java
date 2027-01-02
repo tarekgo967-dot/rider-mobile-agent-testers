@@ -5,9 +5,9 @@ import dev.togo.rider.offlinemap.routing.ManeuverType;
 import dev.togo.rider.offlinemap.routing.OsrmEngine;
 import dev.togo.rider.offlinemap.routing.TurnSide;
 import dev.togo.rider.offlinemap.routing.VoiceHintMapper;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.routing.OsrmEngine;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.UpdatePatch;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.routing.VoiceHintMapper;
+import dev.togo.rider.offlinemap.routing.OsrmEngine;
+import dev.togo.rider.offlinemap.UpdatePatch;
+import dev.togo.rider.offlinemap.routing.VoiceHintMapper;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;

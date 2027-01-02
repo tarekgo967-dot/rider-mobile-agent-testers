@@ -289,7 +289,7 @@ public final class Tour extends FrameLayout {
         _init_$lambda$13((dev.togo.rider.offlinemap.Tour) a0, a1);
         return;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }
@@ -301,7 +301,7 @@ public final class Tour extends FrameLayout {
             this();
         }
     }
-    public final class Step {
+    public static final class Step {
 
         protected final String icon;
         protected final String title;

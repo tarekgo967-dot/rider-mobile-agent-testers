@@ -233,7 +233,7 @@ public final class NavState {
     public NavState() {
         this(false, false, 0x0, null, null, 0x0, null, null, null, null, null, false, false, false, null, null, 0x0, 0x0, null, false, 0x0, 0x1fffff, null);
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

@@ -1,7 +1,7 @@
 import dev.togo.rider.offlinemap.AuthClient;
 import dev.togo.rider.offlinemap.GatewayClient;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.AuthClient;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.GatewayClient;
+import dev.togo.rider.offlinemap.AuthClient;
+import dev.togo.rider.offlinemap.GatewayClient;
 
 import android.content.Context;
 

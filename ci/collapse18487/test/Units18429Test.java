@@ -1,4 +1,4 @@
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.AboutPage;
+import dev.togo.rider.offlinemap.AboutPage;
 import dev.togo.rider.source18419.AssignmentsView;
 
 public class Units18429Test {

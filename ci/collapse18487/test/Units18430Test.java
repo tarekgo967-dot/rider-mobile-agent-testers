@@ -1,5 +1,5 @@
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.LoginPage;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.SpeedModel;
+import dev.togo.rider.offlinemap.LoginPage;
+import dev.togo.rider.offlinemap.SpeedModel;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;

@@ -794,7 +794,7 @@ public final class NavOverlay extends FrameLayout {
             NavOverlay navOverlay, float f, ValueAnimator a) {
         smoothRotation$lambda$8$lambda$7(navOverlay, f, a);
     }
-    public final class BannerView extends View {
+    public static final class BannerView extends View {
 
         private boolean arrived;
         private final Paint bg;
@@ -1063,7 +1063,7 @@ public final class NavOverlay extends FrameLayout {
             return true;
         }
     }
-    public final class PillView extends View {
+    public static final class PillView extends View {
 
         private final Paint bg;
         private final Paint fg;
@@ -1212,7 +1212,7 @@ public final class NavOverlay extends FrameLayout {
             canvas.drawText(str, width, descent, this.fg);
         }
     }
-    public final class ControlView extends View {
+    public static final class ControlView extends View {
 
         private final float ICON_DP;
         private boolean active;
@@ -1527,7 +1527,7 @@ public final class NavOverlay extends FrameLayout {
             canvas.drawPath(path, this.fg);
         }
     }
-    public final class MarkersView extends View {
+    public static final class MarkersView extends View {
 
         private final Paint border;
         private final Paint fill;

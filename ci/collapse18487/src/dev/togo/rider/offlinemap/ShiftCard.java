@@ -262,7 +262,7 @@ public final class ShiftCard extends LinearLayout {
         android.widget.TextView p0 = t$default((dev.togo.rider.offlinemap.ShiftCard) a0, a1, a2, a3, a4, a5);
         return p0;
     }
-    public final class Badge {
+    public static final class Badge {
 
         protected final String text;
         protected final int bg;
@@ -340,7 +340,7 @@ public final class ShiftCard extends LinearLayout {
             this(a0, a1, a2, a3, (mask & 16) != 0 ? false : a4);
         }
     }
-    public final class Orders {
+    public static final class Orders {
 
         protected final int count;
         protected final List rows;
@@ -352,9 +352,9 @@ public final class ShiftCard extends LinearLayout {
         }
 
         public final int getCount() { return count; }
-        public final int component1() { return count; }
+
         public final List getRows() { return rows; }
-        public final List component2() { return rows; }
+
         public final ShiftCard.Orders copy(int count, List rows) {
             Intrinsics.checkNotNullParameter(rows, "rows");
             return new ShiftCard.Orders(count, rows);
@@ -388,7 +388,7 @@ public final class ShiftCard extends LinearLayout {
                 + ")";
         }
     }
-    public final class Model {
+    public static final class Model {
 
         protected final String title;
         protected final int titleColor;
@@ -410,15 +410,15 @@ public final class ShiftCard extends LinearLayout {
         }
 
         public final String getTitle() { return title; }
-        public final String component1() { return title; }
+
         public final int getTitleColor() { return titleColor; }
-        public final int component2() { return titleColor; }
+
         public final String getSubtitle() { return subtitle; }
-        public final String component3() { return subtitle; }
+
         public final ShiftCard.Badge getBadge() { return badge; }
-        public final ShiftCard.Badge component4() { return badge; }
+
         public final ShiftCard.Orders getOrders() { return orders; }
-        public final ShiftCard.Orders component5() { return orders; }
+
         public final String getFooter() { return footer; }
         public final String component6() { return footer; }
         public final boolean getCentred() { return centred; }

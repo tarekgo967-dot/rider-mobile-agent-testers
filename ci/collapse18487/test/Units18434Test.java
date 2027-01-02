@@ -1,6 +1,6 @@
 import dev.togo.rider.offlinemap.ProfileData;
 import dev.togo.rider.offlinemap.ProfileStyle;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.ProfilePage;
+import dev.togo.rider.offlinemap.ProfilePage;
 
 import android.content.Context;
 

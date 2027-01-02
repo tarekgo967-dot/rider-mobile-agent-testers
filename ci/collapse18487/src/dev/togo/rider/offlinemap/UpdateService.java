@@ -160,7 +160,7 @@ public final class UpdateService extends Service {
         android.app.Notification p0 = a0.build(a1, a2, a3);
         return p0;
     }
-    public final class Companion {
+    public static final class Companion {
 
         private Companion() {
         }

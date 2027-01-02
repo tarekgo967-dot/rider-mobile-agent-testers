@@ -96,7 +96,7 @@ public final class RouteProjector {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.RouteProjector بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.routing.RouteProjector INSTANCE = new dev.togo.rider.offlinemap.routing.RouteProjector();
-    public final class Fix {
+    public static final class Fix {
 
         protected final int segmentIndex;
         protected final double offRouteMeters;

@@ -53,7 +53,7 @@ public final class NavCamera {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.NavCamera بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.nav.NavCamera INSTANCE = new dev.togo.rider.offlinemap.nav.NavCamera();
-    public final class Padding {
+    public static final class Padding {
 
         protected final int top;
         protected final int bottom;

@@ -2,9 +2,9 @@ import dev.togo.rider.offlinemap.MapDownload;
 import dev.togo.rider.offlinemap.OrdersPage;
 import dev.togo.rider.offlinemap.PartPlan;
 import dev.togo.rider.offlinemap.nav.NavState;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.MapDownload;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.nav.NavState;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.OrdersPage.Order;
+import dev.togo.rider.offlinemap.MapDownload;
+import dev.togo.rider.offlinemap.nav.NavState;
+import dev.togo.rider.offlinemap.OrdersPage.Order;
 
 import java.io.File;
 import java.lang.reflect.Method;

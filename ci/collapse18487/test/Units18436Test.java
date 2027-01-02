@@ -2,10 +2,10 @@ import dev.togo.rider.offlinemap.DataApiClient;
 import dev.togo.rider.offlinemap.GatewayClient;
 import dev.togo.rider.offlinemap.PartPlan;
 import dev.togo.rider.offlinemap.Session;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.DataApiClient;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.PostgrestClient;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.Session;
-import dev.togo.rider.source18419.dev.togo.rider.offlinemap.UpdateParts;
+import dev.togo.rider.offlinemap.DataApiClient;
+import dev.togo.rider.offlinemap.PostgrestClient;
+import dev.togo.rider.offlinemap.Session;
+import dev.togo.rider.offlinemap.UpdateParts;
 
 import android.content.Context;
 

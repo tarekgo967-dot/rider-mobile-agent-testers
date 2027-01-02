@@ -88,7 +88,7 @@ public final class ProgressPhrase {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.voice.ProgressPhrase بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.nav.voice.ProgressPhrase INSTANCE = new dev.togo.rider.offlinemap.nav.voice.ProgressPhrase();
-    public final class Phrase {
+    public static final class Phrase {
 
         protected final List keys;
         protected final double roundedMeters;

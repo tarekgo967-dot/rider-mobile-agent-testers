@@ -222,9 +222,9 @@ public final class BrouterAssets {
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.BrouterAssets بنفس الترتيب
     // 18485: حقول الغلاف/clinit بعد تهيئة السورس
     public static final dev.togo.rider.offlinemap.routing.BrouterAssets INSTANCE = new dev.togo.rider.offlinemap.routing.BrouterAssets();
-        public interface AssetSource extends dev.togo.rider.source18419.AssetSourceSource {
+        public static interface AssetSource extends dev.togo.rider.source18419.AssetSourceSource {
         }
-    public final class Plan {
+    public static final class Plan {
 
         protected final List files;
         protected final String marker;

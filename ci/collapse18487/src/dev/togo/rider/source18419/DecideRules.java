@@ -9,7 +9,7 @@ package dev.togo.rider.source18419;
 public final class DecideRules {
     private DecideRules() {}
 
-    public enum Decision { POSTPONE, CANCEL }
+    public static enum Decision { POSTPONE, CANCEL }
 
     public static final String CUSTODY_TEXT =
         "البضاعة أو المحتويات المرتجعة معي الآن، ولم أسلّمها للمخزن أو الشركة";
