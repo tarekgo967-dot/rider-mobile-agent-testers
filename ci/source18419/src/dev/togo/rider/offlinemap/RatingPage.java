@@ -23,7 +23,7 @@ public final class RatingPage extends FrameLayout {
     private Function0 onBack;
     private Function0 onRetry;
 
-    public RatingPage(Context context {
+    public RatingPage(Context context) {
         super(context);
         setBackgroundColor(ProfilePage$Companion.getBG());
         setLayoutDirection(1);

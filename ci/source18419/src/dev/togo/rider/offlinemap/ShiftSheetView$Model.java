@@ -15,7 +15,7 @@ public final class ShiftSheetView$Model {
     protected final String status;
     protected final String appointment;
 
-    public ShiftSheetView$Model(ShiftSheetView.Phase phase, String status, String appointment {
+    public ShiftSheetView$Model(ShiftSheetView.Phase phase, String status, String appointment) {
         Intrinsics.checkNotNullParameter(phase, "phase");
         Intrinsics.checkNotNullParameter(status, "status");
         Intrinsics.checkNotNullParameter(appointment, "appointment");

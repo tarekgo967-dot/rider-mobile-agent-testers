@@ -6,7 +6,7 @@ import dev.togo.rider.source18419.StartupSplashViewSource;
  * smali) — نفس getters الألوان عبر access$get*$cp.
  */
 public final class StartupSplashView$Companion {
-    private StartupSplashView$Companion( {
+    private StartupSplashView$Companion() {
     }
 
     public final int getGROUND() {

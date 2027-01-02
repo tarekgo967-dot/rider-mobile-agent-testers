@@ -19,7 +19,7 @@ import kotlin.jvm.internal.Ref;
 public final class FlowRow extends ViewGroup {
     private final int gap;
 
-    public FlowRow(Context context {
+    public FlowRow(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.gap = (int) (4 * getResources().getDisplayMetrics().density);

@@ -20,7 +20,7 @@ public final class ReturnPoint$Point {
     protected final String after;
     protected final String at;
 
-    public ReturnPoint$Point(String id, double lat, double lng, String source, String status, String queued, String after, String at {
+    public ReturnPoint$Point(String id, double lat, double lng, String source, String status, String queued, String after, String at) {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(status, "status");

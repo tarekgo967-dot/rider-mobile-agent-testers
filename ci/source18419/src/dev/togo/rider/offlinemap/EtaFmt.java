@@ -10,7 +10,7 @@ import java.util.Locale;
  * موروثة بتوقيعاتها الحرفية.
  */
 public final class EtaFmt {
-    public EtaFmt( {
+    public EtaFmt() {
     }
 
     public static String durTxt(double d) {

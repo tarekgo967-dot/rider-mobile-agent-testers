@@ -26,7 +26,7 @@ public final class MapPendingView extends View {
     private final Paint paint;
     private volatile int percent;
 
-    public MapPendingView(Context context {
+    public MapPendingView(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.paint = new Paint(1);

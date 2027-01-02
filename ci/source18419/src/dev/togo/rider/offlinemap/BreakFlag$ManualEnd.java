@@ -15,7 +15,7 @@ public final class BreakFlag$ManualEnd {
     protected final boolean workPermission;
     protected final String error;
 
-    public BreakFlag$ManualEnd(boolean paused, boolean workPermission, String error {
+    public BreakFlag$ManualEnd(boolean paused, boolean workPermission, String error) {
         this.paused = paused;
         this.workPermission = workPermission;
         this.error = error;

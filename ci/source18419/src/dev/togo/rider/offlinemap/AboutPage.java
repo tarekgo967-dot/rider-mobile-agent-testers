@@ -45,7 +45,7 @@ public final class AboutPage extends FrameLayout {
     private TextView statusLine;
     private String version = "";
 
-    public AboutPage(Context context {
+    public AboutPage(Context context) {
         super(context);
         if (context == null) throw new NullPointerException("context");
         density = getResources().getDisplayMetrics().density;

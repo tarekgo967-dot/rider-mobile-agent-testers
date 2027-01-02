@@ -16,7 +16,7 @@ public final class RiderIdentity$Found {
     protected final Double rate;
     protected final String where;
 
-    public RiderIdentity$Found(String name, String phone, Double rate, String where {
+    public RiderIdentity$Found(String name, String phone, Double rate, String where) {
         Intrinsics.checkNotNullParameter(where, "where");
         this.name = name;
         this.phone = phone;

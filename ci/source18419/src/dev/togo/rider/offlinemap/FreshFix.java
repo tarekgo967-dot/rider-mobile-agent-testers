@@ -11,7 +11,7 @@ public final class FreshFix implements Function1 {
     private volatile LocationSource$Fix fix;
     private final CountDownLatch latch = new CountDownLatch(1);
 
-    public FreshFix( {}
+    public FreshFix() {}
 
     public final LocationSource$Fix await() {
         try {

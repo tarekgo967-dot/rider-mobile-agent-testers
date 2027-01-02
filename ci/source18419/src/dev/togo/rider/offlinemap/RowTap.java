@@ -16,7 +16,7 @@ import dev.togo.rider.offlinemap.OrdersPeek;
 public final class RowTap implements View.OnClickListener {
     private final OrdersPeek$Row row;
 
-    public RowTap(OrdersPeek$Row row {
+    public RowTap(OrdersPeek$Row row) {
         this.row = row;
     }
 

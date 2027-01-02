@@ -14,7 +14,7 @@ public final class SessionRecovery$Outcome {
     protected final SessionRecovery.Decision decision;
     protected final String jwt;
 
-    public SessionRecovery$Outcome(SessionRecovery.Decision decision, String jwt {
+    public SessionRecovery$Outcome(SessionRecovery.Decision decision, String jwt) {
         Intrinsics.checkNotNullParameter(decision, "decision");
         this.decision = decision;
         this.jwt = jwt;

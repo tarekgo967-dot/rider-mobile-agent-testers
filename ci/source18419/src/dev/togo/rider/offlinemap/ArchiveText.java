@@ -11,7 +11,7 @@ import org.json.JSONObject;
  * courier_payable؛ PeriodList.day عبر الغلاف كما في الأصل.
  */
 public final class ArchiveText {
-    public ArchiveText( {
+    public ArchiveText() {
     }
 
     public static final String egp(long j) {

@@ -15,7 +15,7 @@ public final class AuthClient$Identity {
     protected final String subject;
     protected final String status;
 
-    public AuthClient$Identity(String jwt, String subject, String status {
+    public AuthClient$Identity(String jwt, String subject, String status) {
         Intrinsics.checkNotNullParameter(status, "status");
         this.jwt = jwt;
         this.subject = subject;

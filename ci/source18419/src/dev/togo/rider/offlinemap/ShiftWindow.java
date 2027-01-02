@@ -14,7 +14,7 @@ public final class ShiftWindow {
     protected final long endsAtMillis;
     protected final int orderCount;
 
-    public ShiftWindow(long startsAtMillis, long endsAtMillis, int orderCount {
+    public ShiftWindow(long startsAtMillis, long endsAtMillis, int orderCount) {
         this.startsAtMillis = startsAtMillis;
         this.endsAtMillis = endsAtMillis;
         this.orderCount = orderCount;

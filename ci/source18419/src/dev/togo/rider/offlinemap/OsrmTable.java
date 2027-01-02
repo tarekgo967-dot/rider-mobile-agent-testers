@@ -28,7 +28,7 @@ import org.json.JSONObject;
 public final class OsrmTable {
     public static String body;
 
-    public OsrmTable( {
+    public OsrmTable() {
     }
 
     public static void fetch(String str) {

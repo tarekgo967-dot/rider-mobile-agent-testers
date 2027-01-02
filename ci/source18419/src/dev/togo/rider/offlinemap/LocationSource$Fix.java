@@ -18,7 +18,7 @@ public final class LocationSource$Fix {
     protected final Float bearing;
     protected final long timeMillis;
 
-    public LocationSource$Fix(double lat, double lng, float accuracyMeters, float speedMps, Float bearing, long timeMillis {
+    public LocationSource$Fix(double lat, double lng, float accuracyMeters, float speedMps, Float bearing, long timeMillis) {
         this.lat = lat;
         this.lng = lng;
         this.accuracyMeters = accuracyMeters;

@@ -9,7 +9,7 @@ import dev.togo.rider.offlinemap.OrderCard;
  * بنفس اللوج وOrderCard.showFirst وإرجاع true.
  */
 public final class CardLong implements View.OnLongClickListener {
-    public CardLong( {
+    public CardLong() {
     }
 
     public boolean onLongClick(View view) {

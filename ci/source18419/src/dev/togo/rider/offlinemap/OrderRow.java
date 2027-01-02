@@ -13,7 +13,7 @@ public final class OrderRow {
     protected final boolean completedToday;
     protected final boolean active;
 
-    public OrderRow(boolean completedToday, boolean active {
+    public OrderRow(boolean completedToday, boolean active) {
         this.completedToday = completedToday;
         this.active = active;
     }

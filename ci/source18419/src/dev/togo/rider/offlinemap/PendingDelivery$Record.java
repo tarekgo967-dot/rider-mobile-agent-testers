@@ -16,7 +16,7 @@ public final class PendingDelivery$Record {
     protected final long dueMinor;
     protected final long atMillis;
 
-    public PendingDelivery$Record(String orderId, long version, long dueMinor, long atMillis {
+    public PendingDelivery$Record(String orderId, long version, long dueMinor, long atMillis) {
         Intrinsics.checkNotNullParameter(orderId, "orderId");
         this.orderId = orderId;
         this.version = version;

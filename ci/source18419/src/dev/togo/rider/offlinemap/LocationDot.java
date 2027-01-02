@@ -19,7 +19,7 @@ public final class LocationDot extends View {
     private Function2 project;
     private final Paint ring;
 
-    public LocationDot(Context context {
+    public LocationDot(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         lat = Double.NaN;

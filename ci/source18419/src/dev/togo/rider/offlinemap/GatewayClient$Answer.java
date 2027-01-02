@@ -17,7 +17,7 @@ public final class GatewayClient$Answer {
     protected final Long version;
     protected final int bytes;
 
-    public GatewayClient$Answer(boolean ok, String code, org.json.JSONObject data, Long version, int bytes {
+    public GatewayClient$Answer(boolean ok, String code, org.json.JSONObject data, Long version, int bytes) {
         this.ok = ok;
         this.code = code;
         this.data = data;

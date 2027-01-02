@@ -16,7 +16,7 @@ public final class RouteLegs$Plan {
     protected final List seconds;
     protected final List points;
 
-    public RouteLegs$Plan(List distances, List seconds, List points {
+    public RouteLegs$Plan(List distances, List seconds, List points) {
         Intrinsics.checkNotNullParameter(distances, "distances");
         Intrinsics.checkNotNullParameter(seconds, "seconds");
         Intrinsics.checkNotNullParameter(points, "points");

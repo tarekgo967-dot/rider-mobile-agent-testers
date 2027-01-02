@@ -16,7 +16,7 @@ public final class OrdersPage$AdminAssignment {
     protected final String notice;
     protected final boolean current;
 
-    public OrdersPage$AdminAssignment(String customerName, String reference, String notice, boolean current {
+    public OrdersPage$AdminAssignment(String customerName, String reference, String notice, boolean current) {
         this.customerName = customerName;
         this.reference = reference;
         this.notice = notice;

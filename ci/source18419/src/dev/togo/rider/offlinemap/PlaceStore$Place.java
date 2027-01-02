@@ -14,7 +14,7 @@ public final class PlaceStore$Place {
     protected final double lat;
     protected final double lng;
 
-    public PlaceStore$Place(double lat, double lng {
+    public PlaceStore$Place(double lat, double lng) {
         this.lat = lat;
         this.lng = lng;
     }

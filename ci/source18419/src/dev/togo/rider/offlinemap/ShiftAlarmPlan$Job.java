@@ -16,7 +16,7 @@ public final class ShiftAlarmPlan$Job {
     protected final long expiresMillis;
     protected final String title;
 
-    public ShiftAlarmPlan$Job(int id, long atMillis, long expiresMillis, String title {
+    public ShiftAlarmPlan$Job(int id, long atMillis, long expiresMillis, String title) {
         Intrinsics.checkNotNullParameter(title, "title");
         this.id = id;
         this.atMillis = atMillis;

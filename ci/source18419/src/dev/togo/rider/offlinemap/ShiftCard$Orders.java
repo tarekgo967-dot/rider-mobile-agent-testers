@@ -15,7 +15,7 @@ public final class ShiftCard$Orders {
     protected final int count;
     protected final List rows;
 
-    public ShiftCard$Orders(int count, List rows {
+    public ShiftCard$Orders(int count, List rows) {
         Intrinsics.checkNotNullParameter(rows, "rows");
         this.count = count;
         this.rows = rows;

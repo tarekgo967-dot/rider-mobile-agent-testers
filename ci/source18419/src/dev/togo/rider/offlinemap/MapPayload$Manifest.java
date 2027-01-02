@@ -18,7 +18,7 @@ public final class MapPayload$Manifest {
     protected final String partsBase;
     protected final List parts;
 
-    public MapPayload$Manifest(String version, long size, String sha256, String partsBase, List parts {
+    public MapPayload$Manifest(String version, long size, String sha256, String partsBase, List parts) {
         Intrinsics.checkNotNullParameter(version, "version");
         Intrinsics.checkNotNullParameter(sha256, "sha256");
         Intrinsics.checkNotNullParameter(partsBase, "partsBase");

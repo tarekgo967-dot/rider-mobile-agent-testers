@@ -36,7 +36,7 @@ public final class DestinationSheet extends FrameLayout {
     private final TextView status;
     private final String tag;
 
-    public DestinationSheet(Context context {
+    public DestinationSheet(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         tag = "RiderDest";

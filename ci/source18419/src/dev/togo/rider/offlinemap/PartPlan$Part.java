@@ -15,7 +15,7 @@ public final class PartPlan$Part {
     protected final long size;
     protected final String sha256;
 
-    public PartPlan$Part(String name, long size, String sha256 {
+    public PartPlan$Part(String name, long size, String sha256) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(sha256, "sha256");
         this.name = name;

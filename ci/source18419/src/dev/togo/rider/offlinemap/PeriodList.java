@@ -15,7 +15,7 @@ public final class PeriodList {
     private static String detail;
     private static String text;
 
-    public PeriodList( {
+    public PeriodList() {
     }
 
     public static String day(String str, boolean z) {

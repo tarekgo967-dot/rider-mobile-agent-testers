@@ -16,7 +16,7 @@ public final class RouteOrder$Result {
     protected final String basis;
     protected final int withoutPosition;
 
-    public RouteOrder$Result(List ids, String basis, int withoutPosition {
+    public RouteOrder$Result(List ids, String basis, int withoutPosition) {
         Intrinsics.checkNotNullParameter(ids, "ids");
         Intrinsics.checkNotNullParameter(basis, "basis");
         this.ids = ids;

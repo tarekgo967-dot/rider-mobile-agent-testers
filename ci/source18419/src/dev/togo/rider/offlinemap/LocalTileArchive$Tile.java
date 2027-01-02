@@ -14,7 +14,7 @@ public final class LocalTileArchive$Tile {
     protected final long offset;
     protected final byte[] data;
 
-    public LocalTileArchive$Tile(long offset, byte[] data {
+    public LocalTileArchive$Tile(long offset, byte[] data) {
         Intrinsics.checkNotNullParameter(data, "data");
         this.offset = offset;
         this.data = data;

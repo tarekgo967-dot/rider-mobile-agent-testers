@@ -15,7 +15,7 @@ public final class Session$Renew {
     protected final long renewAtMillis;
     protected final String basis;
 
-    public Session$Renew(long ttlSeconds, long renewAtMillis, String basis {
+    public Session$Renew(long ttlSeconds, long renewAtMillis, String basis) {
         Intrinsics.checkNotNullParameter(basis, "basis");
         this.ttlSeconds = ttlSeconds;
         this.renewAtMillis = renewAtMillis;

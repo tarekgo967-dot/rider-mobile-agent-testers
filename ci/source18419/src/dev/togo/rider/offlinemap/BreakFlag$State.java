@@ -18,7 +18,7 @@ public final class BreakFlag$State {
     protected final org.json.JSONArray pendingRetires;
     protected final boolean corrupt;
 
-    public BreakFlag$State(int v, boolean paused, String installation, int generation, org.json.JSONArray pendingRetires, boolean corrupt {
+    public BreakFlag$State(int v, boolean paused, String installation, int generation, org.json.JSONArray pendingRetires, boolean corrupt) {
         Intrinsics.checkNotNullParameter(installation, "installation");
         Intrinsics.checkNotNullParameter(pendingRetires, "pendingRetires");
         this.v = v;

@@ -15,7 +15,7 @@ public final class RouteOrder$Stop {
     protected final Double lat;
     protected final Double lng;
 
-    public RouteOrder$Stop(String id, Double lat, Double lng {
+    public RouteOrder$Stop(String id, Double lat, Double lng) {
         Intrinsics.checkNotNullParameter(id, "id");
         this.id = id;
         this.lat = lat;

@@ -46,7 +46,7 @@ public final class NavBgService extends Service implements LocationListener {
     private JSONArray steps;
     private PowerManager.WakeLock wake;
 
-    public NavBgService( {
+    public NavBgService() {
     }
 
     private String clipFor(String str, String str2) {
