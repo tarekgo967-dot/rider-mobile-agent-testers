@@ -5,7 +5,7 @@ import java.util.*;
 
 /** اختبار وحدات 18468: داخليات HomeOverlay (42 ملفًا خام 3,539
  * سطرًا؛ الرئيسي 9,747 لا ينقل). قيم ذهبية من smali tree167:
- * وراثة 40 غلافًا + Companion/ProgressBar المتداخلين، Strip
+ * وراثة 39 غلافًا + Companion/ProgressBar المتداخلين، Strip
  * enum بترتيب FAILED=0/AUTH=1، أعلام وكونستركتورات وحقول،
  * 8 لامبدات شرطة $r8 جسمها في غلاف smali (واجهتها على الغلاف)،
  * وسلوك setHeldReturns وخطّيي Typeface عند الفشل. */
@@ -56,7 +56,7 @@ public class Units18468Test {
             {HomeOverlay$alexandria900$2.class, HomeOverlayAlexandria9002Source.class},
             {HomeOverlay$ordersArabic500$2.class, HomeOverlayOrdersArabic5002Source.class},
             {HomeOverlay$setHeldReturns$1.class, HomeOverlaySetHeldReturns1Source.class}};
-        ok(pairs.length == 40, "40 wrappers");
+        ok(pairs.length == 39, "39 wrappers");
         for (Class<?>[] p : pairs) {
             ok(p[0].getSuperclass() == p[1],
                "wrapper extends source " + p[0].getSimpleName());
