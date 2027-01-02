@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap.nav;
  * (18457) وبيحتفظ بـINSTANCE وclinit. */
 public class NavStyle extends dev.togo.rider.source18419.NavStyleSource {
     public static final NavStyle INSTANCE = new NavStyle();
-    private NavStyle() { super(); }
+    public NavStyle() { super(); }
 }

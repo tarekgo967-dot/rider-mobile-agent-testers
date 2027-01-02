@@ -7,11 +7,6 @@ public class UpdateCardContent extends dev.togo.rider.source18419.UpdateCardCont
     public UpdateCardContent(dev.togo.rider.offlinemap.UpdateCardState state, String title, String detail, boolean detailIsError, String button, boolean primary, Float progress) { super(state, title, detail, detailIsError, button, primary, progress); }
     public UpdateCardContent(dev.togo.rider.offlinemap.UpdateCardState state, String title, String detail, boolean detailIsError, String button, boolean primary, Float progress, int mask,
             kotlin.jvm.internal.DefaultConstructorMarker marker) {
-        super(state, title,
-            (mask & 4) != 0 ? null : detail,
-            (mask & 8) != 0 ? false : detailIsError,
-            (mask & 16) != 0 ? null : button,
-            (mask & 32) != 0 ? true : primary,
-            (mask & 64) != 0 ? null : progress);
+        super(state, title, detail, detailIsError, button, primary, progress, mask, marker);
     }
 }

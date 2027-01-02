@@ -14,6 +14,6 @@ public class UpdateRelease extends UpdateReleaseSource {
             String sha256, long size, String partsBase, List parts,
             List patches, int mask, DefaultConstructorMarker marker) {
         super(versionCode, version, apkUrl, sha256, size, partsBase, parts,
-            patches);
+            patches, mask, marker);
     }
 }

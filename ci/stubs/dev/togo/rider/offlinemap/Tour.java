@@ -11,7 +11,7 @@ public class Tour extends dev.togo.rider.source18419.TourSource {
         public Step(String icon, String title, String text, String target, boolean menu) { super(icon, title, text, target, menu); }
         public Step(String icon, String title, String text, String target, boolean menu, int mask,
                 kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super(icon, title, text, (mask & 8) != 0 ? null : target, (mask & 16) != 0 ? false : menu);
+            super(icon, title, text, target, menu, mask, marker);
         }
     }
 }

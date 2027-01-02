@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap.nav;
 public final class HeadingArrow
         extends dev.togo.rider.source18419.HeadingArrowSource {
     public static final HeadingArrow INSTANCE = new HeadingArrow();
-    private HeadingArrow() { super(); }
+    public HeadingArrow() { super(); }
 }

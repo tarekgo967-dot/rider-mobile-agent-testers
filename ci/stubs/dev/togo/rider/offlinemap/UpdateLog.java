@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class UpdateLog
         extends dev.togo.rider.source18419.UpdateLogSource {
     public static final UpdateLog INSTANCE = new UpdateLog();
-    private UpdateLog() { super(); }
+    public UpdateLog() { super(); }
 }

@@ -4,5 +4,5 @@ import dev.togo.rider.source18419.UpdateCardTextSource;
  * (18449) وبيحتفظ بـINSTANCE والكونستركتور الخاص. */
 public class UpdateCardText extends UpdateCardTextSource {
     public static final UpdateCardText INSTANCE = new UpdateCardText();
-    private UpdateCardText() { super(); }
+    public UpdateCardText() { super(); }
 }

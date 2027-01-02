@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class WaLink
         extends dev.togo.rider.source18419.WaLinkSource {
     public static final WaLink INSTANCE = new WaLink();
-    private WaLink() { super(); }
+    public WaLink() { super(); }
 }

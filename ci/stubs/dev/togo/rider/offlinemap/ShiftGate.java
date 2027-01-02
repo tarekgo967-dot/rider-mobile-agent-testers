@@ -5,5 +5,5 @@ import dev.togo.rider.source18419.ShiftGateSource;
 public class ShiftGate extends ShiftGateSource {
     public static final String DEFAULT_START = "10:00";
     public static final ShiftGate INSTANCE = new ShiftGate();
-    private ShiftGate() { super(); }
+    public ShiftGate() { super(); }
 }

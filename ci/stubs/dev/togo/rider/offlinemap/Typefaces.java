@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class Typefaces
         extends dev.togo.rider.source18419.TypefacesSource {
     public static final Typefaces INSTANCE = new Typefaces();
-    private Typefaces() { super(); }
+    public Typefaces() { super(); }
 }

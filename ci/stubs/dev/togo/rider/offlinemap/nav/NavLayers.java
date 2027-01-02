@@ -4,5 +4,5 @@ package dev.togo.rider.offlinemap.nav;
 public class NavLayers
         extends dev.togo.rider.source18419.NavLayersSource {
     public static final NavLayers INSTANCE = new NavLayers();
-    private NavLayers() { super(); }
+    public NavLayers() { super(); }
 }

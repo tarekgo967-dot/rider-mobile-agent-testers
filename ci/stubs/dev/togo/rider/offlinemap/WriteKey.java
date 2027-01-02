@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class WriteKey
         extends dev.togo.rider.source18419.WriteKeySource {
     public static final WriteKey INSTANCE = new WriteKey();
-    private WriteKey() { super(); }
+    public WriteKey() { super(); }
 }

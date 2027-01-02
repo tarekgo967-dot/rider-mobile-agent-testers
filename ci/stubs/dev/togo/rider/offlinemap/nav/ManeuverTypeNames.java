@@ -5,5 +5,5 @@ package dev.togo.rider.offlinemap.nav;
 public final class ManeuverTypeNames
         extends dev.togo.rider.source18419.ManeuverTypeNamesSource {
     public static final ManeuverTypeNames INSTANCE = new ManeuverTypeNames();
-    private ManeuverTypeNames() { super(); }
+    public ManeuverTypeNames() { super(); }
 }

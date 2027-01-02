@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap.nav;
 public final class RouteWindow extends dev.togo.rider.source18419.RouteWindowSource {
     public static final double AHEAD_METERS = 3000.0d;
     public static final RouteWindow INSTANCE = new RouteWindow();
-    private RouteWindow() { super(); }
+    public RouteWindow() { super(); }
 }

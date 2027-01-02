@@ -4,9 +4,15 @@ import org.json.JSONObject;
 /** Stub تجميع فقط: الكلاس الحقيقي في classes2.dex وقت التشغيل.
  * 18433: WalletPage في smali غلاف يرث WalletView؛ Companion/Entry/Period
  * باقية smali، وSummary من 18439 غلاف يرث WalletSummarySource. */
-public class WalletPage {
+public class WalletPage extends dev.togo.rider.source18419.WalletView {
+    // 18477 stub تجميع: الغلاف الحقيقي يرث WalletView
+    public WalletPage(android.content.Context context) { super(context); }
     // 18472 stub تجميع: الجسم الحقيقي في WalletView والغلاف
     public void close() {}
+    // 18474 stub تجميع
+    public boolean isSheetOpen() { return false; }
+    public boolean dismissSheet(String source) { return false; }
+    public boolean isPageOpen() { return false; }
     public Period getCurrentPeriod() { return Period.TODAY; }
     public static final Companion Companion = new Companion(null);
     /** Stub تجميع: الغلاف الحقيقي يرث WalletPageCompanionSource (18454). */
@@ -58,10 +64,7 @@ public class WalletPage {
                 Long payable, Integer trips, Long blockAmount, String payMode,
                 Long deductions, List entries, int mask,
                 kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super(from, to, income, bonus, paidOut, settlement, collection,
-                custody, net, opening, closing, totalDue, payable, trips,
-                blockAmount, payMode, deductions,
-                entries != null ? entries : java.util.Collections.emptyList());
+            super(from, to, income, bonus, paidOut, settlement, collection, custody, net, opening, closing, totalDue, payable, trips, blockAmount, payMode, deductions, entries, mask, marker);
         }
         public Summary() {
             super(null, null, null, null, null, null, null, null, null, null,

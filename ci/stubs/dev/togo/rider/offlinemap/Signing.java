@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class Signing
         extends dev.togo.rider.source18419.SigningSource {
     public static final Signing INSTANCE = new Signing();
-    private Signing() { super(); }
+    public Signing() { super(); }
 }
