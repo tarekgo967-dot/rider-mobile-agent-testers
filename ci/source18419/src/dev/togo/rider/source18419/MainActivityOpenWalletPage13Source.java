@@ -1,6 +1,7 @@
 package dev.togo.rider.source18419;
 
 import dev.togo.rider.offlinemap.MainActivity;
+import dev.togo.rider.offlinemap.WalletPage;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;

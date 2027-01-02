@@ -43,4 +43,7 @@ public class MapLibreMap {
             android.graphics.PointF point, String... layerIds) {
         return null;
     }
+    // 18472 stub تجميع
+    public void animateCamera(
+            org.maplibre.android.camera.CameraUpdate update) { }
 }
