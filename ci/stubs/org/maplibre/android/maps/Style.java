@@ -16,6 +16,7 @@ public class Style {
     }
     public void addLayerBelow(org.maplibre.android.style.layers.Layer layer,
             String belowLayerId) { }
+    public java.util.List getLayers() { return null; }
     public boolean removeLayer(String id) { return false; }
     public boolean removeSource(String id) { return false; }
 }

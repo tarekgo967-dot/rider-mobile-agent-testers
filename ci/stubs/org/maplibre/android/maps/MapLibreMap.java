@@ -2,6 +2,23 @@ package org.maplibre.android.maps;
 /** Stub تجميع فقط: توقيعات MapLibre الحقيقية من smali.
  * 18457: onMapClick بتوقيعها الحقيقي (LatLng) بدل Object. */
 public class MapLibreMap {
+    public interface OnCameraMoveListener { void onCameraMove(); }
+    public interface OnCameraIdleListener { void onCameraIdle(); }
+    public interface OnCameraMoveStartedListener {
+        void onCameraMoveStarted(int reason);
+    }
+    public void addOnCameraMoveListener(OnCameraMoveListener l) { }
+    public void removeOnCameraMoveListener(OnCameraMoveListener l) { }
+    public void addOnCameraIdleListener(OnCameraIdleListener l) { }
+    public void removeOnCameraIdleListener(OnCameraIdleListener l) { }
+    public void addOnCameraMoveStartedListener(
+            OnCameraMoveStartedListener l) { }
+    public void removeOnCameraMoveStartedListener(
+            OnCameraMoveStartedListener l) { }
+    public org.maplibre.android.camera.CameraPosition
+            getCameraPosition() { return null; }
+    public void moveCamera(
+            org.maplibre.android.camera.CameraUpdate update) { }
     public interface OnMapClickListener {
         boolean onMapClick(org.maplibre.android.geometry.LatLng latLng);
     }

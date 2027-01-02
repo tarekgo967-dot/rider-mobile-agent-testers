@@ -20,4 +20,14 @@ public class PropertyFactory {
     public static PropertyValue lineOpacity(Float opacity) { return null; }
     public static PropertyValue lineJoin(String join) { return null; }
     public static PropertyValue lineCap(String cap) { return null; }
+    public static PropertyValue visibility(String value) { return null; }
+    public static PropertyValue iconImage(String value) { return null; }
+    public static PropertyValue iconRotate(Float value) { return null; }
+    public static PropertyValue iconSize(Float value) { return null; }
+    public static PropertyValue iconPitchAlignment(String v) {
+        return null;
+    }
+    public static PropertyValue iconRotationAlignment(String v) {
+        return null;
+    }
 }

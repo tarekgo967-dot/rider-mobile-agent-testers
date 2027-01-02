@@ -7,6 +7,14 @@ import java.util.regex.Pattern;
 public class Regex {
     private final Pattern pattern;
     public Regex(String pattern) { this.pattern = Pattern.compile(pattern); }
+    public Regex(String pattern, RegexOption option) {
+        this.pattern = Pattern.compile(pattern,
+            option == RegexOption.IGNORE_CASE
+                ? Pattern.CASE_INSENSITIVE : 0);
+    }
+    public boolean containsMatchIn(CharSequence input) {
+        return pattern.matcher(input).find();
+    }
     public String replace(CharSequence input, String replacement) {
         return pattern.matcher(input).replaceAll(replacement); }
     public boolean matches(CharSequence input) {

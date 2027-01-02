@@ -5,4 +5,6 @@ public class SymbolLayer extends Layer {
     public SymbolLayer withProperties(PropertyValue... properties) {
         return this;
     }
+    public String getId() { return null; }
+    public PropertyValue getVisibility() { return null; }
 }
