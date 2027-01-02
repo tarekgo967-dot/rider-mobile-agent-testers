@@ -220,8 +220,9 @@ public class Units18463Test {
         // project null -> قائمة فارغة قبل لمس الموارد
         List pts = (List) call(markers, "screenPoints", new Class<?>[0]);
         ok(pts != null && pts.isEmpty(), "screenPoints null project");
-        android.graphics.PointF pt = new android.graphics.PointF();
-        pt.x = 100.0f; pt.y = 200.0f;
+        android.graphics.PointF pt = (android.graphics.PointF)
+                alloc(android.graphics.PointF.class);
+        setF(pt, "x", 100.0f); setF(pt, "y", 200.0f);
         Method ax = mk.getDeclaredMethod("onDraw$ax",
                 android.graphics.PointF.class, float.class, float.class);
         ax.setAccessible(true);
