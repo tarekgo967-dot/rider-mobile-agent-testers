@@ -68,7 +68,6 @@ import kotlin.text.StringsKt;
 
 // 18485: انهيار الغلافات — كلاس حقيقي بنفس الاسم الكامل
 // (جسم Source + طرق/حقول الغلاف؛ smali/stub/Source محذوفة)
-@dalvik.annotation.MemberClasses({dev.togo.rider.offlinemap.MapSheet.Companion.class, dev.togo.rider.offlinemap.MapSheet.State.class, dev.togo.rider.offlinemap.MapSheet.TrimTopText.class})
 public final class MapSheet extends LinearLayout {
 
     private static final String TAG = "RiderSheet";

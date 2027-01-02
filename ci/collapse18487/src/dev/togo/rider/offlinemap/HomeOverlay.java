@@ -52,7 +52,6 @@ import kotlin.text.StringsKt;
 
 // 18485: انهيار الغلافات — كلاس حقيقي بنفس الاسم الكامل
 // (جسم Source + طرق/حقول الغلاف؛ smali/stub/Source محذوفة)
-@dalvik.annotation.MemberClasses({dev.togo.rider.offlinemap.HomeOverlay.Companion.class, dev.togo.rider.offlinemap.HomeOverlay.ProgressBar.class, dev.togo.rider.offlinemap.HomeOverlay.Strip.class})
 public final class HomeOverlay extends FrameLayout {
 
     public static final int CIRCLE = 44;

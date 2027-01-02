@@ -12,7 +12,7 @@ public final class BuildConfig {
     public static final boolean DEBUG = false;
     public static final boolean HARNESS = false;
     public static final java.lang.String UPDATE_CHANNEL = "https://rider-updates.togo-rider-test.pages.dev/release.json";
-    public static final int VERSION_CODE = 0x4838;
+    public static final int VERSION_CODE = 0x4839;
     public static final java.lang.String VERSION_NAME = "1.0";
     public BuildConfig() {
         super();
