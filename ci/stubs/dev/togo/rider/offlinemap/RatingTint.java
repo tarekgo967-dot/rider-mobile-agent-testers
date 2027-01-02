@@ -1,7 +1,8 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الكلاس الحقيقي في smali وقت التشغيل. */
-public class RatingTint {
+/** Stub تجميع فقط: الغلاف الحقيقي يرث RatingTintSource (18461)
+ * ويحتفظ بـINSTANCE وclinit. */
+public final class RatingTint
+        extends dev.togo.rider.source18419.RatingTintSource {
     public static final RatingTint INSTANCE = new RatingTint();
-    public int getUNKNOWN() { return 0; }
-    public int of(Integer rating) { return 0; }
+    private RatingTint() { super(); }
 }

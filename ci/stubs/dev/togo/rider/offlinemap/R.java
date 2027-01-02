@@ -24,6 +24,16 @@ public final class R {
         public static int ic_notif_edit;
         public static int ic_notif_clock;
         public static int ic_nav_speaker;
+        public static int ic_person;
+        public static int ic_medal;
+        public static int ic_trophy;
+        public static int ic_mi_logout;
+        public static int ic_settings;
+        public static int ic_mi_destnav;
+        public static int ic_mi_support;
+        public static int ic_mi_person;
+        public static int ic_mi_wallet;
+        public static int ic_mi_orders;
     }
     public static final class id {
         public static int rider_update_card;
