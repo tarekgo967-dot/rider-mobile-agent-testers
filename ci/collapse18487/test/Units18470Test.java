@@ -234,7 +234,7 @@ public class Units18470Test {
                 .getType() == MapSheet.class, "detScroll this$0 MapSheet");
         ok(Modifier.isPublic(field(dev.togo.rider.offlinemap.MapSheet$showNext$detScroll$1$2.class,
                 "this$0").getModifiers()), "detScroll this$0 public");
-        ok(MapSheet.access$dp(null, 18) == 36, "access$dp stub golden");
+        try { MapSheet.access$dp(null, 18); ok(false, "access$dp null NPE"); } catch (NullPointerException e) { ok(true, "access$dp null NPE"); }
         // snap$3: سلوك ذهبي
         MapSheet$snapToLineBoundary$3 snap =
                 MapSheet$snapToLineBoundary$3.INSTANCE;
