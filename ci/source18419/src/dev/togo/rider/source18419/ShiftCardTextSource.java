@@ -136,4 +136,9 @@ public class ShiftCardTextSource {
         calendar.set(14, 0);
         return calendar.getTimeInMillis();
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.ShiftCardText بنفس الترتيب
+    public static dev.togo.rider.offlinemap.ShiftCardText clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.ShiftCardText();
+    }
 }

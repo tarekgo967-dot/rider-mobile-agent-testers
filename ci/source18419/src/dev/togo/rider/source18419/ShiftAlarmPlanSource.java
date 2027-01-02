@@ -112,4 +112,9 @@ public class ShiftAlarmPlanSource {
             uid + "/plan/" + planId + "/" + startsAt + "/" + endsAt,
             jobs, 2, null);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.ShiftAlarmPlan بنفس الترتيب
+    public static dev.togo.rider.offlinemap.ShiftAlarmPlan clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.ShiftAlarmPlan();
+    }
 }

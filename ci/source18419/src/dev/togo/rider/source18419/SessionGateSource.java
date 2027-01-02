@@ -53,4 +53,9 @@ public class SessionGateSource {
                 + Session.INSTANCE.jwtMillisLeft(context));
         return freshJwt(context, Session.INSTANCE.jwt(context));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.SessionGate بنفس الترتيب
+    public static dev.togo.rider.offlinemap.SessionGate clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.SessionGate();
+    }
 }

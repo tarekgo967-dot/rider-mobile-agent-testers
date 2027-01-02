@@ -88,4 +88,9 @@ public class RouteWindowSource {
         double radians2 = Math.toRadians(b.getLng() - a.getLng()) / d;
         return d * 6371000.0d * Math.asin(Math.min(1.0d, Math.sqrt((Math.sin(d2) * Math.sin(d2)) + (Math.cos(Math.toRadians(a.getLat())) * Math.cos(Math.toRadians(b.getLat())) * Math.sin(radians2) * Math.sin(radians2)))));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.RouteWindow بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.RouteWindow clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.RouteWindow();
+    }
 }

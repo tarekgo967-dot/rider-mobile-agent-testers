@@ -175,4 +175,9 @@ public class RouteOrderSource {
             + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
             * Math.sin(halfLng) * Math.sin(halfLng))));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RouteOrder بنفس الترتيب
+    public static dev.togo.rider.offlinemap.RouteOrder clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.RouteOrder();
+    }
 }

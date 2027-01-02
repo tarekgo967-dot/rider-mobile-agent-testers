@@ -83,4 +83,9 @@ public class RouteNamerSource {
         double coerceIn2 = d2 > d ? RangesKt.coerceIn((coerceIn - d) / (d2 - d), 0.0d, 1.0d) : 0.0d;
         return new LatLng(latLng.getLat() + ((latLng2.getLat() - latLng.getLat()) * coerceIn2), latLng.getLng() + ((latLng2.getLng() - latLng.getLng()) * coerceIn2));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.RouteNamer بنفس الترتيب
+    public static dev.togo.rider.offlinemap.routing.RouteNamer clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.routing.RouteNamer();
+    }
 }

@@ -98,4 +98,9 @@ public class RouteProjectorSource {
         }
         return RangesKt.coerceIn(accuracyMeters * 1.5d, 35.0d, 80.0d);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.RouteProjector بنفس الترتيب
+    public static dev.togo.rider.offlinemap.routing.RouteProjector clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.routing.RouteProjector();
+    }
 }

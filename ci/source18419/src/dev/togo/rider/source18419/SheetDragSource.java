@@ -44,4 +44,9 @@ public class SheetDragSource {
         return "map-sheet snap=" + str + " source=" + source + " v="
                 + format + " y=" + ((int) y) + " offset=" + offset;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.SheetDrag بنفس الترتيب
+    public static dev.togo.rider.offlinemap.SheetDrag clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.SheetDrag();
+    }
 }

@@ -64,4 +64,9 @@ public class ShiftCountsSource {
             + ", activeInShift=" + activeInShift
             + ")";
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.ShiftCounts بنفس الترتيب
+    public static dev.togo.rider.offlinemap.ShiftCounts.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.ShiftCounts.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

@@ -135,4 +135,9 @@ public class SigningSource {
                     }
                 }, 30, null);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Signing بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Signing clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.Signing();
+    }
 }

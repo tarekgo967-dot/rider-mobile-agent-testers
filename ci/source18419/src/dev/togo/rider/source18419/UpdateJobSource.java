@@ -954,4 +954,9 @@ public class UpdateJobSource {
         }
         return !capabilities.hasCapability(11);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.UpdateJob بنفس الترتيب
+    public static dev.togo.rider.offlinemap.UpdateJob clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.UpdateJob();
+    }
 }

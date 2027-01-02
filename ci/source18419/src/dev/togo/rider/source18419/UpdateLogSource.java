@@ -61,4 +61,9 @@ public class UpdateLogSource {
         Intrinsics.checkNotNullParameter(context, "context");
         return new File(context.getFilesDir(), FILE);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.UpdateLog بنفس الترتيب
+    public static dev.togo.rider.offlinemap.UpdateLog clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.UpdateLog();
+    }
 }

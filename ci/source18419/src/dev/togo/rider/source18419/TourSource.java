@@ -276,4 +276,9 @@ public class TourSource extends FrameLayout {
     private final int dp(float value) {
         return (int) (value * getResources().getDisplayMetrics().density);
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.Tour بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Tour.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.Tour.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

@@ -387,4 +387,9 @@ public class StopPinsSource {
                 paint3);
         return bitmap;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.StopPins بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.StopPins clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.StopPins();
+    }
 }

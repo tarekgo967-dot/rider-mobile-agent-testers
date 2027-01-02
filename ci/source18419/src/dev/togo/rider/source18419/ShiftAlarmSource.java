@@ -200,4 +200,9 @@ public class ShiftAlarmSource {
         Intrinsics.checkNotNullParameter(context, "context");
         apply(context, ShiftAlarmPlan.INSTANCE.plan(state, uid, System.currentTimeMillis()), uid);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.ShiftAlarm بنفس الترتيب
+    public static dev.togo.rider.offlinemap.ShiftAlarm clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.ShiftAlarm();
+    }
 }

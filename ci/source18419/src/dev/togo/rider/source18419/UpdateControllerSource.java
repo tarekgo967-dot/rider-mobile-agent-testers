@@ -698,4 +698,9 @@ public class UpdateControllerSource {
         Log.i(TAG, "update-stop");
         UpdateJob.INSTANCE.removeListener(this.cardListener);
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.UpdateController بنفس الترتيب
+    public static dev.togo.rider.offlinemap.UpdateController.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.UpdateController.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

@@ -73,4 +73,9 @@ public class TypefacesSource {
         Typeface typeface = bold;
         return typeface == null ? regular() : typeface;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Typefaces بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Typefaces clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.Typefaces();
+    }
 }

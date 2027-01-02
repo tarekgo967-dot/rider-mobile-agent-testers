@@ -99,4 +99,10 @@ public class UpdateCardContentSource {
             + ", progress=" + progress
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.UpdateCardContent
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ UpdateCardContentSource(dev.togo.rider.offlinemap.UpdateCardState a0, java.lang.String a1, java.lang.String a2, boolean a3, java.lang.String a4, boolean a5, java.lang.Float a6, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? false : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? true : a5, (mask & 64) != 0 ? null : a6);
+    }
 }

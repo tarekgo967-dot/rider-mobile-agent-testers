@@ -258,4 +258,9 @@ public class UpdatePartsSource {
         }
         return sum;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.UpdateParts بنفس الترتيب
+    public static dev.togo.rider.offlinemap.UpdateParts clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.UpdateParts();
+    }
 }

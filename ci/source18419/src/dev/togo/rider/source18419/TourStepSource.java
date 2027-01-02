@@ -84,4 +84,10 @@ public class TourStepSource {
             + ", menu=" + menu
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.Tour$Step
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ TourStepSource(java.lang.String a0, java.lang.String a1, java.lang.String a2, java.lang.String a3, boolean a4, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? false : a4);
+    }
 }

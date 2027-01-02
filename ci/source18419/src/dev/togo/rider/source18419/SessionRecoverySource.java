@@ -44,4 +44,9 @@ public class SessionRecoverySource {
         Session.INSTANCE.clear(context);
         RiderProfile.INSTANCE.clear(context);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.SessionRecovery بنفس الترتيب
+    public static dev.togo.rider.offlinemap.SessionRecovery clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.SessionRecovery();
+    }
 }

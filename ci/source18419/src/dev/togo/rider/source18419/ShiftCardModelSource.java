@@ -96,4 +96,10 @@ public class ShiftCardModelSource {
             + ", centred=" + centred
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.ShiftCard$Model
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ ShiftCardModelSource(java.lang.String a0, int a1, java.lang.String a2, dev.togo.rider.offlinemap.ShiftCard.Badge a3, dev.togo.rider.offlinemap.ShiftCard.Orders a4, java.lang.String a5, boolean a6, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, (mask & 2) != 0 ? -15656921 : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? "\u064a\u0639\u0645\u0644 \u0627\u0644\u0645\u0646\u0628\u0651\u0647 \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u0641\u062a\u0648\u062d \u0641\u0642\u0637." : a5, (mask & 64) != 0 ? false : a6);
+    }
 }

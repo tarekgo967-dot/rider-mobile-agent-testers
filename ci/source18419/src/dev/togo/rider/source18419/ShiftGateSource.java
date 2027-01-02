@@ -87,4 +87,9 @@ public class ShiftGateSource {
         String str = (text == null || StringsKt.isBlank(text)) ? DEFAULT_START : text;
         return "لا يمكن بدء العمل قبل بداية المناوبة الساعة " + str;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.ShiftGate بنفس الترتيب
+    public static dev.togo.rider.offlinemap.ShiftGate clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.ShiftGate();
+    }
 }

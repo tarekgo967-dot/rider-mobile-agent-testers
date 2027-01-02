@@ -80,4 +80,10 @@ public class ShiftCardBadgeSource {
             + ", pill=" + pill
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.ShiftCard$Badge
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ ShiftCardBadgeSource(java.lang.String a0, int a1, int a2, int a3, boolean a4, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, a3, (mask & 16) != 0 ? false : a4);
+    }
 }

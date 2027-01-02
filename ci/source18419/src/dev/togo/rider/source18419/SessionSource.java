@@ -220,4 +220,9 @@ public class SessionSource {
         Intrinsics.checkNotNullParameter(context, "context");
         return nonEmptyOrNull(prefs(context).getString(TOKEN, null));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Session بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Session clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.Session();
+    }
 }
