@@ -126,26 +126,26 @@ public class HomeOverlaySource extends FrameLayout {
     private View locateView;
     private View menuView;
     private boolean navMode;
-    private Function0<Unit> onBellClick;
-    private Function0<Unit> onBreakEndClick;
-    private Function0<Unit> onBreakStartClick;
-    private Function1<? super String, Unit> onCallClick;
-    private Function0<Unit> onDeliverClick;
-    private Function0<Unit> onEndShift;
-    private Function0<Unit> onHeldClick;
-    private Function0<Unit> onLocateClick;
-    private Function0<Unit> onMenuClick;
-    private Function1<? super String, Unit> onPeekCall;
-    private Function1<? super String, Unit> onPeekNumber;
-    private Function1<? super String, Unit> onPeekRow;
-    private Function1<? super String, Unit> onPeekWhatsApp;
-    private Function0<Unit> onPillClick;
-    private Function0<Unit> onPillLongClick;
-    private Function0<Unit> onRefreshClick;
-    private Function0<Unit> onShareClick;
-    private Function0<Unit> onStartNavClick;
-    private Function0<Unit> onStartWork;
-    private Function0<Unit> onSupportClick;
+    private Function0 onBellClick;
+    private Function0 onBreakEndClick;
+    private Function0 onBreakStartClick;
+    private Function1 onCallClick;
+    private Function0 onDeliverClick;
+    private Function0 onEndShift;
+    private Function0 onHeldClick;
+    private Function0 onLocateClick;
+    private Function0 onMenuClick;
+    private Function1 onPeekCall;
+    private Function1 onPeekNumber;
+    private Function1 onPeekRow;
+    private Function1 onPeekWhatsApp;
+    private Function0 onPillClick;
+    private Function0 onPillLongClick;
+    private Function0 onRefreshClick;
+    private Function0 onShareClick;
+    private Function0 onStartNavClick;
+    private Function0 onStartWork;
+    private Function0 onSupportClick;
 
     private final Lazy ordersArabic500$delegate;
     private final OrdersPeek peek;
@@ -177,7 +177,7 @@ public class HomeOverlaySource extends FrameLayout {
     private final TextView stripButton;
     private final TextView stripText;
     private Runnable toastHide;
-    private Function0<Unit> toastLabelAction;
+    private Function0 toastLabelAction;
     private final TextView toastView;
     private int topInset;
     private final LinearLayout topRow;
@@ -537,19 +537,19 @@ public class HomeOverlaySource extends FrameLayout {
         return (Typeface) this.ordersArabic500$delegate.getValue();
     }
 
-    public final Function0<Unit> getOnMenuClick() {
+    public final Function0 getOnMenuClick() {
         return this.onMenuClick;
     }
 
-    public final void setOnMenuClick(Function0<Unit> function0) {
+    public final void setOnMenuClick(Function0 function0) {
         this.onMenuClick = function0;
     }
 
-    public final Function0<Unit> getOnStartWork() {
+    public final Function0 getOnStartWork() {
         return this.onStartWork;
     }
 
-    public final void setOnStartWork(Function0<Unit> function0) {
+    public final void setOnStartWork(Function0 function0) {
         this.onStartWork = function0;
     }
 
@@ -557,19 +557,19 @@ public class HomeOverlaySource extends FrameLayout {
         this.sheet.setStartWorkBusy(busy);
     }
 
-    public final Function0<Unit> getOnRefreshClick() {
+    public final Function0 getOnRefreshClick() {
         return this.onRefreshClick;
     }
 
-    public final void setOnRefreshClick(Function0<Unit> function0) {
+    public final void setOnRefreshClick(Function0 function0) {
         this.onRefreshClick = function0;
     }
 
-    public final Function0<Unit> getOnLocateClick() {
+    public final Function0 getOnLocateClick() {
         return this.onLocateClick;
     }
 
-    public final void setOnLocateClick(Function0<Unit> function0) {
+    public final void setOnLocateClick(Function0 function0) {
         this.onLocateClick = function0;
     }
 
@@ -603,19 +603,19 @@ public class HomeOverlaySource extends FrameLayout {
                 view.getWidth() + iArr[0], view.getHeight() + iArr[1]);
     }
 
-    public final Function0<Unit> getOnStartNavClick() {
+    public final Function0 getOnStartNavClick() {
         return this.onStartNavClick;
     }
 
-    public final void setOnStartNavClick(Function0<Unit> function0) {
+    public final void setOnStartNavClick(Function0 function0) {
         this.onStartNavClick = function0;
     }
 
-    public final Function0<Unit> getOnBellClick() {
+    public final Function0 getOnBellClick() {
         return this.onBellClick;
     }
 
-    public final void setOnBellClick(Function0<Unit> function0) {
+    public final void setOnBellClick(Function0 function0) {
         this.onBellClick = function0;
     }
 
@@ -684,7 +684,7 @@ public class HomeOverlaySource extends FrameLayout {
         int[] iArr = new int[2];
         int[] iArr2 = new int[2];
         this$0.bellBadge.getLocationOnScreen(iArr);
-        TextView textView = this$0.bellView;
+        View textView = this$0.bellView;
         if (textView == null) {
             textView = this$0.bellBadge;
         }
@@ -693,11 +693,11 @@ public class HomeOverlaySource extends FrameLayout {
         Log.i("RiderOverlay", "bell-badge box=" + i + "," + iArr[1] + " drawn=" + ((int) (i + this$0.bellBadge.getTranslationX())) + "," + ((int) (iArr[1] + this$0.bellBadge.getTranslationY())) + " bell=" + iArr2[0] + "," + iArr2[1] + " tx=" + this$0.bellBadge.getTranslationX() + " ty=" + this$0.bellBadge.getTranslationY());
     }
 
-    public final Function0<Unit> getOnHeldClick() {
+    public final Function0 getOnHeldClick() {
         return this.onHeldClick;
     }
 
-    public final void setOnHeldClick(Function0<Unit> function0) {
+    public final void setOnHeldClick(Function0 function0) {
         this.onHeldClick = function0;
     }
 
@@ -711,27 +711,27 @@ public class HomeOverlaySource extends FrameLayout {
         setEndShiftVisible(on);
     }
 
-    public final Function1<String, Unit> getOnCallClick() {
+    public final Function1 getOnCallClick() {
         return this.onCallClick;
     }
 
-    public final void setOnCallClick(Function1<? super String, Unit> function1) {
+    public final void setOnCallClick(Function1 function1) {
         this.onCallClick = function1;
     }
 
-    public final Function0<Unit> getOnBreakStartClick() {
+    public final Function0 getOnBreakStartClick() {
         return this.onBreakStartClick;
     }
 
-    public final void setOnBreakStartClick(Function0<Unit> function0) {
+    public final void setOnBreakStartClick(Function0 function0) {
         this.onBreakStartClick = function0;
     }
 
-    public final Function0<Unit> getOnBreakEndClick() {
+    public final Function0 getOnBreakEndClick() {
         return this.onBreakEndClick;
     }
 
-    public final void setOnBreakEndClick(Function0<Unit> function0) {
+    public final void setOnBreakEndClick(Function0 function0) {
         this.onBreakEndClick = function0;
     }
 
@@ -888,7 +888,7 @@ public class HomeOverlaySource extends FrameLayout {
         return this.bellBadge;
     }
 
-    public final Pair<String, String> pillCountsForShots$app_release() {
+    public final Pair pillCountsForShots$app_release() {
         return TuplesKt.to(this.pillDone.getText().toString(), this.pillTotal.getText().toString());
     }
 
@@ -935,7 +935,7 @@ public class HomeOverlaySource extends FrameLayout {
         homeOverlay.toast(str, str2, function0);
     }
 
-    public final void toast(String message, String label, Function0<Unit> onLabel) {
+    public final void toast(String message, String label, Function0 onLabel) {
         long j;
         Intrinsics.checkNotNullParameter(message, "message");
         String str = message;
@@ -1047,27 +1047,27 @@ public class HomeOverlaySource extends FrameLayout {
         return Float.valueOf(top / getResources().getDisplayMetrics().density);
     }
 
-    public final Function0<Unit> getOnDeliverClick() {
+    public final Function0 getOnDeliverClick() {
         return this.onDeliverClick;
     }
 
-    public final void setOnDeliverClick(Function0<Unit> function0) {
+    public final void setOnDeliverClick(Function0 function0) {
         this.onDeliverClick = function0;
     }
 
-    public final Function0<Unit> getOnShareClick() {
+    public final Function0 getOnShareClick() {
         return this.onShareClick;
     }
 
-    public final void setOnShareClick(Function0<Unit> function0) {
+    public final void setOnShareClick(Function0 function0) {
         this.onShareClick = function0;
     }
 
-    public final Function0<Unit> getOnSupportClick() {
+    public final Function0 getOnSupportClick() {
         return this.onSupportClick;
     }
 
-    public final void setOnSupportClick(Function0<Unit> function0) {
+    public final void setOnSupportClick(Function0 function0) {
         this.onSupportClick = function0;
     }
 
@@ -1081,17 +1081,17 @@ public class HomeOverlaySource extends FrameLayout {
         homeOverlay.setDeliverVisible(z, str, z2);
     }
 
-    public final Function0<Unit> getOnEndShift() {
+    public final Function0 getOnEndShift() {
         return this.onEndShift;
     }
 
-    public final void setOnEndShift(Function0<Unit> function0) {
+    public final void setOnEndShift(Function0 function0) {
         this.onEndShift = function0;
     }
 
     public static final void endShiftButton$lambda$23$lambda$22(HomeOverlaySource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Function0<Unit> function0 = this$0.onEndShift;
+        Function0 function0 = this$0.onEndShift;
         if (function0 != null) {
             function0.invoke();
         }
@@ -1131,7 +1131,7 @@ public class HomeOverlaySource extends FrameLayout {
 
     public static final void startNav$lambda$26$lambda$25(HomeOverlaySource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Function0<Unit> function0 = this$0.onStartNavClick;
+        Function0 function0 = this$0.onStartNavClick;
         if (function0 != null) {
             function0.invoke();
         }
@@ -1139,13 +1139,13 @@ public class HomeOverlaySource extends FrameLayout {
 
     public static final void heldCard$lambda$29$lambda$28(HomeOverlaySource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Function0<Unit> function0 = this$0.onHeldClick;
+        Function0 function0 = this$0.onHeldClick;
         if (function0 != null) {
             function0.invoke();
         }
     }
 
-    public final void setHeldReturns(List<Pair<String, String>> items) {
+    public final void setHeldReturns(List<Pair> items) {
         Intrinsics.checkNotNullParameter(items, "items");
         this.heldCard.setVisibility((items.isEmpty() || this.navMode) ? 8 : 8);
         if (items.isEmpty()) {
@@ -1171,7 +1171,7 @@ public class HomeOverlaySource extends FrameLayout {
         homeOverlay.setStateStrip(strip, str, str2, function0);
     }
 
-    public final void setStateStrip(final HomeOverlay.Strip kind, String message, final String action, final Function0<Unit> onAction) {
+    public final void setStateStrip(final HomeOverlay.Strip kind, String message, final String action, final Function0 onAction) {
         Intrinsics.checkNotNullParameter(kind, "kind");
         Intrinsics.checkNotNullParameter(message, "message");
         this.stripText.setText(message);
@@ -1220,51 +1220,51 @@ public class HomeOverlaySource extends FrameLayout {
         return this.stripButton;
     }
 
-    public final Function0<Unit> getOnPillClick() {
+    public final Function0 getOnPillClick() {
         return this.onPillClick;
     }
 
-    public final void setOnPillClick(Function0<Unit> function0) {
+    public final void setOnPillClick(Function0 function0) {
         this.onPillClick = function0;
     }
 
-    public final Function0<Unit> getOnPillLongClick() {
+    public final Function0 getOnPillLongClick() {
         return this.onPillLongClick;
     }
 
-    public final void setOnPillLongClick(Function0<Unit> function0) {
+    public final void setOnPillLongClick(Function0 function0) {
         this.onPillLongClick = function0;
     }
 
-    public final Function1<String, Unit> getOnPeekRow() {
+    public final Function1 getOnPeekRow() {
         return this.onPeekRow;
     }
 
-    public final void setOnPeekRow(Function1<? super String, Unit> function1) {
+    public final void setOnPeekRow(Function1 function1) {
         this.onPeekRow = function1;
     }
 
-    public final Function1<String, Unit> getOnPeekNumber() {
+    public final Function1 getOnPeekNumber() {
         return this.onPeekNumber;
     }
 
-    public final void setOnPeekNumber(Function1<? super String, Unit> function1) {
+    public final void setOnPeekNumber(Function1 function1) {
         this.onPeekNumber = function1;
     }
 
-    public final Function1<String, Unit> getOnPeekCall() {
+    public final Function1 getOnPeekCall() {
         return this.onPeekCall;
     }
 
-    public final void setOnPeekCall(Function1<? super String, Unit> function1) {
+    public final void setOnPeekCall(Function1 function1) {
         this.onPeekCall = function1;
     }
 
-    public final Function1<String, Unit> getOnPeekWhatsApp() {
+    public final Function1 getOnPeekWhatsApp() {
         return this.onPeekWhatsApp;
     }
 
-    public final void setOnPeekWhatsApp(Function1<? super String, Unit> function1) {
+    public final void setOnPeekWhatsApp(Function1 function1) {
         this.onPeekWhatsApp = function1;
     }
 
@@ -1430,7 +1430,7 @@ public class HomeOverlaySource extends FrameLayout {
         return gradientDrawable;
     }
 
-    private final View iconButton(int res, final Function0<Unit> onClick, int pad) {
+    private final View iconButton(int res, final Function0 onClick, int pad) {
         ImageView imageView = new ImageView(getContext());
         imageView.setImageResource(res);
         imageView.setColorFilter(INK);
@@ -1529,7 +1529,8 @@ public class HomeOverlaySource extends FrameLayout {
         this.pillRow.setOrientation(0);
         this.pillRow.setLayoutDirection(1);
         this.pillRow.setGravity(17);
-        for (TextView textView2 : CollectionsKt.listOf((Object[]) new TextView[]{this.pillDone, this.pillOf, this.pillTotal})) {
+        for (Object item : CollectionsKt.listOf((Object[]) new TextView[]{this.pillDone, this.pillOf, this.pillTotal})) {
+            TextView textView2 = (TextView) item;
             textView2.setGravity(16);
             textView2.setIncludeFontPadding(false);
         }
@@ -1595,7 +1596,7 @@ public class HomeOverlaySource extends FrameLayout {
     public static final boolean buildPill$lambda$74(HomeOverlaySource this$0, View view) {
         OrderCard.showFirst(view.getContext());
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Function0<Unit> function0 = this$0.onPillLongClick;
+        Function0 function0 = this$0.onPillLongClick;
         if (function0 == null) {
             return false;
         }
@@ -1607,7 +1608,7 @@ public class HomeOverlaySource extends FrameLayout {
     public static final void buildPill$lambda$75(HomeOverlaySource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Log.i("RiderOrdersPeek", "peek-toggle from=pill");
-        Function0<Unit> function0 = this$0.onPillClick;
+        Function0 function0 = this$0.onPillClick;
         if (function0 != null) {
             function0.invoke();
         }
@@ -1696,7 +1697,7 @@ public class HomeOverlaySource extends FrameLayout {
 
     public static final void buildLocate$lambda$78$lambda$77(HomeOverlaySource this$0, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Function0<Unit> function0 = this$0.onLocateClick;
+        Function0 function0 = this$0.onLocateClick;
         if (function0 != null) {
             function0.invoke();
         }
@@ -1808,6 +1809,11 @@ public class HomeOverlaySource extends FrameLayout {
         this.pillText.setText("\u200f" + valueOf + " من " + valueOf2);
         this.pillBar.setProgress(counts.getPercent());
         this.peek.setProgress(counts.getPercent());
+    }
+
+    public static final void iconButton$lambda$58$lambda$57(
+            Function0 onClick, View view) {
+        onClick.invoke();
     }
 
     public static void $r8$lambda$6hbZoekHZN4BURZvXy3fkvQUiqU(
