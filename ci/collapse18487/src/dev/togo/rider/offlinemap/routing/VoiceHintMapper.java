@@ -299,7 +299,7 @@ public final class VoiceHintMapper {
     static dev.togo.rider.offlinemap.routing.Maneuver mapInner$default(dev.togo.rider.offlinemap.routing.VoiceHintMapper a0, java.lang.String a1, int a2, java.lang.Double a3, int a4, java.lang.Object a5) {
         int p4 = a4 & 0x4;
         if (p4 != 0) a3 = null;
-        dev.togo.rider.offlinemap.routing.Maneuver p0 = mapInner(a1, a2, a3);
+        dev.togo.rider.offlinemap.routing.Maneuver p0 = a0.mapInner(a1, a2, a3);
         return p0;
     }
 }

@@ -587,7 +587,7 @@ public final class MainActivityDeliverySource {
         ArrayList arrayList = new ArrayList();
         int i3 = 0;
         int i4 = 0;
-        for (OrdersPage.Order order : MainActivity.access$getStopOrders$p(self)) {
+        for (OrdersPage.Order order : (java.util.List<OrdersPage.Order>) MainActivity.access$getStopOrders$p(self)) {
             if (!order.getDone()) {
                 i4++;
                 Pair<String, String> pair = routeTravel.get(order.getId());

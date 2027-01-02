@@ -2500,9 +2500,6 @@ public final class MapSheet extends LinearLayout {
         }
 
         @Override
-
-
-        @Override
         protected void onDraw(Canvas canvas) {
             Intrinsics.checkNotNullParameter(canvas, "canvas");
             if (this.trimTop <= 0) {
@@ -2556,7 +2553,14 @@ public final class MapSheet extends LinearLayout {
         }
 
         @Override
-
+        public void onClick(View view) {
+            if (!this.isPhone) { copyNumber(); return; }
+            try {
+                this.ctx.startActivity(new android.content.Intent(
+                        "android.intent.action.DIAL",
+                        android.net.Uri.parse("tel:" + this.num.replaceAll("[^0-9+]", ""))));
+            } catch (Exception e) { copyNumber(); }
+        }
 
         @Override
         public void updateDrawState(TextPaint textPaint) {

@@ -161,7 +161,7 @@ public final class PartialView implements TextWatcher {
         calc();
     }
 
-    static EditText input(Context context, LinearLayout parent, boolean numeric) {
+    public static EditText input(Context context, LinearLayout parent, boolean numeric) {
         EditText edit = new EditText(context);
         if (numeric) edit.setInputType(0x2002);
         LinearLayout.LayoutParams lp = Ui102View.lp(-1, -2);
@@ -170,7 +170,7 @@ public final class PartialView implements TextWatcher {
         return edit;
     }
 
-    static void label(Context context, LinearLayout parent, String text) {
+    public static void label(Context context, LinearLayout parent, String text) {
         TextView view = Ui102View.tv(context, text, 14f, -0xeee7d9, false, null);
         LinearLayout.LayoutParams lp = Ui102View.lp(-1, -2);
         lp.topMargin = Ui102View.dp(context, 12);
@@ -212,7 +212,7 @@ public final class PartialView implements TextWatcher {
         }
     }
 
-    static String shipText() {
+    public static String shipText() {
         if (Partial102.hasShipping) return money(Partial102.shippingMinor);
         return "غير متحقق";
     }

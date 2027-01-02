@@ -207,11 +207,11 @@ public class Units18483Test {
                 "NavState follow/headingUp true defaults");
         ok(Double.isNaN(ns.getDistanceToManeuver()),
                 "NavState NaN default");
-        eq(dev.togo.rider.offlinemap.NextShift.clinit18483Zone().getID(), "Africa/Cairo",
+        eq(dev.togo.rider.offlinemap.NextShift.access$getZone$cp().getID(), "Africa/Cairo",
                 "NextShift zone");
-        eq(dev.togo.rider.offlinemap.NextShift.clinit18483Locale().toLanguageTag(),
+        eq(dev.togo.rider.offlinemap.NextShift.access$getLocale$cp().toLanguageTag(),
                 "ar-EG-u-nu-latn", "NextShift locale");
-        ok(Arrays.equals(dev.togo.rider.offlinemap.WayNameIndex.clinit18483Zooms(),
+        ok(Arrays.equals(dev.togo.rider.offlinemap.WayNameIndex.access$getZOOMS$cp(),
                 new int[] {16, 15, 14}), "WayNameIndex ZOOMS");
         ok(dev.togo.rider.offlinemap.MapSheetOrder$WhenMappings.$EnumSwitchMapping$0[
                 dev.togo.rider.offlinemap.MapSheetOrder.Card.BREAK
@@ -220,10 +220,10 @@ public class Units18483Test {
                 dev.togo.rider.offlinemap.routing.ManeuverType.DEPART
                 .ordinal()] == 1, "NavFormat WhenMappings DEPART=1");
         dev.togo.rider.offlinemap.Movements.MutableDelivery md =
-                new dev.togo.rider.offlinemap.Movements.MutableDelivery("o1", "r1") { };
+                new dev.togo.rider.offlinemap.Movements.MutableDelivery("o1", "r1");
         eq(md.at, "", "MutableDelivery at empty");
         eq(md.orderId, "o1", "MutableDelivery orderId");
-        dev.togo.rider.offlinemap.Safe114$1 sf = new dev.togo.rider.offlinemap.Safe114$1(3, 4) { };
+        dev.togo.rider.offlinemap.Safe114$1 sf = new dev.togo.rider.offlinemap.Safe114$1(3, 4);
         ok(sf.baseTop == 3 && sf.baseBottom == 4, "Safe1141 fields");
         System.out.println("Units18483Test OK " + n);
     }

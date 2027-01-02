@@ -1169,6 +1169,11 @@ public final class WalletPage extends FrameLayout {
         }
 
         public final String getFrom() { return from; }
+        public final String component1() { return from; }
+        public final String component2() { return to; }
+        public final Long component3() { return income; }
+        public final Long component4() { return bonus; }
+        public final Long component5() { return paidOut; }
 
         public final String getTo() { return to; }
 

@@ -9,7 +9,7 @@ public final class Safe114$1 implements android.view.View.OnApplyWindowInsetsLis
     public final int baseTop;
     public final int baseBottom;
 
-    Safe114$1(int baseTop, int baseBottom) {
+    public Safe114$1(int baseTop, int baseBottom) {
         this.baseTop = baseTop;
         this.baseBottom = baseBottom;
     }

@@ -331,6 +331,17 @@ public final class Movements {
             this.reference = reference;
             this.at = "";
         }
+        public final String getOrderId() { return orderId; }
+        public final String getReference() { return reference; }
+        public final String getAt() { return at; }
+        public final void setAt(String at) {
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(at, "<set-?>");
+            this.at = at;
+        }
+        public final long getCollected() { return collected; }
+        public final void setCollected(long collected) { this.collected = collected; }
+        public final long getWage() { return wage; }
+        public final void setWage(long wage) { this.wage = wage; }
         // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
 
 

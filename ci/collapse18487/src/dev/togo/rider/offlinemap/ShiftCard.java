@@ -258,10 +258,7 @@ public final class ShiftCard extends LinearLayout {
         return n + " دقيقة";
     }
     // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-    static android.widget.TextView t$default(dev.togo.rider.offlinemap.ShiftCard a0, float a1, int a2, boolean a3, int a4, java.lang.Object a5) {
-        android.widget.TextView p0 = t$default((dev.togo.rider.offlinemap.ShiftCard) a0, a1, a2, a3, a4, a5);
-        return p0;
-    }
+
     public static final class Badge {
 
         protected final String text;

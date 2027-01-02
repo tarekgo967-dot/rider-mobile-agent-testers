@@ -371,10 +371,7 @@ public final class LocalTileArchive implements Closeable {
             dev.togo.rider.offlinemap.LocalTileArchive.Opened p0 = a0.openAsset(a1);
             return p0;
         }
-        private final dev.togo.rider.offlinemap.LocalTileArchive.Opened openAsset(android.content.res.AssetManager a0) {
-            dev.togo.rider.offlinemap.LocalTileArchive.Opened v0 = dev.togo.rider.source18419.RemainingSmall18482Source.LocalTileArchiveCompanionSmall.openAsset(this, a0);
-            return v0;
-        }
+
     }
     public static final class Opened {
 
@@ -428,6 +425,7 @@ public final class LocalTileArchive implements Closeable {
         }
 
 
+        public final long getOffset() { return offset; }
         public final long component1() { return offset; }
         public final byte[] getData() { return data; }
         public final byte[] component2() { return data; }

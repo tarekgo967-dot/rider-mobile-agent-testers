@@ -12,7 +12,6 @@ import dev.togo.rider.offlinemap.UpdateRelease;
 import dev.togo.rider.offlinemap.WalletPage;
 import dev.togo.rider.offlinemap.OrdersPage.Adjustment;
 import dev.togo.rider.offlinemap.Assignments.Result;
-import dev.togo.rider.offlinemap.MapDownload.Result;
 import dev.togo.rider.offlinemap.MapSheetOrder.Facts;
 import dev.togo.rider.offlinemap.PartPlan.Part;
 import dev.togo.rider.offlinemap.ProfileData;
