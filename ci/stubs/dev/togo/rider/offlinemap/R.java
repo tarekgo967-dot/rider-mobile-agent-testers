@@ -15,6 +15,9 @@ public final class R {
         public static int ic_back;
         public static int ic_about;
         public static int ic_bell;
+        public static int ic_chevron_down;
+        public static int ic_autorenew;
+        public static int ic_menu;
         public static int ic_trip_cancel;
         public static int ic_trip_postpone;
         public static int ic_trip_partial_return;
