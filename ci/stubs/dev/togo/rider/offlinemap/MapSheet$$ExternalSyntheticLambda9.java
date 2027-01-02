@@ -7,5 +7,4 @@ public final class MapSheet$$ExternalSyntheticLambda9
     public MapSheet$$ExternalSyntheticLambda9(MapSheet sheet) {
         super(sheet);
     }
-            android.animation.ValueAnimator animator) {}
 }
