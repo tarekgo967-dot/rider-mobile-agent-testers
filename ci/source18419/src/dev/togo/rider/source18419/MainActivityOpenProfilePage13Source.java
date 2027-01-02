@@ -1,6 +1,7 @@
 package dev.togo.rider.source18419;
 
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.util.Log;
 import dev.togo.rider.offlinemap.MainActivity;
 import dev.togo.rider.offlinemap.MainActivity$openProfile$page$1$3$$ExternalSyntheticLambda0;
