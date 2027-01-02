@@ -72,7 +72,7 @@ public final class MainActivitySupportSource {
         new Thread(new MainActivity$$ExternalSyntheticLambda43(self, supportPage)).start();
     }
 
-    public static void loadSupportState$lambda$44(MainActivity this$0, SupportPage page) {
+    public static void loadSupportState$lambda$44(MainActivity this$0, SupportPage page) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(page, "$page");
         MainActivity mainActivity = this$0;
