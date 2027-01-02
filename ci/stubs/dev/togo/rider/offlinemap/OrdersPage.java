@@ -52,4 +52,11 @@ public class OrdersPage extends dev.togo.rider.source18419.OrdersPageSource {
                 zc, ls, nb, bld, apt, det, phone, dm, pay, adj, wh, ver, last);
         }
     }
+
+    // 18472 stub تجميع: render$default الحقيقية في غلاف smali
+    public static void render$default(OrdersPage p, java.util.List orders,
+            Filter filter, String q, java.util.Calendar date,
+            java.util.Map counts, String error, java.util.List admin,
+            int page, java.util.List a, java.util.Map b,
+            java.util.Map c, java.util.List log, int mask, Object o) {}
 }

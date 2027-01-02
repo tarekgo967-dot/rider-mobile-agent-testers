@@ -5,6 +5,9 @@ import org.json.JSONObject;
  * 18433: WalletPage في smali غلاف يرث WalletView؛ Companion/Entry/Period
  * باقية smali، وSummary من 18439 غلاف يرث WalletSummarySource. */
 public class WalletPage {
+    // 18472 stub تجميع: الجسم الحقيقي في WalletView والغلاف
+    public void close() {}
+    public Period getCurrentPeriod() { return Period.TODAY; }
     public static final Companion Companion = new Companion(null);
     /** Stub تجميع: الغلاف الحقيقي يرث WalletPageCompanionSource (18454). */
     public static final class Companion

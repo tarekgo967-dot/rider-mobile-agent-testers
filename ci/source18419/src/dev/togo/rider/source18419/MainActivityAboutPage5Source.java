@@ -1,0 +1,25 @@
+package dev.togo.rider.source18419;
+
+import dev.togo.rider.offlinemap.MainActivity;
+import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Lambda;
+
+/** 18472: نقل MainActivity$aboutPage$5 حرفيًا (مجموعة صفحات MainActivity)؛
+ * الغلاف بنفس الاسم رُفع علمه وكونستركتوره إلى public فقط،
+ * وحقول الالتقاط public لعبور الباكدجة، ووصول الرئيسي عبر
+ * access$ العامة كما smali الأصلي. */
+public class MainActivityAboutPage5Source extends Lambda implements Function0 {
+    public final MainActivity this$0;
+
+    protected MainActivityAboutPage5Source(MainActivity this$0) {
+        super(0);
+        this.this$0 = this$0;
+    }
+
+    @Override
+    public final Object invoke() {
+        MainActivity.access$startTour(this.this$0);
+        return Unit.INSTANCE;
+    }
+}
