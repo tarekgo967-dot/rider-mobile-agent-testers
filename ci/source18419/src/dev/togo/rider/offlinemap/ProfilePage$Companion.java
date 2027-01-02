@@ -8,7 +8,7 @@ import dev.togo.rider.offlinemap.ProfilePage;
  * مترجم؛ الغلاف بنفس التوقيعات والكونستركتورين.
  */
 public final class ProfilePage$Companion {
-    private ProfilePage$Companion( {
+    private ProfilePage$Companion() {
     }
 
     public final int getAVATAR_BG() {

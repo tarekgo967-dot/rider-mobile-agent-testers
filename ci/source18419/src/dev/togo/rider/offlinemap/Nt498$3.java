@@ -13,7 +13,7 @@ import dev.togo.rider.offlinemap.Nt498;
 public class Nt498$3 implements Runnable {
     protected final String val$id;
 
-    public Nt498$3(String val$id {
+    public Nt498$3(String val$id) {
         this.val$id = val$id;
     }
 

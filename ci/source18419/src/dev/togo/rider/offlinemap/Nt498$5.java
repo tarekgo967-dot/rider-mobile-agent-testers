@@ -25,7 +25,7 @@ public class Nt498$5 implements Runnable {
     protected final boolean val$loud;
     protected final NotificationCenter.Item val$n;
 
-    public Nt498$5(String val$key, NotificationCenter.Item val$n, String val$ev, boolean val$loud, Nt498$Cb val$done {
+    public Nt498$5(String val$key, NotificationCenter.Item val$n, String val$ev, boolean val$loud, Nt498$Cb val$done) {
         this.val$key = val$key;
         this.val$n = val$n;
         this.val$ev = val$ev;

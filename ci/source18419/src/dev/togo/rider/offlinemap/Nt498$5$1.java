@@ -15,7 +15,7 @@ public class Nt498$5$1 implements Runnable {
     protected final Nt498$5 this$0;
     protected final boolean val$g;
 
-    public Nt498$5$1(Nt498$5 this$0, boolean val$g {
+    public Nt498$5$1(Nt498$5 this$0, boolean val$g) {
         this.this$0 = this$0;
         this.val$g = val$g;
     }

@@ -14,7 +14,7 @@ import org.json.JSONObject;
  * الكامل في classes5.dex وغلاف Companion يرث هذا السورس.
  */
 public final class WalletPage$Companion {
-    private WalletPage$Companion( {
+    private WalletPage$Companion() {
     }
 
     private static final Long parse$money(JSONObject json, String key) {

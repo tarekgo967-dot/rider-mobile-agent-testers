@@ -14,7 +14,7 @@ import dev.togo.rider.offlinemap.Nt498$Cb;
 public class Nt498$13 implements Nt498$Cb {
     protected final NotificationCenter.Item val$n;
 
-    public Nt498$13(NotificationCenter.Item val$n {
+    public Nt498$13(NotificationCenter.Item val$n) {
         this.val$n = val$n;
     }
 

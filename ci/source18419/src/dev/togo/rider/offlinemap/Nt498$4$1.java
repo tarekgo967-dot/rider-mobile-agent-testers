@@ -14,7 +14,7 @@ import dev.togo.rider.offlinemap.Nt498$4;
 public class Nt498$4$1 implements Runnable {
     protected final Nt498$4 this$0;
 
-    public Nt498$4$1(Nt498$4 this$0 {
+    public Nt498$4$1(Nt498$4 this$0) {
         this.this$0 = this$0;
     }
 

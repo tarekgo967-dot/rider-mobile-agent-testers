@@ -13,7 +13,7 @@ import android.view.ViewOutlineProvider;
  * أخرى). الرئيسي Nt498 لا ينقل في هذا البناء. */
 public class Nt498$8 extends ViewOutlineProvider {
 
-    public Nt498$8( {
+    public Nt498$8() {
     }
 
     @Override

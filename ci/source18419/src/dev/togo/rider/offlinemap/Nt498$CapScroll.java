@@ -14,7 +14,7 @@ import android.widget.ScrollView;
 public class Nt498$CapScroll extends ScrollView {
     public int capPx;
 
-    public Nt498$CapScroll(Context context {
+    public Nt498$CapScroll(Context context) {
         super(context);
         this.capPx = Integer.MAX_VALUE;
     }

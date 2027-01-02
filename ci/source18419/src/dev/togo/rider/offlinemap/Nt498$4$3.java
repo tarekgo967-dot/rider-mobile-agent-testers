@@ -15,7 +15,7 @@ import java.util.Comparator;
 public class Nt498$4$3 implements Comparator<NotificationCenter.Item> {
     protected final Nt498$4 this$0;
 
-    public Nt498$4$3(Nt498$4 this$0 {
+    public Nt498$4$3(Nt498$4 this$0) {
         this.this$0 = this$0;
     }
 

@@ -15,7 +15,7 @@ import dev.togo.rider.offlinemap.Nt498;
 public class Nt498$12 implements View.OnClickListener {
     protected final NotificationCenter.Item val$n;
 
-    public Nt498$12(NotificationCenter.Item val$n {
+    public Nt498$12(NotificationCenter.Item val$n) {
         this.val$n = val$n;
     }
 

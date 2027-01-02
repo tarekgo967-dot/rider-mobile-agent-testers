@@ -16,7 +16,7 @@ import java.util.Iterator;
  * أخرى). الرئيسي Nt498 لا ينقل في هذا البناء. */
 public class Nt498$10 implements View.OnClickListener {
 
-    public Nt498$10( {
+    public Nt498$10() {
     }
 
     @Override

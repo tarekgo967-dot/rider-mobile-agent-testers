@@ -14,7 +14,7 @@ import dev.togo.rider.offlinemap.Nt498;
 public class Nt498$14 implements Runnable {
     protected final NotificationPanel val$box;
 
-    public Nt498$14(NotificationPanel val$box {
+    public Nt498$14(NotificationPanel val$box) {
         this.val$box = val$box;
     }
 

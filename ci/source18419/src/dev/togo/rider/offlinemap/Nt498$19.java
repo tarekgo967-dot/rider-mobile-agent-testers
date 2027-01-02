@@ -17,7 +17,7 @@ public class Nt498$19 implements View.OnClickListener {
     // حتى يتجمع الكود الميت. قراره لطارق.
     protected NotificationCenter.Item val$n;
 
-    public Nt498$19( {
+    public Nt498$19() {
     }
 
     @Override

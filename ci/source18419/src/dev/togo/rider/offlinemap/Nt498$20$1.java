@@ -15,7 +15,7 @@ import dev.togo.rider.offlinemap.Nt498$Cb;
 public class Nt498$20$1 implements Nt498$Cb {
     protected final Nt498$20 this$0;
 
-    public Nt498$20$1(Nt498$20 this$0 {
+    public Nt498$20$1(Nt498$20 this$0) {
         this.this$0 = this$0;
     }
 

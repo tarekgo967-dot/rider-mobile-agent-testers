@@ -15,7 +15,7 @@ public class Nt498$4$2 implements Runnable {
     protected final Nt498$4 this$0;
     protected final String val$err;
 
-    public Nt498$4$2(Nt498$4 this$0, String val$err {
+    public Nt498$4$2(Nt498$4 this$0, String val$err) {
         this.this$0 = this$0;
         this.val$err = val$err;
     }

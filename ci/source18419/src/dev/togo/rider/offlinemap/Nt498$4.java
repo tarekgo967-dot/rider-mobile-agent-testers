@@ -25,7 +25,7 @@ import java.util.List;
  * أخرى). الرئيسي Nt498 لا ينقل في هذا البناء. */
 public class Nt498$4 implements Runnable {
 
-    public Nt498$4( {
+    public Nt498$4() {
     }
 
     @Override

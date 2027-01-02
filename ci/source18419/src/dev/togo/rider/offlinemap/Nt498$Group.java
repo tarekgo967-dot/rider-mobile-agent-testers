@@ -17,6 +17,6 @@ public class Nt498$Group {
     public List all = new ArrayList();
     public NotificationCenter.Item n;
 
-    public Nt498$Group( {
+    public Nt498$Group() {
     }
 }

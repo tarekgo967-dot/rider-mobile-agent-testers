@@ -15,7 +15,7 @@ import dev.togo.rider.offlinemap.Nt498$16$1;
 public class Nt498$16 implements View.OnClickListener {
     protected final TextView val$okBtn;
 
-    public Nt498$16(TextView val$okBtn {
+    public Nt498$16(TextView val$okBtn) {
         this.val$okBtn = val$okBtn;
     }
 

@@ -20,7 +20,7 @@ public class Nt498$7 implements Nt498$Cb {
     protected final int val$mi;
     protected final boolean val$okSoFar;
 
-    public Nt498$7(List val$grp, String[] val$evs, int val$mi, boolean val$loud, Nt498$Cb val$done, int val$ei, boolean val$okSoFar {
+    public Nt498$7(List val$grp, String[] val$evs, int val$mi, boolean val$loud, Nt498$Cb val$done, int val$ei, boolean val$okSoFar) {
         this.val$grp = val$grp;
         this.val$evs = val$evs;
         this.val$mi = val$mi;

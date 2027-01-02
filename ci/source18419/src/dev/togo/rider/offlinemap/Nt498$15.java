@@ -17,7 +17,7 @@ public class Nt498$15 implements View.OnClickListener {
     // أبدًا حتى يتجمع الكود الميت. قراره لطارق.
     protected TextView val$okBtn;
 
-    public Nt498$15( {
+    public Nt498$15() {
     }
 
     @Override
