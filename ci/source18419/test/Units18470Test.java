@@ -121,49 +121,49 @@ public class Units18470Test {
                 MapSheetExternalSyntheticLambda2Source.class, "f$1")
                 .getModifiers()), "lambda2 f$1 final");
         // لامبدات شرطة: السورس بلا واجهة والغلاف ينفذها
-        ok(!android.view.View.OnClickListener.class.isAssignableFrom(
+        ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheetExternalSyntheticLambda0Source.class),
-           "lambda0 source no iface (hyphen body in wrapper)");
+           "lambda0 source iface (18482) (hyphen body in wrapper)");
         ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheet$$ExternalSyntheticLambda0.class),
            "lambda0 wrapper implements OnClickListener");
-        ok(!android.view.View.OnClickListener.class.isAssignableFrom(
+        ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheetExternalSyntheticLambda6Source.class),
-           "lambda6 source no iface (hyphen body in wrapper)");
+           "lambda6 source iface (18482) (hyphen body in wrapper)");
         ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheet$$ExternalSyntheticLambda6.class),
            "lambda6 wrapper implements OnClickListener");
-        ok(!android.view.View.OnClickListener.class.isAssignableFrom(
+        ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheetExternalSyntheticLambda8Source.class),
-           "lambda8 source no iface (hyphen body in wrapper)");
+           "lambda8 source iface (18482) (hyphen body in wrapper)");
         ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheet$$ExternalSyntheticLambda8.class),
            "lambda8 wrapper implements OnClickListener");
-        ok(!android.view.View.OnClickListener.class.isAssignableFrom(
+        ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheetExternalSyntheticLambda11Source.class),
-           "lambda11 source no iface (hyphen body in wrapper)");
+           "lambda11 source iface (18482) (hyphen body in wrapper)");
         ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheet$$ExternalSyntheticLambda11.class),
            "lambda11 wrapper implements OnClickListener");
-        ok(!android.view.View.OnClickListener.class.isAssignableFrom(
+        ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheetExternalSyntheticLambda14Source.class),
-           "lambda14 source no iface (hyphen body in wrapper)");
+           "lambda14 source iface (18482) (hyphen body in wrapper)");
         ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheet$$ExternalSyntheticLambda14.class),
            "lambda14 wrapper implements OnClickListener");
-        ok(!android.view.View.OnClickListener.class.isAssignableFrom(
+        ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheetExternalSyntheticLambda7Source.class),
-           "lambda7 source no iface");
+           "lambda7 source iface (18482)");
         ok(android.view.View.OnClickListener.class.isAssignableFrom(
                 MapSheet$$ExternalSyntheticLambda7.class),
            "lambda7 wrapper OnClickListener");
         ok(field(MapSheetExternalSyntheticLambda7Source.class, "f$0")
                 .getType() == kotlin.jvm.functions.Function0.class,
            "lambda7 f$0 Function0");
-        ok(!android.animation.ValueAnimator.AnimatorUpdateListener.class
+        ok(android.animation.ValueAnimator.AnimatorUpdateListener.class
                 .isAssignableFrom(
                         MapSheetExternalSyntheticLambda9Source.class),
-           "lambda9 source no iface");
+           "lambda9 source iface (18482)");
         ok(android.animation.ValueAnimator.AnimatorUpdateListener.class
                 .isAssignableFrom(MapSheet$$ExternalSyntheticLambda9.class),
            "lambda9 wrapper AnimatorUpdateListener");
