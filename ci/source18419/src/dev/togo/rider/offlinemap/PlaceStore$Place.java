@@ -1,0 +1,57 @@
+package dev.togo.rider.offlinemap;
+
+import dev.togo.rider.offlinemap.PlaceStore;
+import kotlin.jvm.internal.Intrinsics;
+
+/**
+ * 18440: نقل وحدة PlaceStore$Place (data class) كاملة من smali إلى سورس
+ * Java مترجم، تكافؤ سطر بسطر: 2 حقلًا بترتيبها، فحوص
+ * Intrinsics على لا شيء، copy/copy$default بنفس بتات
+ * الماسك، equals/hashCode/toString بنفس الترتيب والنصوص.
+ * PlaceStore$Place في smali غلاف يرث PlaceStore$Place.
+ */
+public final class PlaceStore$Place {
+    protected final double lat;
+    protected final double lng;
+
+    public PlaceStore$Place(double lat, double lng {
+        this.lat = lat;
+        this.lng = lng;
+    }
+
+    public final double getLat() { return lat; }
+    public final double component1() { return lat; }
+    public final double getLng() { return lng; }
+    public final double component2() { return lng; }
+    public final PlaceStore$Place copy(double lat, double lng) {
+        return new PlaceStore$Place(lat, lng);
+    }
+
+    public static PlaceStore$Place copy$default(PlaceStore$Place self, double lat, double lng,
+            int mask, Object marker) {
+        if ((mask & 1) != 0) lat = self.lat;
+        if ((mask & 2) != 0) lng = self.lng;
+        return self.copy(lat, lng);
+    }
+
+    @Override public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof PlaceStore$Place)) return false;
+        PlaceStore$Place o = (PlaceStore$Place) other;
+        if (Double.compare(lat, o.lat) != 0) return false;
+        if (Double.compare(lng, o.lng) != 0) return false;
+        return true;
+    }
+
+    @Override public int hashCode() {
+        int result = Double.hashCode(lat);
+        result = result * 31 + Double.hashCode(lng);
+        return result;
+    }
+
+    @Override public String toString() {
+        return "Place(lat=" + lat
+            + ", lng=" + lng
+            + ")";
+    }
+}
