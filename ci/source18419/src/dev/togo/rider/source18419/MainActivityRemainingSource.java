@@ -333,7 +333,7 @@ public final class MainActivityRemainingSource {
         Stations106.confirm((Context) self, "تغيير الوجهة", "الذهاب إلى " + clean + " أولًا؟", new MainActivity$$ExternalSyntheticLambda45(self, order, clean, id));
     }
 
-    public static void pickStopFromPeek$lambda$171(MainActivity mainActivity, OrdersPage.Order order, String str, String str2, DialogInterface dialogInterface, int i) {
+    public static void pickStopFromPeek$lambda$171(MainActivity mainActivity, OrdersPage.Order order, String str, String str2, DialogInterface dialogInterface, int i) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(mainActivity, "this$0");
         Intrinsics.checkNotNullParameter(order, "$order");
         Intrinsics.checkNotNullParameter(str, "$who");
@@ -459,7 +459,7 @@ public final class MainActivityRemainingSource {
         homeOverlay.showShiftCard();
     }
 
-    public static void renderStops(MainActivity self, org.maplibre.android.maps.Style style) {
+    public static void renderStops(MainActivity self, org.maplibre.android.maps.Style style) throws org.json.JSONException {
         MapLibreMap mapLibreMap = MainActivity.access$getMapRef$p(self);
         if (mapLibreMap == null) {
             return;
@@ -467,7 +467,7 @@ public final class MainActivityRemainingSource {
         StopPins.INSTANCE.install(mapLibreMap, style, OrderStops.INSTANCE.of(MainActivity.access$getStopOrders$p(self)), self.getResources().getDisplayMetrics().density, Typefaces.INSTANCE.bold(), new MainActivity$renderStops$1(self), new MainActivity$renderStops$2(self));
     }
 
-    public static void reorderStopOrders(MainActivity self, String str) {
+    public static void reorderStopOrders(MainActivity self, String str) throws org.json.JSONException {
         Style style;
         Capsule498.setPicked(str);
         List<OrdersPage.Order> list = MainActivity.access$getStopOrders$p(self);

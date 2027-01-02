@@ -343,7 +343,7 @@ public final class MainActivityStartMapSource {
         MainActivityNavSource.applyMapCreditMargins(mainActivity);
     }
 
-    public static void startMap$lambda$40$lambda$39(MainActivity mainActivity, org.maplibre.android.maps.MapLibreMap mapLibreMap, HomeOverlay homeOverlay, LocationDot locationDot, org.maplibre.android.maps.Style style) {
+    public static void startMap$lambda$40$lambda$39(MainActivity mainActivity, org.maplibre.android.maps.MapLibreMap mapLibreMap, HomeOverlay homeOverlay, LocationDot locationDot, org.maplibre.android.maps.Style style) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(mainActivity, "this$0");
         Intrinsics.checkNotNullParameter(mapLibreMap, "$map");
         Intrinsics.checkNotNullParameter(homeOverlay, "$homeOverlay");
