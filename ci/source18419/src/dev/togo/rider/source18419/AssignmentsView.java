@@ -41,15 +41,15 @@ public final class AssignmentsView {
         return isBlank(v) ? null : v;
     }
 
-    public static void applyDeliveryDate(OrdersPage.Order order) {
+    public static void applyDeliveryDate(OrdersPage$Order order) {
         order.deliveryDate = Assignments.pendingDeliveryDate;
     }
 
-    public static void applyInvoiceNo(OrdersPage.Order order) {
+    public static void applyInvoiceNo(OrdersPage$Order order) {
         order.invoiceNo = Assignments.pendingInvoiceNo;
     }
 
-    public static void applyAdminNote91(OrdersPage.Order order) {
+    public static void applyAdminNote91(OrdersPage$Order order) {
         order.adminNote91 = Assignments.pendingAdminNote498;
     }
 
@@ -146,7 +146,7 @@ public final class AssignmentsView {
         return value;
     }
 
-    public static void pushInvoice(OrdersPage.Order order) {
+    public static void pushInvoice(OrdersPage$Order order) {
         MapSheet.invNow = RiderName.INSTANCE.clean(order.getInvoiceNo());
     }
 
@@ -183,12 +183,12 @@ public final class AssignmentsView {
             String reference = optBlankNull(row, "reference");
             String notice = optBlankNull(row, "notice");
             boolean current = row.optBoolean("current_assignment", false);
-            out.add(new OrdersPage.AdminAssignment(name, reference, notice, current));
+            out.add(new OrdersPage$AdminAssignment(name, reference, notice, current));
         }
         return out;
     }
 
-    public static Assignments.Result parseDetailed(JSONArray orders) {
+    public static Assignments$Result parseDetailed(JSONArray orders) {
         if (orders == null) throw new NullPointerException("orders");
         ArrayList parsed = new ArrayList(orders.length());
         ArrayList heldReturns = new ArrayList();
@@ -280,7 +280,7 @@ public final class AssignmentsView {
             if (row.has("version") && !row.isNull("version")) {
                 version = row.optLong("version");
             }
-            OrdersPage.Order order = new OrdersPage.Order(
+            OrdersPage$Order order = new OrdersPage$Order(
                 id, name, reference, zoneName, address, customerDue, courierFee,
                 false, jobKind, lat, lng, zoneColor, locationSource, notBefore,
                 building, apartment, orderDetails, phone, dueMinor, paymentMode,
@@ -293,23 +293,23 @@ public final class AssignmentsView {
         }
         ArrayList normal = new ArrayList();
         for (Object o : parsed) {
-            OrdersPage.Order order = (OrdersPage.Order) o;
+            OrdersPage$Order order = (OrdersPage$Order) o;
             if (!order.getWarehousePending()) normal.add(order);
         }
         ArrayList wh = new ArrayList();
         for (Object o : parsed) {
-            OrdersPage.Order order = (OrdersPage.Order) o;
+            OrdersPage$Order order = (OrdersPage$Order) o;
             if (order.getWarehousePending()) wh.add(order);
         }
         warehouse.addAll(wh);
-        return new Assignments.Result(normal, dropped, held, pending,
+        return new Assignments$Result(normal, dropped, held, pending,
             heldReturns, warehouse);
     }
 
-    public static Assignments.Result parseDetailed(JSONObject state) {
+    public static Assignments$Result parseDetailed(JSONObject state) {
         JSONArray arr = state != null ? state.optJSONArray("orders") : null;
         if (arr == null) {
-            return new Assignments.Result(Collections.emptyList(), 0, 0, 0,
+            return new Assignments$Result(Collections.emptyList(), 0, 0, 0,
                 null, null, 0x30, null);
         }
         return parseDetailed(arr);

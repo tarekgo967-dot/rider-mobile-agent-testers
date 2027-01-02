@@ -50,7 +50,7 @@ public class ApproachPolicySource {
         return str != null && Intrinsics.areEqual(str, legId) && onRoute && moving && !Double.isInfinite(metersLeft) && !Double.isNaN(metersLeft) && metersLeft > 35.0d && this.initialDistance > 0.0d;
     }
 
-    public final synchronized ApproachPolicy.Offer offer(String legId, double metersLeft, long nowMs, boolean onRoute, boolean moving, boolean arrived) {
+    public final synchronized ApproachPolicy$Offer offer(String legId, double metersLeft, long nowMs, boolean onRoute, boolean moving, boolean arrived) {
         Intrinsics.checkNotNullParameter(legId, "legId");
         if (nowMs >= 0 && !arrived) {
             if (!valid(legId, metersLeft, onRoute, moving)) {
@@ -61,12 +61,12 @@ public class ApproachPolicySource {
                 return null;
             }
             String str = this.leg;
-            return new ApproachPolicy.Offer(str == null ? legId : str, quarter, (int) Math.round(metersLeft), nowMs, this.epoch);
+            return new ApproachPolicy$Offer(str == null ? legId : str, quarter, (int) Math.round(metersLeft), nowMs, this.epoch);
         }
         return null;
     }
 
-    public final synchronized boolean canPlay(ApproachPolicy.Offer offer, String legId, double metersLeft, long nowMs, boolean onRoute, boolean moving, boolean arrived) {
+    public final synchronized boolean canPlay(ApproachPolicy$Offer offer, String legId, double metersLeft, long nowMs, boolean onRoute, boolean moving, boolean arrived) {
         Intrinsics.checkNotNullParameter(legId, "legId");
         if (offer == null) {
             return false;
@@ -92,7 +92,7 @@ public class ApproachPolicySource {
         return valid(legId, metersLeft, onRoute, moving);
     }
 
-    public final synchronized boolean commit(ApproachPolicy.Offer offer, String legId, double metersLeft, long nowMs, boolean onRoute, boolean moving, boolean arrived) {
+    public final synchronized boolean commit(ApproachPolicy$Offer offer, String legId, double metersLeft, long nowMs, boolean onRoute, boolean moving, boolean arrived) {
         Intrinsics.checkNotNullParameter(legId, "legId");
         if (!canPlay(offer, legId, metersLeft, nowMs, onRoute, moving, arrived)) {
             return false;

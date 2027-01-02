@@ -24,15 +24,15 @@ public class AssignmentsSource {
     protected AssignmentsSource() {
     }
 
-    public static void applyDeliveryDate(OrdersPage.Order order) {
+    public static void applyDeliveryDate(OrdersPage$Order order) {
         AssignmentsView.applyDeliveryDate(order);
     }
 
-    public static void applyInvoiceNo(OrdersPage.Order order) {
+    public static void applyInvoiceNo(OrdersPage$Order order) {
         AssignmentsView.applyInvoiceNo(order);
     }
 
-    public static void applyAdminNote91(OrdersPage.Order order) {
+    public static void applyAdminNote91(OrdersPage$Order order) {
         AssignmentsView.applyAdminNote91(order);
     }
 
@@ -60,7 +60,7 @@ public class AssignmentsSource {
         return AssignmentsView.part498(row, label);
     }
 
-    public static void pushInvoice(OrdersPage.Order order) {
+    public static void pushInvoice(OrdersPage$Order order) {
         AssignmentsView.pushInvoice(order);
     }
 
@@ -80,11 +80,11 @@ public class AssignmentsSource {
         return AssignmentsView.parseAdmin(state);
     }
 
-    public final Assignments.Result parseDetailed(JSONArray orders) {
+    public final Assignments$Result parseDetailed(JSONArray orders) {
         return AssignmentsView.parseDetailed(orders);
     }
 
-    public final Assignments.Result parseDetailed(JSONObject state) {
+    public final Assignments$Result parseDetailed(JSONObject state) {
         return AssignmentsView.parseDetailed(state);
     }
 

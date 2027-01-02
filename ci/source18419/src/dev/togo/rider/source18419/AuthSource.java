@@ -58,7 +58,7 @@ public class AuthSource {
             .build();
     }
 
-    private AuthClient.Result attempt(String email, String password,
+    private AuthClient$Result attempt(String email, String password,
             String label) throws JSONException {
         JSONObject body = new JSONObject()
             .put("email", email)
@@ -92,8 +92,8 @@ public class AuthSource {
                 Log.w(TAG, "signin-refused attempt=" + label + " http="
                     + response.code() + " code=" + code + " email="
                     + email);
-                return new AuthClient.Result(false,
-                    AuthClient.Companion.arabic(code, response.code()),
+                return new AuthClient$Result(false,
+                    AuthClient$Companion.arabic(code, response.code()),
                     code, null);
             }
             JSONObject parsed;
@@ -103,7 +103,7 @@ public class AuthSource {
                 parsed = null;
             }
             if (parsed == null) {
-                return new AuthClient.Result(false,
+                return new AuthClient$Result(false,
                     "حصلت مشكلة في الدخول. جرب تاني.", "BAD_BODY",
                     null);
             }
@@ -116,7 +116,7 @@ public class AuthSource {
             }
             Intrinsics.checkNotNull(token);
             if (token.length() == 0) {
-                return new AuthClient.Result(false,
+                return new AuthClient$Result(false,
                     "الدخول مكملش. جرب تاني.", "NO_TOKEN", null);
             }
             JSONObject user = parsed.optJSONObject("user");
@@ -192,10 +192,10 @@ public class AuthSource {
             Log.i(TAG, "signin-ok attempt=" + label + " subject="
                 + subject + " cookie="
                 + (cookieValue != null ? cookieValue.length() : 0));
-            return new AuthClient.Result(true, null, null, token);
+            return new AuthClient$Result(true, null, null, token);
         } catch (Exception e) {
             Log.w(TAG, "signin-failed " + e.getMessage());
-            return new AuthClient.Result(false,
+            return new AuthClient$Result(false,
                 "مفيش نت. اتأكد من الاتصال وجرب تاني.", "NETWORK",
                 null);
         }
@@ -305,7 +305,7 @@ public class AuthSource {
         }
     }
 
-    public AuthClient.Identity readIdentity(Context context) {
+    public AuthClient$Identity readIdentity(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         String cookie = Session.INSTANCE.cookie(context);
         String storedJwt = Session.INSTANCE.jwt(context);
@@ -313,20 +313,20 @@ public class AuthSource {
         if (cookie == null) {
             Log.i(TAG, "session-identity status=missing stored="
                 + (storedJwt != null));
-            return new AuthClient.Identity(storedJwt, storedSubject,
+            return new AuthClient$Identity(storedJwt, storedSubject,
                 storedJwt != null ? "stored" : "missing");
         }
         Triple answer = sessionAnswer(cookie);
         if (answer == null) {
             Log.i(TAG,
                 "session-identity status=stored reason=no-answer");
-            return new AuthClient.Identity(storedJwt, storedSubject,
+            return new AuthClient$Identity(storedJwt, storedSubject,
                 "stored");
         }
         if (Intrinsics.areEqual(answer.getFirst(), REFUSED)) {
             Log.w(TAG, "session-identity status=refused http="
                 + answer.getThird());
-            return new AuthClient.Identity(null, null, "refused");
+            return new AuthClient$Identity(null, null, "refused");
         }
         String jwt = (String) answer.getFirst();
         String subject = (String) answer.getSecond();
@@ -363,7 +363,7 @@ public class AuthSource {
         }
         Log.i(TAG, "session-identity status=session jwt="
             + jwt.length() + " subject_len=" + subject.length());
-        return new AuthClient.Identity(jwt,
+        return new AuthClient$Identity(jwt,
             subject.length() != 0 ? subject : storedSubject, "session");
     }
 
@@ -389,18 +389,18 @@ public class AuthSource {
         return refreshIdentity(context);
     }
 
-    public AuthClient.Result signIn(String identifier, String password) throws JSONException {
+    public AuthClient$Result signIn(String identifier, String password) throws JSONException {
         Intrinsics.checkNotNullParameter(identifier, "identifier");
         Intrinsics.checkNotNullParameter(password, "password");
         String id = StringsKt.trim(identifier).toString();
         if (id.length() == 0 || password.length() == 0) {
-            return new AuthClient.Result(false,
+            return new AuthClient$Result(false,
                 "أدخل رقم الهاتف وكلمة المرور", "EMPTY", null);
         }
         String email = id;
         if (!StringsKt.contains$default(id, '@', false, 2, null)) {
-            email = AuthClient.Companion.phoneEmail(
-                AuthClient.Companion.normPhone(id));
+            email = AuthClient$Companion.phoneEmail(
+                AuthClient$Companion.normPhone(id));
         }
         String host = StringsKt.substringBefore$default(
             StringsKt.substringAfter$default(AUTH_URL, "://", null, 2,
@@ -414,8 +414,8 @@ public class AuthSource {
         Log.i(TAG, "signin-shape by-phone=true auth-host=" + host
             + " email-domain=" + domain
             + " password-transformed=true");
-        AuthClient.Result first = attempt(email,
-            AuthClient.Companion.legacySuffix(password), "phone");
+        AuthClient$Result first = attempt(email,
+            AuthClient$Companion.legacySuffix(password), "phone");
         if (first.getOk()) return first;
         String code = first.getCode();
         if (code == null) code = "";
@@ -425,7 +425,7 @@ public class AuthSource {
         }
         Log.i(TAG, "signin-shape retry auth-host=" + host
             + " password-transformed=false");
-        AuthClient.Result retry = attempt(email, password,
+        AuthClient$Result retry = attempt(email, password,
             "phone-plain");
         return retry.getOk() ? retry : first;
     }
@@ -467,7 +467,7 @@ public class AuthSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.AuthClient بنفس الترتيب
-    public static dev.togo.rider.offlinemap.AuthClient.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.AuthClient.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.AuthClient$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.AuthClient$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }
