@@ -6,6 +6,8 @@ public class MainActivity extends android.app.Activity {
     public static OrdersPage.Order currentOrder;
     public LocationSource location;
     public void home102SetOrders(List orders) {}
+    public void ntSetItems(List items) {}
+    public void ntPageShow(List items, String error) {}
     public void home102CheckUpdate() {}
     public void home102SignOut() {}
     public void home102Reload() {}
