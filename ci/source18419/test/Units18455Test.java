@@ -24,31 +24,31 @@ public class Units18455Test {
 
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
-        ok(OsrmTable.class.getSuperclass() == OsrmTableSource.class, "OsrmTable wrapper");
+        ok(OsrmTable.class.getSuperclass() == null /*18485 collapsed*/, "OsrmTable wrapper");
         ok(OrderStops.class.getSuperclass() == OrderStopsSource.class, "OrderStops wrapper");
-        ok(PeriodList.class.getSuperclass() == PeriodListSource.class, "PeriodList wrapper");
-        ok(ArchiveText.class.getSuperclass() == ArchiveTextSource.class, "ArchiveText wrapper");
-        ok(WalletHistoryMap.class.getSuperclass() == WalletHistoryMapSource.class, "WalletHistoryMap wrapper");
-        ok(Ui102.class.getSuperclass() == Ui102Source.class, "Ui102 wrapper");
+        ok(PeriodList.class.getSuperclass() == null /*18485 collapsed*/, "PeriodList wrapper");
+        ok(ArchiveText.class.getSuperclass() == null /*18485 collapsed*/, "ArchiveText wrapper");
+        ok(WalletHistoryMap.class.getSuperclass() == null /*18485 collapsed*/, "WalletHistoryMap wrapper");
+        ok(Ui102.class.getSuperclass() == null /*18485 collapsed*/, "Ui102 wrapper");
         ok(UpdateLog.class.getSuperclass() == UpdateLogSource.class, "UpdateLog wrapper");
-        ok(Delete102.class.getSuperclass() == Delete102Source.class, "Delete102 wrapper");
+        ok(Delete102.class.getSuperclass() == null /*18485 collapsed*/, "Delete102 wrapper");
         ok(PerformanceRating.class.getSuperclass() == PerformanceRatingSource.class, "PerformanceRating wrapper");
-        ok(Offline102.class.getSuperclass() == Offline102Source.class, "Offline102 wrapper");
-        ok(First102.class.getSuperclass() == First102Source.class, "First102 wrapper");
-        ok(Boot102.class.getSuperclass() == Boot102Source.class, "Boot102 wrapper");
-        ok(Fetch92.class.getSuperclass() == Fetch92Source.class, "Fetch92 wrapper");
+        ok(Offline102.class.getSuperclass() == null /*18485 collapsed*/, "Offline102 wrapper");
+        ok(First102.class.getSuperclass() == null /*18485 collapsed*/, "First102 wrapper");
+        ok(Boot102.class.getSuperclass() == null /*18485 collapsed*/, "Boot102 wrapper");
+        ok(Fetch92.class.getSuperclass() == null /*18485 collapsed*/, "Fetch92 wrapper");
         ok(AuthClientKt.class.getSuperclass() == AuthClientKtSource.class, "AuthClientKt wrapper");
-        ok(BreakStartRunnable.class.getSuperclass() == BreakStartRunnableSource.class, "BreakStartRunnable wrapper");
-        ok(Stations106.class.getSuperclass() == Stations106Source.class, "Stations106 wrapper");
-        ok(Home104.class.getSuperclass() == Home104Source.class, "Home104 wrapper");
-        ok(CardLong.class.getSuperclass() == CardLongSource.class, "CardLong wrapper");
-        ok(RowTap.class.getSuperclass() == RowTapSource.class, "RowTap wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient$Companion").getSuperclass() == DataApiClientCompanionSource.class, "DataApiClient Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.GatewayClient$Companion").getSuperclass() == GatewayClientCompanionSource.class, "GatewayClient Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.UpdateController$Companion").getSuperclass() == UpdateControllerCompanionSource.class, "UpdateController Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.OrdersPeek$Companion").getSuperclass() == OrdersPeekCompanionSource.class, "OrdersPeek Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LoginPage$Companion").getSuperclass() == LoginPageCompanionSource.class, "LoginPage Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.ProfilePage$Companion").getSuperclass() == ProfilePageCompanionSource.class, "ProfilePage Companion wrapper");
+        ok(BreakStartRunnable.class.getSuperclass() == null /*18485 collapsed*/, "BreakStartRunnable wrapper");
+        ok(Stations106.class.getSuperclass() == null /*18485 collapsed*/, "Stations106 wrapper");
+        ok(Home104.class.getSuperclass() == null /*18485 collapsed*/, "Home104 wrapper");
+        ok(CardLong.class.getSuperclass() == null /*18485 collapsed*/, "CardLong wrapper");
+        ok(RowTap.class.getSuperclass() == null /*18485 collapsed*/, "RowTap wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient$Companion").getSuperclass() == DataApiClient$Companion.class, "DataApiClient Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.GatewayClient$Companion").getSuperclass() == GatewayClient$Companion.class, "GatewayClient Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.UpdateController$Companion").getSuperclass() == UpdateController$Companion.class, "UpdateController Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.OrdersPeek$Companion").getSuperclass() == OrdersPeek$Companion.class, "OrdersPeek Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.LoginPage$Companion").getSuperclass() == LoginPage$Companion.class, "LoginPage Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.ProfilePage$Companion").getSuperclass() == ProfilePage$Companion.class, "ProfilePage Companion wrapper");
         ok(HeadingArrow.class.getSuperclass() == HeadingArrowSource.class, "HeadingArrow wrapper");
         ok(ManeuverTypeNames.class.getSuperclass() == ManeuverTypeNamesSource.class, "ManeuverTypeNames wrapper");
         ok(OrderStops.INSTANCE.getClass() == OrderStops.class
@@ -199,7 +199,7 @@ public class Units18455Test {
         ok(profileCompanion.getMethod("getBG") != null, "profile BG sig");
         ok(profileCompanion.getMethod("getORANGE") != null, "profile ORANGE sig");
         ok(profileCompanion.getMethod("getSUCCESS_INK") != null, "profile SUCCESS_INK sig");
-        eq(UpdateController.Companion.getCHANNEL(),
+        eq(UpdateController$Companion.getCHANNEL(),
            UpdateController.access$getCHANNEL$cp(), "update CHANNEL");
         ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient$Companion") != null, "data companion class");
         ok(AuthClientKt.access$getJSON_MEDIA$p() != null, "json media");
@@ -211,7 +211,7 @@ public class Units18455Test {
         eq(UpdateLog.INSTANCE.tail().get(49), "line54", "update log last");
 
         // توقيعات الباقي
-        ok(OsrmTable.class.getMethod("plan", java.util.List.class).getReturnType() == RouteLegs.Plan.class, "osrm plan sig");
+        ok(OsrmTable.class.getMethod("plan", java.util.List.class).getReturnType() == RouteLegs$Plan.class, "osrm plan sig");
         ok(OsrmTable.class.getMethod("geometry", java.util.List.class).getReturnType() == java.util.List.class, "osrm geometry sig");
         ok(OsrmTable.class.getField("body").getType() == String.class, "osrm body field");
         ok(Ui102.class.getConstructor(int.class) != null, "ui102 ctor");
@@ -231,10 +231,10 @@ public class Units18455Test {
         ok(Stations106.class.getMethod("confirm", android.content.Context.class, String.class,
                 String.class, android.content.DialogInterface.OnClickListener.class) != null, "stations confirm sig");
         eq(Home104.clean("  x  "), SmallUnitsView.homeClean("  x  "), "home clean delegate");
-        ok(CardLongSource.class.getInterfaces()[0] == android.view.View.OnLongClickListener.class, "cardlong interface");
-        ok(RowTapSource.class.getInterfaces()[0] == android.view.View.OnClickListener.class, "rowtap interface");
-        ok(BreakStartRunnableSource.class.getInterfaces()[0] == Runnable.class, "break runnable interface");
-        ok(Arrays.asList(Delete102Source.class.getInterfaces()).contains(Runnable.class), "delete runnable interface");
+        ok(CardLong.class.getInterfaces()[0] == android.view.View.OnLongClickListener.class, "cardlong interface");
+        ok(RowTap.class.getInterfaces()[0] == android.view.View.OnClickListener.class, "rowtap interface");
+        ok(BreakStartRunnable.class.getInterfaces()[0] == Runnable.class, "break runnable interface");
+        ok(Arrays.asList(Delete102.class.getInterfaces()).contains(Runnable.class), "delete runnable interface");
 
         System.out.println("Units18455Test OK " + n + " checks");
     }

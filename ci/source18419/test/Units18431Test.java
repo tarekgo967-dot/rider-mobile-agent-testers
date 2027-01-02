@@ -39,8 +39,8 @@ public class Units18431Test {
             ok(found, "public " + s[0]);
         }
         Method render = SettingsView.class.getDeclaredMethod("render",
-            String.class, String.class, SettingsPage.Place.class,
-            SettingsPage.Place.class, String.class);
+            String.class, String.class, SettingsPage$Place.class,
+            SettingsPage$Place.class, String.class);
         ok(render.getReturnType() == void.class, "render void");
         String[] callbacks = {"OnActivatePlace", "OnAlarmTest", "OnBack",
             "OnDelete", "OnOpen", "OnOpenExactAlarmSettings",
@@ -67,7 +67,7 @@ public class Units18431Test {
         ok(SettingsView.class.getDeclaredMethod("debugTopInset$app_release")
             .getReturnType() == int.class, "debugTopInset int");
         // Place stub بنفس توقيع smali
-        ok(new SettingsPage.Place(1.5, 2.5) != null, "Place ctor");
+        ok(new SettingsPage$Place(1.5, 2.5) != null, "Place ctor");
         System.out.println("Units18431Test OK " + n);
     }
 }

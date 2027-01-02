@@ -4,7 +4,7 @@ import dev.togo.rider.offlinemap.PartPlan;
 import dev.togo.rider.offlinemap.nav.NavState;
 import dev.togo.rider.source18419.MapDownloadSource;
 import dev.togo.rider.source18419.NavStateSource;
-import dev.togo.rider.source18419.OrderSource;
+import dev.togo.rider.offlinemap.OrdersPage$Order;
 
 import java.io.File;
 import java.lang.reflect.Method;
@@ -52,7 +52,7 @@ public class Units18438Test {
             pub(MapDownloadSource.class, s);
         }
         pub(NavStateSource.class, "copy");
-        pub(OrderSource.class, "copy");
+        pub(OrdersPage$Order.class, "copy");
         ok(MapDownload.TAG.equals("RiderMap"), "TAG");
 
         File dir = Files.createTempDirectory("md138").toFile();
@@ -80,11 +80,11 @@ public class Units18438Test {
             }
         };
         // manifest-incomplete: empty parts / blank sha
-        MapDownload.Result r = md.download("https://x/", Collections.emptyList(),
+        MapDownload$Result r = md.download("https://x/", Collections.emptyList(),
             10L, sha, dir, f, new OkHttpClient(), onProgress, onLog);
         ok(!r.getOk() && r.getReason().equals("manifest-incomplete"),
             "manifest empty");
-        List parts = Arrays.asList(new PartPlan.Part("p1", 3L, sha));
+        List parts = Arrays.asList(new PartPlan$Part("p1", 3L, sha));
         r = md.download("https://x/", parts, 3L, "  ", dir, f,
             new OkHttpClient(), onProgress, onLog);
         ok(!r.getOk() && r.getReason().equals("manifest-incomplete"),
@@ -106,8 +106,8 @@ public class Units18438Test {
             "ab".getBytes(StandardCharsets.UTF_8));
         Files.write(md.partFile(partsDir, 2).toPath(),
             "c".getBytes(StandardCharsets.UTF_8));
-        List two = Arrays.asList(new PartPlan.Part("a", 2L, ""),
-            new PartPlan.Part("b", 1L, ""));
+        List two = Arrays.asList(new PartPlan$Part("a", 2L, ""),
+            new PartPlan$Part("b", 1L, ""));
         Method assemble = MapDownloadSource.class.getDeclaredMethod(
             "assemble", List.class, File.class, File.class, long.class,
             String.class, Function3.class, Function1.class);
@@ -165,12 +165,12 @@ public class Units18438Test {
             && new NavState().getAltLabels().isEmpty(), "NavState defaults stub");
 
         // Order data class behaviour
-        OrdersPage.Order o1 = new OrdersPage.Order("id1", "name", "ref",
+        OrdersPage$Order o1 = new OrdersPage$Order("id1", "name", "ref",
             "zone", "addr", "due", "fee", false, "kind", Double.valueOf(30.0),
             Double.valueOf(31.0), "zc", "ls", "nb", "bld", "apt", "det",
             "0100", Long.valueOf(500L), "cash", null, false,
             Long.valueOf(2L), "doneAt");
-        OrdersPage.Order o2 = new OrdersPage.Order("id1", "name", "ref",
+        OrdersPage$Order o2 = new OrdersPage$Order("id1", "name", "ref",
             "zone", "addr", "due", "fee", false, "kind", Double.valueOf(30.0),
             Double.valueOf(31.0), "zc", "ls", "nb", "bld", "apt", "det",
             "0100", Long.valueOf(500L), "cash", null, false,
@@ -185,7 +185,7 @@ public class Units18438Test {
         ok(o1.getInvoiceNo().equals("INV9")
             && o1.getDeliveryDate().equals("2027-01-02")
             && o1.adminNote91.equals("note"), "Order mutable fields");
-        OrdersPage.Order o3 = OrderSource.copy$default(o1, null, null, null,
+        OrdersPage$Order o3 = OrdersPage$Order.copy$default(o1, null, null, null,
             null, null, null, null, true, null, null, null, null, null, null,
             null, null, null, null, null, null, null, false, null, null,
             0xffffff & ~0x80, null);
@@ -193,7 +193,7 @@ public class Units18438Test {
             && o3.invoiceNo == null, "Order copy$default");
         boolean threw = false;
         try {
-            new OrdersPage.Order(null, null, null, null, null, null, null,
+            new OrdersPage$Order(null, null, null, null, null, null, null,
                 false, null, null, null, null, null, null, null, null, null,
                 null, null, null, null, false, null, null);
         } catch (NullPointerException ex) {

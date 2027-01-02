@@ -154,7 +154,7 @@ public class StopPinsSource {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            StopPins.Stop stop = (StopPins.Stop) obj;
+            StopPins$Stop stop = (StopPins$Stop) obj;
             arrayList.add(new JSONObject().put("type", "Feature")
                     .put("geometry", new JSONObject().put("type", "Point")
                             .put("coordinates", new JSONArray()
@@ -212,7 +212,7 @@ public class StopPinsSource {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            StopPins.Stop stop = (StopPins.Stop) next;
+            StopPins$Stop stop = (StopPins$Stop) next;
             style.addImage(imageId(i2),
                     bitmap(i2, i == 0, stop.getZoneHex(), density, typeface));
             i = i2;

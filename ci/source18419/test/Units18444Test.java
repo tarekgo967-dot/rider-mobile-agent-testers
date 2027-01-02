@@ -36,8 +36,8 @@ public class Units18444Test {
         m.setAccessible(true);
         return m;
     }
-    static OrdersPage.Order order(Long dueMinor, String pay) {
-        return new OrdersPage.Order("id1", "عميل", "REF1", "زون", "عنوان",
+    static OrdersPage$Order order(Long dueMinor, String pay) {
+        return new OrdersPage$Order("id1", "عميل", "REF1", "زون", "عنوان",
             null, null, false, "delivery", null, null, null, null, null,
             null, null, null, "0100", dueMinor, pay, null, false, null, null);
     }
@@ -86,8 +86,8 @@ public class Units18444Test {
         ok(OrdersPeekSource.class.getMethod("isTargetOpen") != null, "isTargetOpen");
         ok(OrdersPeekSource.class.getMethod("cardBottomPx") != null, "cardBottomPx");
         ok(OrdersPeekSource.class.getMethod("isOutsideCard", float.class, float.class) != null, "isOutsideCard");
-        ok(OrderCardSource.class.getMethod("put", String.class, OrdersPage.Order.class) != null, "put");
-        ok(OrderCardSource.class.getMethod("show", Context.class, OrdersPage.Order.class) != null, "show");
+        ok(OrderCardSource.class.getMethod("put", String.class, OrdersPage$Order.class) != null, "put");
+        ok(OrderCardSource.class.getMethod("show", Context.class, OrdersPage$Order.class) != null, "show");
         ok(OrderCardSource.class.getMethod("showById", Context.class, String.class) != null, "showById");
         ok(OrderCardSource.class.getMethod("showFirst", Context.class) != null, "showFirst");
         ok(OrderCardSource.class.getMethod("setActivity", Context.class) != null, "setActivity");
@@ -103,7 +103,7 @@ public class Units18444Test {
         eq(fmt.invoke(null, 12345L), "123.45 ج.م", "fmtEgp 12345");
         eq(fmt.invoke(null, 100000L), "1,000 ج.م", "fmtEgp 100000");
         eq(fmt.invoke(null, -250L), "-2.50 ج.م", "fmtEgp -250");
-        Method due = priv(OrderCardSource.class, "dueText", OrdersPage.Order.class);
+        Method due = priv(OrderCardSource.class, "dueText", OrdersPage$Order.class);
         eq(due.invoke(null, order(null, "cash")), "المبلغ غير متحقق، حدّث الطلب", "dueText null");
         eq(due.invoke(null, order(0L, "prepaid_company")), "مدفوع مسبقًا", "dueText prepaid");
         eq(due.invoke(null, order(0L, "cash")), "لا يوجد مبلغ مطلوب من العميل", "dueText zero cash");
@@ -124,16 +124,16 @@ public class Units18444Test {
 
         System.out.println("SECTION // OrdersPeek eta");
         Object peek = alloc(OrdersPeekSource.class);
-        Method eta = priv(OrdersPeekSource.class, "eta", OrdersPeek.Row.class);
-        eq(eta.invoke(peek, new OrdersPeek.Row("a", 1, "ن", "5 دقائق", "2 كم", null, false, Collections.emptyList(), false)),
+        Method eta = priv(OrdersPeekSource.class, "eta", OrdersPeek$Row.class);
+        eq(eta.invoke(peek, new OrdersPeek$Row("a", 1, "ن", "5 دقائق", "2 كم", null, false, Collections.emptyList(), false)),
             "5 دقائق · 2 كم", "eta both");
-        eq(eta.invoke(peek, new OrdersPeek.Row("a", 1, "ن", "—", "2 كم", null, false, Collections.emptyList(), false)),
+        eq(eta.invoke(peek, new OrdersPeek$Row("a", 1, "ن", "—", "2 كم", null, false, Collections.emptyList(), false)),
             "2 كم", "eta dash time");
-        eq(eta.invoke(peek, new OrdersPeek.Row("a", 1, "ن", null, null, null, true, Collections.emptyList(), false)),
+        eq(eta.invoke(peek, new OrdersPeek$Row("a", 1, "ن", null, null, null, true, Collections.emptyList(), false)),
             "بدون موقع", "eta no location");
-        eq(eta.invoke(peek, new OrdersPeek.Row("a", 1, "ن", null, null, null, false, Collections.emptyList(), false)),
+        eq(eta.invoke(peek, new OrdersPeek$Row("a", 1, "ن", null, null, null, false, Collections.emptyList(), false)),
             "", "eta empty");
-        eq(eta.invoke(peek, new OrdersPeek.Row("a", 1, "ن", "  ", "3 كم", null, false, Collections.emptyList(), false)),
+        eq(eta.invoke(peek, new OrdersPeek$Row("a", 1, "ن", "  ", "3 كم", null, false, Collections.emptyList(), false)),
             "3 كم", "eta blank time");
 
         System.out.println("SECTION // OrdersPage dayKey/shiftDays/note");
@@ -148,7 +148,7 @@ public class Units18444Test {
         Calendar back = (Calendar) shift.invoke(page, cal, -7);
         eq(dayKey.invoke(page, back), "2026-12-25", "shiftDays -7");
         eq(dayKey.invoke(page, cal), "2027-01-01", "shiftDays does not mutate");
-        Method note = priv(OrdersPageSource.class, "note", OrdersPage.Order.class);
+        Method note = priv(OrdersPageSource.class, "note", OrdersPage$Order.class);
         ok(note.invoke(page, order(null, "cash")) != null, "note nonnull");
 
         System.out.println("UNITS18444 OK " + n);

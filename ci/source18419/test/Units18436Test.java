@@ -3,7 +3,7 @@ import dev.togo.rider.offlinemap.GatewayClient;
 import dev.togo.rider.offlinemap.PartPlan;
 import dev.togo.rider.offlinemap.Session;
 import dev.togo.rider.source18419.DataApiSource;
-import dev.togo.rider.source18419.PostgrestSource;
+import dev.togo.rider.offlinemap.PostgrestClient;
 import dev.togo.rider.source18419.SessionSource;
 import dev.togo.rider.source18419.UpdatePartsSource;
 
@@ -48,7 +48,7 @@ public class Units18436Test {
             pub(SessionSource.class, s);
         }
         ok(SessionSource.class.getDeclaredMethod("renew", String.class,
-            long.class, long.class).getReturnType() == Session.Renew.class,
+            long.class, long.class).getReturnType() == Session$Renew.class,
             "Session renew Renew");
         SessionSource session = new Session();
         String payload = Base64.getUrlEncoder().withoutPadding()
@@ -62,27 +62,27 @@ public class Units18436Test {
         ok(session.life("a.b", 61000L, 1000L)
             .equals("jwt_ttl=-1s session_expires_in=60s"),
             "life bad payload");
-        Session.Renew renew = session.renew(null, 0L, 5000L);
+        Session$Renew renew = session.renew(null, 0L, 5000L);
         ok(renew != null, "renew null jwt returns Renew");
 
-        // PostgrestSource: interface + constants
-        ok(PostgrestSource.class.getSuperclass() == Object.class,
+        // PostgrestClient: interface + constants
+        ok(PostgrestClient.class.getSuperclass() == Object.class,
             "Postgrest superclass");
-        PostgrestSource.class.getDeclaredConstructor(String.class);
+        PostgrestClient.class.getDeclaredConstructor(String.class);
         ok(true, "Postgrest constructor (String)");
         for (String s : new String[] {"leaderActionWrite", "mutateRpc",
                 "riderPost", "rpc", "setWorking", "shiftEnd", "state",
                 "table"}) {
-            pub(PostgrestSource.class, s);
+            pub(PostgrestClient.class, s);
         }
-        ok(PostgrestSource.class.getDeclaredMethod("state")
-            .getReturnType() == GatewayClient.Answer.class,
+        ok(PostgrestClient.class.getDeclaredMethod("state")
+            .getReturnType() == GatewayClient$Answer.class,
             "Postgrest state Answer");
-        ok(PostgrestSource.class.getDeclaredMethod("table", String.class,
+        ok(PostgrestClient.class.getDeclaredMethod("table", String.class,
             String.class, JSONArray.class, int.class, String.class)
-            .getReturnType() == GatewayClient.Answer.class,
+            .getReturnType() == GatewayClient$Answer.class,
             "Postgrest table Answer");
-        ok(PostgrestSource.DATA_URL.endsWith("/neondb/rest/v1"),
+        ok(PostgrestClient.DATA_URL.endsWith("/neondb/rest/v1"),
             "Postgrest DATA_URL");
 
         // DataApiSource: interface + constants
@@ -97,19 +97,19 @@ public class Units18436Test {
             pub(DataApiSource.class, s);
         }
         ok(DataApiSource.class.getDeclaredMethod("state")
-            .getReturnType() == DataApiClient.Outcome.class,
+            .getReturnType() == DataApiClient$Outcome.class,
             "DataApi state Outcome");
         ok(DataApiSource.class.getDeclaredMethod("deliver", String.class,
             long.class, long.class, String.class, double[].class,
-            String.class).getReturnType() == DataApiClient.Outcome.class,
+            String.class).getReturnType() == DataApiClient$Outcome.class,
             "DataApi deliver Outcome");
         ok(DataApiSource.class.getDeclaredMethod("dayOpenIfNeeded",
-            Context.class).getReturnType() == DataApiClient.Outcome.class,
+            Context.class).getReturnType() == DataApiClient$Outcome.class,
             "DataApi dayOpen Outcome");
         ok(DataApiSource.ORIGIN.equals("https://localhost"),
             "DataApi ORIGIN");
         ok(DataApiSource.PROFILE.equals("2024-01-01"), "DataApi PROFILE");
-        ok(DataApiSource.DATA_URL.equals(PostgrestSource.DATA_URL),
+        ok(DataApiSource.DATA_URL.equals(PostgrestClient.DATA_URL),
             "DataApi DATA_URL matches Postgrest");
 
         // UpdatePartsSource: interface + pure helpers exercised for real

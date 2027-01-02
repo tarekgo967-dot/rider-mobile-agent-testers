@@ -131,7 +131,7 @@ public class WayNameIndexSource {
         }
         byte[] raw = null;
         try {
-            LocalTileArchive.Tile tile = this.archive.tile(zoom, tx, ty);
+            LocalTileArchive$Tile tile = this.archive.tile(zoom, tx, ty);
             if (tile != null) {
                 raw = tile.getData();
             }
@@ -352,9 +352,9 @@ public class WayNameIndexSource {
     }
 
     // 18483: clinit WayNameIndex بنفس الترتيب (Companion ثم ZOOMS)
-    public static dev.togo.rider.offlinemap.WayNameIndex.Companion
+    public static dev.togo.rider.offlinemap.WayNameIndex$Companion
             clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.WayNameIndex.Companion(
+        return new dev.togo.rider.offlinemap.WayNameIndex$Companion(
                 (kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 

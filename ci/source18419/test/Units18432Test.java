@@ -1,6 +1,6 @@
 import dev.togo.rider.offlinemap.WalletPage;
 import dev.togo.rider.source18419.AccountView;
-import dev.togo.rider.source18419.AssignmentsPageView;
+import dev.togo.rider.offlinemap.AssignmentsPage;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -44,27 +44,27 @@ public class Units18432Test {
             .getReturnType() == String.class, "Account riderName String");
         ok(AccountView.class.getDeclaredMethod("isPageOpen")
             .getReturnType() == boolean.class, "Account isPageOpen bool");
-        // واجهة AssignmentsPageView = واجهة AssignmentsPage الأصلية
-        ok(AssignmentsPageView.class.getSuperclass().getName()
+        // واجهة AssignmentsPage = واجهة AssignmentsPage الأصلية
+        ok(AssignmentsPage.class.getSuperclass().getName()
             .equals("android.widget.FrameLayout"), "Assign superclass");
         for (String s : new String[] {"close", "getOnBack", "getOnCall",
                 "getOnMap", "getOnRefresh", "getOnReport", "getOnWhatsApp",
                 "isPageOpen", "open", "render", "setOnBack", "setOnCall",
                 "setOnMap", "setOnRefresh", "setOnReport", "setOnWhatsApp"}) {
-            pub(AssignmentsPageView.class, s);
+            pub(AssignmentsPage.class, s);
         }
-        Method render2 = AssignmentsPageView.class.getDeclaredMethod(
+        Method render2 = AssignmentsPage.class.getDeclaredMethod(
             "render", List.class, String.class, boolean.class);
         ok(render2.getReturnType() == void.class, "Assign render void");
-        ok(AssignmentsPageView.class.getDeclaredMethod("getOnCall")
+        ok(AssignmentsPage.class.getDeclaredMethod("getOnCall")
             .getReturnType() == Function1.class, "Assign onCall F1");
-        ok(AssignmentsPageView.class.getDeclaredMethod("getOnMap")
+        ok(AssignmentsPage.class.getDeclaredMethod("getOnMap")
             .getReturnType() == Function2.class, "Assign onMap F2");
-        ok(AssignmentsPageView.class.getDeclaredMethod("getOnReport")
+        ok(AssignmentsPage.class.getDeclaredMethod("getOnReport")
             .getReturnType() == Function1.class, "Assign onReport F1");
-        ok(AssignmentsPageView.class.getDeclaredMethod("getOnWhatsApp")
+        ok(AssignmentsPage.class.getDeclaredMethod("getOnWhatsApp")
             .getReturnType() == Function1.class, "Assign onWhatsApp F1");
-        ok(AssignmentsPageView.class.getDeclaredMethod("isPageOpen")
+        ok(AssignmentsPage.class.getDeclaredMethod("isPageOpen")
             .getReturnType() == boolean.class, "Assign isPageOpen bool");
         System.out.println("Units18432Test OK " + n);
     }

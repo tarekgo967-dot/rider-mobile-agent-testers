@@ -48,7 +48,7 @@ public class UpdatePartsSource {
             int index = 0;
             for (Object item : parts) {
                 index++;
-                PartPlan.Part part = (PartPlan.Part) item;
+                PartPlan$Part part = (PartPlan$Part) item;
                 File partFile = partFile(dir, index);
                 try (FileInputStream in = new FileInputStream(partFile)) {
                     byte[] buffer = new byte[0x10000];
@@ -152,7 +152,7 @@ public class UpdatePartsSource {
         int index = 0;
         for (Object item : parts) {
             index++;
-            PartPlan.Part part = (PartPlan.Part) item;
+            PartPlan$Part part = (PartPlan$Part) item;
             File partFile = partFile(dir, index);
             long existing = partFile.isFile() ? partFile.length() : -1L;
             if (PartPlan.INSTANCE.action(part, existing)

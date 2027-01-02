@@ -26,8 +26,8 @@ import kotlin.ranges.RangesKt;
  * غير معرفة)؛ access$getFILL/GROUND/TRACK$cp بنفس التوقيعات.
  */
 public class StartupSplashViewSource extends View {
-    public static final StartupSplashView.Companion Companion =
-            new StartupSplashView.Companion(null);
+    public static final StartupSplashView$Companion Companion =
+            new StartupSplashView$Companion(null);
     private static final int FILL = Color.rgb(242, 106, 27);
     private static final int GROUND = Color.rgb(16, 34, 56);
     private static final int TRACK = Color.rgb(50, 67, 85);

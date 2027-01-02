@@ -51,16 +51,16 @@ public class Units18442Test {
         state.put("movements", movements);
         List entries = mv.of(state);
         eq(Integer.valueOf(entries.size()), Integer.valueOf(3), "movements size");
-        Movements.Entry first = (Movements.Entry) entries.get(0);
+        Movements$Entry first = (Movements$Entry) entries.get(0);
         ok(first.getOrder().getAdjustment() != null
             && first.getOrder().getAdjustment().getSettlement(), "settlement first");
         eq(first.getOrder().getAdjustment().getAmountText(), "\u202a+30.00 ج.م\u202c", "settlement amount");
         eq(first.getOrder().getAdjustment().getCashDeltaText(), "\u202a-20.00 ج.م\u202c", "settlement cash");
-        Movements.Entry delivery = (Movements.Entry) entries.get(1);
+        Movements$Entry delivery = (Movements$Entry) entries.get(1);
         eq(delivery.getOrder().getReference(), "REF1", "delivery reference");
         eq(delivery.getOrder().getCustomerDue(), "105.00 ج.م", "delivery collected");
         eq(delivery.getOrder().getCourierFee(), "50.00 ج.م", "delivery wage");
-        Movements.Entry old = (Movements.Entry) entries.get(2);
+        Movements$Entry old = (Movements$Entry) entries.get(2);
         eq(old.getOrder().getAdjustment().getOriginalReference(), "OLD", "adjustment original ref");
         eq(old.getOrder().getAdjustment().getOriginalCustomer(), "قديم", "adjustment original customer");
         eq(Integer.valueOf(mv.counts(entries).size()), Integer.valueOf(1), "counts keys");
@@ -148,15 +148,15 @@ public class Units18442Test {
         eq(ro.locked(lockedState, Arrays.asList("a", "b", "c")), null, "locked incomplete");
         eq(ro.locked(null, Arrays.asList("a")), null, "locked null");
         List stops = Arrays.asList(
-            new RouteOrder.Stop("c", Double.valueOf(30.0), Double.valueOf(31.0)),
-            new RouteOrder.Stop("a", Double.valueOf(30.0), Double.valueOf(31.0)),
-            new RouteOrder.Stop("b", Double.valueOf(30.0), Double.valueOf(31.0)),
-            new RouteOrder.Stop("z", null, null));
-        RouteOrder.Result ordered = ro.order(stops, null, null,
+            new RouteOrder$Stop("c", Double.valueOf(30.0), Double.valueOf(31.0)),
+            new RouteOrder$Stop("a", Double.valueOf(30.0), Double.valueOf(31.0)),
+            new RouteOrder$Stop("b", Double.valueOf(30.0), Double.valueOf(31.0)),
+            new RouteOrder$Stop("z", null, null));
+        RouteOrder$Result ordered = ro.order(stops, null, null,
             new kotlin.jvm.functions.Function2() {
                 public Object invoke(Object a, Object b) {
-                    String from = ((RouteOrder.Stop) a).getId();
-                    String to = ((RouteOrder.Stop) b).getId();
+                    String from = ((RouteOrder$Stop) a).getId();
+                    String to = ((RouteOrder$Stop) b).getId();
                     if (from.equals("a")) return Double.valueOf(to.equals("c") ? 5 : 9);
                     if (from.equals("c")) return Double.valueOf(1);
                     return Double.valueOf(2);
@@ -165,13 +165,13 @@ public class Units18442Test {
         eq(ordered.getIds(), Arrays.asList("a", "c", "b"), "order nearest");
         eq(ordered.getBasis(), "road", "order basis");
         eq(Integer.valueOf(ordered.getWithoutPosition()), Integer.valueOf(1), "order withoutPosition");
-        RouteOrder.Result lockedOrder = ro.order(stops, "a", Arrays.asList("b"), null);
+        RouteOrder$Result lockedOrder = ro.order(stops, "a", Arrays.asList("b"), null);
         eq(lockedOrder.getIds(), Arrays.asList("b", "c", "a"), "order locked");
         eq(lockedOrder.getBasis(), "locked", "order locked basis");
-        RouteOrder.Result empty = ro.order(
-            Arrays.asList(new RouteOrder.Stop("z", null, null)), null, null, null);
+        RouteOrder$Result empty = ro.order(
+            Arrays.asList(new RouteOrder$Stop("z", null, null)), null, null, null);
         eq(empty.getBasis(), "empty", "order empty");
-        RouteOrder.Result firstOrder = ro.order(stops, "b", null,
+        RouteOrder$Result firstOrder = ro.order(stops, "b", null,
             new kotlin.jvm.functions.Function2() {
                 public Object invoke(Object a, Object b) { return Double.valueOf(1); }
             });
@@ -186,7 +186,7 @@ public class Units18442Test {
         eq(rl.distanceText(Double.valueOf(999.6)), "1.0 كم", "distanceText rounded to km");
         eq(rl.distanceText(Double.valueOf(1500)), "1.5 كم", "distanceText km");
         eq(rl.distanceText(null), "—", "distanceText null");
-        RouteLegs.Plan emptyPlan = rl.build(new BrouterEngine(new File("/tmp")),
+        RouteLegs$Plan emptyPlan = rl.build(new BrouterEngine(new File("/tmp")),
             Arrays.asList(new LatLng(30, 31)));
         ok(emptyPlan.getDistances().isEmpty() && !emptyPlan.getOk(), "legs empty plan");
         eq(rl.engineFor(new File("/tmp/base")).getClass(), BrouterEngine.class, "engineFor");
@@ -197,8 +197,8 @@ public class Units18442Test {
         ok(mp.needsDownload(false) && !mp.needsDownload(true), "needsDownload");
         eq(mp.sourceLine(true, 12, "v1"), "map-source from=files bytes=12 version=v1", "sourceLine file");
         eq(mp.sourceLine(false, 0, " "), "map-source from=assets bytes=0 version=-", "sourceLine blank");
-        MapPayload.Manifest manifest = new MapPayload.Manifest("v2", 99, "abc",
-            "base", Arrays.asList(new PartPlan.Part("p1", 10, "s1")));
+        MapPayload$Manifest manifest = new MapPayload$Manifest("v2", 99, "abc",
+            "base", Arrays.asList(new PartPlan$Part("p1", 10, "s1")));
         eq(mp.markerText(manifest), "v2 99 abc", "markerText");
         ok(mp.needsRefresh(true, "v1", manifest), "needsRefresh true");
         ok(!mp.needsRefresh(true, "v2", manifest), "needsRefresh same");
@@ -229,7 +229,7 @@ public class Units18442Test {
 
         // PlaceStore parseLink (Context methods exercised in Revyl gate limits)
         PlaceStore ps = PlaceStore.INSTANCE;
-        PlaceStore.Place place = ps.parseLink("https://maps.example/@30.0444,31.2357,17z");
+        PlaceStore$Place place = ps.parseLink("https://maps.example/@30.0444,31.2357,17z");
         ok(place != null && Math.abs(place.getLat() - 30.0444) < 1e-9
             && Math.abs(place.getLng() - 31.2357) < 1e-9, "parseLink at");
         place = ps.parseLink("https://maps.example/?q=29.9773,30.9498");
@@ -258,14 +258,14 @@ public class Units18442Test {
             .put("courier_id", "me").put("mobile", "0111")
             .put("rating", "4.5"));
         root.put("couriers", couriers);
-        RiderIdentity.Found found = ri.find(root, "me");
+        RiderIdentity$Found found = ri.find(root, "me");
         ok(found != null, "identity found");
         eq(found.getName(), "طارق", "identity name");
         eq(found.getPhone(), "0111", "identity phone");
         eq(found.getRate(), Double.valueOf(4.5), "identity rate");
         eq(found.getWhere(), "couriers[1]", "identity where");
         eq(ri.find(root, "missing"), null, "identity missing subject");
-        RiderIdentity.Found byPhone = ri.find(
+        RiderIdentity$Found byPhone = ri.find(
             new JSONObject().put("name", "مندوب").put("phone", 12345), null);
         ok(byPhone != null && "12345".equals(byPhone.getPhone()), "identity by phone number");
 
@@ -283,7 +283,7 @@ public class Units18442Test {
         eq(sct.startText(base, base, 180), "تبدأ المناوبة الساعة 10:00 ص", "start same day");
         eq(sct.window(base, base + 3600000L), "10:00 ص إلى 11:00 ص", "window same day");
         eq(sct.window(0, base), "", "window invalid");
-        ShiftSheetView.Model model = sct.build(base, base - 3600000L,
+        ShiftSheetView$Model model = sct.build(base, base - 3600000L,
             base + 3600000L, true);
         eq(model.getPhase(), ShiftSheetView.Phase.RUNNING, "build running");
         eq(model.getStatus(), "المناوبة قائمة", "build running status");
@@ -316,12 +316,12 @@ public class Units18442Test {
         plan = sap.plan(card, "u1", wallNow);
         ok(plan != null && !plan.getCancel() && !plan.getInvalid(), "alarm plan ok");
         eq(Integer.valueOf(plan.getJobs().size()), Integer.valueOf(14), "alarm jobs count");
-        ShiftAlarmPlan.Job job0 = (ShiftAlarmPlan.Job) plan.getJobs().get(0);
+        ShiftAlarmPlan$Job job0 = (ShiftAlarmPlan$Job) plan.getJobs().get(0);
         eq(Integer.valueOf(job0.getId()), Integer.valueOf(9001), "alarm job 9001");
         eq(job0.getTitle(), ShiftAlarmPlan.TITLE_SOON, "alarm job soon title");
-        ShiftAlarmPlan.Job job1 = (ShiftAlarmPlan.Job) plan.getJobs().get(1);
+        ShiftAlarmPlan$Job job1 = (ShiftAlarmPlan$Job) plan.getJobs().get(1);
         eq(Integer.valueOf(job1.getId()), Integer.valueOf(9002), "alarm job 9002");
-        ShiftAlarmPlan.Job last = (ShiftAlarmPlan.Job) plan.getJobs().get(13);
+        ShiftAlarmPlan$Job last = (ShiftAlarmPlan$Job) plan.getJobs().get(13);
         eq(Integer.valueOf(last.getId()), Integer.valueOf(9112), "alarm job 9112");
         ok(plan.getBinding().startsWith("u1/plan/p1/"), "alarm binding");
         // 18443: JSONObject(String) بقى بيحلل JSON فعليًا في stub الاختبار،

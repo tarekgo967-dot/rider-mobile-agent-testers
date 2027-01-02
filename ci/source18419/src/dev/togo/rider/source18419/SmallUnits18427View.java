@@ -120,17 +120,17 @@ public final class SmallUnits18427View implements Runnable {
 
     // ReturnFix108
     public static class Cb implements Function1 {
-        public final LocationSource.Fix[] holder;
+        public final LocationSource$Fix[] holder;
         public final CountDownLatch latch;
 
-        public Cb(CountDownLatch latch, LocationSource.Fix[] holder) {
+        public Cb(CountDownLatch latch, LocationSource$Fix[] holder) {
             this.latch = latch;
             this.holder = holder;
         }
 
         @Override
         public Object invoke(Object fix) {
-            holder[0] = (LocationSource.Fix) fix;
+            holder[0] = (LocationSource$Fix) fix;
             latch.countDown();
             return Unit.INSTANCE;
         }
@@ -139,7 +139,7 @@ public final class SmallUnits18427View implements Runnable {
     public static boolean enrich108(Context context, JSONObject out, String decision,
                                     String orderId, String jwt) {
         try {
-            DataApiClient.Outcome outcome = new DataApiClient(jwt).state();
+            DataApiClient$Outcome outcome = new DataApiClient(jwt).state();
             if (!outcome.getOk() || outcome.getRow() == null) {
                 Log.w("RiderOfflineMap", "returnfix108 fail reason=state");
                 return false;
@@ -168,11 +168,11 @@ public final class SmallUnits18427View implements Runnable {
             }
             if ("partial_return".equals(decision)) {
                 CountDownLatch latch = new CountDownLatch(1);
-                LocationSource.Fix[] holder = new LocationSource.Fix[1];
+                LocationSource$Fix[] holder = new LocationSource$Fix[1];
                 new LocationSource(context).requestOneShot(10000,
                     new Cb(latch, holder));
                 latch.await(12000, TimeUnit.MILLISECONDS);
-                LocationSource.Fix fix = holder[0];
+                LocationSource$Fix fix = holder[0];
                 if (fix == null) {
                     Log.w("RiderOfflineMap", "returnfix108 fail reason=no-fresh-gps");
                     return false;

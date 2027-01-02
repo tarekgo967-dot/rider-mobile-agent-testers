@@ -215,7 +215,7 @@ public class UpdateJobSource {
         }
     }
 
-    private final UpdatePatch.Plan planFor(Context context, UpdateRelease target) {
+    private final UpdatePatch$Plan planFor(Context context, UpdateRelease target) {
         int installedCode = installedCode(context);
         Log.i(TAG, "update-patch-consider from=" + installedCode
             + " available=" + target.getPatches().size()
@@ -224,13 +224,13 @@ public class UpdateJobSource {
                 new Function1() {
                     public Object invoke(Object it) {
                         Intrinsics.checkNotNullParameter(it, "it");
-                        return String.valueOf(((UpdatePatch.Plan) it).getFrom());
+                        return String.valueOf(((UpdatePatch$Plan) it).getFrom());
                     }
                 }, 30, null));
         if (target.getPatches().isEmpty()) {
             return null;
         }
-        UpdatePatch.Plan patchFrom = target.patchFrom(installedCode);
+        UpdatePatch$Plan patchFrom = target.patchFrom(installedCode);
         if (patchFrom == null) {
             Log.i(TAG, "update-patch-skip reason=no-patch-for-installed installed="
                 + installedCode + " available="
@@ -239,7 +239,7 @@ public class UpdateJobSource {
                     new Function1() {
                         public Object invoke(Object it) {
                             Intrinsics.checkNotNullParameter(it, "it");
-                            return String.valueOf(((UpdatePatch.Plan) it).getFrom());
+                            return String.valueOf(((UpdatePatch$Plan) it).getFrom());
                         }
                     }, 30, null));
             return null;
@@ -328,7 +328,7 @@ public class UpdateJobSource {
         running = true;
         Log.i(TAG, "update-download-start url=" + updateRelease.getApkUrl()
             + " size=" + updateRelease.getSize());
-        final UpdatePatch.Plan planFor = planFor(context2, updateRelease);
+        final UpdatePatch$Plan planFor = planFor(context2, updateRelease);
         if (!online(context2)) {
             Log.i(TAG, "update-download-refused reason=offline");
             running = false;
@@ -429,7 +429,7 @@ public class UpdateJobSource {
         thread2.start();
     }
 
-    public static final void start$lambda$6(UpdatePatch.Plan plan,
+    public static final void start$lambda$6(UpdatePatch$Plan plan,
             final UpdateRelease target, Context ctx, File apk, File part) {
         Intrinsics.checkNotNullParameter(target, "$target");
         Intrinsics.checkNotNullParameter(ctx, "$ctx");

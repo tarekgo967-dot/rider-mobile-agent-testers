@@ -93,7 +93,7 @@ public class UiPatchSource {
     }
 
     public static void addTimeDistance(OrdersPeek peek,
-            LinearLayout parent, OrdersPeek.Row row) {
+            LinearLayout parent, OrdersPeek$Row row) {
         String time = row.getTime();
         String distance = row.getDistance();
         if (time != null && time.length() > 0) {
@@ -247,7 +247,7 @@ public class UiPatchSource {
         try {
             LatLngBounds.Builder builder = new LatLngBounds.Builder();
             for (int i = 0; i < size; i++) {
-                StopPins.Stop stop = (StopPins.Stop) stops.get(i);
+                StopPins$Stop stop = (StopPins$Stop) stops.get(i);
                 builder.include(new LatLng(stop.getLat(), stop.getLng()));
             }
             LatLngBounds bounds = builder.build();

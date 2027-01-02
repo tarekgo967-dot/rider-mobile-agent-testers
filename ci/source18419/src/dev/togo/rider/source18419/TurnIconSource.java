@@ -46,13 +46,13 @@ public class TurnIconSource {
         }
     }
 
-    public final TurnIcon.Shape shape(ManeuverType type, TurnSide side) {
+    public final TurnIcon$Shape shape(ManeuverType type, TurnSide side) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(side, "side");
         Float centre = Float.valueOf(32.0f);
         Float valueOf = Float.valueOf(22.0f);
         if (type == ManeuverType.ARRIVE) {
-            return new TurnIcon.Shape(TurnIcon.Kind.PIN,
+            return new TurnIcon$Shape(TurnIcon.Kind.PIN,
                     CollectionsKt.emptyList(), null, null, null,
                     CollectionsKt.listOf(new Pair[]{
                             TuplesKt.to(centre, Float.valueOf(8.0f)),
@@ -62,7 +62,7 @@ public class TurnIconSource {
                     28, null);
         }
         if (type == ManeuverType.UTURN) {
-            return new TurnIcon.Shape(TurnIcon.Kind.UTURN,
+            return new TurnIcon$Shape(TurnIcon.Kind.UTURN,
                     CollectionsKt.listOf(new Pair[]{
                             TuplesKt.to(Float.valueOf(42.0f),
                                     Float.valueOf(58.0f)),
@@ -90,7 +90,7 @@ public class TurnIconSource {
             float f4 = 40.0f - (22.0f * cos);
             float f5 = cos * 11.0f;
             float f6 = sin * 11.0f;
-            return new TurnIcon.Shape(TurnIcon.Kind.ROUNDABOUT,
+            return new TurnIcon$Shape(TurnIcon.Kind.ROUNDABOUT,
                     CollectionsKt.listOf(new Pair[]{
                             TuplesKt.to(centre, Float.valueOf(60.0f)),
                             TuplesKt.to(centre, Float.valueOf(50.0f))}),
@@ -114,7 +114,7 @@ public class TurnIconSource {
         float f8 = 36.0f - (22.0f * cos);
         float f9 = cos * 11.0f;
         float f10 = sin * 11.0f;
-        return new TurnIcon.Shape(TurnIcon.Kind.ARROW,
+        return new TurnIcon$Shape(TurnIcon.Kind.ARROW,
                 CollectionsKt.listOf(new Pair[]{
                         TuplesKt.to(centre, Float.valueOf(60.0f)),
                         TuplesKt.to(centre, Float.valueOf(36.0f))}),

@@ -21,15 +21,15 @@ public class Units18454Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
         ok(Class.forName("dev.togo.rider.offlinemap.WalletPage$Companion")
-                .getSuperclass() == WalletPageCompanionSource.class,
+                .getSuperclass() == WalletPage$Companion.class,
            "WalletPage Companion wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.NextShift$Companion")
-                .getSuperclass() == NextShiftCompanionSource.class,
+                .getSuperclass() == NextShift$Companion.class,
            "NextShift Companion wrapper");
         ok(BreakFlag.class.getSuperclass() == BreakFlagSource.class,
            "BreakFlag wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.AuthClient$Companion")
-                .getSuperclass() == AuthClientCompanionSource.class,
+                .getSuperclass() == AuthClient$Companion.class,
            "AuthClient Companion wrapper");
         ok(Signing.class.getSuperclass() == SigningSource.class,
            "Signing wrapper");
@@ -97,44 +97,44 @@ public class Units18454Test {
         eq(WalletPage.Period.DAY.getKey(), "day", "Period day key");
         eq(WalletPage.Period.DAY.getLabel(), "يوم محدد", "Period day label");
         ok(WalletPage.Period.getEntries().size() == 5, "Period entries");
-        ok(WalletPage.Companion.parse(null, null) == null,
+        ok(WalletPage$Companion.parse(null, null) == null,
            "Wallet parse null summary");
-        ok(WalletPage.Companion.getClass().getMethod("parse",
+        ok(WalletPage$Companion.getClass().getMethod("parse",
                 org.json.JSONObject.class, org.json.JSONObject.class)
                 .getReturnType() == WalletPage.Summary.class,
            "Wallet parse signature");
 
         // NextShift Companion نصوص ذهبية
-        eq(NextShift.Companion.ordersText(0),
+        eq(NextShift$Companion.ordersText(0),
            "لا توجد طلبات مسندة إليك حتى الآن", "ordersText 0");
-        eq(NextShift.Companion.ordersText(1), "طلب واحد مسند إليك",
+        eq(NextShift$Companion.ordersText(1), "طلب واحد مسند إليك",
            "ordersText 1");
-        eq(NextShift.Companion.ordersText(2), "طلبان مسندان إليك",
+        eq(NextShift$Companion.ordersText(2), "طلبان مسندان إليك",
            "ordersText 2");
-        eq(NextShift.Companion.ordersText(5), "5 طلبات مسندة إليك",
+        eq(NextShift$Companion.ordersText(5), "5 طلبات مسندة إليك",
            "ordersText 5");
-        eq(NextShift.Companion.ordersText(11), "11 طلبًا مسندًا إليك",
+        eq(NextShift$Companion.ordersText(11), "11 طلبًا مسندًا إليك",
            "ordersText 11");
-        eq(NextShift.Companion.lateText(60000L), "أنت متأخر دقيقة",
+        eq(NextShift$Companion.lateText(60000L), "أنت متأخر دقيقة",
            "lateText 1m");
-        eq(NextShift.Companion.lateText(120000L), "أنت متأخر دقيقتين",
+        eq(NextShift$Companion.lateText(120000L), "أنت متأخر دقيقتين",
            "lateText 2m");
-        eq(NextShift.Companion.lateText(300000L), "أنت متأخر 5 دقائق",
+        eq(NextShift$Companion.lateText(300000L), "أنت متأخر 5 دقائق",
            "lateText 5m");
-        eq(NextShift.Companion.lateText(3600000L), "أنت متأخر ساعة",
+        eq(NextShift$Companion.lateText(3600000L), "أنت متأخر ساعة",
            "lateText 1h");
-        eq(NextShift.Companion.lateText(7200000L), "أنت متأخر ساعتين",
+        eq(NextShift$Companion.lateText(7200000L), "أنت متأخر ساعتين",
            "lateText 2h");
-        eq(NextShift.Companion.lateText(3900000L),
+        eq(NextShift$Companion.lateText(3900000L),
            "أنت متأخر ساعة و5 دقائق", "lateText 1h5m");
-        ok(NextShift.Companion.of(false, Boolean.FALSE, null, false, false,
+        ok(NextShift$Companion.of(false, Boolean.FALSE, null, false, false,
                 1000L, 0L, 1000L, 1000L, 3, 1000L) == null,
            "NextShift of unknown");
-        ok(NextShift.Companion.of(true, Boolean.TRUE, null, false, false,
+        ok(NextShift$Companion.of(true, Boolean.TRUE, null, false, false,
                 1000L, 0L, 1000L, 1000L, 3, 1000L) == null,
            "NextShift of canOperate");
         long start = 1767304800000L; // 2026-01-01 12:00 Cairo approx
-        NextShift late = NextShift.Companion.of(true, Boolean.FALSE, null,
+        NextShift late = NextShift$Companion.of(true, Boolean.FALSE, null,
                 false, false, start, start + 3600000L, start + 600000L,
                 start + 600000L, 2, start + 600000L);
         ok(late != null && late.getLate(), "NextShift of late");
@@ -142,30 +142,30 @@ public class Units18454Test {
         eq(late.getLateLine(), "أنت متأخر 10 دقائق", "NextShift lateLine");
 
         // AuthClient Companion
-        eq(AuthClient.Companion.arabic("INVALID_EMAIL_OR_PASSWORD", 400),
+        eq(AuthClient$Companion.arabic("INVALID_EMAIL_OR_PASSWORD", 400),
            "رقم الهاتف أو كلمة المرور غير صحيح", "arabic invalid");
-        eq(AuthClient.Companion.arabic("x", 401),
+        eq(AuthClient$Companion.arabic("x", 401),
            "رقم الهاتف أو كلمة المرور غير صحيح", "arabic 401");
-        eq(AuthClient.Companion.arabic("x", 429),
+        eq(AuthClient$Companion.arabic("x", 429),
            "محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.", "arabic 429");
-        eq(AuthClient.Companion.arabic("x", 403),
+        eq(AuthClient$Companion.arabic("x", 403),
            "لا يمكن الدخول بهذا الحساب. تواصل مع الإدارة.", "arabic 403");
-        eq(AuthClient.Companion.arabic("x", 500),
+        eq(AuthClient$Companion.arabic("x", 500),
            "مشكلة في السيرفر، حاول تاني", "arabic 500");
-        eq(AuthClient.Companion.arabic("x", 400),
+        eq(AuthClient$Companion.arabic("x", 400),
            "تعذّر تسجيل الدخول. تحقق من الاتصال ثم أعد المحاولة.",
            "arabic other");
-        eq(AuthClient.Companion.normPhone("0100 000 0000"), "01000000000",
+        eq(AuthClient$Companion.normPhone("0100 000 0000"), "01000000000",
            "normPhone local");
-        eq(AuthClient.Companion.normPhone("+20 100 000 0000"), "01000000000",
+        eq(AuthClient$Companion.normPhone("+20 100 000 0000"), "01000000000",
            "normPhone +20");
-        eq(AuthClient.Companion.normPhone("00201000000000"), "01000000000",
+        eq(AuthClient$Companion.normPhone("00201000000000"), "01000000000",
            "normPhone 0020");
-        eq(AuthClient.Companion.normPhone("1000000000"), "01000000000",
+        eq(AuthClient$Companion.normPhone("1000000000"), "01000000000",
            "normPhone 10 digits");
-        eq(AuthClient.Companion.phoneEmail("01000000000"),
+        eq(AuthClient$Companion.phoneEmail("01000000000"),
            "01000000000@togo-app.com", "phoneEmail");
-        eq(AuthClient.Companion.legacySuffix("abc"), "abc@togo",
+        eq(AuthClient$Companion.legacySuffix("abc"), "abc@togo",
            "legacySuffix");
 
         // Signing digest ذهبي على بايتات تجربة (لا مفاتيح)
@@ -199,7 +199,7 @@ public class Units18454Test {
            "Decision entries");
         ok(SessionRecovery.class.getMethod("decide", String.class,
                 kotlin.jvm.functions.Function0.class).getReturnType()
-                == SessionRecovery.Outcome.class, "decide sig");
+                == SessionRecovery$Outcome.class, "decide sig");
         ok(CrashLog.class.getMethod("install", android.content.Context.class)
                 != null, "CrashLog install sig");
         ok(CrashLog.class.getMethod("stage", android.content.Context.class,
@@ -316,22 +316,22 @@ public class Units18454Test {
         eq(Assignments.shortRef("-", "fb"), "fb", "shortRef dash fallback");
         ok(Assignments.class.getMethod("parseDetailed",
                 org.json.JSONArray.class).getReturnType()
-                == Assignments.Result.class, "parseDetailed signature");
+                == Assignments$Result.class, "parseDetailed signature");
         ok(Typefaces.class.getMethod("init", android.content.Context.class)
                 != null, "Typefaces init sig");
         ok(Typefaces.class.getMethod("bold").getReturnType()
                 == android.graphics.Typeface.class, "Typefaces bold sig");
         ok(PendingDelivery.class.getMethod("load",
                 android.content.Context.class).getReturnType()
-                == PendingDelivery.Record.class, "PendingDelivery load sig");
+                == PendingDelivery$Record.class, "PendingDelivery load sig");
         ok(PendingDelivery.class.getMethod("save",
                 android.content.Context.class, String.class, long.class,
                 long.class) != null, "PendingDelivery save sig");
         ok(BreakFlag.class.getMethod("status", android.content.Context.class)
-                .getReturnType() == BreakFlag.State.class, "BreakFlag status");
+                .getReturnType() == BreakFlag$State.class, "BreakFlag status");
         ok(BreakFlag.class.getMethod("manualEnd",
                 android.content.Context.class).getReturnType()
-                == BreakFlag.ManualEnd.class, "BreakFlag manualEnd");
+                == BreakFlag$ManualEnd.class, "BreakFlag manualEnd");
 
         System.out.println("Units18454Test OK " + n + " checks");
     }

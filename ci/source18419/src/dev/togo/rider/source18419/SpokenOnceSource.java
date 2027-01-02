@@ -12,7 +12,7 @@ import kotlin.text.StringsKt;
  * تكافؤ حرفي: نفس capacity (افتراضي 64 في synthetic ctor بماسك 1)
  * وseen LinkedHashSet وإخلاء الأقدم عند الامتلاء في commit وforget
  * بالبادئة. حقل Companion الستاتيك وclinit فضلوا في غلاف smali
- * بنفس التوقيع، وCompanion نفسه غلاف يرث SpokenOnceCompanionSource.
+ * بنفس التوقيع، وCompanion نفسه غلاف يرث SpokenOnce$Companion.
  * SpokenOnce في smali غلاف يرث SpokenOnceSource وكونستركتوراته
  * الثلاثة بنفس التوقيعات.
  */
@@ -81,7 +81,7 @@ public class SpokenOnceSource {
     
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.alert.SpokenOnce بنفس الترتيب
-    public static dev.togo.rider.offlinemap.nav.alert.SpokenOnce.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.nav.alert.SpokenOnce.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.nav.alert.SpokenOnce$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.nav.alert.SpokenOnce$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

@@ -23,7 +23,7 @@ public class Units18456Test {
         ok(DropdownSource.class.getSuperclass()
                 == android.widget.FrameLayout.class, "DropdownSource FrameLayout");
         ok(Class.forName("dev.togo.rider.offlinemap.Dropdown$Companion")
-                .getSuperclass() == DropdownCompanionSource.class,
+                .getSuperclass() == Dropdown$Companion.class,
            "Dropdown Companion wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.Dropdown$CardOutline")
                 .getSuperclass() == DropdownSource.CardOutline.class,
@@ -33,16 +33,16 @@ public class Units18456Test {
            "CardOutline outline provider");
         ok(UiPatch.class.getSuperclass() == UiPatchSource.class,
            "UiPatch wrapper");
-        ok(Dropdown.Companion != null
-                && Dropdown.Companion.getClass() == Dropdown.Companion.class,
+        ok(Dropdown$Companion != null
+                && Dropdown$Companion.getClass() == Dropdown$Companion.class,
            "Dropdown Companion instance");
         ok(Modifier.isPrivate(UiPatch.class
                 .getDeclaredConstructor().getModifiers()),
            "UiPatch private ctor");
-        ok(Modifier.isPrivate(Dropdown.Companion.class
+        ok(Modifier.isPrivate(Dropdown$Companion.class
                 .getDeclaredConstructor().getModifiers()),
            "Companion private ctor");
-        ok(Dropdown.Companion.class.getDeclaredConstructor(
+        ok(Dropdown$Companion.class.getDeclaredConstructor(
                 kotlin.jvm.internal.DefaultConstructorMarker.class) != null,
            "Companion synthetic ctor");
         ok(Dropdown.class.getConstructor(android.content.Context.class)
@@ -188,7 +188,7 @@ public class Units18456Test {
         ok(UiPatch.class.getMethod("addOrdersLabel",
                 android.view.View.class) != null, "addOrdersLabel sig");
         ok(UiPatch.class.getMethod("addTimeDistance", OrdersPeek.class,
-                android.widget.LinearLayout.class, OrdersPeek.Row.class)
+                android.widget.LinearLayout.class, OrdersPeek$Row.class)
                 != null, "addTimeDistance sig");
         ok(UiPatch.class.getMethod("addressBeforeFacts",
                 android.view.View.class) != null, "addressBeforeFacts sig");

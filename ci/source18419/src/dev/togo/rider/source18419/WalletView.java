@@ -73,11 +73,11 @@ public class WalletView extends FrameLayout {
         kinds.put("settlement", "تسوية");
         kinds.put("history_carry_in", "رصيد سابق");
         kinds.put("history_payout", "صرف سابق");
-        setBackgroundColor(ProfilePage.Companion.getBG());
+        setBackgroundColor(ProfilePage$Companion.getBG());
         setVisibility(8);
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(1);
-        root.setBackgroundColor(ProfilePage.Companion.getBG());
+        root.setBackgroundColor(ProfilePage$Companion.getBG());
         headerView = header();
         root.addView(headerView,
             new LinearLayout.LayoutParams(-1, dp(64)));
@@ -122,28 +122,28 @@ public class WalletView extends FrameLayout {
         LinearLayout box = new LinearLayout(getContext());
         box.setOrientation(1);
         box.setPadding(0, dp(8), 0, 0);
-        box.addView(txt(12.0f, ProfilePage.Companion.getMUTED(),
+        box.addView(txt(12.0f, ProfilePage$Companion.getMUTED(),
                         "الفترة الحالية والأرشيف", false));
         LinearLayout row = new LinearLayout(getContext());
         row.setOrientation(0);
-        row.addView(txt(14.0f, ProfilePage.Companion.getORANGE(),
+        row.addView(txt(14.0f, ProfilePage$Companion.getORANGE(),
                         "الفترة الحالية", false));
-        TextView archive = txt(14.0f, ProfilePage.Companion.getMUTED(),
+        TextView archive = txt(14.0f, ProfilePage$Companion.getMUTED(),
                                "أرشيف", false);
         archive.setPadding(dp(16), 0, 0, 0);
         row.addView(archive);
         box.addView(row);
-        box.addView(txt(12.0f, ProfilePage.Companion.getMUTED(),
+        box.addView(txt(12.0f, ProfilePage$Companion.getMUTED(),
             "قراءة فقط للشهر المقفول. الأرصدة المتبقية لم تُحذف.", false));
         String text = PeriodList.getText();
         if (text != null) text = "لا توجد شهور مقفولة في الأرشيف بعد.";
-        box.addView(txt(12.0f, ProfilePage.Companion.getMUTED(),
+        box.addView(txt(12.0f, ProfilePage$Companion.getMUTED(),
                         text, false));
         String detail = PeriodList.getDetail();
         if (detail != null) {
-            box.addView(txt(12.0f, ProfilePage.Companion.getMUTED(),
+            box.addView(txt(12.0f, ProfilePage$Companion.getMUTED(),
                             "أرصدة مرحّلة للشهر التالي", false));
-            box.addView(txt(12.0f, ProfilePage.Companion.getMUTED(),
+            box.addView(txt(12.0f, ProfilePage$Companion.getMUTED(),
                             detail, false));
         }
         return box;
@@ -189,16 +189,16 @@ public class WalletView extends FrameLayout {
             new LinearLayout.LayoutParams(-1, -2);
         boxLp.topMargin = dp(10);
         box.setLayoutParams(boxLp);
-        box.addView(txt(15.0f, ProfilePage.Companion.getINK(),
+        box.addView(txt(15.0f, ProfilePage$Companion.getINK(),
                         "تعذّر التحميل", true));
-        TextView message = txt(13.0f, ProfilePage.Companion.getMUTED(),
+        TextView message = txt(13.0f, ProfilePage$Companion.getMUTED(),
                                error, false);
         message.setPadding(0, dp(6), 0, 0);
         if (permission) message.setVisibility(8);
         box.addView(message);
         TextView retry = txt(14.0f, -1, "إعادة المحاولة", true);
         retry.setGravity(0x11);
-        retry.setBackground(block(ProfilePage.Companion.getORANGE(),
+        retry.setBackground(block(ProfilePage$Companion.getORANGE(),
                                   12.0f));
         retry.setPadding(0, dp(10), 0, dp(10));
         retry.setClickable(true);
@@ -377,7 +377,7 @@ public class WalletView extends FrameLayout {
         return date;
     }
 
-    private View ledger(final List<WalletPage.Entry> entries) {
+    private View ledger(final List<WalletPage$Entry> entries) {
         final LinearLayout card = new LinearLayout(getContext());
         card.setOrientation(1);
         card.setBackground(block(-1, 16.0f));
@@ -395,13 +395,13 @@ public class WalletView extends FrameLayout {
         });
         LinearLayout titles = new LinearLayout(getContext());
         titles.setOrientation(1);
-        titles.addView(txt(14.0f, ProfilePage.Companion.getINK(),
+        titles.addView(txt(14.0f, ProfilePage$Companion.getINK(),
                            "تفاصيل كل طلب", true));
-        titles.addView(txt(11.5f, ProfilePage.Companion.getMUTED(),
+        titles.addView(txt(11.5f, ProfilePage$Companion.getMUTED(),
                            entries.size() + " حركات", false));
         head.addView(titles,
             new LinearLayout.LayoutParams(0, -2, 1.0f));
-        head.addView(txt(14.0f, ProfilePage.Companion.getINK(),
+        head.addView(txt(14.0f, ProfilePage$Companion.getINK(),
             entries.isEmpty() ? "—"
                 : egp(entries.get(entries.size() - 1).getBalance()),
             true));
@@ -410,16 +410,16 @@ public class WalletView extends FrameLayout {
         return card;
     }
 
-    private View ledgerBody(List<WalletPage.Entry> entries) {
+    private View ledgerBody(List<WalletPage$Entry> entries) {
         LinearLayout body = new LinearLayout(getContext());
         body.setOrientation(1);
         body.setPadding(0, dp(10), 0, 0);
         if (entries.isEmpty()) {
-            body.addView(txt(13.0f, ProfilePage.Companion.getMUTED(),
+            body.addView(txt(13.0f, ProfilePage$Companion.getMUTED(),
                 "لا توجد حركات مسجلة في الفترة المختارة.", false));
             return body;
         }
-        for (WalletPage.Entry entry : entries) {
+        for (WalletPage$Entry entry : entries) {
             LinearLayout row = new LinearLayout(getContext());
             row.setOrientation(0);
             row.setLayoutDirection(1);
@@ -428,9 +428,9 @@ public class WalletView extends FrameLayout {
             texts.setOrientation(1);
             String kind = kinds.get(entry.getKind());
             if (kind == null) kind = entry.getKind();
-            texts.addView(txt(13.0f, ProfilePage.Companion.getINK(),
+            texts.addView(txt(13.0f, ProfilePage$Companion.getINK(),
                 kind + (entry.getHistorical() ? " · تاريخي" : ""), false));
-            texts.addView(txt(11.5f, ProfilePage.Companion.getMUTED(),
+            texts.addView(txt(11.5f, ProfilePage$Companion.getMUTED(),
                               entry.getDay(), false));
             row.addView(texts,
                 new LinearLayout.LayoutParams(0, -2, 1.0f));
@@ -470,7 +470,7 @@ public class WalletView extends FrameLayout {
             if (i > 0) joined.append(" · ");
             joined.append(parts.get(i));
         }
-        TextView view = txt(10.0f, ProfilePage.Companion.getMUTED(),
+        TextView view = txt(10.0f, ProfilePage$Companion.getMUTED(),
                             joined.toString(), false);
         view.setPadding(0, dp(10), 0, 0);
         return view;
@@ -486,10 +486,10 @@ public class WalletView extends FrameLayout {
             new LinearLayout.LayoutParams(-1, -2);
         rowLp.bottomMargin = dp(8);
         row.setLayoutParams(rowLp);
-        row.addView(txt(13.0f, ProfilePage.Companion.getMUTED(),
+        row.addView(txt(13.0f, ProfilePage$Companion.getMUTED(),
                         "رصيد افتتاحي مرحّل", false),
             new LinearLayout.LayoutParams(0, -2, 1.0f));
-        row.addView(txt(13.0f, ProfilePage.Companion.getINK(),
+        row.addView(txt(13.0f, ProfilePage$Companion.getINK(),
                         egp(opening), true));
         return row;
     }
@@ -506,11 +506,11 @@ public class WalletView extends FrameLayout {
                 : WalletPage.Period.values()) {
             boolean active = period == selected;
             TextView chip = txt(12.5f,
-                active ? -1 : ProfilePage.Companion.getINK(),
+                active ? -1 : ProfilePage$Companion.getINK(),
                 period.getLabel(), true);
             chip.setGravity(0x11);
             chip.setBackground(block(
-                active ? ProfilePage.Companion.getORANGE() : -1, 12.0f));
+                active ? ProfilePage$Companion.getORANGE() : -1, 12.0f));
             chip.setPadding(dp(10), dp(9), dp(10), dp(9));
             chip.setClickable(true);
             chip.setOnClickListener(new View.OnClickListener() {
@@ -531,7 +531,7 @@ public class WalletView extends FrameLayout {
     }
 
     private void rebuildLedger(LinearLayout card,
-                               List<WalletPage.Entry> entries) {
+                               List<WalletPage$Entry> entries) {
         while (card.getChildCount() > 1) card.removeViewAt(1);
         if (ledgerOpen) card.addView(ledgerBody(entries));
     }
@@ -541,10 +541,10 @@ public class WalletView extends FrameLayout {
         row.setOrientation(0);
         row.setLayoutDirection(1);
         row.setPadding(0, dp(12), 0, 0);
-        row.addView(txt(13.0f, ProfilePage.Companion.getMUTED(),
+        row.addView(txt(13.0f, ProfilePage$Companion.getMUTED(),
                         label, false),
             new LinearLayout.LayoutParams(0, -2, 1.0f));
-        TextView valueView = txt(13.0f, ProfilePage.Companion.getINK(),
+        TextView valueView = txt(13.0f, ProfilePage$Companion.getINK(),
                                  value, true);
         valueView.setTextDirection(3);
         row.addView(valueView);
@@ -616,19 +616,19 @@ public class WalletView extends FrameLayout {
         handleLp.gravity = 1;
         handleLp.topMargin = dp(4);
         panel.addView(handle, handleLp);
-        TextView titleView = txt(16.0f, ProfilePage.Companion.getINK(),
+        TextView titleView = txt(16.0f, ProfilePage$Companion.getINK(),
                                  title, true);
         titleView.setGravity(1);
         titleView.setPadding(0, dp(14), 0, 0);
         panel.addView(titleView);
-        TextView valueView = txt(26.0f, ProfilePage.Companion.getINK(),
+        TextView valueView = txt(26.0f, ProfilePage$Companion.getINK(),
             value == null ? "غير متاح" : egp(value.longValue()), true);
         valueView.setGravity(1);
         valueView.setTextDirection(3);
         valueView.setPadding(0, dp(6), 0, 0);
         panel.addView(valueView);
         TextView subtitleView = txt(12.5f,
-            ProfilePage.Companion.getMUTED(), subtitle, false);
+            ProfilePage$Companion.getMUTED(), subtitle, false);
         subtitleView.setGravity(1);
         subtitleView.setPadding(0, dp(4), 0, 0);
         panel.addView(subtitleView);
@@ -650,7 +650,7 @@ public class WalletView extends FrameLayout {
             remain == null ? "غير متاح" : egp(remain.longValue())));
         TextView close = txt(14.0f, -1, "إغلاق", true);
         close.setGravity(0x11);
-        close.setBackground(block(ProfilePage.Companion.getORANGE(),
+        close.setBackground(block(ProfilePage$Companion.getORANGE(),
                                   12.0f));
         close.setClickable(true);
         close.setOnClickListener(new View.OnClickListener() {
@@ -697,14 +697,14 @@ public class WalletView extends FrameLayout {
         bg.setStroke(dp(1), -0x27221c);
         box.setBackground(bg);
         box.setPadding(dp(10), dp(11), dp(10), dp(11));
-        box.addView(txt(11.5f, ProfilePage.Companion.getSECTION(),
+        box.addView(txt(11.5f, ProfilePage$Companion.getSECTION(),
                         label, false));
-        TextView valueView = txt(17.0f, ProfilePage.Companion.getINK(),
+        TextView valueView = txt(17.0f, ProfilePage$Companion.getINK(),
             value == null ? "غير متاح" : egp(value.longValue()), true);
         valueView.setPadding(0, dp(4), 0, 0);
         box.addView(valueView);
         TextView subtitleView = txt(11.0f,
-            ProfilePage.Companion.getMUTED(), subtitle, false);
+            ProfilePage$Companion.getMUTED(), subtitle, false);
         subtitleView.setPadding(0, dp(4), 0, 0);
         box.addView(subtitleView);
         box.setTag(label);
@@ -884,7 +884,7 @@ public class WalletView extends FrameLayout {
         if (summary == null) return;
         if (day != null && period == WalletPage.Period.DAY) {
             TextView dayView = txt(13.0f,
-                ProfilePage.Companion.getMUTED(), dayKey(day), false);
+                ProfilePage$Companion.getMUTED(), dayKey(day), false);
             dayView.setPadding(0, dp(8), 0, 0);
             column.addView(dayView);
         }
@@ -904,7 +904,7 @@ public class WalletView extends FrameLayout {
         column.addView(ledger(summary.getEntries()));
         Double rateAgain = RiderProfile.INSTANCE.rate(getContext());
         if (rateAgain == null || rateAgain.doubleValue() <= 0.0) {
-            column.addView(txt(11.0f, ProfilePage.Companion.getMUTED(),
+            column.addView(txt(11.0f, ProfilePage$Companion.getMUTED(),
                 "حدّد سعر الطلب من «الملف الشخصي» ليُحتسب أجرك.",
                 false));
         }
@@ -917,7 +917,7 @@ public class WalletView extends FrameLayout {
     public void setOnRetry(Function0 value) { onRetry = value; }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.WalletPage بنفس الترتيب
-    public static dev.togo.rider.offlinemap.WalletPage.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.WalletPage.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.WalletPage$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.WalletPage$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

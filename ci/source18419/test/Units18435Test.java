@@ -36,16 +36,16 @@ public class Units18435Test {
             pub(GatewaySource.class, s);
         }
         ok(GatewaySource.class.getDeclaredMethod("state")
-            .getReturnType() == GatewayClient.Answer.class,
+            .getReturnType() == GatewayClient$Answer.class,
             "Gateway state Answer");
         ok(GatewaySource.class.getDeclaredMethod("table", String.class,
             String.class, JSONArray.class, int.class, String.class)
-            .getReturnType() == GatewayClient.Answer.class,
+            .getReturnType() == GatewayClient$Answer.class,
             "Gateway table Answer");
         ok(GatewaySource.class.getDeclaredMethod("setProfile",
             String.class, String.class, String.class, double.class,
             boolean.class).getReturnType()
-            == GatewayClient.Answer.class, "Gateway setProfile Answer");
+            == GatewayClient$Answer.class, "Gateway setProfile Answer");
         ok(GatewaySource.BASE.equals(
             "https://togo-change-gateway.menus-going.workers.dev"),
             "Gateway BASE");
@@ -62,10 +62,10 @@ public class Units18435Test {
             pub(AuthSource.class, s);
         }
         ok(AuthSource.class.getDeclaredMethod("signIn", String.class,
-            String.class).getReturnType() == AuthClient.Result.class,
+            String.class).getReturnType() == AuthClient$Result.class,
             "Auth signIn Result");
         ok(AuthSource.class.getDeclaredMethod("readIdentity",
-            Context.class).getReturnType() == AuthClient.Identity.class,
+            Context.class).getReturnType() == AuthClient$Identity.class,
             "Auth readIdentity Identity");
         ok(AuthSource.class.getDeclaredMethod("rebuildCookie",
             String.class).getReturnType() == boolean.class,

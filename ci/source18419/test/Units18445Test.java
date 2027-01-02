@@ -71,14 +71,14 @@ public class Units18445Test {
         ok(RouteBuilder.class.getSuperclass() == RouteBuilderSource.class, "RouteBuilder wrap");
         ok(BrouterAssets.class.getSuperclass() == BrouterAssetsSource.class, "BrouterAssets wrap");
         ok(BrouterEngine.class.getSuperclass() == BrouterEngineSource.class, "BrouterEngine wrap");
-        ok(BrouterRoute.class.getSuperclass() == BrouterRouteSource.class, "BrouterRoute wrap");
+        ok(BrouterRoute.class.getSuperclass() == null /*18485 collapsed*/, "BrouterRoute wrap");
         ok(RouteAlternatives.class.getSuperclass() == RouteAlternativesSource.class, "RouteAlternatives wrap");
         ok(RouteProjector.class.getSuperclass() == RouteProjectorSource.class, "RouteProjector wrap");
         ok(RouteNamer.class.getSuperclass() == RouteNamerSource.class, "RouteNamer wrap");
-        ok(AndroidAssetSource.class.getSuperclass() == AndroidAssetSourceSource.class, "AndroidAssetSource wrap");
+        ok(AndroidAssetSource.class.getSuperclass() == null /*18485 collapsed*/, "AndroidAssetSource wrap");
         ok(BrouterEngine.Result.class.getSuperclass() == BrouterResultSource.class, "Result wrap");
         ok(OsrmEngine.Outcome.class.getSuperclass() == OsrmOutcomeSource.class, "Outcome wrap");
-        ok(OsrmEngine.Companion.class.getSuperclass() == OsrmCompanionSource.class, "Companion wrap");
+        ok(OsrmEngine$Companion.class.getSuperclass() == OsrmEngine$Companion.class, "Companion wrap");
         ok(SpeedModel.class.getSuperclass() == SpeedModelView.class, "SpeedModel wrap");
         ok(AssetSourceSource.class.isAssignableFrom(BrouterAssets.AssetSource.class),
                 "AssetSource wrap");
@@ -121,9 +121,9 @@ public class Units18445Test {
 
         // build geometry: خط مستقيم شمالًا
         List raw = Arrays.asList(
-                new RouteBuilder.RawPoint(30.0, 31.0, 0, 0),
-                new RouteBuilder.RawPoint(30.001, 31.0, 100, 20),
-                new RouteBuilder.RawPoint(30.002, 31.0, 200, 40));
+                new RouteBuilder$RawPoint(30.0, 31.0, 0, 0),
+                new RouteBuilder$RawPoint(30.001, 31.0, 100, 20),
+                new RouteBuilder$RawPoint(30.002, 31.0, 200, 40));
         BrouterRoute built = RouteBuilder.build$default(rb, raw,
                 Collections.emptyList(), 0.0, 4, null);
         ok(built.getStepSource() == StepSource.GEOMETRY, "build geometry source");
@@ -141,9 +141,9 @@ public class Units18445Test {
 
         // build geometry: منعطف 90 درجة في المنتصف
         List rawTurn = Arrays.asList(
-                new RouteBuilder.RawPoint(30.0, 31.0, 0, 0),
-                new RouteBuilder.RawPoint(30.001, 31.0, 111.32, 20),
-                new RouteBuilder.RawPoint(30.001, 31.001, 222.64, 40));
+                new RouteBuilder$RawPoint(30.0, 31.0, 0, 0),
+                new RouteBuilder$RawPoint(30.001, 31.0, 111.32, 20),
+                new RouteBuilder$RawPoint(30.001, 31.001, 222.64, 40));
         BrouterRoute turn = rb.build(rawTurn, Collections.emptyList(), 12.0);
         ok(turn.getSteps().size() == 3, "build turn steps=" + turn.getSteps().size());
         RouteStep mid = (RouteStep) turn.getSteps().get(1);
@@ -154,9 +154,9 @@ public class Units18445Test {
 
         // build hints: تلميح صالح + تلميحات مرفوضة (NaN/سالب)
         List hints = Arrays.asList(
-                new RouteBuilder.RawHint(10, null, 0, 1, 90.0, "شارع الاختبار"),
-                new RouteBuilder.RawHint(Double.NaN, null, 0, 1, 90.0, null),
-                new RouteBuilder.RawHint(-3, null, 0, 1, 90.0, null));
+                new RouteBuilder$RawHint(10, null, 0, 1, 90.0, "شارع الاختبار"),
+                new RouteBuilder$RawHint(Double.NaN, null, 0, 1, 90.0, null),
+                new RouteBuilder$RawHint(-3, null, 0, 1, 90.0, null));
         BrouterRoute hinted = rb.build(raw, hints, 12.0);
         ok(hinted.getStepSource() == StepSource.HINTS, "build hints source");
         ok(hinted.getSteps().size() == 3, "build hints steps=" + hinted.getSteps().size());
@@ -166,7 +166,7 @@ public class Units18445Test {
 
         // build رفض أقل من نقطتين + ترتيب/قص meters وseconds
         try {
-            rb.build(Arrays.asList(new RouteBuilder.RawPoint(30, 31, 0, 0)),
+            rb.build(Arrays.asList(new RouteBuilder$RawPoint(30, 31, 0, 0)),
                     Collections.emptyList(), 12.0);
             ok(false, "build one point throws");
         } catch (IllegalArgumentException e) {
@@ -174,9 +174,9 @@ public class Units18445Test {
                     "build one point msg");
         }
         List rawMono = Arrays.asList(
-                new RouteBuilder.RawPoint(30.0, 31.0, 50, 9),
-                new RouteBuilder.RawPoint(30.001, 31.0, 10, 3),
-                new RouteBuilder.RawPoint(30.002, 31.0, 80, 30));
+                new RouteBuilder$RawPoint(30.0, 31.0, 50, 9),
+                new RouteBuilder$RawPoint(30.001, 31.0, 10, 3),
+                new RouteBuilder$RawPoint(30.002, 31.0, 80, 30));
         BrouterRoute mono = rb.build(rawMono, Collections.emptyList(), 12.0);
         ok(mono.getCumulativeMeters()[0] == 0.0
                 && mono.getCumulativeMeters()[1] == 10.0
@@ -235,11 +235,11 @@ public class Units18445Test {
         near(rp.corridorMeters(10), 35.0, 1e-9, "corridor min");
         near(rp.corridorMeters(40), 60.0, 1e-9, "corridor mid");
         near(rp.corridorMeters(1000), 80.0, 1e-9, "corridor max");
-        RouteProjector.Fix onRoute = rp.project(30.005, 31.0, r, 0, 120);
+        RouteProjector$Fix onRoute = rp.project(30.005, 31.0, r, 0, 120);
         ok(onRoute != null, "project on route");
         near(onRoute.getOffRouteMeters(), 0.0, 1e-6, "project off 0");
         near(onRoute.getRouteMeters(), 556.6, 1e-6, "project routeMeters mid");
-        RouteProjector.Fix shifted = RouteProjector.project$default(rp,
+        RouteProjector$Fix shifted = RouteProjector.project$default(rp,
                 30.005, 31.001, r, 0, 0, 24, null);
         ok(shifted != null, "project shifted");
         near(shifted.getOffRouteMeters(), 96.40594794928373, 0.01,
@@ -345,7 +345,7 @@ public class Units18445Test {
             }
         };
         File work = Files.createTempDirectory("brouter145").toFile();
-        BrouterAssets.Plan plan = BrouterAssets.INSTANCE.plan(fake, work);
+        BrouterAssets$Plan plan = BrouterAssets.INSTANCE.plan(fake, work);
         ok(plan.getFiles().size() == 3, "plan files");
         ok("1:1".equals(plan.getMarker()), "plan marker");
         ok(!BrouterAssets.INSTANCE.isReady(work), "isReady before");
@@ -380,27 +380,27 @@ public class Units18445Test {
         ok(!engine.isReady(), "engine not ready");
         BrouterEngine.Result res = BrouterEngine.route$default(engine,
                 new LatLng(30, 31), new LatLng(30.01, 31), 0L, 4, null);
-        ok(res instanceof BrouterEngine.Result.Failed, "engine failed type");
+        ok(res instanceof BrouterEngine$Result$Failed, "engine failed type");
         ok("no-segments-dir".equals(
-                ((BrouterEngine.Result.Failed) res).getReason()),
+                ((BrouterEngine$Result$Failed) res).getReason()),
                 "engine no-segments-dir");
         new File(emptyDir, "segments4").mkdirs();
         res = engine.route(new LatLng(30, 31), new LatLng(30.01, 31), 1000L);
-        ok("no-tiles".equals(((BrouterEngine.Result.Failed) res).getReason()),
+        ok("no-tiles".equals(((BrouterEngine$Result$Failed) res).getReason()),
                 "engine no-tiles");
         Files.write(new File(emptyDir, "segments4/x.rd5").toPath(),
                 new byte[]{1});
         res = engine.route(new LatLng(30, 31), new LatLng(30.01, 31), 1000L);
-        ok("no-profile".equals(((BrouterEngine.Result.Failed) res).getReason()),
+        ok("no-profile".equals(((BrouterEngine$Result$Failed) res).getReason()),
                 "engine no-profile");
 
         // OsrmEngine Companion بقايا
-        near(OsrmEngine.Companion.distanceMeters(new LatLng(30, 31),
+        near(OsrmEngine$Companion.distanceMeters(new LatLng(30, 31),
                 new LatLng(30.01, 31)), 1111.9492664462255, 1e-6,
                 "companion haversine");
-        near(OsrmEngine.Companion.distanceMeters(new LatLng(30, 31),
+        near(OsrmEngine$Companion.distanceMeters(new LatLng(30, 31),
                 new LatLng(30, 31)), 0.0, 1e-9, "companion zero");
-        ok(OsrmEngine.Companion.defaultClient() != null, "companion client");
+        ok(OsrmEngine$Companion.defaultClient() != null, "companion client");
 
         // SpeedModel: synchronized على الدوال الـ12
         String[] sm = {"applyState", "effSec", "feedFix", "init", "roadBetween",

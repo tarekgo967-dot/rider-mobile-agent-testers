@@ -24,14 +24,14 @@ import kotlin.jvm.internal.Intrinsics;
 
 /**
  * 18447: نقل وحدة Tour كاملة من smali إلى سورس Java مترجم،
- * تكافؤ حرفي بلا تغيير مرئي/وظيفي مقصود. نفس الحقول وSTEPS العشر خطوات بنصوصها وأهدافها وstart/step/finish/onDraw/dp ولوجات RiderTour (tour-open/step/done) وتوقيتات الانتظار 0/400/480ms وحفظ rider-tour/togo_tour. Step فضلت غلاف سورس 18440 وCompanion غلاف يرث TourCompanionSource؛ حقل Companion الستاتيك وclinit في غلاف Tour، وSTEPS وaccess$getSTEPS$cp هنا بنفس التوقيع (التهيئة الستاتيكية للسورس تسبق clinit الغلاف). jadx أخطأ في onDraw فاستخدم r0 بدل hole فأُصلح من smali. الـ$r8$lambda الثلاثة فضلت في غلاف smali بتوقيعاتها لأن أسماءها فيها شرطة وتفوّض للامبدات هنا (وصولها public أصلًا ووسيط this$0 نوعه TourSource)، ولامبدات ExternalSynthetic اتحذفت.
+ * تكافؤ حرفي بلا تغيير مرئي/وظيفي مقصود. نفس الحقول وSTEPS العشر خطوات بنصوصها وأهدافها وstart/step/finish/onDraw/dp ولوجات RiderTour (tour-open/step/done) وتوقيتات الانتظار 0/400/480ms وحفظ rider-tour/togo_tour. Step فضلت غلاف سورس 18440 وCompanion غلاف يرث Tour$Companion؛ حقل Companion الستاتيك وclinit في غلاف Tour، وSTEPS وaccess$getSTEPS$cp هنا بنفس التوقيع (التهيئة الستاتيكية للسورس تسبق clinit الغلاف). jadx أخطأ في onDraw فاستخدم r0 بدل hole فأُصلح من smali. الـ$r8$lambda الثلاثة فضلت في غلاف smali بتوقيعاتها لأن أسماءها فيها شرطة وتفوّض للامبدات هنا (وصولها public أصلًا ووسيط this$0 نوعه TourSource)، ولامبدات ExternalSynthetic اتحذفت.
  * Tour في smali غلاف يرث TourSource وبيحتفظ بالكونستركتور
  * بنفس التوقيع الأصلي.
  */
 /* loaded from: classes.dex */
 public class TourSource extends FrameLayout {
 
-            private static final List<Tour.Step> STEPS;
+            private static final List<Tour$Step> STEPS;
     private final LinearLayout card;
     private final TextView counter;
     private Rect hole;
@@ -71,17 +71,17 @@ public class TourSource extends FrameLayout {
         TextView textView2 = new TextView(context);
         textView2.setTextSize(17.0f);
         textView2.setTypeface(Typefaces.INSTANCE.bold());
-        textView2.setTextColor(ProfilePage.Companion.getINK());
+        textView2.setTextColor(ProfilePage$Companion.getINK());
         textView2.setPadding(0, dp(8.0f), 0, 0);
         this.titleView = textView2;
         TextView textView3 = new TextView(context);
         textView3.setTextSize(14.0f);
-        textView3.setTextColor(ProfilePage.Companion.getMUTED());
+        textView3.setTextColor(ProfilePage$Companion.getMUTED());
         textView3.setPadding(0, dp(8.0f), 0, 0);
         this.textView = textView3;
         TextView textView4 = new TextView(context);
         textView4.setTextSize(12.0f);
-        textView4.setTextColor(ProfilePage.Companion.getMUTED());
+        textView4.setTextColor(ProfilePage$Companion.getMUTED());
         this.counter = textView4;
         TextView textView5 = new TextView(context);
         textView5.setTextSize(15.0f);
@@ -90,13 +90,13 @@ public class TourSource extends FrameLayout {
         textView5.setGravity(17);
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         gradientDrawable2.setCornerRadius(dp(12.0f));
-        gradientDrawable2.setColor(ProfilePage.Companion.getORANGE());
+        gradientDrawable2.setColor(ProfilePage$Companion.getORANGE());
         textView5.setBackground(gradientDrawable2);
         textView5.setPadding(0, dp(12.0f), 0, dp(12.0f));
         this.next = textView5;
         TextView textView6 = new TextView(context);
         textView6.setTextSize(14.0f);
-        textView6.setTextColor(ProfilePage.Companion.getMUTED());
+        textView6.setTextColor(ProfilePage$Companion.getMUTED());
         textView6.setGravity(17);
         textView6.setPadding(0, dp(10.0f), 0, 0);
         this.skip = textView6;
@@ -137,7 +137,7 @@ public class TourSource extends FrameLayout {
         int i = 16;
         DefaultConstructorMarker defaultConstructorMarker = null;
         boolean z = false;
-        STEPS = CollectionsKt.listOf((Object[]) new Tour.Step[]{new Tour.Step("🚚", "مرحبًا بك في ToGo", "شرح سريع لمهامك. يمكنك التخطي في أي وقت.", null, false, 24, null), new Tour.Step("📋", "طلبات اليوم", "اضغط العداد لترى ترتيب العملاء. الطلبات تأتي من الإدارة، ولا تضيفها أو تعدّلها من هنا.", "prog", false, 16, null), new Tour.Step("🔄", "تحديث الطلبات", "يجلب أحدث البيانات من الخادم دون تغيير ما تعمل عليه.", "rf", z, i, defaultConstructorMarker), new Tour.Step("📍", "موقعي", "يعيد الخريطة إليك. فعّل الموقع لاستخدام الملاحة وتأكيد الوصول.", "loc", z, i, defaultConstructorMarker), new Tour.Step("▶️", "ابدأ العمل", "ابدأ العمل ثم الملاحة. عند الاقتراب من العميل يظهر تسليم الطلب. راجع الفاتورة والتحصيل ثم أكّد التسليم؛ المحفظة تتحدث بعد نجاح التسجيل.", "sheet", z, i, defaultConstructorMarker), new Tour.Step("📦", "الطلبات", "المتبقي يعرض كل طلباتك النشطة مهما كان تاريخها. الأيام تخص سجل التسليم فقط. اضغط اسم العميل لتفتح التفاصيل في مكانها؛ ضغطة أخرى تغلقها.", "menu:orders", true), new Tour.Step("💰", "المحفظة", "دخلك ظاهر أولًا. اضغط ملخص الفترة أو حساب الشركة أو سجل الحركات لترى التفاصيل المؤكدة من النظام.", "menu:wallet", true), new Tour.Step("👤", "الملف الشخصي", "الاسم والرقم هنا يُحفظان على هاتفك فقط. بياناتك الرسمية وأجر المهمة تحددهما الإدارة.", "menu:profile", true), new Tour.Step("💬", "الدعم الفني", "راسل الدعم عند وجود مشكلة. راجع حالة إرسال الرسالة قبل الاعتماد على وصولها.", "menu:support", true), new Tour.Step("✅", "جاهز للعمل", "دون اتصال قد ترى بيانات قديمة. تأكيد التسليم والمحفظة يحتاجان اتصالًا وردًا ناجحًا من الخادم. يمكنك إعادة الشرح من القائمة.", null, false, 24, defaultConstructorMarker)});
+        STEPS = CollectionsKt.listOf((Object[]) new Tour$Step[]{new Tour$Step("🚚", "مرحبًا بك في ToGo", "شرح سريع لمهامك. يمكنك التخطي في أي وقت.", null, false, 24, null), new Tour$Step("📋", "طلبات اليوم", "اضغط العداد لترى ترتيب العملاء. الطلبات تأتي من الإدارة، ولا تضيفها أو تعدّلها من هنا.", "prog", false, 16, null), new Tour$Step("🔄", "تحديث الطلبات", "يجلب أحدث البيانات من الخادم دون تغيير ما تعمل عليه.", "rf", z, i, defaultConstructorMarker), new Tour$Step("📍", "موقعي", "يعيد الخريطة إليك. فعّل الموقع لاستخدام الملاحة وتأكيد الوصول.", "loc", z, i, defaultConstructorMarker), new Tour$Step("▶️", "ابدأ العمل", "ابدأ العمل ثم الملاحة. عند الاقتراب من العميل يظهر تسليم الطلب. راجع الفاتورة والتحصيل ثم أكّد التسليم؛ المحفظة تتحدث بعد نجاح التسجيل.", "sheet", z, i, defaultConstructorMarker), new Tour$Step("📦", "الطلبات", "المتبقي يعرض كل طلباتك النشطة مهما كان تاريخها. الأيام تخص سجل التسليم فقط. اضغط اسم العميل لتفتح التفاصيل في مكانها؛ ضغطة أخرى تغلقها.", "menu:orders", true), new Tour$Step("💰", "المحفظة", "دخلك ظاهر أولًا. اضغط ملخص الفترة أو حساب الشركة أو سجل الحركات لترى التفاصيل المؤكدة من النظام.", "menu:wallet", true), new Tour$Step("👤", "الملف الشخصي", "الاسم والرقم هنا يُحفظان على هاتفك فقط. بياناتك الرسمية وأجر المهمة تحددهما الإدارة.", "menu:profile", true), new Tour$Step("💬", "الدعم الفني", "راسل الدعم عند وجود مشكلة. راجع حالة إرسال الرسالة قبل الاعتماد على وصولها.", "menu:support", true), new Tour$Step("✅", "جاهز للعمل", "دون اتصال قد ترى بيانات قديمة. تأكيد التسليم والمحفظة يحتاجان اتصالًا وردًا ناجحًا من الخادم. يمكنك إعادة الشرح من القائمة.", null, false, 24, defaultConstructorMarker)});
     }
 
     public static final List access$getSTEPS$cp() {
@@ -188,13 +188,13 @@ public class TourSource extends FrameLayout {
 
     private final void step(final int at) {
         long j;
-        List<Tour.Step> list = STEPS;
+        List<Tour$Step> list = STEPS;
         if (at >= list.size()) {
             finish(false);
             return;
         }
         this.index = at;
-        final Tour.Step step = list.get(at);
+        final Tour$Step step = list.get(at);
         this.iconView.setText(step.getIcon());
         this.titleView.setText(step.getTitle());
         this.textView.setText(step.getText());
@@ -220,7 +220,7 @@ public class TourSource extends FrameLayout {
         }, j);
     }
 
-        public static final void step$lambda$15(TourSource this$0, int i, Tour.Step s, long j) {
+        public static final void step$lambda$15(TourSource this$0, int i, Tour$Step s, long j) {
         Function1 function1;
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(s, "$s");
@@ -269,7 +269,7 @@ public class TourSource extends FrameLayout {
         Paint paint = new Paint(1);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(dp(2.0f));
-        paint.setColor(ProfilePage.Companion.getORANGE());
+        paint.setColor(ProfilePage$Companion.getORANGE());
         canvas.drawRoundRect(rectF, dp(12.0f), dp(12.0f), paint);
     }
 
@@ -278,7 +278,7 @@ public class TourSource extends FrameLayout {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.Tour بنفس الترتيب
-    public static dev.togo.rider.offlinemap.Tour.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.Tour.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.Tour$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.Tour$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

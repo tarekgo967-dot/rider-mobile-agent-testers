@@ -33,24 +33,24 @@ public class Units18457Test {
         ok(NavStyle.class.getSuperclass() == NavStyleSource.class,
            "NavStyle wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.nav.NavState$Companion")
-                .getSuperclass() == NavStateCompanionSource.class,
+                .getSuperclass() == NavState$Companion.class,
            "NavState Companion wrapper");
         ok(Class.forName(
                 "dev.togo.rider.offlinemap.nav.RouteStepView$Companion")
-                .getSuperclass() == RouteStepViewCompanionSource.class,
+                .getSuperclass() == RouteStepView$Companion.class,
            "RouteStepView Companion wrapper");
-        ok(NtLineSpan.class.getSuperclass() == NtLineSpanSource.class,
+        ok(NtLineSpan.class.getSuperclass() == null /*18485 collapsed*/,
            "NtLineSpan wrapper");
         ok(Nav053AltRunnable.class.getSuperclass()
-                == Nav053AltRunnableSource.class, "AltRunnable wrapper");
+                == Nav053AltRunnable.class, "AltRunnable wrapper");
         ok(Nav053AltApplyRunnable.class.getSuperclass()
-                == Nav053AltApplyRunnableSource.class, "AltApply wrapper");
+                == Nav053AltApplyRunnable.class, "AltApply wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.NewOrderAlert$Companion")
-                .getSuperclass() == NewOrderAlertCompanionSource.class,
+                .getSuperclass() == NewOrderAlert$Companion.class,
            "NewOrderAlert Companion wrapper");
         ok(Class.forName(
                 "dev.togo.rider.offlinemap.nav.voice.NavVoicePlayer$Companion")
-                .getSuperclass() == NavVoicePlayerCompanionSource.class,
+                .getSuperclass() == NavVoicePlayer$Companion.class,
            "NavVoicePlayer Companion wrapper");
         ok(StopPins.INSTANCE != null && TurnIcon.INSTANCE != null
                 && NavStyle.INSTANCE != null, "INSTANCEs");
@@ -111,8 +111,8 @@ public class Units18457Test {
 
         // features: ترتيب وحقول (stub JSON بصيغة Map)
         String features = StopPins.INSTANCE.features(Arrays.asList(
-                new StopPins.Stop("a", 30.0, 31.0, "#FF0000"),
-                new StopPins.Stop("b", 30.1, 31.1, null)));
+                new StopPins$Stop("a", 30.0, 31.0, "#FF0000"),
+                new StopPins$Stop("b", 30.1, 31.1, null)));
         ok(features.contains("FeatureCollection"), "features type");
         ok(features.contains("stop-pin-1") && features.contains("stop-pin-2"),
            "features images");
@@ -203,7 +203,7 @@ public class Units18457Test {
         ok(ti.angleDegrees(ManeuverType.ROUNDABOUT, TurnSide.LEFT) == 0.0f,
            "angle roundabout");
         // shape: أنواع ونقاط ذهبية
-        TurnIcon.Shape pin = ti.shape(ManeuverType.ARRIVE, TurnSide.NONE);
+        TurnIcon$Shape pin = ti.shape(ManeuverType.ARRIVE, TurnSide.NONE);
         ok(pin.getKind() == TurnIcon.Kind.PIN, "shape pin kind");
         eq(pin.getPin().size(), 4, "shape pin points");
         eq(pin.getPin().get(0).toString(), "(32.0, 8.0)", "shape pin p0");
@@ -211,19 +211,19 @@ public class Units18457Test {
         ok(pin.getLeg().isEmpty() && pin.getArm() == null
                 && pin.getHead() == null && pin.getCircle() == null,
            "shape pin nulls");
-        TurnIcon.Shape ut = ti.shape(ManeuverType.UTURN, TurnSide.LEFT);
+        TurnIcon$Shape ut = ti.shape(ManeuverType.UTURN, TurnSide.LEFT);
         ok(ut.getKind() == TurnIcon.Kind.UTURN, "shape uturn kind");
         eq(ut.getLeg().size(), 4, "shape uturn leg");
         eq(ut.getLeg().get(0).toString(), "(42.0, 58.0)", "shape uturn leg0");
         eq(ut.getHead().size(), 3, "shape uturn head");
         ok(ut.getArm() == null && ut.getCircle() == null
                 && ut.getPin() == null, "shape uturn nulls");
-        TurnIcon.Shape rb = ti.shape(ManeuverType.ROUNDABOUT, TurnSide.RIGHT);
+        TurnIcon$Shape rb = ti.shape(ManeuverType.ROUNDABOUT, TurnSide.RIGHT);
         ok(rb.getKind() == TurnIcon.Kind.ROUNDABOUT, "shape rb kind");
         eq(rb.getLeg().size(), 2, "shape rb leg");
         eq(rb.getCircle().toString(), "(32.0, 40.0, 10.0)", "shape rb circle");
         ok(rb.getPin() == null, "shape rb pin null");
-        TurnIcon.Shape ar = ti.shape(ManeuverType.TURN, TurnSide.RIGHT);
+        TurnIcon$Shape ar = ti.shape(ManeuverType.TURN, TurnSide.RIGHT);
         ok(ar.getKind() == TurnIcon.Kind.ARROW, "shape arrow kind");
         eq(ar.getLeg().get(0).toString(), "(32.0, 60.0)", "shape arrow leg0");
         eq(ar.getArm().size(), 2, "shape arrow arm");
@@ -320,7 +320,7 @@ public class Units18457Test {
                 Integer.valueOf(2), "شارع التحرير");
         man.type498 = "turn"; man.modifier498 = "left";
         RouteStep step0 = new RouteStep(0.0, 100.0, 10.0, man);
-        RouteStepView view = RouteStepView.Companion.of(step0);
+        RouteStepView view = RouteStepView$Companion.of(step0);
         ok(view.getType() == ManeuverType.TURN, "view type");
         ok(view.getSide() == TurnSide.LEFT, "view side");
         eq(view.getExit(), 2, "view exit");
@@ -340,7 +340,7 @@ public class Units18457Test {
                 new double[]{0.0, 1000.0}, new double[]{0.0, 100.0},
                 Arrays.asList(step0, step1), 1000.0, 100.0,
                 StepSource.values()[0]);
-        NavState state = NavState.Companion.of(route, 0.0, 10.0, false, true);
+        NavState state = NavState$Companion.of(route, 0.0, 10.0, false, true);
         ok(state.getHasRoute(), "state hasRoute");
         ok(!state.getFallback(), "state fallback");
         ok(state.getDistanceToManeuver() == 200.0, "state distance");
@@ -370,7 +370,7 @@ public class Units18457Test {
                 new double[]{0.0, 1000.0}, new double[]{0.0, 100.0},
                 Arrays.asList(step0, stepNear), 1000.0, 100.0,
                 StepSource.values()[0]);
-        NavState state2 = NavState.Companion.of(route2, 100.0, 0.0, true,
+        NavState state2 = NavState$Companion.of(route2, 100.0, 0.0, true,
                 false);
         ok(state2.getAlternative() != null
                 && state2.getAlternative().startsWith("ثم "),
@@ -378,8 +378,8 @@ public class Units18457Test {
         eq(state2.getSpeedText(), "0", "state speed 0");
         ok(state2.getMuted() && !state2.getFollow(), "state2 muted/follow");
         // of$default افتراضيات
-        NavState state3 = NavStateCompanionSource.of$default(
-                NavState.Companion, route, 0.0, 99.0, true, false,
+        NavState state3 = NavState$Companion.of$default(
+                NavState$Companion, route, 0.0, 99.0, true, false,
                 4 | 8 | 16, null);
         eq(state3.getSpeedText(), "0", "of$default speed default");
         ok(!state3.getMuted() && state3.getFollow(),
@@ -411,7 +411,7 @@ public class Units18457Test {
         eq(fm2.descent, 8, "NtLineSpan half descent");
 
         // AltApply/AltRunnable (كيّف في 18467: NavSession بقى
-        // غلافًا final يرث NavSessionSource فلا anonymous override؛
+        // غلافًا final يرث NavSession فلا anonymous override؛
         // جلسة مخصصة بـUnsafe بلا route: dest null وapply بلا
         // route لا يغيّر شيئًا إلا إطفاء altBusy)
         NavSession session = (NavSession) unsafe

@@ -71,7 +71,7 @@ public class Units18443Test {
             UpdateCardState.class, String.class, int.class, Object.class) != null,
             "publish$default signature");
         ok(UpdateJobSource.class.getMethod("start$lambda$6",
-            UpdatePatch.Plan.class, UpdateRelease.class, Context.class,
+            UpdatePatch$Plan.class, UpdateRelease.class, Context.class,
             File.class, File.class) != null, "start$lambda$6 signature");
         ok(UpdateJobSource.class.getMethod("notifyChanged$lambda$3") != null,
             "notifyChanged$lambda$3 signature");
@@ -175,7 +175,7 @@ public class Units18443Test {
             "parse parts filtered");
         eq(Integer.valueOf(rel.getPatches().size()), Integer.valueOf(1),
             "parse patches filtered");
-        eq(Integer.valueOf(((UpdatePatch.Plan) rel.getPatches().get(0)).getFrom()),
+        eq(Integer.valueOf(((UpdatePatch$Plan) rel.getPatches().get(0)).getFrom()),
             Integer.valueOf(18442), "parse patch from");
         ok(parse.invoke(ctl, "{\"package\":\"other\"}") == null,
             "parse wrong package");

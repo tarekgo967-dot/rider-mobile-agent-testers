@@ -61,7 +61,7 @@ public class Units18452Test {
                 .getSuperclass() == LocalTileArchiveCompanionSource.class,
            "Archive Companion wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive$Opened")
-                .getSuperclass() == LocalTileArchiveOpenedSource.class, "Opened wrapper");
+                .getSuperclass() == LocalTileArchive$Opened.class, "Opened wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive$Entry")
                 .getSuperclass() == LocalTileArchiveEntrySource.class, "Entry wrapper");
         ok(java.io.Closeable.class.isAssignableFrom(BundledMapSource.class),
@@ -102,7 +102,7 @@ public class Units18452Test {
         ok(BundledMapSource.class.getMethod("prefetchInitialView") != null,
            "prefetch sig");
         ok(LocalTileArchive.class.getMethod("tile", int.class, int.class, int.class)
-                .getReturnType() == LocalTileArchive.Tile.class, "tile sig");
+                .getReturnType() == LocalTileArchive$Tile.class, "tile sig");
         ok(LocalTileArchive.class.getMethod("getBounds").getReturnType()
                 == double[].class, "bounds sig");
         ok(Modifier.isSynchronized(LocalTileArchive.class
@@ -196,8 +196,7 @@ public class Units18452Test {
            "tileId cairo z12");
 
         // initialTiles ذهبي
-        List tiles = BundledMapSource.Companion.access$initialTiles(
-                BundledMapSource.Companion);
+        List tiles = BundledMapSource.Companion.initialTiles();
         ok(tiles.size() == 18, "initialTiles size");
         kotlin.Triple first = (kotlin.Triple) tiles.get(0);
         eq(first.getFirst(), 12, "initialTiles z");
@@ -259,14 +258,14 @@ public class Units18452Test {
         close(bounds[1], 30.0, "bounds minLat");
         close(bounds[2], 32.0, "bounds maxLng");
         close(bounds[3], 31.0, "bounds maxLat");
-        LocalTileArchive.Tile tile = archive.tile(12, 2403, 1688);
+        LocalTileArchive$Tile tile = archive.tile(12, 2403, 1688);
         ok(tile != null, "tile found");
         eq(new String(tile.getData(), "UTF-8"), "hello-tile", "tile data");
         eq(tile.getOffset(), 127L + directory.length, "tile offset");
         ok(archive.tile(12, 2404, 1688) == null, "tile missing run");
         ok(archive.tile(0, 0, 0) == null, "tile missing z0");
         ok(archive.recover(), "archive recover");
-        LocalTileArchive.Tile afterRecover = archive.tile(12, 2403, 1688);
+        LocalTileArchive$Tile afterRecover = archive.tile(12, 2403, 1688);
         ok(afterRecover != null
                 && "hello-tile".equals(new String(afterRecover.getData(), "UTF-8")),
            "tile after recover");

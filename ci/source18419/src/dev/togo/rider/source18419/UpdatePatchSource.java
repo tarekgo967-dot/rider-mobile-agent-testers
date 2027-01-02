@@ -45,7 +45,7 @@ public class UpdatePatchSource {
     protected UpdatePatchSource() {
     }
 
-    public final String attempt(Context context, UpdatePatch.Plan plan,
+    public final String attempt(Context context, UpdatePatch$Plan plan,
             UpdateRelease target, File apk, File baseApk,
             OkHttpClient client, Function1 onStage) throws Exception {
         Intrinsics.checkNotNullParameter(context, "context");
@@ -182,7 +182,7 @@ public class UpdatePatchSource {
         return null;
     }
 
-    private String download(UpdatePatch.Plan plan, File patchFile,
+    private String download(UpdatePatch$Plan plan, File patchFile,
             OkHttpClient client) {
         long started = System.currentTimeMillis();
         if (patchFile.isFile() && !patchFile.delete()) {

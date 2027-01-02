@@ -30,18 +30,18 @@ public class Units18450Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
         ok(LocationSource.class.getSuperclass() == LocationSourceSource.class, "LocationSource wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LocationSource$Companion").getSuperclass() == LocationSourceCompanionSource.class, "Companion wrapper");
-        ok(FreshFix.class.getSuperclass() == FreshFixSource.class, "FreshFix wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.LocationSource$Companion").getSuperclass() == LocationSource$Companion.class, "Companion wrapper");
+        ok(FreshFix.class.getSuperclass() == null /*18485 collapsed*/, "FreshFix wrapper");
         ok(ReturnFix108.class.getSuperclass() == ReturnFix108Source.class, "ReturnFix108 wrapper");
-        ok(ReturnFix108.Cb.class.getSuperclass() == ReturnFix108CbSource.class, "Cb wrapper");
+        ok(ReturnFix108$Cb.class.getSuperclass() == ReturnFix108$Cb.class, "Cb wrapper");
         ok(NavBeacon.class.getSuperclass() == NavBeaconSource.class, "NavBeacon wrapper");
-        ok(LocationDot.class.getSuperclass() == LocationDotSource.class, "LocationDot wrapper");
-        ok(DestinationSheet.class.getSuperclass() == DestinationSheetSource.class, "DestinationSheet wrapper");
+        ok(LocationDot.class.getSuperclass() == null /*18485 collapsed*/, "LocationDot wrapper");
+        ok(DestinationSheet.class.getSuperclass() == null /*18485 collapsed*/, "DestinationSheet wrapper");
         ok(NavBeaconSource.class.getSuperclass() == android.view.View.class, "NavBeacon View");
-        ok(LocationDotSource.class.getSuperclass() == android.view.View.class, "LocationDot View");
-        ok(DestinationSheetSource.class.getSuperclass() == android.widget.FrameLayout.class, "DestinationSheet FrameLayout");
+        ok(LocationDot.class.getSuperclass() == android.view.View.class, "LocationDot View");
+        ok(DestinationSheet.class.getSuperclass() == android.widget.FrameLayout.class, "DestinationSheet FrameLayout");
         ok(Function1.class.isAssignableFrom(FreshFix.class), "FreshFix Function1");
-        ok(Function1.class.isAssignableFrom(ReturnFix108.Cb.class), "Cb Function1");
+        ok(Function1.class.isAssignableFrom(ReturnFix108$Cb.class), "Cb Function1");
         ok(Modifier.isPublic(LocationSource.class.getDeclaredConstructor(android.content.Context.class).getModifiers()), "LocationSource public ctor");
         ok(Modifier.isPrivate(Class.forName("dev.togo.rider.offlinemap.LocationSource$Companion").getDeclaredConstructor().getModifiers()), "Companion private ctor");
         ok(Modifier.isPublic(FreshFix.class.getDeclaredConstructor().getModifiers()), "FreshFix public ctor");
@@ -59,18 +59,18 @@ public class Units18450Test {
            && LocationSourceSource.MIN_TIME_MS == 1000L, "source constants");
 
         // توقيعات مكشوفة حرفية
-        ok(LocationSource.class.getMethod("acceptFix", android.location.Location.class).getReturnType() == LocationSource.Fix.class, "acceptFix sig");
-        ok(LocationSource.class.getMethod("getLastFix").getReturnType() == LocationSource.Fix.class, "getLastFix sig");
+        ok(LocationSource.class.getMethod("acceptFix", android.location.Location.class).getReturnType() == LocationSource$Fix.class, "acceptFix sig");
+        ok(LocationSource.class.getMethod("getLastFix").getReturnType() == LocationSource$Fix.class, "getLastFix sig");
         ok(LocationSource.class.getMethod("hasPermission").getReturnType() == boolean.class, "hasPermission sig");
         ok(LocationSource.class.getMethod("isEnabled").getReturnType() == boolean.class, "isEnabled sig");
-        ok(LocationSource.class.getMethod("lastKnown").getReturnType() == LocationSource.Fix.class, "lastKnown sig");
+        ok(LocationSource.class.getMethod("lastKnown").getReturnType() == LocationSource$Fix.class, "lastKnown sig");
         ok(LocationSource.class.getMethod("requestOneShot", long.class, Function1.class) != null, "requestOneShot sig");
         ok(LocationSource.class.getMethod("start", Function1.class) != null, "start sig");
         ok(LocationSource.class.getMethod("stop") != null, "stop sig");
         ok(LocationSource.class.getMethod("requestOneShot$default", LocationSource.class, long.class, Function1.class, int.class, Object.class) != null, "requestOneShot$default sig");
-        ok(LocationSource.class.getMethod("access$setLastFix$p", LocationSource.class, LocationSource.Fix.class) != null, "access$setLastFix$p sig");
-        ok(LocationSource.class.getMethod("access$toFix", LocationSource.class, android.location.Location.class).getReturnType() == LocationSource.Fix.class, "access$toFix sig");
-        ok(FreshFix.class.getMethod("await").getReturnType() == LocationSource.Fix.class, "FreshFix await sig");
+        ok(LocationSource.class.getMethod("access$setLastFix$p", LocationSource.class, LocationSource$Fix.class) != null, "access$setLastFix$p sig");
+        ok(LocationSource.class.getMethod("access$toFix", LocationSource.class, android.location.Location.class).getReturnType() == LocationSource$Fix.class, "access$toFix sig");
+        ok(FreshFix.class.getMethod("await").getReturnType() == LocationSource$Fix.class, "FreshFix await sig");
         ok(ReturnFix108.class.getMethod("enrich108", android.content.Context.class, org.json.JSONObject.class, String.class, String.class, String.class).getReturnType() == boolean.class, "enrich108 sig");
         ok(NavBeacon.class.getMethod("getStyle").getReturnType() == NavBeacon.Style.class, "getStyle sig");
         ok(NavBeacon.class.getMethod("setStyle", NavBeacon.Style.class) != null, "setStyle sig");
@@ -91,7 +91,7 @@ public class Units18450Test {
         ok(DestinationSheet.class.getMethod("getOnCancel").getReturnType() == kotlin.jvm.functions.Function0.class, "getOnCancel sig");
         ok(DestinationSheet.class.getMethod("access$goToLink", DestinationSheet.class) != null, "access$goToLink sig");
         ok(DestinationSheet.class.getMethod("access$start", DestinationSheet.class,
-            dev.togo.rider.offlinemap.PlaceStore.Place.class, String.class, String.class) != null, "access$start sig");
+            dev.togo.rider.offlinemap.PlaceStore$Place.class, String.class, String.class) != null, "access$start sig");
 
         // Style enum: ترتيب clinit وordinal وentries
         eq(Arrays.toString(NavBeacon.Style.values()), "[PULSE, HALO]", "Style order");
@@ -104,17 +104,17 @@ public class Units18450Test {
 
         // FreshFix سلوك ذهبي
         FreshFix fresh = new FreshFix();
-        LocationSource.Fix fix = new LocationSource.Fix(30.0, 31.0, 5.0f, 2.0f, Float.valueOf(90.0f), 123456L);
+        LocationSource$Fix fix = new LocationSource$Fix(30.0, 31.0, 5.0f, 2.0f, Float.valueOf(90.0f), 123456L);
         eq(fresh.invoke(fix), Unit.INSTANCE, "FreshFix invoke Unit");
         eq(fresh.await(), fix, "FreshFix await fix");
         FreshFix freshNull = new FreshFix();
         eq(freshNull.invoke(null), Unit.INSTANCE, "FreshFix invoke null Unit");
         eq(freshNull.await(), null, "FreshFix await null");
 
-        // ReturnFix108.Cb سلوك ذهبي
+        // ReturnFix108$Cb سلوك ذهبي
         CountDownLatch latch = new CountDownLatch(1);
-        LocationSource.Fix[] holder = new LocationSource.Fix[1];
-        ReturnFix108.Cb cb = new ReturnFix108.Cb(latch, holder);
+        LocationSource$Fix[] holder = new LocationSource$Fix[1];
+        ReturnFix108$Cb cb = new ReturnFix108$Cb(latch, holder);
         eq(cb.invoke(fix), Unit.INSTANCE, "Cb invoke Unit");
         eq(holder[0], fix, "Cb holder");
         ok(latch.getCount() == 0, "Cb latch counted down");

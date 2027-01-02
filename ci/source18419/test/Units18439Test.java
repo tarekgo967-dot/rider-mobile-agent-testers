@@ -10,17 +10,15 @@ import dev.togo.rider.offlinemap.ShiftCard;
 import dev.togo.rider.offlinemap.UpdatePatch;
 import dev.togo.rider.offlinemap.UpdateRelease;
 import dev.togo.rider.offlinemap.WalletPage;
-import dev.togo.rider.source18419.AdjustmentSource;
-import dev.togo.rider.source18419.AssignmentsResultSource;
-import dev.togo.rider.source18419.MapDownloadResultSource;
-import dev.togo.rider.source18419.MapSheetFactsSource;
-import dev.togo.rider.source18419.PartPlanPartSource;
-import dev.togo.rider.source18419.ProfileDataSource;
-import dev.togo.rider.source18419.ReturnPointSource;
-import dev.togo.rider.source18419.ShiftCardBadgeSource;
-import dev.togo.rider.source18419.ShiftCardModelSource;
-import dev.togo.rider.source18419.ShiftCardOrdersSource;
-import dev.togo.rider.source18419.UpdateReleaseSource;
+import dev.togo.rider.offlinemap.OrdersPage$Adjustment;
+import dev.togo.rider.offlinemap.Assignments$Result;
+import dev.togo.rider.offlinemap.MapDownload$Result;
+import dev.togo.rider.offlinemap.MapSheetOrder$Facts;
+import dev.togo.rider.offlinemap.PartPlan$Part;
+import dev.togo.rider.offlinemap.ReturnPoint$Point;
+import dev.togo.rider.offlinemap.ShiftCard$Badge;
+import dev.togo.rider.offlinemap.ShiftCard$Model;
+import dev.togo.rider.offlinemap.ShiftCard$Orders;
 import dev.togo.rider.source18419.WalletSummarySource;
 
 import java.util.Arrays;
@@ -34,12 +32,12 @@ public class Units18439Test {
     static void ok(boolean c, String name) {
         n++; if (!c) throw new AssertionError(name);
     }
-    static MapSheetOrder.Facts facts(boolean work, boolean brk,
+    static MapSheetOrder$Facts facts(boolean work, boolean brk,
             boolean shiftKnown, boolean hasData, boolean booting,
             boolean loadError, boolean membershipLag, boolean hasNextStop,
             int left, int done, boolean navReturn, boolean routeLockGap,
             boolean noLocationAll) {
-        return new MapSheetOrder.Facts(work, brk, shiftKnown, hasData,
+        return new MapSheetOrder$Facts(work, brk, shiftKnown, hasData,
             booting, loadError, membershipLag, hasNextStop, left, done,
             navReturn, routeLockGap, noLocationAll);
     }
@@ -122,16 +120,16 @@ public class Units18439Test {
                 .equals("index.html:2060")
             && mso.source(MapSheetOrder.Card.DONE).equals("index.html:2056"),
             "source mapping");
-        MapSheetOrder.Facts f1 = facts(true, false, true, true, false, false,
+        MapSheetOrder$Facts f1 = facts(true, false, true, true, false, false,
             false, true, 1, 2, false, false, false);
-        ok(MapSheetFactsSource.copy$default(f1, false, false, false, false,
+        ok(MapSheetOrder$Facts.copy$default(f1, false, false, false, false,
             false, false, false, false, 0, 0, false, false, false, 0x1fff,
             null).equals(f1), "Facts copy$default");
         ok(f1.toString().startsWith("Facts(work=true, brk=false"),
             "Facts toString");
 
         // UpdateRelease chunked/patchFrom + data behaviour
-        UpdatePatch.Plan plan = new UpdatePatch.Plan(18419, "u", "s", 10L);
+        UpdatePatch$Plan plan = new UpdatePatch$Plan(18419, "u", "s", 10L);
         UpdateRelease rel = new UpdateRelease(18439, "v", "apk", "sha", 99L,
             "base", Arrays.asList("p1"), Arrays.asList(plan));
         ok(rel.getChunked(), "chunked true");
@@ -143,7 +141,7 @@ public class Units18439Test {
             "chunked no parts");
         ok(rel.patchFrom(18419) == plan && rel.patchFrom(1) == null,
             "patchFrom");
-        ok(UpdateReleaseSource.copy$default(rel, 0, null, null, null, 0L,
+        ok(UpdateRelease.copy$default(rel, 0, null, null, null, 0L,
             null, null, null, 0xff, null).equals(rel),
             "UpdateRelease copy$default");
         ok(rel.component1() == 18439 && rel.component5() == 99L
@@ -156,67 +154,67 @@ public class Units18439Test {
         ok(pd.getName().equals("name") && pd.component9() == null
             && pd.toString().startsWith("ProfileData(name=name, phone=0100"),
             "ProfileData");
-        ok(ProfileDataSource.copy$default(pd, "n2", null, null, null, null,
+        ok(ProfileData.copy$default(pd, "n2", null, null, null, null,
             null, null, null, null, 0x1ff & ~0x1, null).getName()
             .equals("n2"), "ProfileData copy$default");
 
         // ReturnPoint$Point toJson
-        ReturnPoint.Point pt = new ReturnPoint.Point("id1", 30.5, 31.25,
+        ReturnPoint$Point pt = new ReturnPoint$Point("id1", 30.5, 31.25,
             "src", "queued", "t0", null, "t1");
         // android.jar JSONObject is stubbed on JVM; toJson body verified
         // against smali const-strings, presence checked here.
-        ok(ReturnPointSource.class.getDeclaredMethod("toJson") != null,
+        ok(ReturnPoint$Point.class.getDeclaredMethod("toJson") != null,
             "Point toJson present");
-        ok(ReturnPointSource.copy$default(pt, null, 0, 0, null, null, null,
+        ok(ReturnPoint$Point.copy$default(pt, null, 0, 0, null, null, null,
             "after1", null, 0xff & ~0x40, null).getAfter().equals("after1"),
             "Point copy$default");
-        ok(pt.equals(new ReturnPoint.Point("id1", 30.5, 31.25, "src",
+        ok(pt.equals(new ReturnPoint$Point("id1", 30.5, 31.25, "src",
             "queued", "t0", null, "t1")), "Point equals");
 
         // ShiftCard Model/Badge/Orders
-        ShiftCard.Badge badge = new ShiftCard.Badge("txt", 1, 2, 3, true);
-        ShiftCard.Orders orders = new ShiftCard.Orders(2,
+        ShiftCard$Badge badge = new ShiftCard$Badge("txt", 1, 2, 3, true);
+        ShiftCard$Orders orders = new ShiftCard$Orders(2,
             Arrays.asList("r1", "r2"));
-        ShiftCard.Model model = new ShiftCard.Model("title", 9, "sub", badge,
+        ShiftCard$Model model = new ShiftCard$Model("title", 9, "sub", badge,
             orders, "foot", true);
         ok(model.getBadge().equals(badge) && model.getOrders().getCount() == 2
             && model.component7(), "ShiftCard model");
-        ok(ShiftCardModelSource.copy$default(model, null, 0, null, null, null,
+        ok(ShiftCard$Model.copy$default(model, null, 0, null, null, null,
             null, false, 0x7f, null).equals(model), "Model copy$default");
-        ok(ShiftCardBadgeSource.copy$default(badge, "t2", 0, 0, 0, false,
+        ok(ShiftCard$Badge.copy$default(badge, "t2", 0, 0, 0, false,
             0x1f & ~0x1, null).getText().equals("t2"), "Badge copy$default");
-        ok(ShiftCardOrdersSource.copy$default(orders, 5, null, 0x2, null)
+        ok(ShiftCard$Orders.copy$default(orders, 5, null, 0x2, null)
             .getCount() == 5, "Orders copy$default");
 
         // Assignments$Result
-        Assignments.Result ar = new Assignments.Result(
+        Assignments$Result ar = new Assignments$Result(
             Arrays.asList("o1"), 1, 2, 3, Collections.emptyList(),
             Collections.emptyList());
         ok(ar.getDropped() == 1 && ar.component6().isEmpty()
-            && AssignmentsResultSource.copy$default(ar, null, 9, 0, 0, null,
+            && Assignments$Result.copy$default(ar, null, 9, 0, 0, null,
                 null, 0x3f & ~0x2, null).getDropped() == 9,
             "Assignments Result");
 
         // MapDownload$Result
-        MapDownload.Result mr = new MapDownload.Result(true, 42L, "sha", 3,
+        MapDownload$Result mr = new MapDownload$Result(true, 42L, "sha", 3,
             1, 2, "already");
         ok(mr.getOk() && mr.getBytes() == 42L
-            && MapDownloadResultSource.copy$default(mr, false, 0L, null, 0, 0,
+            && MapDownload$Result.copy$default(mr, false, 0L, null, 0, 0,
                 0, null, 0x7f, null).equals(mr), "MapDownload Result");
 
         // OrdersPage$Adjustment
-        OrdersPage.Adjustment adj = new OrdersPage.Adjustment(true, "ref",
+        OrdersPage$Adjustment adj = new OrdersPage$Adjustment(true, "ref",
             "cust", "2027-01-01", "10", "-5");
         ok(adj.getSettlement() && adj.component4().equals("2027-01-01")
-            && AdjustmentSource.copy$default(adj, false, null, null, null,
+            && OrdersPage$Adjustment.copy$default(adj, false, null, null, null,
                 null, null, 0x3f, null).equals(adj), "Adjustment");
 
         // PartPlan logic + Part
         PartPlan pp = PartPlan.INSTANCE;
-        PartPlan.Part part = new PartPlan.Part("p1", 100L, "ABC");
+        PartPlan$Part part = new PartPlan$Part("p1", 100L, "ABC");
         ok(pp.action(part, 100L) == PartPlan.Action.KEEP
             && pp.action(part, 99L) == PartPlan.Action.FETCH
-            && pp.action(new PartPlan.Part("z", 0L, "s"), 0L)
+            && pp.action(new PartPlan$Part("z", 0L, "s"), 0L)
                 == PartPlan.Action.FETCH, "PartPlan action");
         ok(pp.tempName(part).equals("p1.tmp"), "tempName");
         ok(pp.belongsToGeneration(5L, 5L) && !pp.belongsToGeneration(5L, 6L),
@@ -240,7 +238,7 @@ public class Units18439Test {
             "progressText coerce");
         ok(pp.retryText(0, 3).endsWith("1 فشل، بنعيده")
             && pp.retryText(99, 3).endsWith("3 فشل، بنعيده"), "retryText");
-        ok(PartPlanPartSource.copy$default(part, null, 200L, null, 0x5, null)
+        ok(PartPlan$Part.copy$default(part, null, 200L, null, 0x5, null)
             .getSize() == 200L, "Part copy$default");
 
         // RiderProfile constants / null-context checks

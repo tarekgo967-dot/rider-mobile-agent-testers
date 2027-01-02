@@ -29,16 +29,16 @@ public class Units18449Test {
         // وراثة الغلافات
         ok(InstallSession.class.getSuperclass() == InstallSessionSource.class, "InstallSession wrapper");
         ok(UpdateService.class.getSuperclass() == UpdateServiceSource.class, "UpdateService wrapper");
-        ok(UpdateService.Companion.class.getSuperclass() == UpdateServiceCompanionSource.class, "Companion wrapper");
+        ok(UpdateService$Companion.class.getSuperclass() == UpdateService$Companion.class, "Companion wrapper");
         ok(DownloadGuard.class.getSuperclass() == DownloadGuardSource.class, "DownloadGuard wrapper");
         ok(UpdateCardText.class.getSuperclass() == UpdateCardTextSource.class, "UpdateCardText wrapper");
         ok(InstallSession.INSTANCE != null && DownloadGuard.INSTANCE != null
-           && UpdateCardText.INSTANCE != null && UpdateService.Companion != null, "INSTANCE/Companion");
+           && UpdateCardText.INSTANCE != null && UpdateService$Companion != null, "INSTANCE/Companion");
         ok(Modifier.isPublic(InstallSession.class.getDeclaredConstructor().getModifiers()), "InstallSession public ctor (18483 raise)");
         ok(Modifier.isPublic(DownloadGuard.class.getDeclaredConstructor().getModifiers()), "DownloadGuard public ctor (18483 raise)");
         ok(Modifier.isPublic(UpdateCardText.class.getDeclaredConstructor().getModifiers()), "UpdateCardText public ctor (18483 raise)");
         ok(Modifier.isPublic(UpdateService.class.getDeclaredConstructor().getModifiers()), "UpdateService public ctor");
-        ok(Modifier.isPrivate(UpdateService.Companion.class.getDeclaredConstructor().getModifiers()), "Companion private ctor");
+        ok(Modifier.isPrivate(UpdateService$Companion.class.getDeclaredConstructor().getModifiers()), "Companion private ctor");
 
         // توقيعات مكشوفة حرفية
         ok(InstallSession.class.getMethod("cardFor", int.class).getReturnType() == Pair.class
@@ -55,7 +55,7 @@ public class Units18449Test {
         ok(UpdateService.class.getMethod("onBind", android.content.Intent.class).getReturnType() == android.os.IBinder.class
            && UpdateService.class.getMethod("onStartCommand", android.content.Intent.class, int.class, int.class).getReturnType() == int.class
            && UpdateService.class.getMethod("onDestroy") != null
-           && UpdateService.Companion.class.getMethod("begin", android.content.Context.class) != null, "UpdateService sigs");
+           && UpdateService$Companion.class.getMethod("begin", android.content.Context.class) != null, "UpdateService sigs");
         ok(DownloadGuard.class.getMethod("capWrite", long.class, long.class, int.class).getReturnType() == int.class
            && DownloadGuard.class.getMethod("failureText", DownloadGuard.Failure.class, long.class, long.class, String.class) != null
            && DownloadGuard.class.getMethod("mb", long.class) != null

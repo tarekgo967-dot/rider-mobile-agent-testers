@@ -41,22 +41,22 @@ public class Units18451Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
         ok(NavRunner.class.getSuperclass() == NavRunnerSource.class, "NavRunner wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.nav.NavRunner$Companion").getSuperclass() == NavRunnerCompanionSource.class, "NavRunner Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.nav.NavRunner$Companion").getSuperclass() == NavRunner$Companion.class, "NavRunner Companion wrapper");
         ok(NavRunner.Failure.class.getSuperclass() == NavRunnerFailureSource.class, "Failure wrapper");
-        ok(NavRunner.Failure.Busy.class.getSuperclass() == NavRunnerFailureBusySource.class, "Busy wrapper");
-        ok(NavRunner.Failure.NoDestination.class.getSuperclass() == NavRunnerFailureNoDestinationSource.class, "NoDestination wrapper");
-        ok(NavRunner.Failure.NoFix.class.getSuperclass() == NavRunnerFailureNoFixSource.class, "NoFix wrapper");
-        ok(NavRunner.Failure.NoRoute.class.getSuperclass() == NavRunnerFailureNoRouteSource.class, "NoRoute wrapper");
+        ok(NavRunner$Failure$Busy.class.getSuperclass() == NavRunner$Failure$Busy.class, "Busy wrapper");
+        ok(NavRunner$Failure$NoDestination.class.getSuperclass() == NavRunner$Failure$NoDestination.class, "NoDestination wrapper");
+        ok(NavRunner$Failure$NoFix.class.getSuperclass() == NavRunner$Failure$NoFix.class, "NoFix wrapper");
+        ok(NavRunner$Failure$NoRoute.class.getSuperclass() == NavRunner$Failure$NoRoute.class, "NoRoute wrapper");
         ok(WayNameIndex.class.getSuperclass() == WayNameIndexSource.class, "WayNameIndex wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Companion").getSuperclass() == WayNameIndexCompanionSource.class, "WayName Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Companion").getSuperclass() == WayNameIndex$Companion.class, "WayName Companion wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$Proto").getSuperclass() == WayNameIndexProtoSource.class, "Proto wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$NamedRoad").getSuperclass() == WayNameIndexNamedRoadSource.class, "NamedRoad wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.WayNameIndex$DecodedTile").getSuperclass() == WayNameIndexDecodedTileSource.class, "DecodedTile wrapper");
-        ok(NavBgService.class.getSuperclass() == NavBgServiceSource.class, "NavBgService wrapper");
-        ok(NavBgServiceSource.class.getSuperclass() == android.app.Service.class, "NavBgService Service");
+        ok(NavBgService.class.getSuperclass() == null /*18485 collapsed*/, "NavBgService wrapper");
+        ok(NavBgService.class.getSuperclass() == android.app.Service.class, "NavBgService Service");
         ok(android.location.LocationListener.class.isAssignableFrom(NavBgService.class), "NavBgService LocationListener");
         ok(RouteWindow.class.getSuperclass() == RouteWindowSource.class, "RouteWindow wrapper");
-        ok(EtaFmt.class.getSuperclass() == EtaFmtSource.class, "EtaFmt wrapper");
+        ok(EtaFmt.class.getSuperclass() == null /*18485 collapsed*/, "EtaFmt wrapper");
         ok(NavCamera.class.getSuperclass() == NavCameraSource.class, "NavCamera wrapper");
 
         // ثوابت وINSTANCE
@@ -68,7 +68,7 @@ public class Units18451Test {
         close(WayNameIndex.EARTH_CIRCUMFERENCE_METERS, 4.0075016686E7, "EARTH");
         eq(WayNameIndex.LAYER_ROADS, "transportation", "LAYER_ROADS");
         eq(WayNameIndex.LAYER_ROAD_NAMES, "transportation_name", "LAYER_ROAD_NAMES");
-        eq(Arrays.toString(WayNameIndex.access$getZOOMS$cp()), "[16, 15, 14]", "ZOOMS");
+        eq(Arrays.toString(WayNameIndex.ZOOMS), "[16, 15, 14]", "ZOOMS");
         close(RouteWindow.AHEAD_METERS, 3000.0, "AHEAD_METERS");
         ok(RouteWindow.INSTANCE != null && RouteWindow.INSTANCE.getClass() == RouteWindow.class, "RouteWindow INSTANCE");
         ok(NavCamera.INSTANCE != null && NavCamera.INSTANCE.getClass() == NavCamera.class, "NavCamera INSTANCE");
@@ -96,17 +96,17 @@ public class Units18451Test {
         ok(RouteWindow.class.getMethod("ahead$default", RouteWindow.class, BrouterRoute.class, double.class, double.class, int.class, Object.class).getReturnType() == List.class, "ahead$default sig");
         ok(RouteWindow.class.getMethod("pointAt", BrouterRoute.class, double.class).getReturnType() == LatLng.class, "pointAt sig");
         ok(RouteWindow.class.getMethod("lengthMeters", List.class).getReturnType() == double.class, "lengthMeters sig");
-        ok(NavCamera.class.getMethod("paddingFor", int.class, int.class, float.class).getReturnType() == NavCamera.Padding.class, "paddingFor sig");
+        ok(NavCamera.class.getMethod("paddingFor", int.class, int.class, float.class).getReturnType() == NavCamera$Padding.class, "paddingFor sig");
         ok(NavCamera.class.getMethod("bearing", double.class, double.class, double.class, double.class).getReturnType() == double.class, "bearing sig");
 
         // Failure سلوك ذهبي
-        eq(new NavRunner.Failure.Busy().getCode(), "busy", "Busy code");
-        eq(new NavRunner.Failure.Busy().getMessage(), "فيه توجيه شغال بالفعل", "Busy message");
-        eq(new NavRunner.Failure.NoDestination().getCode(), "no-destination", "NoDestination code");
-        eq(new NavRunner.Failure.NoDestination().getMessage(), "مفيش محطة للتوجيه", "NoDestination message");
-        eq(new NavRunner.Failure.NoFix().getCode(), "no-fix", "NoFix code");
-        eq(new NavRunner.Failure.NoFix().getMessage(), "بانتظار إشارة GPS", "NoFix message");
-        NavRunner.Failure.NoRoute noRoute = new NavRunner.Failure.NoRoute("crash");
+        eq(new NavRunner$Failure$Busy().getCode(), "busy", "Busy code");
+        eq(new NavRunner$Failure$Busy().getMessage(), "فيه توجيه شغال بالفعل", "Busy message");
+        eq(new NavRunner$Failure$NoDestination().getCode(), "no-destination", "NoDestination code");
+        eq(new NavRunner$Failure$NoDestination().getMessage(), "مفيش محطة للتوجيه", "NoDestination message");
+        eq(new NavRunner$Failure$NoFix().getCode(), "no-fix", "NoFix code");
+        eq(new NavRunner$Failure$NoFix().getMessage(), "بانتظار إشارة GPS", "NoFix message");
+        NavRunner$Failure$NoRoute noRoute = new NavRunner$Failure$NoRoute("crash");
         eq(noRoute.getCode(), "no-route", "NoRoute code");
         eq(noRoute.getMessage(), "مفيش مسار للعنوان ده", "NoRoute message");
         eq(noRoute.getDetail(), "crash", "NoRoute detail");
@@ -138,7 +138,7 @@ public class Units18451Test {
         ok(Math.abs(NavCamera.INSTANCE.bearing(30, 31, 30, 32) - 89.75) < 0.01, "bearing east");
         close(NavCamera.INSTANCE.smoothBearing(350, 10, 1, 5), 10.0, "smoothBearing wrap");
         close(NavCamera.INSTANCE.smoothBearing(350, 10, 1, 0.5), 350.0, "smoothBearing slow");
-        NavCamera.Padding padding = NavCamera.INSTANCE.paddingFor(1000, 600, 2.0f);
+        NavCamera$Padding padding = NavCamera.INSTANCE.paddingFor(1000, 600, 2.0f);
         ok(padding.getTop() == 400 && padding.getBottom() == 420
            && padding.getLeft() == 0 && padding.getRight() == 0, "paddingFor values");
 

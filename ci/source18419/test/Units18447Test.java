@@ -30,12 +30,12 @@ public class Units18447Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
         ok(Tour.class.getSuperclass() == TourSource.class, "Tour wrapper");
-        ok(Tour.Companion.class.getSuperclass() == TourCompanionSource.class, "Tour$Companion wrapper");
+        ok(Tour$Companion.class.getSuperclass() == Tour$Companion.class, "Tour$Companion wrapper");
         ok(RewardDialog.class.getSuperclass() == RewardDialogSource.class, "RewardDialog wrapper");
-        ok(RatingPage.class.getSuperclass() == RatingPageSource.class, "RatingPage wrapper");
+        ok(RatingPage.class.getSuperclass() == null /*18485 collapsed*/, "RatingPage wrapper");
         ok(ReturnPointPrompt.class.getSuperclass() == ReturnPointPromptSource.class, "ReturnPointPrompt wrapper");
         ok(ZoneColor.class.getSuperclass() == ZoneColorSource.class, "ZoneColor wrapper");
-        ok(Tour.Companion != null, "Tour.Companion field");
+        ok(Tour$Companion != null, "Tour$Companion field");
         ok(Modifier.isPrivate(ZoneColor.class.getDeclaredConstructor().getModifiers()), "ZoneColor private ctor");
 
         // توقيعات مكشوفة حرفية
@@ -54,21 +54,21 @@ public class Units18447Test {
         ok(Modifier.isProtected(TourSource.class.getDeclaredMethod("onDraw", android.graphics.Canvas.class).getModifiers()), "Tour onDraw protected");
 
         // Tour STEPS الذهبية: 10 خطوات بأهدافها وقائمتها
-        List steps = Tour.Companion.getSTEPS();
+        List steps = Tour$Companion.getSTEPS();
         ok(steps.size() == 10, "STEPS size");
         ok(steps == Tour.access$getSTEPS$cp(), "access$getSTEPS$cp same list");
         String[] targets = {null, "prog", "rf", "loc", "sheet", "menu:orders", "menu:wallet", "menu:profile", "menu:support", null};
         boolean[] menus = {false, false, false, false, false, true, true, true, true, false};
         for (int i = 0; i < 10; i++) {
-            Tour.Step s = (Tour.Step) steps.get(i);
+            Tour$Step s = (Tour$Step) steps.get(i);
             eq(s.getTarget(), targets[i], "step target " + i);
             ok(s.getMenu() == menus[i], "step menu " + i);
             ok(s.getIcon() != null && s.getIcon().length() > 0, "step icon " + i);
             ok(s.getTitle() != null && s.getTitle().length() > 0, "step title " + i);
             ok(s.getText() != null && s.getText().length() > 0, "step text " + i);
         }
-        eq(((Tour.Step) steps.get(0)).getTitle(), "مرحبًا بك في ToGo", "step0 title");
-        eq(((Tour.Step) steps.get(9)).getTitle(), "جاهز للعمل", "step9 title");
+        eq(((Tour$Step) steps.get(0)).getTitle(), "مرحبًا بك في ToGo", "step0 title");
+        eq(((Tour$Step) steps.get(9)).getTitle(), "جاهز للعمل", "step9 title");
 
         // ReturnPointPrompt button lambda يفوّض للفعل
         final boolean[] hit = {false};

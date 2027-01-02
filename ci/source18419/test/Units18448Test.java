@@ -45,15 +45,15 @@ public class Units18448Test {
         ok(ShiftAlarm.class.getSuperclass() == ShiftAlarmSource.class, "ShiftAlarm wrapper");
         ok(ShiftAlarmReceiver.class.getSuperclass() == ShiftAlarmReceiverSource.class, "Receiver wrapper");
         ok(ShiftGate.class.getSuperclass() == ShiftGateSource.class, "ShiftGate wrapper");
-        ok(ShiftCounts.Companion.class.getSuperclass() == ShiftCountsCompanionSource.class, "Counts Companion wrapper");
-        ok(ShiftAlarm.INSTANCE != null && ShiftGate.INSTANCE != null && ShiftCounts.Companion != null, "INSTANCE/Companion fields");
+        ok(ShiftCounts$Companion.class.getSuperclass() == ShiftCounts$Companion.class, "Counts Companion wrapper");
+        ok(ShiftAlarm.INSTANCE != null && ShiftGate.INSTANCE != null && ShiftCounts$Companion != null, "INSTANCE/Companion fields");
         ok(Modifier.isPublic(ShiftAlarm.class.getDeclaredConstructor().getModifiers()), "ShiftAlarm public ctor (18483 raise)");
         ok(Modifier.isPublic(ShiftGate.class.getDeclaredConstructor().getModifiers()), "ShiftGate public ctor (18483 raise)");
         ok(Modifier.isPublic(ShiftAlarmReceiver.class.getDeclaredConstructor().getModifiers()), "Receiver public ctor");
-        ok(Modifier.isPrivate(ShiftCounts.Companion.class.getDeclaredConstructor().getModifiers()), "Companion private ctor");
+        ok(Modifier.isPrivate(ShiftCounts$Companion.class.getDeclaredConstructor().getModifiers()), "Companion private ctor");
 
         // توقيعات مكشوفة حرفية
-        ok(ShiftCard.class.getMethod("render", ShiftCard.Model.class) != null, "ShiftCard.render");
+        ok(ShiftCard.class.getMethod("render", ShiftCard$Model.class) != null, "ShiftCard.render");
         ok(ShiftCard.class.getMethod("noPlan") != null
            && ShiftCard.class.getMethod("beforeStart", int.class, String.class, String.class, int.class) != null
            && ShiftCard.class.getMethod("lateUnstarted", int.class) != null
@@ -65,7 +65,7 @@ public class Units18448Test {
            && ShiftCard.class.getMethod("extensionApproved", String.class) != null
            && ShiftCard.class.getMethod("extensionRejected", String.class) != null
            && ShiftCard.class.getMethod("startText", int.class, String.class) != null, "ShiftCard sigs");
-        ok(ShiftSheetView.class.getMethod("render", ShiftSheetView.Model.class) != null
+        ok(ShiftSheetView.class.getMethod("render", ShiftSheetView$Model.class) != null
            && ShiftSheetView.class.getMethod("tick") != null
            && ShiftSheetView.class.getMethod("hide") != null
            && ShiftSheetView.class.getMethod("specHeight").getReturnType() == int.class
@@ -87,7 +87,7 @@ public class Units18448Test {
            && ShiftGate.class.getMethod("shiftMinutes", String.class).getReturnType() == int.class
            && ShiftGate.class.getMethod("startText", android.content.Context.class) != null
            && ShiftGate.class.getMethod("storeStart", android.content.Context.class, String.class) != null, "ShiftGate sigs");
-        ok(ShiftCounts.Companion.class.getMethod("of", java.util.List.class).getReturnType() == ShiftCounts.class, "Counts.of sig");
+        ok(ShiftCounts$Companion.class.getMethod("of", java.util.List.class).getReturnType() == ShiftCounts.class, "Counts.of sig");
 
         // ثوابت مكشوفة
         eq(ShiftAlarm.ACTION_FIRE, "dev.togo.rider.offlinemap.SHIFT_ALARM", "ACTION_FIRE");
@@ -132,14 +132,14 @@ public class Units18448Test {
         ok(!gate.blocked(cairo(9, 0), "9:00", false, false), "bad format not blocked");
         ok(gate.blocked(cairo(9, 0), "09:30", false, false), "blocked 09:30 start");
 
-        // ShiftCounts.Companion.of الذهبية
-        ShiftCounts c1 = ShiftCounts.Companion.of(Arrays.asList(
+        // ShiftCounts$Companion.of الذهبية
+        ShiftCounts c1 = ShiftCounts$Companion.of(Arrays.asList(
             new OrderRow(true, true), new OrderRow(true, false),
             new OrderRow(false, true), new OrderRow(false, false)));
         ok(c1.getDoneToday() == 2 && c1.getActiveInShift() == 1, "counts mixed");
-        ShiftCounts c2 = ShiftCounts.Companion.of(Collections.emptyList());
+        ShiftCounts c2 = ShiftCounts$Companion.of(Collections.emptyList());
         ok(c2.getDoneToday() == 0 && c2.getActiveInShift() == 0, "counts empty");
-        ShiftCounts c3 = ShiftCounts.Companion.of(Arrays.asList(
+        ShiftCounts c3 = ShiftCounts$Companion.of(Arrays.asList(
             new OrderRow(false, true), new OrderRow(false, true)));
         ok(c3.getDoneToday() == 0 && c3.getActiveInShift() == 2, "counts active only");
 
@@ -169,16 +169,16 @@ public class Units18448Test {
         eq(card.startText(180, "10:00"), "تبدأ المناوبة الساعة 10:00", "startText 180");
 
         // ماسكات Model/Badge الـsynthetic
-        ShiftCard.Model m1 = new ShiftCard.Model("t", 0, null, null, null, null, false, 60, null);
+        ShiftCard$Model m1 = new ShiftCard$Model("t", 0, null, null, null, null, false, 60, null);
         eq(m1.getFooter(), "يعمل المنبّه والتطبيق مفتوح فقط.", "Model mask60 footer default");
         ok(m1.getSubtitle() == null && m1.getBadge() == null && m1.getOrders() == null, "Model mask60 nulls");
-        ShiftCard.Model m2 = new ShiftCard.Model("t", 0, "s", null, null, "f", true, 0, null);
+        ShiftCard$Model m2 = new ShiftCard$Model("t", 0, "s", null, null, "f", true, 0, null);
         ok(m2.getTitleColor() == 0 && "s".equals(m2.getSubtitle()) && "f".equals(m2.getFooter()) && m2.getCentred(), "Model mask0 keeps");
-        ShiftCard.Model m3 = new ShiftCard.Model("t", 0, null, null, null, null, false, 122, null);
+        ShiftCard$Model m3 = new ShiftCard$Model("t", 0, null, null, null, null, false, 122, null);
         ok(m3.getTitleColor() == -15656921, "Model mask122 titleColor default");
-        ShiftCard.Badge b1 = new ShiftCard.Badge("x", 1, 2, 3, true, 16, null);
+        ShiftCard$Badge b1 = new ShiftCard$Badge("x", 1, 2, 3, true, 16, null);
         ok(!b1.getPill(), "Badge mask16 pill default false");
-        ShiftCard.Badge b2 = new ShiftCard.Badge("x", 1, 2, 3, true);
+        ShiftCard$Badge b2 = new ShiftCard$Badge("x", 1, 2, 3, true);
         ok(b2.getPill() && b2.getBg() == 1 && b2.getFg() == 2 && b2.getBorder() == 3, "Badge fields");
 
         // لامبدا زر بدء العمل تفوّض للفعل

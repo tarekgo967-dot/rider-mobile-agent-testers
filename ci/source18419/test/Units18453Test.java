@@ -29,17 +29,17 @@ public class Units18453Test {
         ok(MapInstaller.class.getSuperclass() == MapInstallerSource.class,
            "MapInstaller wrapper");
         ok(Class.forName("dev.togo.rider.offlinemap.MapInstaller$Companion")
-                .getSuperclass() == MapInstallerCompanionSource.class,
+                .getSuperclass() == MapInstaller$Companion.class,
            "MapInstaller Companion wrapper");
         ok(ExpandableSurface.class.getSuperclass()
                 == ExpandableSurfaceSource.class, "Expandable wrapper");
         ok(Class.forName(
                 "dev.togo.rider.offlinemap.ExpandableSurface$Companion")
-                .getSuperclass() == ExpandableSurfaceCompanionSource.class,
+                .getSuperclass() == ExpandableSurface$Companion.class,
            "Expandable Companion wrapper");
         ok(SurfaceDrawable.class.getSuperclass()
-                == SurfaceDrawableSource.class, "SurfaceDrawable wrapper");
-        ok(FlowRow.class.getSuperclass() == FlowRowSource.class,
+                == SurfaceDrawable.class, "SurfaceDrawable wrapper");
+        ok(FlowRow.class.getSuperclass() == null /*18485 collapsed*/,
            "FlowRow wrapper");
         ok(SheetDrag.class.getSuperclass() == SheetDragSource.class,
            "SheetDrag wrapper");
@@ -47,24 +47,24 @@ public class Units18453Test {
                 == StartupSplashViewSource.class, "Startup wrapper");
         ok(Class.forName(
                 "dev.togo.rider.offlinemap.StartupSplashView$Companion")
-                .getSuperclass() == StartupSplashViewCompanionSource.class,
+                .getSuperclass() == StartupSplashView$Companion.class,
            "Startup Companion wrapper");
-        ok(MapPendingView.class.getSuperclass() == MapPendingViewSource.class,
+        ok(MapPendingView.class.getSuperclass() == null /*18485 collapsed*/,
            "MapPending wrapper");
-        ok(StatusStrip.class.getSuperclass() == StatusStripSource.class,
+        ok(StatusStrip.class.getSuperclass() == null /*18485 collapsed*/,
            "StatusStrip wrapper");
         ok(ExpandableSurfaceSource.class.getSuperclass()
                 == android.widget.FrameLayout.class, "Expandable FrameLayout");
-        ok(SurfaceDrawableSource.class.getSuperclass()
+        ok(SurfaceDrawable.class.getSuperclass()
                 == android.graphics.drawable.Drawable.class,
            "SurfaceDrawable Drawable");
-        ok(FlowRowSource.class.getSuperclass()
+        ok(FlowRow.class.getSuperclass()
                 == android.view.ViewGroup.class, "FlowRow ViewGroup");
         ok(StartupSplashViewSource.class.getSuperclass()
                 == android.view.View.class, "Startup View");
-        ok(MapPendingViewSource.class.getSuperclass()
+        ok(MapPendingView.class.getSuperclass()
                 == android.view.View.class, "MapPending View");
-        ok(StatusStripSource.class.getSuperclass()
+        ok(StatusStrip.class.getSuperclass()
                 == android.view.View.class, "StatusStrip View");
 
         // SheetDrag منطق ذهبي
@@ -130,9 +130,9 @@ public class Units18453Test {
         ok(ExpandableSurface.Style.getEntries().size() == 2
                 && ExpandableSurface.Motion.getEntries().size() == 2,
            "enum entries");
-        ok(ExpandableSurface.Companion != null
-                && ExpandableSurface.Companion.getClass()
-                        == ExpandableSurface.Companion.class,
+        ok(ExpandableSurface$Companion != null
+                && ExpandableSurface$Companion.getClass()
+                        == ExpandableSurface$Companion.class,
            "Expandable Companion instance");
 
         // MapInstaller ثوابت وتوقيعات
@@ -149,7 +149,7 @@ public class Units18453Test {
                 kotlin.jvm.functions.Function1.class) != null,
            "refresh$orig112 signature");
         ok(MapInstaller.class.getMethod("fetchManifest").getReturnType()
-                == dev.togo.rider.offlinemap.MapPayload.Manifest.class,
+                == dev.togo.rider.offlinemap.MapPayload$Manifest.class,
            "fetchManifest signature");
         ok(MapInstaller.class.getMethod("ready").getReturnType()
                 == boolean.class, "ready signature");

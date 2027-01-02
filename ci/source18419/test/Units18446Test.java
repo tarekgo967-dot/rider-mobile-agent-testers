@@ -48,14 +48,14 @@ public class Units18446Test {
         ok(ApproachPolicy.class.getSuperclass() == ApproachPolicySource.class, "ApproachPolicy wrapper");
         ok(VoiceQueue.class.getSuperclass() == VoiceQueueSource.class, "VoiceQueue wrapper");
         ok(SpokenOnce.class.getSuperclass() == SpokenOnceSource.class, "SpokenOnce wrapper");
-        ok(SpokenOnce.Companion.class.getSuperclass() == SpokenOnceCompanionSource.class, "SpokenOnce$Companion wrapper");
+        ok(SpokenOnce$Companion.class.getSuperclass() == SpokenOnce$Companion.class, "SpokenOnce$Companion wrapper");
         ok(LastKilometre.class.getSuperclass() == LastKilometreSource.class, "LastKilometre wrapper");
         ok(OffRouteGate.class.getSuperclass() == OffRouteGateSource.class, "OffRouteGate wrapper");
         ok(NavVoicePlayer.class.getSuperclass() == NavVoicePlayerSource.class, "NavVoicePlayer wrapper");
         ok(VoiceRules.INSTANCE != null && PromptPolicy.INSTANCE != null
            && ProgressPhrase.INSTANCE != null && ArrivalRule.INSTANCE != null
            && RerouteAlert.INSTANCE != null && VoiceDurations.INSTANCE != null
-           && SpokenOnce.Companion != null, "INSTANCEs");
+           && SpokenOnce$Companion != null, "INSTANCEs");
         eq(NavVoicePlayer.TAG, "NavVoice", "TAG");
 
         // VoiceRules
@@ -202,7 +202,7 @@ public class Units18446Test {
         ok(!pr.fixValid(0, 51, true), "fixValid accuracy");
         ok(!pr.fixValid(0, Double.NaN, true), "fixValid accuracy NaN");
         ok(!pr.fixValid(0, 10, false), "fixValid no fix");
-        PromptPolicy.Prompt prompt = pr.offer("r", "s", 1000, 600, 1000, 0, 10, true);
+        PromptPolicy$Prompt prompt = pr.offer("r", "s", 1000, 600, 1000, 0, 10, true);
         ok(prompt != null && prompt.getLevel() == 1, "prompt offer level1");
         near(prompt.getAtMeters(), 1000, "prompt offer atMeters");
         ok(pr.offer("r", "s", 1000, 400, 1000, 0, 10, true) == null, "prompt offer level0");
@@ -225,7 +225,7 @@ public class Units18446Test {
         ok(ap.quarter(500) == 2, "quarter 500");
         ok(ap.quarter(250) == 3, "quarter 250");
         ok(ap.quarter(0) == 3, "quarter 0 coerce");
-        ApproachPolicy.Offer offer = ap.offer("leg", 750, 1000, true, true, false);
+        ApproachPolicy$Offer offer = ap.offer("leg", 750, 1000, true, true, false);
         ok(offer != null && offer.getQuarter() == 1 && offer.getRemainingMeters() == 750,
            "approach offer q1");
         ok(ap.canPlay(offer, "leg", 750, 6000, true, true, false), "approach canPlay edge");
@@ -233,7 +233,7 @@ public class Units18446Test {
         ok(ap.commit(offer, "leg", 750, 2000, true, true, false), "approach commit q1");
         ok(ap.spokenQuarter() == 1, "approach spoken 1");
         ok(ap.offer("leg", 750, 3000, true, true, false) == null, "approach offer same quarter");
-        ApproachPolicy.Offer offer2 = ap.offer("leg", 500, 3000, true, true, false);
+        ApproachPolicy$Offer offer2 = ap.offer("leg", 500, 3000, true, true, false);
         ok(offer2 != null && offer2.getQuarter() == 2, "approach offer q2");
         ok(!ap.canPlay(offer2, "leg", 600, 4000, true, true, false), "approach canPlay quarter changed");
         ok(ap.commit(offer2, "leg", 500, 4000, true, true, false), "approach commit q2");
@@ -312,7 +312,7 @@ public class Units18446Test {
         ok(so.size() == 1, "spoken forget prefix");
         so.clear();
         ok(so.size() == 0 && so.canSpeak("c"), "spoken clear");
-        eq(SpokenOnce.Companion.key("r", "s", 2), "r|s|2", "spoken companion key");
+        eq(SpokenOnce$Companion.key("r", "s", 2), "r|s|2", "spoken companion key");
         SpokenOnce soDef = new SpokenOnce(0, 1, null);
         for (int i = 0; i < 65; i++) soDef.commit("k" + i);
         ok(soDef.size() == 64, "spoken default capacity 64");

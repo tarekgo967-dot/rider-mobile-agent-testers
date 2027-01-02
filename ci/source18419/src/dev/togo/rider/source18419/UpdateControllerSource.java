@@ -171,7 +171,7 @@ public class UpdateControllerSource {
         this.card.setOnFallback(new Function0() {
             public Object invoke() {
                 Log.i(TAG, "update-card-fallback reason=no-action");
-                UpdateService.Companion.begin(
+                UpdateService$Companion.begin(
                     UpdateControllerSource.this.activity);
                 return Unit.INSTANCE;
             }
@@ -343,7 +343,7 @@ public class UpdateControllerSource {
                 ArrayList arrayList = new ArrayList();
                 for (int i = 0; i < partsArray.length(); i++) {
                     JSONObject partJson = partsArray.optJSONObject(i);
-                    PartPlan.Part part = null;
+                    PartPlan$Part part = null;
                     if (partJson != null) {
                         Intrinsics.checkNotNull(partJson);
                         String name = partJson.optString("name", "");
@@ -352,7 +352,7 @@ public class UpdateControllerSource {
                             String partSha = partJson.optString("sha256", "");
                             Intrinsics.checkNotNullExpressionValue(partSha,
                                 "optString(...)");
-                            part = new PartPlan.Part(name,
+                            part = new PartPlan$Part(name,
                                 partJson.optLong("size", 0L), partSha);
                         }
                     }
@@ -370,7 +370,7 @@ public class UpdateControllerSource {
                 ArrayList arrayList = new ArrayList();
                 for (int i = 0; i < patchesArray.length(); i++) {
                     JSONObject patchJson = patchesArray.optJSONObject(i);
-                    UpdatePatch.Plan plan = null;
+                    UpdatePatch$Plan plan = null;
                     if (patchJson != null) {
                         Intrinsics.checkNotNull(patchJson);
                         String url = patchJson.optString("url", "");
@@ -380,7 +380,7 @@ public class UpdateControllerSource {
                             String patchSha = patchJson.optString("sha256", "");
                             Intrinsics.checkNotNullExpressionValue(patchSha,
                                 "optString(...)");
-                            plan = new UpdatePatch.Plan(from, url, patchSha,
+                            plan = new UpdatePatch$Plan(from, url, patchSha,
                                 patchJson.optLong("size", 0L));
                         }
                     }
@@ -454,7 +454,7 @@ public class UpdateControllerSource {
             case METERED:
             case OFFLINE:
             case AVAILABLE:
-                UpdateService.Companion.begin(this.activity);
+                UpdateService$Companion.begin(this.activity);
                 break;
             case NO_SPACE:
             case UNSUPPORTED:
@@ -462,7 +462,7 @@ public class UpdateControllerSource {
                 break;
             case INSTALL_FAILED:
                 if (!UpdateJob.INSTANCE.updateFile("update.apk").isFile()) {
-                    UpdateService.Companion.begin(this.activity);
+                    UpdateService$Companion.begin(this.activity);
                 } else {
                     install();
                 }
@@ -509,7 +509,7 @@ public class UpdateControllerSource {
                     Log.i(TAG, "update-download-start reason=already-running");
                 } else {
                     Log.i(TAG, "update-download-start reason=permission-granted");
-                    UpdateService.Companion.begin(this.activity);
+                    UpdateService$Companion.begin(this.activity);
                 }
             }
         }
@@ -700,7 +700,7 @@ public class UpdateControllerSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.UpdateController بنفس الترتيب
-    public static dev.togo.rider.offlinemap.UpdateController.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.UpdateController.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.UpdateController$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.UpdateController$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

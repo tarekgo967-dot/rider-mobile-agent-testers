@@ -1,4 +1,4 @@
-import dev.togo.rider.source18419.AboutView;
+import dev.togo.rider.offlinemap.AboutPage;
 import dev.togo.rider.source18419.AssignmentsView;
 
 public class Units18429Test {
@@ -20,11 +20,11 @@ public class Units18429Test {
         // توقيعات AssignmentsView
         ok(AssignmentsView.class.getMethod("parseDetailed",
             org.json.JSONArray.class).getReturnType()
-            == dev.togo.rider.offlinemap.Assignments.Result.class,
+            == dev.togo.rider.offlinemap.Assignments$Result.class,
             "parseDetailed JSONArray signature");
         ok(AssignmentsView.class.getMethod("parseDetailed",
             org.json.JSONObject.class).getReturnType()
-            == dev.togo.rider.offlinemap.Assignments.Result.class,
+            == dev.togo.rider.offlinemap.Assignments$Result.class,
             "parseDetailed JSONObject signature");
         ok(AssignmentsView.class.getMethod("parseAdmin",
             org.json.JSONObject.class).getReturnType() == java.util.List.class,
@@ -32,23 +32,23 @@ public class Units18429Test {
         ok(AssignmentsView.class.getMethod("stateOf",
             org.json.JSONObject.class).getReturnType() == org.json.JSONObject.class,
             "stateOf signature");
-        // AboutView: وريث FrameLayout وبنفس واجهة AboutPage العامة
-        ok(AboutView.class.getSuperclass() == android.widget.FrameLayout.class,
-            "AboutView superclass");
-        ok(AboutView.class.getConstructor(android.content.Context.class) != null,
-            "AboutView constructor");
-        ok(AboutView.class.getMethod("open") != null, "open");
-        ok(AboutView.class.getMethod("close") != null, "close");
-        ok(AboutView.class.getMethod("isPageOpen").getReturnType() == boolean.class,
+        // AboutPage: وريث FrameLayout وبنفس واجهة AboutPage العامة
+        ok(AboutPage.class.getSuperclass() == android.widget.FrameLayout.class,
+            "AboutPage superclass");
+        ok(AboutPage.class.getConstructor(android.content.Context.class) != null,
+            "AboutPage constructor");
+        ok(AboutPage.class.getMethod("open") != null, "open");
+        ok(AboutPage.class.getMethod("close") != null, "close");
+        ok(AboutPage.class.getMethod("isPageOpen").getReturnType() == boolean.class,
             "isPageOpen");
-        ok(AboutView.class.getMethod("setVersion", String.class) != null, "setVersion");
-        ok(AboutView.class.getMethod("setUpdateStatus", String.class) != null,
+        ok(AboutPage.class.getMethod("setVersion", String.class) != null, "setVersion");
+        ok(AboutPage.class.getMethod("setUpdateStatus", String.class) != null,
             "setUpdateStatus");
-        ok(AboutView.class.getMethod("setOnClose",
+        ok(AboutPage.class.getMethod("setOnClose",
             kotlin.jvm.functions.Function0.class) != null, "setOnClose");
-        ok(AboutView.class.getMethod("setOnCheckUpdate",
+        ok(AboutPage.class.getMethod("setOnCheckUpdate",
             kotlin.jvm.functions.Function0.class) != null, "setOnCheckUpdate");
-        ok(AboutView.class.getMethod("setOnStartTour",
+        ok(AboutPage.class.getMethod("setOnStartTour",
             kotlin.jvm.functions.Function0.class) != null, "setOnStartTour");
         System.out.println("Units18429Test OK cases=" + n);
     }
