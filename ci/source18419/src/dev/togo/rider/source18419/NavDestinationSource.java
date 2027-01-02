@@ -90,4 +90,10 @@ public class NavDestinationSource {
             + ", name=" + name
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.nav.NavDestination
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ NavDestinationSource(double a0, double a1, java.util.List a2, java.lang.String a3, java.lang.String a4, java.lang.String a5, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, (mask & 8) != 0 ? "unknown" : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? null : a5);
+    }
 }

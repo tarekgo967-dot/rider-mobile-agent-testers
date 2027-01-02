@@ -759,4 +759,9 @@ public class MenuDrawerSource extends FrameLayout {
     public static final int access$getSOON$cp() { return SOON; }
     public static final int access$getORANGE$cp() { return ORANGE; }
     public static final int access$getBADGE$cp() { return BADGE; }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MenuDrawer بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MenuDrawer.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.MenuDrawer.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

@@ -2441,4 +2441,9 @@ public class MapSheetSource extends LinearLayout {
                 pickup, holdStatus, waitUntil, waitReason, notBefore,
                 adminNote, nearApprox);
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.MapSheet بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MapSheet.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.MapSheet.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

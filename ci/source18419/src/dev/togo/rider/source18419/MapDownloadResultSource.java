@@ -98,4 +98,10 @@ public class MapDownloadResultSource {
             + ", reason=" + reason
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MapDownload$Result
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ MapDownloadResultSource(boolean a0, long a1, java.lang.String a2, int a3, int a4, int a5, java.lang.String a6, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, a3, a4, a5, (mask & 64) != 0 ? "" : a6);
+    }
 }

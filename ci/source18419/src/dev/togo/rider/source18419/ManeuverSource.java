@@ -76,4 +76,10 @@ public class ManeuverSource {
             + ", roadName=" + roadName
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.routing.Maneuver
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ ManeuverSource(dev.togo.rider.offlinemap.routing.ManeuverType a0, dev.togo.rider.offlinemap.routing.TurnSide a1, java.lang.Integer a2, java.lang.String a3, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3);
+    }
 }

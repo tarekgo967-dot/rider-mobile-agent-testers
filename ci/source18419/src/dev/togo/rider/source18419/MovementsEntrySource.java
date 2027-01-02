@@ -67,4 +67,10 @@ public class MovementsEntrySource {
             + ", wageMinor=" + wageMinor
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.Movements$Entry
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ MovementsEntrySource(java.lang.String a0, dev.togo.rider.offlinemap.OrdersPage.Order a1, long a2, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, (mask & 4) != 0 ? 0L : a2);
+    }
 }

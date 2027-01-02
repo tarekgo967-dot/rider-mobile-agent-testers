@@ -131,4 +131,9 @@ public class MapPayloadSource {
         return "map-source from=" + from + " bytes=" + bytes
             + " version=" + shown;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapPayload بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MapPayload clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MapPayload();
+    }
 }

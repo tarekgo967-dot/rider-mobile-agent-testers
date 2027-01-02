@@ -271,4 +271,9 @@ public class MovementsSource {
         public final long getWage() { return wage; }
         public final void setWage(long wage) { this.wage = wage; }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Movements بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Movements clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.Movements();
+    }
 }

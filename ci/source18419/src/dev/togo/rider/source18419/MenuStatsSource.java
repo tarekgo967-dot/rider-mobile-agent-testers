@@ -103,4 +103,10 @@ public class MenuStatsSource {
     public final Integer getSuccessMonth() {
         return this.successMonth;
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MenuStats
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ MenuStatsSource(java.lang.Integer a0, java.lang.Integer a1, java.lang.Integer a2, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this((mask & 1) != 0 ? null : a0, (mask & 2) != 0 ? null : a1, (mask & 4) != 0 ? null : a2);
+    }
 }

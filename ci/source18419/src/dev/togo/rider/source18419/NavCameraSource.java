@@ -52,4 +52,9 @@ public class NavCameraSource {
         double radians3 = Math.toRadians(toLng - fromLng);
         return (Math.toDegrees(Math.atan2(Math.sin(radians3) * Math.cos(radians2), (Math.cos(radians) * Math.sin(radians2)) - ((Math.sin(radians) * Math.cos(radians2)) * Math.cos(radians3)))) + 360.0d) % 360.0d;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.NavCamera بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.NavCamera clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.NavCamera();
+    }
 }

@@ -440,4 +440,9 @@ public class MapDownloadSource {
         }
         return out.toString();
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapDownload بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MapDownload clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MapDownload();
+    }
 }

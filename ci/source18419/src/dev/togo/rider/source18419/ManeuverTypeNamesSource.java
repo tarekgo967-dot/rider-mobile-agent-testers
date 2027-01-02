@@ -57,4 +57,9 @@ public class ManeuverTypeNamesSource {
     public final ManeuverType getEXIT_ROUNDABOUT() {
         return EXIT_ROUNDABOUT;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.ManeuverTypeNames بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.ManeuverTypeNames clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.ManeuverTypeNames();
+    }
 }

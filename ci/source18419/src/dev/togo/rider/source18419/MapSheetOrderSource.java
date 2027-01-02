@@ -75,4 +75,9 @@ public class MapSheetOrderSource {
             default: throw new NoWhenBranchMatchedException();
         }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapSheetOrder بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MapSheetOrder clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MapSheetOrder();
+    }
 }

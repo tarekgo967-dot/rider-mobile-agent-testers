@@ -20,4 +20,9 @@ public class MainActivitySupportPage2Source extends Lambda implements Function0 
         Log.i("RiderOfflineMap", "support-close");
         return Unit.INSTANCE;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MainActivity$supportPage$2 بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MainActivity$supportPage$2 clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MainActivity$supportPage$2();
+    }
 }

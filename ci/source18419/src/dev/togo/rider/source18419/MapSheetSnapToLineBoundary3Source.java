@@ -23,4 +23,9 @@ public class MapSheetSnapToLineBoundary3Source extends Lambda
     public Object invoke(Object it) {
         return invoke((int[]) it);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.MapSheet$snapToLineBoundary$3 بنفس الترتيب
+    public static dev.togo.rider.offlinemap.MapSheet$snapToLineBoundary$3 clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.MapSheet$snapToLineBoundary$3();
+    }
 }

@@ -83,4 +83,10 @@ public class MenuHeaderSource {
             + ", completedGlyph=" + completedGlyph
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MenuHeader
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ MenuHeaderSource(java.lang.String a0, java.lang.String a1, java.lang.Integer a2, java.lang.Integer a3, dev.togo.rider.offlinemap.CompletedGlyph a4, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, (mask & 2) != 0 ? null : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? dev.togo.rider.offlinemap.CompletedGlyph.CUP : a4);
+    }
 }
