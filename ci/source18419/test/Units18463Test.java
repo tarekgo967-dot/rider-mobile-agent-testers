@@ -1,8 +1,3 @@
-import dev.togo.rider.source18419.NavOverlayBannerViewSource;
-import dev.togo.rider.source18419.NavOverlayControlViewSource;
-import dev.togo.rider.source18419.NavOverlayMarkersViewSource;
-import dev.togo.rider.source18419.NavOverlayPillViewSource;
-import dev.togo.rider.source18419.NavStyleSource;
 import dev.togo.rider.offlinemap.nav.ControlKind;
 import dev.togo.rider.offlinemap.nav.NavOverlay;
 import dev.togo.rider.offlinemap.nav.NavState;

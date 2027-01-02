@@ -1,4 +1,3 @@
-import dev.togo.rider.source18419.NavOverlaySource;
 import dev.togo.rider.offlinemap.nav.ControlKind;
 import dev.togo.rider.offlinemap.nav.NavOverlay;
 import dev.togo.rider.offlinemap.nav.NavState;
