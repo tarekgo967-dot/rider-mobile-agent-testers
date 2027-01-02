@@ -197,7 +197,7 @@ public final class MainActivityDeliverySource {
         }
     }
 
-    public static void sendDelivery$lambda$116(MainActivity this$0, OrdersPage.Order order, long j, long j2, String evidence, double[] gps, String key) {
+    public static void sendDelivery$lambda$116(MainActivity this$0, OrdersPage.Order order, long j, long j2, String evidence, double[] gps, String key) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(order, "$order");
         Intrinsics.checkNotNullParameter(evidence, "$evidence");
@@ -443,7 +443,7 @@ public final class MainActivityDeliverySource {
         new Thread(new MainActivity$$ExternalSyntheticLambda48(self, str, decide, WriteKey.INSTANCE.keyFor(mainActivity, "stop_arrive", str, "at=" + decide))).start();
     }
 
-    public static void stampArrival$lambda$278(MainActivity this$0, String orderId, String at, String key) {
+    public static void stampArrival$lambda$278(MainActivity this$0, String orderId, String at, String key) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(orderId, "$orderId");
         Intrinsics.checkNotNullParameter(at, "$at");
@@ -676,7 +676,7 @@ public final class MainActivityDeliverySource {
         new Thread(new MainActivity$$ExternalSyntheticLambda13(self, orderId, version, keyFor)).start();
     }
 
-    public static void sendWarehouseReceive$lambda$88(MainActivity this$0, String orderId, long j, String key) {
+    public static void sendWarehouseReceive$lambda$88(MainActivity this$0, String orderId, long j, String key) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(orderId, "$orderId");
         Intrinsics.checkNotNullParameter(key, "$key");
