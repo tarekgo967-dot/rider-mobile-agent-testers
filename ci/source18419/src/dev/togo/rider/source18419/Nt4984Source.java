@@ -64,7 +64,7 @@ public class Nt4984Source implements Runnable {
                     Nt498.access$502(false);
                     Log.i("RiderOfflineMap", "notifications rows=" + prepared.size() + " ok=true code=- unread=" + Nt498.unreadCount(Nt498.access$700()));
                     if (!z2 && !Nt498.access$000()) {
-                        for (NotificationCenter.Item item2 : Nt498.access$700()) {
+                        for (NotificationCenter.Item item2 : (List<NotificationCenter.Item>) Nt498.access$700()) {
                             if (!hashSet.contains(item2.getId()) && ("high".equals(item2.priority) || "urgent".equals(item2.priority))) {
                                 Nt498.access$1500(item2);
                             }
