@@ -6,7 +6,7 @@ public class NewOrderAlert
         extends dev.togo.rider.source18419.NewOrderAlertSource {
     private static final Companion Companion = new Companion();
     public NewOrderAlert(android.content.Context context) { super(context); }
-    static class Companion
+    public static class Companion
             extends dev.togo.rider.source18419.NewOrderAlertCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

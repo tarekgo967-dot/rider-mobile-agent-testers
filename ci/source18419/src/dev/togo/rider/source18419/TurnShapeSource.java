@@ -91,9 +91,9 @@ public class TurnShapeSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.nav.TurnIcon$Shape
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.nav.TurnIcon.Shape
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
-    public /* synthetic */ TurnShapeSource(dev.togo.rider.offlinemap.nav.TurnIcon$Kind a0, java.util.List a1, java.util.List a2, java.util.List a3, kotlin.Triple a4, java.util.List a5, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+    public /* synthetic */ TurnShapeSource(dev.togo.rider.offlinemap.nav.TurnIcon.Kind a0, java.util.List a1, java.util.List a2, java.util.List a3, kotlin.Triple a4, java.util.List a5, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? null : a5);
     }
 }

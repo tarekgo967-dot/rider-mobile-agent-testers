@@ -72,7 +72,7 @@ public class StopPinSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.nav.StopPins$Stop
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.nav.StopPins.Stop
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ StopPinSource(java.lang.String a0, double a1, double a2, java.lang.String a3, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, a2, (mask & 8) != 0 ? null : a3);

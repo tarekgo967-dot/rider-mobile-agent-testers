@@ -1,4 +1,5 @@
 package dev.togo.rider.offlinemap;
+import org.maplibre.android.maps.MapView;
 /** Stub تجميع فقط: الغلاف الحقيقي smali يرث MainActivityExternalSyntheticLambda37Source (18473). */
 public final class MainActivity$$ExternalSyntheticLambda37
         extends dev.togo.rider.source18419.MainActivityExternalSyntheticLambda37Source implements org.maplibre.android.maps.MapView.OnDidFinishRenderingFrameListener {

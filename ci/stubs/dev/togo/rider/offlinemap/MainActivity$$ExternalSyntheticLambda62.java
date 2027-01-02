@@ -1,4 +1,5 @@
 package dev.togo.rider.offlinemap;
+import android.os.Bundle;
 /** Stub تجميع فقط: الغلاف الحقيقي smali يرث MainActivityExternalSyntheticLambda62Source (18473). */
 public final class MainActivity$$ExternalSyntheticLambda62
         extends dev.togo.rider.source18419.MainActivityExternalSyntheticLambda62Source implements Runnable {

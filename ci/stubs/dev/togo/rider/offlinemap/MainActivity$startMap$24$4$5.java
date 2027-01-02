@@ -1,4 +1,5 @@
 package dev.togo.rider.offlinemap;
+import android.content.SharedPreferences;
 /** Stub تجميع فقط: الغلاف الحقيقي smali يرث MainActivityStartMap2445Source (18476). */
 public final class MainActivity$startMap$24$4$5
         extends dev.togo.rider.source18419.MainActivityStartMap2445Source {

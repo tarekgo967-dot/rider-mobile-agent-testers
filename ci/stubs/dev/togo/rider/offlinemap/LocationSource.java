@@ -7,7 +7,7 @@ public final class LocationSource extends dev.togo.rider.source18419.LocationSou
     public static final long MIN_TIME_MS = 1000L;
     public static final String TAG = "RiderLocation";
     public LocationSource(Context context) { super(context); }
-    static final class Companion extends dev.togo.rider.source18419.LocationSourceCompanionSource {
+    public static final class Companion extends dev.togo.rider.source18419.LocationSourceCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
     }

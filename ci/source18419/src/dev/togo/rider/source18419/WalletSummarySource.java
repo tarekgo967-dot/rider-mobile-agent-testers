@@ -186,7 +186,7 @@ public class WalletSummarySource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.WalletPage$Summary
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.WalletPage.Summary
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ WalletSummarySource(java.lang.String a0, java.lang.String a1, java.lang.Long a2, java.lang.Long a3, java.lang.Long a4, java.lang.Long a5, java.lang.Long a6, java.lang.Long a7, java.lang.Long a8, java.lang.Long a9, java.lang.Long a10, java.lang.Long a11, java.lang.Long a12, java.lang.Integer a13, java.lang.Long a14, java.lang.String a15, java.lang.Long a16, java.util.List a17, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this((mask & 1) != 0 ? null : a0, (mask & 2) != 0 ? null : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? null : a5, (mask & 64) != 0 ? null : a6, (mask & 128) != 0 ? null : a7, (mask & 256) != 0 ? null : a8, (mask & 512) != 0 ? null : a9, (mask & 1024) != 0 ? null : a10, (mask & 2048) != 0 ? null : a11, (mask & 4096) != 0 ? null : a12, (mask & 8192) != 0 ? null : a13, (mask & 16384) != 0 ? null : a14, (mask & 32768) != 0 ? null : a15, (mask & 65536) != 0 ? null : a16, (mask & 131072) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a17);
