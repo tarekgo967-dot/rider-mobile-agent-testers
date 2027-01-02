@@ -1811,6 +1811,31 @@ public class HomeOverlaySource extends FrameLayout {
         this.peek.setProgress(counts.getPercent());
     }
 
+    public static void showNextStop$default(HomeOverlay self, String name,
+            String eta, String phone, String address, String building,
+            String apartment, String invoice, String dueText,
+            boolean cash, String orderDetails, boolean near,
+            boolean busy, boolean pickup, String holdStatus,
+            String waitUntil, String waitReason, String notBefore,
+            int mask, Object marker) {
+        if ((mask & 0x2000) != 0) {
+            holdStatus = null;
+        }
+        if ((mask & 0x4000) != 0) {
+            waitUntil = null;
+        }
+        if ((mask & 0x8000) != 0) {
+            waitReason = null;
+        }
+        if ((mask & 0x10000) != 0) {
+            notBefore = null;
+        }
+        self.showNextStop(name, eta, phone, address, building,
+                apartment, invoice, dueText, cash, orderDetails, near,
+                busy, pickup, holdStatus, waitUntil, waitReason,
+                notBefore);
+    }
+
     public static final void iconButton$lambda$58$lambda$57(
             Function0 onClick, View view) {
         onClick.invoke();
