@@ -400,4 +400,9 @@ public class InstallSessionSource {
         }, 20000L);
         return true;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.InstallSession بنفس الترتيب
+    public static dev.togo.rider.offlinemap.InstallSession clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.InstallSession();
+    }
 }

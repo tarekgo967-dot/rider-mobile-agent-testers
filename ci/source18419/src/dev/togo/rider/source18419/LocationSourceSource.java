@@ -392,4 +392,9 @@ public class LocationSourceSource {
             LocationSource self, LocationSource.Fix fix) {
         ((LocationSourceSource) self).lastFix = fix;
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.LocationSource بنفس الترتيب
+    public static dev.togo.rider.offlinemap.LocationSource.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.LocationSource.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

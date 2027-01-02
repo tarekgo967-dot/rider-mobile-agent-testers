@@ -337,4 +337,9 @@ public class LoginView extends FrameLayout {
                 revealed ? R.drawable.ic_eye_off : R.drawable.ic_eye);
         }
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.LoginPage بنفس الترتيب
+    public static dev.togo.rider.offlinemap.LoginPage.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.LoginPage.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

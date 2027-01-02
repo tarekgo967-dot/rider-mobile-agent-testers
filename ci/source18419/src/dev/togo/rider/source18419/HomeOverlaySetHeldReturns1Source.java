@@ -39,4 +39,9 @@ public class HomeOverlaySetHeldReturns1Source extends Lambda
     public Object invoke(Object pair) {
         return invoke((Pair) pair);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.HomeOverlay$setHeldReturns$1 بنفس الترتيب
+    public static dev.togo.rider.offlinemap.HomeOverlay$setHeldReturns$1 clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.HomeOverlay$setHeldReturns$1();
+    }
 }

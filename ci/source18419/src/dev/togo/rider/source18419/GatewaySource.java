@@ -568,4 +568,9 @@ public class GatewaySource {
         return new GatewayClient.Answer(true, null, data,
             answer.getVersion(), answer.getBytes());
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.GatewayClient بنفس الترتيب
+    public static dev.togo.rider.offlinemap.GatewayClient.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.GatewayClient.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

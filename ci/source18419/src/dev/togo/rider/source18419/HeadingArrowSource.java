@@ -46,4 +46,9 @@ public class HeadingArrowSource {
         value %= 360.0d;
         return value;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.HeadingArrow بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.HeadingArrow clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.HeadingArrow();
+    }
 }

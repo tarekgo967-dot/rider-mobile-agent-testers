@@ -707,4 +707,9 @@ public class DropdownSource extends FrameLayout {
             return false;
         }
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.Dropdown بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Dropdown.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.Dropdown.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }
