@@ -32,7 +32,7 @@ public final class MainActivityOpenShiftSource {
     }
 
     public static MainActivity.ShiftStart openShift(MainActivity self,
-            String jwt) {
+            String jwt) throws org.json.JSONException {
         if (Offline102.isStale()) {
             return new MainActivity.ShiftStart(false, false,
                     "STALE_OFFLINE",
