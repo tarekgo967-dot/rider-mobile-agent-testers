@@ -469,13 +469,12 @@ public final class MainActivitySessionSource {
                 }
                 if (row != null && row.has("rate") && !row.isNull("rate")) {
                     try {
-                        Result.Companion companion = Result.INSTANCE;
-                        m120constructorimpl = Result.m120constructorimpl(Double.valueOf(row.getDouble("rate")));
+                        // constructor-impl هوية؛ Companion بلا أثر
+                        m120constructorimpl = Double.valueOf(row.getDouble("rate"));
                     } catch (Throwable th) {
-                        Result.Companion companion2 = Result.INSTANCE;
-                        m120constructorimpl = Result.m120constructorimpl(ResultKt.createFailure(th));
+                        m120constructorimpl = ResultKt.createFailure(th);
                     }
-                    if (Result.m126isFailureimpl(m120constructorimpl)) {
+                    if (m120constructorimpl instanceof Result.Failure) {
                         m120constructorimpl = null;
                     }
                     Double d = (Double) m120constructorimpl;

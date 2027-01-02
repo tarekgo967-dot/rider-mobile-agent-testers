@@ -1,3 +1,5 @@
 package kotlin.sequences;
 /** Stub تجميع فقط. */
-public interface Sequence { }
+public interface Sequence {
+    java.util.Iterator iterator();
+}

@@ -19,6 +19,6 @@ public class FilesKt {
                 charset == null ? java.nio.charset.StandardCharsets.UTF_8 : charset)); }
         catch (java.io.IOException e) { throw new RuntimeException(e); } }
 
-    public static java.util.List walkTopDown(java.io.File f) { return new java.util.ArrayList(); }
+    public static FileTreeWalk walkTopDown(java.io.File f) { return new FileTreeWalk(); }
 
 }

@@ -9,7 +9,6 @@ public class LatLngBounds {
         public LatLngBounds build() { return new LatLngBounds(); }
     }
 
-    public static final LatLngBounds INSTANCE = new LatLngBounds();
-    public LatLngBounds from(double a, double b, double c, double d) { return new LatLngBounds(); }
+    public static LatLngBounds from(double a, double b, double c, double d) { return new LatLngBounds(); }
 
 }

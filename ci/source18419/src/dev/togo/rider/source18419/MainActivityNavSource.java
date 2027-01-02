@@ -105,7 +105,7 @@ public final class MainActivityNavSource {
         } else {
             MainActivity.access$setDefaultCameraApplied$p(self, true);
         }
-        LatLngBounds from = LatLngBounds.INSTANCE.from(MainActivity.access$getMAP_REGION_LAT_MAX$p(self), MainActivity.access$getMAP_REGION_LNG_MAX$p(self), MainActivity.access$getMAP_REGION_LAT_MIN$p(self), MainActivity.access$getMAP_REGION_LNG_MIN$p(self));
+        LatLngBounds from = LatLngBounds.from(MainActivity.access$getMAP_REGION_LAT_MAX$p(self), MainActivity.access$getMAP_REGION_LNG_MAX$p(self), MainActivity.access$getMAP_REGION_LAT_MIN$p(self), MainActivity.access$getMAP_REGION_LNG_MIN$p(self));
         int[] mapRegionPadding = mapRegionPadding(self);
         map.setCameraPosition(new CameraPosition.Builder(map.getCameraForLatLngBounds(from, mapRegionPadding)).bearing(0.0d).tilt(0.0d).build());
         double d = MainActivity.access$getMAP_REGION_LAT_MIN$p(self);

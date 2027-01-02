@@ -14,8 +14,8 @@ public class MapView extends android.widget.FrameLayout {
     public void onStart() { } public void onResume() { } public void onPause() { }
     public void onStop() { } public void onDestroy() { } public void onLowMemory() { }
     public void onSaveInstanceState(android.os.Bundle b) { }
-    public void addOnDidFailLoadingMapListener(Object l) { }
-    public void addOnDidFinishRenderingFrameListener(Object l) { }
-    public void getMapAsync(Object l) { }
+    public void addOnDidFailLoadingMapListener(OnDidFailLoadingMapListener l) { }
+    public void addOnDidFinishRenderingFrameListener(OnDidFinishRenderingFrameListener l) { }
+    public void getMapAsync(OnMapReadyCallback l) { }
 
 }
