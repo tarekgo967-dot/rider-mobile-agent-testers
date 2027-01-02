@@ -915,4 +915,9 @@ public class WalletView extends FrameLayout {
     public void setOnPeriod(Function1 value) { onPeriod = value; }
     public void setOnPickDay(Function0 value) { onPickDay = value; }
     public void setOnRetry(Function0 value) { onRetry = value; }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.WalletPage بنفس الترتيب
+    public static dev.togo.rider.offlinemap.WalletPage.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.WalletPage.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

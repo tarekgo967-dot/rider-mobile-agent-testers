@@ -291,4 +291,9 @@ public class VoiceHintSource {
         }
         return new Maneuver(ManeuverType.SHARP, side, null, null);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.VoiceHintMapper بنفس الترتيب
+    public static dev.togo.rider.offlinemap.routing.VoiceHintMapper clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.routing.VoiceHintMapper();
+    }
 }

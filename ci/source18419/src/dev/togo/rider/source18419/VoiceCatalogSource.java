@@ -232,4 +232,9 @@ public class VoiceCatalogSource {
         }
         return sanitize(result);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.voice.VoiceCatalog بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.voice.VoiceCatalog clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.voice.VoiceCatalog();
+    }
 }

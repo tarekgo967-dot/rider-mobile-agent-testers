@@ -127,4 +127,10 @@ public class UpdateReleaseSource {
             + ", patches=" + patches
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.UpdateRelease
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ UpdateReleaseSource(int a0, java.lang.String a1, java.lang.String a2, java.lang.String a3, long a4, java.lang.String a5, java.util.List a6, java.util.List a7, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, a3, a4, (mask & 32) != 0 ? null : a5, (mask & 64) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a6, (mask & 128) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a7);
+    }
 }

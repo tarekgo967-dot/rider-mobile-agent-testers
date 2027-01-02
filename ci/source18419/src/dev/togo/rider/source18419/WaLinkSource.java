@@ -68,4 +68,9 @@ public class WaLinkSource {
         }
         return "https://wa.me/" + num + "?text=" + encoded;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.WaLink بنفس الترتيب
+    public static dev.togo.rider.offlinemap.WaLink clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.WaLink();
+    }
 }

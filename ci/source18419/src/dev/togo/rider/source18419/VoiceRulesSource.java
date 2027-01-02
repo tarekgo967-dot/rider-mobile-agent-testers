@@ -115,4 +115,9 @@ public class VoiceRulesSource {
     public final String lastKilometreAnnouncement() {
         return "باقي كيلومتر واحد على العميل";
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.voice.VoiceRules بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.voice.VoiceRules clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.voice.VoiceRules();
+    }
 }

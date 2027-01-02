@@ -54,4 +54,9 @@ public class WriteKeySource {
                 .remove(key + ":payload").apply();
         Log.i(TAG, "write-key cleared name=" + name + " order=" + orderId);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.WriteKey بنفس الترتيب
+    public static dev.togo.rider.offlinemap.WriteKey clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.WriteKey();
+    }
 }

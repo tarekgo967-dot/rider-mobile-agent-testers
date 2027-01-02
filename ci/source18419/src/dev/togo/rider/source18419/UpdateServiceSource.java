@@ -170,4 +170,9 @@ public class UpdateServiceSource extends Service {
         Intrinsics.checkNotNullExpressionValue(notification, "build(...)");
         return notification;
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.UpdateService بنفس الترتيب
+    public static dev.togo.rider.offlinemap.UpdateService.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.UpdateService.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

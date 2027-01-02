@@ -350,4 +350,15 @@ public class WayNameIndexSource {
         }
         return arrayList;
     }
+
+    // 18483: clinit WayNameIndex بنفس الترتيب (Companion ثم ZOOMS)
+    public static dev.togo.rider.offlinemap.WayNameIndex.Companion
+            clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.WayNameIndex.Companion(
+                (kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
+
+    public static int[] clinit18483Zooms() {
+        return new int[] {16, 15, 14};
+    }
 }
