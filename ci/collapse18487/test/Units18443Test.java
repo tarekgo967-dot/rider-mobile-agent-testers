@@ -223,7 +223,7 @@ public class Units18443Test {
         System.out.println("SECTION // Tokens");
         // Tokens حرفيًا
         Class<?> tokens = Class.forName(
-            "dev.togo.rider.source18419.UpdateCardCanvasSource$Tokens");
+            "dev.togo.rider.offlinemap.UpdateCardView$CanvasView$Tokens");
         eq(Float.valueOf(tokenFloat(tokens, "CARD_WIDTH_RATIO")),
             Float.valueOf(0.623f), "Tokens ratio");
         eq(Float.valueOf(tokenFloat(tokens, "CARD_MAX_WIDTH")),

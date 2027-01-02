@@ -19,7 +19,7 @@ public class Units18484Test {
 
     public static void main(String[] args) throws Exception {
         Class<?> c = Class.forName(
-                "dev.togo.rider.source18419.MainActivitySource", false,
+                "dev.togo.rider.offlinemap.MainActivity", false,
                 Units18484Test.class.getClassLoader());
         ok(c.getSuperclass().getName().equals(
                 "androidx.activity.ComponentActivity"), "super ComponentActivity");

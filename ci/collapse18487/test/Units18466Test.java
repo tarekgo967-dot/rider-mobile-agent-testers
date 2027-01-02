@@ -16,7 +16,7 @@ public class Units18466Test {
 
     public static void main(String[] args) throws Exception {
         Class<?> src = Class.forName(
-            "dev.togo.rider.source18419.Nt498Source", false,
+            "dev.togo.rider.offlinemap.Nt498", false,
             Units18466Test.class.getClassLoader());
         // الغلاف يرث السورس، final، كونستركتور private وحيد
         ok(Nt498.class.getSuperclass() == src, "wrapper extends source");
