@@ -1,5 +1,4 @@
 package dev.togo.rider.source18419;
-import dev.togo.rider.offlinemap.Nt498$Cb;
 
 import dev.togo.rider.offlinemap.Nt498;
 import dev.togo.rider.offlinemap.Nt498$Cb;

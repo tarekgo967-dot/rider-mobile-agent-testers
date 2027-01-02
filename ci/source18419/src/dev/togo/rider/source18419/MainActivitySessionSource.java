@@ -243,7 +243,7 @@ public final class MainActivitySessionSource {
 
     public static void onAuthExpired(MainActivity self, String reason, String source) {
         try {
-            onAuthExpired$orig112(reason, source);
+            onAuthExpired$orig112(this$0, reason, source);
         } catch (Throwable th) {
             Log.e(MainActivity.TAG, "async-guard112 authExpired", th);
             MainActivity.access$guardDiag110(self, "authExpired", th);
@@ -608,7 +608,7 @@ public final class MainActivitySessionSource {
 
     public static void sessionGone(MainActivity self, String source) {
         try {
-            sessionGone$orig112(source);
+            sessionGone$orig112(this$0, source);
         } catch (Throwable th) {
             Log.e(MainActivity.TAG, "async-guard112 sessionGone", th);
             MainActivity.access$guardDiag110(self, "sessionGone", th);

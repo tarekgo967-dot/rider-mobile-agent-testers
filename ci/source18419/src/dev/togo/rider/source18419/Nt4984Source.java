@@ -1,9 +1,4 @@
 package dev.togo.rider.source18419;
-import dev.togo.rider.offlinemap.Nt498$4;
-import dev.togo.rider.offlinemap.Nt498$4$1;
-import dev.togo.rider.offlinemap.Nt498$4$2;
-import dev.togo.rider.offlinemap.Nt498$4$3;
-import dev.togo.rider.offlinemap.Nt498$4$4;
 
 import android.util.Log;
 import dev.togo.rider.offlinemap.AuthClient;

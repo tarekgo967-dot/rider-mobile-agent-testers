@@ -18,4 +18,7 @@ public class DataApiClient extends DataApiSource {
         }
     }
     public DataApiClient(String jwt) { super(jwt); }
+
+    public static Outcome courierState$default(DataApiClient c, String a, Object b, int mask, Object marker) { return null; }
+
 }

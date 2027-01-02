@@ -1,5 +1,4 @@
 package dev.togo.rider.source18419;
-import kotlin.Result.Companion;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

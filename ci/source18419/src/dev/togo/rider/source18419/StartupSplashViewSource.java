@@ -1,5 +1,4 @@
 package dev.togo.rider.source18419;
-import kotlin.Result.Companion;
 
 import android.content.Context;
 import android.graphics.Bitmap;

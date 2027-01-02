@@ -1,6 +1,4 @@
 package dev.togo.rider.source18419;
-import dev.togo.rider.offlinemap.Nt498$16;
-import dev.togo.rider.offlinemap.Nt498$16$1;
 
 import android.view.View;
 import android.widget.TextView;

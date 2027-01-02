@@ -13,4 +13,8 @@ public class GatewayClient {
             super();
         }
     }
+
+    public Object rpc(String name, org.json.JSONObject args) { return null; }
+    public Object table(String t, String p, org.json.JSONArray f, int limit, String single) { return null; }
+
 }

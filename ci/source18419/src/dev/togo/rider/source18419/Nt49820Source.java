@@ -1,7 +1,4 @@
 package dev.togo.rider.source18419;
-import dev.togo.rider.offlinemap.Nt498$20;
-import dev.togo.rider.offlinemap.Nt498$20$1;
-import dev.togo.rider.offlinemap.Nt498$Cb;
 
 import dev.togo.rider.offlinemap.NotificationCenter;
 import dev.togo.rider.offlinemap.Nt498;

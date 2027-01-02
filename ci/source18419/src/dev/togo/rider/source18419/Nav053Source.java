@@ -1,5 +1,4 @@
 package dev.togo.rider.source18419;
-import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda48;
 
 import android.content.Context;
 import android.content.Intent;

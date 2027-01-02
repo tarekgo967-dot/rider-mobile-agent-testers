@@ -5,7 +5,7 @@ package dev.togo.rider.source18419;
  * الاسم والتوقيع، وفحص Intrinsics قبل super كما الأصل عبر
  * checkFace18483 من الغلاف. onDraw/update في
  * RemainingSmall18482Source كما 18482. */
-public class DigitFaceSpanSource
+public abstract class DigitFaceSpanSource
         extends android.text.style.MetricAffectingSpan {
     public final android.graphics.Typeface face;
 

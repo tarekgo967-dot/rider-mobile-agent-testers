@@ -245,7 +245,7 @@ public final class MainActivityNavSource {
 
     public static void rebuildRouteLegs(MainActivity self) {
         try {
-            rebuildRouteLegs$orig110();
+            rebuildRouteLegs$orig110(self);
         } catch (Throwable th) {
             Log.e(MainActivity.TAG, "async-guard110 rebuildRouteLegs", th);
             MainActivity.access$guardDiag110(self, "rebuildRouteLegs", th);

@@ -3,4 +3,7 @@ package dev.togo.rider.offlinemap;
 public class BuildConfig {
     public static final String UPDATE_CHANNEL;
     static { UPDATE_CHANNEL = ""; }
+
+    public static final int VERSION_CODE = 18484;
+
 }

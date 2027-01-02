@@ -7,7 +7,7 @@ import android.content.res.AssetManager;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.TextPaint;
+import android.text.TextPaint;
 import android.os.Build;
 import android.util.Log;
 import android.view.View;

@@ -395,7 +395,7 @@ public final class MainActivityNotificationsSource {
     }
 
     public static void markAllNotificationsRead(MainActivity self) {
-        ArrayList arrayList;
+        List arrayList;
         List<NotificationCenter.Item> list = MainActivity.access$getNotificationItems$p(self);
         if (list != null) {
             ArrayList arrayList2 = new ArrayList();

@@ -1,10 +1,4 @@
 package dev.togo.rider.source18419;
-import dev.togo.rider.offlinemap.nav.NavSession$$ExternalSyntheticLambda0;
-import dev.togo.rider.offlinemap.nav.NavSession$$ExternalSyntheticLambda1;
-import dev.togo.rider.offlinemap.nav.NavSession$Frame101;
-import dev.togo.rider.offlinemap.nav.NavSession$Gesture101;
-import dev.togo.rider.offlinemap.nav.NavSession$Resume101;
-import dev.togo.rider.offlinemap.nav.NavSession$start$2;
 
 import android.content.Context;
 import android.graphics.Bitmap;
