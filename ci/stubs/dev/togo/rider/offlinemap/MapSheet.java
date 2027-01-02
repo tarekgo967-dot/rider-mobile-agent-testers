@@ -7,9 +7,76 @@ import kotlin.jvm.functions.Function1;
  * 18469 وارد HomeOverlay الرئيسي بتوقيعات smali حرفيًا. */
 public class MapSheet extends LinearLayout {
     public static String invNow;
+    public static int r8Calls;
+    public static MapSheet r8LastSheet;
+    public static android.view.View r8LastView;
+    public static String r8LastString;
+    /** 18470: enum حقيقي بنفس الاسم الكامل وترتيب smali
+     * NONE/NEXT/BREAK/PREPARING/DONE/NO_NEXT_ORDER/NO_SHIFT/
+     * NO_LOCATION/LOCK_GAP/RETURN_POINT/SHIFT (الترتيب الأبجدي
+     * السابق في stub كان خطأ تجميع فقط)؛ يُdex صراحة في d8
+     * وsmali محذوف بلا غلاف. */
     public enum State {
-        BREAK, DONE, LOCK_GAP, NEXT, NONE, NO_LOCATION, NO_NEXT_ORDER,
-        NO_SHIFT, PREPARING, RETURN_POINT, SHIFT
+        NONE, NEXT, BREAK, PREPARING, DONE, NO_NEXT_ORDER, NO_SHIFT,
+        NO_LOCATION, LOCK_GAP, RETURN_POINT, SHIFT;
+        private static final kotlin.enums.EnumEntries $ENTRIES =
+            kotlin.enums.EnumEntriesKt.enumEntries(values());
+        public static kotlin.enums.EnumEntries getEntries() {
+            return $ENTRIES;
+        }
+    }
+    public static final Companion Companion = new Companion(null);
+    public static final class Companion
+            extends dev.togo.rider.source18419.MapSheetCompanionSource {
+        private Companion() { super(); }
+        public Companion(kotlin.jvm.internal.DefaultConstructorMarker m) {
+            super();
+        }
+    }
+    public static final class TrimTopText extends
+            dev.togo.rider.source18419.MapSheetTrimTopTextSource {
+        public TrimTopText(Context context) { super(context); }
+    }
+    public static final class PhoneClick extends
+            dev.togo.rider.source18419.MapSheetPhoneClickSource {
+        public PhoneClick(Context ctx, String num) { super(ctx, num); }
+    }
+    public static final class PhoneSpan extends
+            dev.togo.rider.source18419.MapSheetPhoneSpanSource {
+        public PhoneSpan(Context ctx, String num, boolean isPhone) {
+            super(ctx, num, isPhone);
+        }
+    }
+    public static final class NoteMovement extends
+            dev.togo.rider.source18419.MapSheetNoteMovementSource {
+        public NoteMovement() { super(); }
+    }
+    public static int access$dp(MapSheet sheet, int v) { return v * 2; }
+    public static void $r8$lambda$7zelp1GFH2MjgYgV1zafpPKTk6k(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$I64uOwOSj1ryuLyDBvjsum9JWKo(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$kXeqcfUYu1GPZ13r1WByOWoPPi8(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$a26_sC_h7IuMmv_gPqDSAKyuW_E(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$RcMhRHjZgWddPTk8ZF6n7XxW89o(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$ceZuFRkIlk8qkzGAdYcJHy4teWE(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$a3TuhUmTBFgLzyTysdwriz1xyIQ(MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastSheet = sheet; r8LastView = view;
+    }
+    public static void $r8$lambda$bvVu0MWgdAVYTWbtPJygVSNbbnU(
+            String s, MapSheet sheet, android.view.View view) {
+        r8Calls++; r8LastString = s; r8LastSheet = sheet;
+        r8LastView = view;
     }
     public MapSheet(Context context) { super(context); }
     public final boolean isCollapsed() { return false; }
