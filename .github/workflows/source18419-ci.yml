@@ -368,3 +368,14 @@ jobs:
           ls -l bootdex
       - uses: actions/upload-artifact@v4
         with: {name: android-boot-dex, path: bootdex}
+      - name: Compile VerifyAll verifier
+        run: |
+          set -eux
+          DEXLIB=$(find "$ANDROID_HOME/cmdline-tools" -name 'smali-dexlib2-*.jar' | head -1)
+          UTIL=$(find "$ANDROID_HOME/cmdline-tools" -name 'smali-util-*.jar' | head -1)
+          echo "dexlib: $DEXLIB util: $UTIL"
+          mkdir -p verifyout
+          javac -cp "$DEXLIB:$UTIL" -d verifyout ci/verify/VerifyAll.java
+          ls -l verifyout
+      - uses: actions/upload-artifact@v4
+        with: {name: verifyall-class, path: verifyout}
