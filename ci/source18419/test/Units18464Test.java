@@ -36,8 +36,17 @@ public class Units18464Test {
         return ((sun.misc.Unsafe) f.get(null)).allocateInstance(c);
     }
     static void set(Object o, String field, Object v) throws Exception {
-        Field f = o.getClass().getDeclaredField(field);
-        f.setAccessible(true); f.set(o, v);
+        Class<?> c = o.getClass();
+        while (c != null) {
+            try {
+                Field f = c.getDeclaredField(field);
+                f.setAccessible(true); f.set(o, v);
+                return;
+            } catch (NoSuchFieldException e) {
+                c = c.getSuperclass();
+            }
+        }
+        throw new NoSuchFieldException(field);
     }
     static void setF(Object o, String field, float v) throws Exception {
         Field f = o.getClass().getDeclaredField(field);
