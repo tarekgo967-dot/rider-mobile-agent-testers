@@ -1,0 +1,8 @@
+out/dev/togo/rider/offlinemap/R$drawable.class
+out/dev/togo/rider/offlinemap/R$id.class
+out/dev/togo/rider/offlinemap/R$raw.class
+out/dev/togo/rider/offlinemap/R.class
+out/dev/togo/rider/offlinemap/routing/Stub18484BrouterEngineResultFailedjava.class
+out/dev/togo/rider/offlinemap/routing/Stub18484BrouterEngineResultOkjava.class
+out/dev/togo/rider/offlinemap/routing/Stub18484OsrmEngineOutcomeFailedjava.class
+out/dev/togo/rider/offlinemap/routing/Stub18484OsrmEngineOutcomeOkjava.class
