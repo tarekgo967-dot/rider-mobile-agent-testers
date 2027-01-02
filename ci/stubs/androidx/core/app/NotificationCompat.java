@@ -15,6 +15,12 @@ public class NotificationCompat {
         public Builder setProgress(int max, int progress, boolean indeterminate) { return this; }
         public Builder setAutoCancel(boolean autoCancel) { return this; }
         public Builder setContentIntent(PendingIntent intent) { return this; }
+        public Builder setStyle(Style style) { return this; }
+        public Builder setCategory(String category) { return this; }
         public Notification build() { return null; }
+    }
+    public static class Style { }
+    public static class BigTextStyle extends Style {
+        public BigTextStyle bigText(CharSequence text) { return this; }
     }
 }

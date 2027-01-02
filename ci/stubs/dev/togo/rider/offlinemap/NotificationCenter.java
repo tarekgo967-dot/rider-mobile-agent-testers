@@ -1,6 +1,11 @@
 package dev.togo.rider.offlinemap;
-/** Stub تجميع فقط: الكلاسات الحقيقية غلافات smali ترث سورس 18440. */
-public class NotificationCenter {
+/** Stub تجميع فقط: الكلاس الحقيقي غلاف smali يرث
+ * NotificationCenterSource ويحتفظ بـINSTANCE وclinit (18460)؛
+ * Item/Answer غلافان يرثان سورس 18440. */
+public final class NotificationCenter
+        extends dev.togo.rider.source18419.NotificationCenterSource {
+    public static final NotificationCenter INSTANCE = new NotificationCenter();
+    private NotificationCenter() { super(); }
     public static class Item extends dev.togo.rider.source18419.NotificationItemSource {
         public Item(String id, String kind, String title, String body, String createdAt, String openedAt, String readAt, String acknowledgedAt, Long amountMinor) { super(id, kind, title, body, createdAt, openedAt, readAt, acknowledgedAt, amountMinor); }
         public Item(String id, String kind, String title, String body, String createdAt, String openedAt, String readAt, String acknowledgedAt, Long amountMinor, int mask,

@@ -19,6 +19,11 @@ public final class R {
         public static int ic_trip_postpone;
         public static int ic_trip_partial_return;
         public static int ic_trip_full_return;
+        public static int ic_notif_plus;
+        public static int ic_notif_minus;
+        public static int ic_notif_edit;
+        public static int ic_notif_clock;
+        public static int ic_nav_speaker;
     }
     public static final class id {
         public static int rider_update_card;
