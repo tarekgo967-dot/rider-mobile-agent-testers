@@ -16,7 +16,7 @@ public final class TogoApp extends Application {
     public TogoApp() {
     }
 
-    final class Handler implements Thread.UncaughtExceptionHandler {
+    static final class Handler implements Thread.UncaughtExceptionHandler {
         private final TogoApp app;
         private final Thread.UncaughtExceptionHandler prev;
 
