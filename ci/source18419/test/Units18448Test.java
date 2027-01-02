@@ -47,7 +47,7 @@ public class Units18448Test {
         ok(ShiftGate.class.getSuperclass() == ShiftGateSource.class, "ShiftGate wrapper");
         ok(ShiftCounts.Companion.class.getSuperclass() == ShiftCountsCompanionSource.class, "Counts Companion wrapper");
         ok(ShiftAlarm.INSTANCE != null && ShiftGate.INSTANCE != null && ShiftCounts.Companion != null, "INSTANCE/Companion fields");
-        ok(Modifier.isPrivate(ShiftAlarm.class.getDeclaredConstructor().getModifiers()), "ShiftAlarm private ctor");
+        ok(Modifier.isPublic(ShiftAlarm.class.getDeclaredConstructor().getModifiers()), "ShiftAlarm public ctor (18483 raise)");
         ok(Modifier.isPrivate(ShiftGate.class.getDeclaredConstructor().getModifiers()), "ShiftGate private ctor");
         ok(Modifier.isPublic(ShiftAlarmReceiver.class.getDeclaredConstructor().getModifiers()), "Receiver public ctor");
         ok(Modifier.isPrivate(ShiftCounts.Companion.class.getDeclaredConstructor().getModifiers()), "Companion private ctor");
