@@ -72,8 +72,8 @@ public class Units18451Test {
         close(RouteWindow.AHEAD_METERS, 3000.0, "AHEAD_METERS");
         ok(RouteWindow.INSTANCE != null && RouteWindow.INSTANCE.getClass() == RouteWindow.class, "RouteWindow INSTANCE");
         ok(NavCamera.INSTANCE != null && NavCamera.INSTANCE.getClass() == NavCamera.class, "NavCamera INSTANCE");
-        ok(Modifier.isPrivate(RouteWindow.class.getDeclaredConstructor().getModifiers()), "RouteWindow private ctor");
-        ok(Modifier.isPrivate(NavCamera.class.getDeclaredConstructor().getModifiers()), "NavCamera private ctor");
+        ok(Modifier.isPublic(RouteWindow.class.getDeclaredConstructor().getModifiers()), "RouteWindow public ctor (18483 raise)");
+        ok(Modifier.isPublic(NavCamera.class.getDeclaredConstructor().getModifiers()), "NavCamera public ctor (18483 raise)");
         ok(Modifier.isPublic(NavBgService.class.getDeclaredConstructor().getModifiers()), "NavBgService public ctor");
         ok(Modifier.isPublic(EtaFmt.class.getDeclaredConstructor().getModifiers()), "EtaFmt public ctor");
         ok(Modifier.isPublic(WayNameIndex.class.getDeclaredConstructor(LocalTileArchive.class).getModifiers()), "WayNameIndex public ctor");

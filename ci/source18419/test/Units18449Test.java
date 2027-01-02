@@ -34,9 +34,9 @@ public class Units18449Test {
         ok(UpdateCardText.class.getSuperclass() == UpdateCardTextSource.class, "UpdateCardText wrapper");
         ok(InstallSession.INSTANCE != null && DownloadGuard.INSTANCE != null
            && UpdateCardText.INSTANCE != null && UpdateService.Companion != null, "INSTANCE/Companion");
-        ok(Modifier.isPrivate(InstallSession.class.getDeclaredConstructor().getModifiers()), "InstallSession private ctor");
-        ok(Modifier.isPrivate(DownloadGuard.class.getDeclaredConstructor().getModifiers()), "DownloadGuard private ctor");
-        ok(Modifier.isPrivate(UpdateCardText.class.getDeclaredConstructor().getModifiers()), "UpdateCardText private ctor");
+        ok(Modifier.isPublic(InstallSession.class.getDeclaredConstructor().getModifiers()), "InstallSession public ctor (18483 raise)");
+        ok(Modifier.isPublic(DownloadGuard.class.getDeclaredConstructor().getModifiers()), "DownloadGuard public ctor (18483 raise)");
+        ok(Modifier.isPublic(UpdateCardText.class.getDeclaredConstructor().getModifiers()), "UpdateCardText public ctor (18483 raise)");
         ok(Modifier.isPublic(UpdateService.class.getDeclaredConstructor().getModifiers()), "UpdateService public ctor");
         ok(Modifier.isPrivate(UpdateService.Companion.class.getDeclaredConstructor().getModifiers()), "Companion private ctor");
 
