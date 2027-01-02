@@ -41,7 +41,7 @@ public final class PostgrestClient {
 
     private final String jwt;
 
-    public PostgrestClient(String jwt {
+    public PostgrestClient(String jwt) {
         this.jwt = jwt;
     }
 

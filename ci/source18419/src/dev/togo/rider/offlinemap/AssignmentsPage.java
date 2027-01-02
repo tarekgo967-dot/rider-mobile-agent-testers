@@ -42,7 +42,7 @@ public final class AssignmentsPage extends FrameLayout {
     private Function1 onWhatsApp;
     private boolean open;
 
-    public AssignmentsPage(Context context {
+    public AssignmentsPage(Context context) {
         super(context);
         if (context == null) throw new NullPointerException("context");
         density = getResources().getDisplayMetrics().density;

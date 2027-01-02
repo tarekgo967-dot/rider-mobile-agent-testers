@@ -11,7 +11,7 @@ import kotlin.jvm.internal.Lambda;
 public final class MainActivity$onRequestPermissionsResult$3 extends Lambda implements Function1 {
     public final MainActivity this$0;
 
-    public MainActivity$onRequestPermissionsResult$3(MainActivity this_0 {
+    public MainActivity$onRequestPermissionsResult$3(MainActivity this_0) {
         super(1);
         this.this$0 = this_0;
     }

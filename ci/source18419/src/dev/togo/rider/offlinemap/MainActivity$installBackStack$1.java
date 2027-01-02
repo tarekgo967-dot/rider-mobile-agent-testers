@@ -23,7 +23,7 @@ import dev.togo.rider.offlinemap.WalletPage;
 public final class MainActivity$installBackStack$1 extends OnBackPressedCallback {
     public final MainActivity this$0;
 
-    public MainActivity$installBackStack$1(MainActivity this_0 {
+    public MainActivity$installBackStack$1(MainActivity this_0) {
         super(true);
         this.this$0 = this_0;
     }

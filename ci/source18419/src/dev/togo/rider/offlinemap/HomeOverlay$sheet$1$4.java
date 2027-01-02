@@ -11,7 +11,7 @@ import kotlin.jvm.internal.Lambda;
 public final class HomeOverlay$sheet$1$4 extends Lambda implements Function1 {
     public final HomeOverlay this$0;
 
-    public HomeOverlay$sheet$1$4(HomeOverlay homeOverlay {
+    public HomeOverlay$sheet$1$4(HomeOverlay homeOverlay) {
         super(1);
         this.this$0 = homeOverlay;
     }

@@ -14,7 +14,7 @@ public final class MainActivity$startMap$15 extends Lambda implements Function1 
     public final HomeOverlay $homeOverlay;
     public final MainActivity this$0;
 
-    public MainActivity$startMap$15(MainActivity this_0, HomeOverlay homeOverlay {
+    public MainActivity$startMap$15(MainActivity this_0, HomeOverlay homeOverlay) {
         super(1);
         this.this$0 = this_0;
         this.$homeOverlay = homeOverlay;

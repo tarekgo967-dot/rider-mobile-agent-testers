@@ -15,7 +15,7 @@ public final class DataApiClient$Outcome {
     protected final String error;
     protected final org.json.JSONObject row;
 
-    public DataApiClient$Outcome(boolean ok, String error, org.json.JSONObject row {
+    public DataApiClient$Outcome(boolean ok, String error, org.json.JSONObject row) {
         this.ok = ok;
         this.error = error;
         this.row = row;

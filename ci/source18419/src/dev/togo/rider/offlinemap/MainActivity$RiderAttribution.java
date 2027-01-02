@@ -10,7 +10,7 @@ import org.maplibre.android.maps.MapLibreMap;
 public final class MainActivity$RiderAttribution extends AttributionDialogManager {
     public final MainActivity this$0;
 
-    public MainActivity$RiderAttribution(MainActivity this_0, Context context, MapLibreMap map {
+    public MainActivity$RiderAttribution(MainActivity this_0, Context context, MapLibreMap map) {
         super(context, map);
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(map, "map");

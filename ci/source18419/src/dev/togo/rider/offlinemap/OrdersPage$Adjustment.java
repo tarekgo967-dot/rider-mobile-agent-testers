@@ -18,7 +18,7 @@ public final class OrdersPage$Adjustment {
     protected final String amountText;
     protected final String cashDeltaText;
 
-    public OrdersPage$Adjustment(boolean settlement, String originalReference, String originalCustomer, String dateText, String amountText, String cashDeltaText {
+    public OrdersPage$Adjustment(boolean settlement, String originalReference, String originalCustomer, String dateText, String amountText, String cashDeltaText) {
         Intrinsics.checkNotNullParameter(dateText, "dateText");
         Intrinsics.checkNotNullParameter(amountText, "amountText");
         this.settlement = settlement;

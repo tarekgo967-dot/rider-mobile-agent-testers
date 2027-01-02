@@ -22,7 +22,7 @@ public final class OrdersPeek$Row {
     protected final List notes;
     protected final boolean returnPoint;
 
-    public OrdersPeek$Row(String id, Integer number, String name, String time, String distance, String phone, boolean noLocation, List notes, boolean returnPoint {
+    public OrdersPeek$Row(String id, Integer number, String name, String time, String distance, String phone, boolean noLocation, List notes, boolean returnPoint) {
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(notes, "notes");

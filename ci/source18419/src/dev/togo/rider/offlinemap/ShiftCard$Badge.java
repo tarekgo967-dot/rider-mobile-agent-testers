@@ -17,7 +17,7 @@ public final class ShiftCard$Badge {
     protected final int border;
     protected final boolean pill;
 
-    public ShiftCard$Badge(String text, int bg, int fg, int border, boolean pill {
+    public ShiftCard$Badge(String text, int bg, int fg, int border, boolean pill) {
         Intrinsics.checkNotNullParameter(text, "text");
         this.text = text;
         this.bg = bg;

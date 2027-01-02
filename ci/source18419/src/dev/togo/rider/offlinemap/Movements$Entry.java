@@ -16,7 +16,7 @@ public final class Movements$Entry {
     protected final OrdersPage$Order order;
     protected final long wageMinor;
 
-    public Movements$Entry(String dateKey, OrdersPage$Order order, long wageMinor {
+    public Movements$Entry(String dateKey, OrdersPage$Order order, long wageMinor) {
         Intrinsics.checkNotNullParameter(dateKey, "dateKey");
         Intrinsics.checkNotNullParameter(order, "order");
         this.dateKey = dateKey;

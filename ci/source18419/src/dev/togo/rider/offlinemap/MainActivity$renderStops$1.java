@@ -12,7 +12,7 @@ import kotlin.jvm.internal.Lambda;
 public final class MainActivity$renderStops$1 extends Lambda implements Function1 {
     public final MainActivity this$0;
 
-    public MainActivity$renderStops$1(MainActivity this_0 {
+    public MainActivity$renderStops$1(MainActivity this_0) {
         super(1);
         this.this$0 = this_0;
     }

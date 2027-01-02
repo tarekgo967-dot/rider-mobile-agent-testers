@@ -17,7 +17,7 @@ public final class MenuHeader {
     protected final Integer completedOrders;
     protected final CompletedGlyph completedGlyph;
 
-    public MenuHeader(String name, String phone, Integer ratio, Integer completedOrders, CompletedGlyph completedGlyph {
+    public MenuHeader(String name, String phone, Integer ratio, Integer completedOrders, CompletedGlyph completedGlyph) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(completedGlyph, "completedGlyph");
         this.name = name;

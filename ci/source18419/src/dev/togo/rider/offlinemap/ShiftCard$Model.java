@@ -19,7 +19,7 @@ public final class ShiftCard$Model {
     protected final String footer;
     protected final boolean centred;
 
-    public ShiftCard$Model(String title, int titleColor, String subtitle, ShiftCard$Badge badge, ShiftCard$Orders orders, String footer, boolean centred {
+    public ShiftCard$Model(String title, int titleColor, String subtitle, ShiftCard$Badge badge, ShiftCard$Orders orders, String footer, boolean centred) {
         Intrinsics.checkNotNullParameter(title, "title");
         this.title = title;
         this.titleColor = titleColor;

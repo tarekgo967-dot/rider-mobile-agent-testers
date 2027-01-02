@@ -42,7 +42,7 @@ public final class OrdersPage$Order {
     public String adminNote91;
     public String invoiceNo;
 
-    public OrdersPage$Order(String id, String customerName, String reference, String zoneName, String address, String customerDue, String courierFee, boolean done, String jobKind, Double lat, Double lng, String zoneColor, String locationSource, String notBefore, String building, String apartment, String orderDetails, String phone, Long dueMinor, String paymentMode, OrdersPage$Adjustment adjustment, boolean warehousePending, Long version, String doneAtText {
+    public OrdersPage$Order(String id, String customerName, String reference, String zoneName, String address, String customerDue, String courierFee, boolean done, String jobKind, Double lat, Double lng, String zoneColor, String locationSource, String notBefore, String building, String apartment, String orderDetails, String phone, Long dueMinor, String paymentMode, OrdersPage$Adjustment adjustment, boolean warehousePending, Long version, String doneAtText) {
         Intrinsics.checkNotNullParameter(id, "id");
         this.id = id;
         this.customerName = customerName;

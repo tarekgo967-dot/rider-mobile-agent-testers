@@ -16,7 +16,7 @@ public final class AuthClient$Result {
     protected final String code;
     protected final String token;
 
-    public AuthClient$Result(boolean ok, String error, String code, String token {
+    public AuthClient$Result(boolean ok, String error, String code, String token) {
         this.ok = ok;
         this.error = error;
         this.code = code;

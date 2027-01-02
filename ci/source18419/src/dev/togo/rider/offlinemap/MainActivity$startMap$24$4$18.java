@@ -19,7 +19,7 @@ public final class MainActivity$startMap$24$4$18 extends Lambda implements Funct
     public final dev.togo.rider.offlinemap.nav.NavSession $session;
     public final HomeOverlay $homeOverlay;
 
-    public MainActivity$startMap$24$4$18(MainActivity this_0, dev.togo.rider.offlinemap.nav.NavSession session, HomeOverlay homeOverlay {
+    public MainActivity$startMap$24$4$18(MainActivity this_0, dev.togo.rider.offlinemap.nav.NavSession session, HomeOverlay homeOverlay) {
         super(2);
         this.this$0 = this_0;
         this.$session = session;

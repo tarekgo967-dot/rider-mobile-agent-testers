@@ -19,7 +19,7 @@ public final class MapDownload$Result {
     protected final int rounds;
     protected final String reason;
 
-    public MapDownload$Result(boolean ok, long bytes, String sha256, int fetchedParts, int keptParts, int rounds, String reason {
+    public MapDownload$Result(boolean ok, long bytes, String sha256, int fetchedParts, int keptParts, int rounds, String reason) {
         Intrinsics.checkNotNullParameter(sha256, "sha256");
         Intrinsics.checkNotNullParameter(reason, "reason");
         this.ok = ok;

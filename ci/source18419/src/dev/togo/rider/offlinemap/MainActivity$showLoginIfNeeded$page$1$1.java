@@ -12,7 +12,7 @@ public final class MainActivity$showLoginIfNeeded$page$1$1 extends Lambda implem
     public final LoginPage $it;
     public final MainActivity this$0;
 
-    public MainActivity$showLoginIfNeeded$page$1$1(MainActivity this_0, LoginPage it {
+    public MainActivity$showLoginIfNeeded$page$1$1(MainActivity this_0, LoginPage it) {
         super(2);
         this.this$0 = this_0;
         this.$it = it;

@@ -17,7 +17,7 @@ public final class Tour$Step {
     protected final String target;
     protected final boolean menu;
 
-    public Tour$Step(String icon, String title, String text, String target, boolean menu {
+    public Tour$Step(String icon, String title, String text, String target, boolean menu) {
         Intrinsics.checkNotNullParameter(icon, "icon");
         Intrinsics.checkNotNullParameter(title, "title");
         Intrinsics.checkNotNullParameter(text, "text");

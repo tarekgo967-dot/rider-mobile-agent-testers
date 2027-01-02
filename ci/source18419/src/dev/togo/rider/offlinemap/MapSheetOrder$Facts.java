@@ -25,7 +25,7 @@ public final class MapSheetOrder$Facts {
     protected final boolean routeLockGap;
     protected final boolean noLocationAll;
 
-    public MapSheetOrder$Facts(boolean work, boolean brk, boolean shiftKnown, boolean hasData, boolean booting, boolean loadError, boolean membershipLag, boolean hasNextStop, int left, int done, boolean navReturn, boolean routeLockGap, boolean noLocationAll {
+    public MapSheetOrder$Facts(boolean work, boolean brk, boolean shiftKnown, boolean hasData, boolean booting, boolean loadError, boolean membershipLag, boolean hasNextStop, int left, int done, boolean navReturn, boolean routeLockGap, boolean noLocationAll) {
         this.work = work;
         this.brk = brk;
         this.shiftKnown = shiftKnown;

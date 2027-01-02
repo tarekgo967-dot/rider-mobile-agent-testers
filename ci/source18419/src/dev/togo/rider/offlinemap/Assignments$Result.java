@@ -19,7 +19,7 @@ public final class Assignments$Result {
     protected final List heldReturns;
     protected final List warehouse;
 
-    public Assignments$Result(List orders, int dropped, int held, int pending, List heldReturns, List warehouse {
+    public Assignments$Result(List orders, int dropped, int held, int pending, List heldReturns, List warehouse) {
         Intrinsics.checkNotNullParameter(orders, "orders");
         Intrinsics.checkNotNullParameter(heldReturns, "heldReturns");
         Intrinsics.checkNotNullParameter(warehouse, "warehouse");

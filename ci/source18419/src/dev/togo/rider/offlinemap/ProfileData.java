@@ -22,7 +22,7 @@ public final class ProfileData {
     protected final Integer rating;
     protected final ShiftWindow shift;
 
-    public ProfileData(String name, String phone, ShiftCounts counts, Long buildNumber, Long mapBytes, Integer totalSuccess, Integer monthSuccess, Integer rating, ShiftWindow shift {
+    public ProfileData(String name, String phone, ShiftCounts counts, Long buildNumber, Long mapBytes, Integer totalSuccess, Integer monthSuccess, Integer rating, ShiftWindow shift) {
         Intrinsics.checkNotNullParameter(name, "name");
         this.name = name;
         this.phone = phone;

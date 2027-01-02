@@ -9,7 +9,7 @@ import kotlin.jvm.internal.Lambda;
 public final class MainActivity$startMap$24$4$3 extends Lambda implements Function1 {
     public final dev.togo.rider.offlinemap.nav.NavSession $session;
 
-    public MainActivity$startMap$24$4$3(dev.togo.rider.offlinemap.nav.NavSession session {
+    public MainActivity$startMap$24$4$3(dev.togo.rider.offlinemap.nav.NavSession session) {
         super(1);
         this.$session = session;
     }

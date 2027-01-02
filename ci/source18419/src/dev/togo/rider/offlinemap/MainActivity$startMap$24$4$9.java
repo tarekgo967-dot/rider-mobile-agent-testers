@@ -15,7 +15,7 @@ public final class MainActivity$startMap$24$4$9 extends Lambda implements Functi
     public final MainActivity this$0;
     public final MapLibreMap $map;
 
-    public MainActivity$startMap$24$4$9(MainActivity this_0, MapLibreMap map {
+    public MainActivity$startMap$24$4$9(MainActivity this_0, MapLibreMap map) {
         super(2);
         this.this$0 = this_0;
         this.$map = map;
