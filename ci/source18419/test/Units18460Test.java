@@ -224,13 +224,13 @@ public class Units18460Test {
                 + "\"amount_minor\":\"xx\"}");
         ok(center.item(badAmount).getAmountMinor() == null,
            "item bad amount null");
-        GatewayClient.Answer fail = new GatewayClient.Answer(
+        GatewayClient$Answer fail = new GatewayClient$Answer(
                 false, null, null, null, 0);
         NotificationCenter.Answer parsedFail = center.parse(fail);
         ok(!parsedFail.getOk(), "parse fail ok=false");
         eq(parsedFail.getError(), "SRV", "parse fail SRV default");
         ok(parsedFail.getItems().isEmpty(), "parse fail empty");
-        GatewayClient.Answer noData = new GatewayClient.Answer(
+        GatewayClient$Answer noData = new GatewayClient$Answer(
                 true, null, null, null, 0);
         NotificationCenter.Answer parsedEmpty = center.parse(noData);
         ok(parsedEmpty.getOk() && parsedEmpty.getItems().isEmpty()
@@ -242,7 +242,7 @@ public class Units18460Test {
                 + "\"title\":\"t\",\"body\":\"b\","
                 + "\"created_at\":\"2027-01-02T00:00:00Z\"}]}");
         NotificationCenter.Answer parsed = center.parse(
-                new GatewayClient.Answer(true, null, data, null, 0));
+                new GatewayClient$Answer(true, null, data, null, 0));
         eq(parsed.getItems().size(), 2, "parse rows filtered");
         // badge عبر Nt498 stub (unreadCount=0) فارغة؛ المنطق 99+ في السورس
         eq(center.badge(Collections.emptyList()), "", "badge empty");
@@ -251,7 +251,7 @@ public class Units18460Test {
            "load sig");
         ok(center.getClass().getMethod("mark", PostgrestClient.class,
                 String.class, String.class, String.class).getReturnType()
-                == GatewayClient.Answer.class, "mark sig");
+                == GatewayClient$Answer.class, "mark sig");
         ok(center.getClass().getMethod("groupKey",
                 NotificationCenter.Item.class).getReturnType()
                 == String.class, "groupKey sig");

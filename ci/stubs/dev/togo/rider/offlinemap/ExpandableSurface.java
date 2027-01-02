@@ -13,11 +13,6 @@ public final class ExpandableSurface
             DefaultConstructorMarker marker) {
         super(context, style, mask, marker);
     }
-    public static final class Companion
-            extends dev.togo.rider.source18419.ExpandableSurfaceCompanionSource {
-        private Companion() { super(); }
-        public Companion(DefaultConstructorMarker marker) { super(); }
-    }
     public enum Style {
         CARD(-15656921, 48, 24),
         PANEL(-1, 22, 22);

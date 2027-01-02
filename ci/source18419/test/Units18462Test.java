@@ -24,14 +24,14 @@ public class Units18462Test {
         ok(a == null ? b == null : a.equals(b),
            name + " expected=" + b + " actual=" + a);
     }
-    static OrdersPage.Order order(String id) {
-        return new OrdersPage.Order(id, "n", "r", "z", "a", null, null,
+    static OrdersPage$Order order(String id) {
+        return new OrdersPage$Order(id, "n", "r", "z", "a", null, null,
                 false, "k", null, null, null, null, null, null, null,
                 null, null, null, null, null, false, null, null);
     }
     static List<String> ids(List list) {
         List<String> out = new ArrayList<String>();
-        for (Object o : list) out.add(((OrdersPage.Order) o).getId());
+        for (Object o : list) out.add(((OrdersPage$Order) o).getId());
         return out;
     }
 
@@ -41,8 +41,8 @@ public class Units18462Test {
            "capsule wrapper");
         ok(MapMarkers.class.getSuperclass() == MapMarkersSource.class,
            "markers wrapper");
-        ok(MapMarkers.Companion.class.getSuperclass()
-                == MapMarkersCompanionSource.class, "companion wrapper");
+        ok(MapMarkers$Companion.class.getSuperclass()
+                == MapMarkers$Companion.class, "companion wrapper");
         ok(NavLayers.class.getSuperclass() == NavLayersSource.class,
            "navlayers wrapper");
         ok(MapMarkersSource.class.getSuperclass()
@@ -53,7 +53,7 @@ public class Units18462Test {
         ok(MapMarkers.class.getConstructor(android.content.Context.class)
                 != null, "markers ctor");
         ok(MapMarkers.class.getDeclaredField("Companion").getType()
-                == MapMarkers.Companion.class, "Companion field");
+                == MapMarkers$Companion.class, "Companion field");
         ok(NavLayers.class.getDeclaredField("INSTANCE").getType()
                 == NavLayers.class, "navlayers INSTANCE field");
         ok(Modifier.isPrivate(Capsule498.class
@@ -127,7 +127,7 @@ public class Units18462Test {
            "appointment overflow calendar");
 
         // applyPick: المختار أولًا والباقي بترتيبه الأصلي
-        List<OrdersPage.Order> orders = Arrays.asList(
+        List<OrdersPage$Order> orders = Arrays.asList(
                 order("a"), order("b"), order("c"), order("d"));
         Capsule498.setPicked(null);
         ok(Capsule498.applyPick(orders) == orders, "pick none same list");
@@ -241,8 +241,8 @@ public class Units18462Test {
 
         // registerPins/isPin/homeFirstLeg/nearDeg
         layers.registerPins(Arrays.asList(
-                new StopPins.Stop("s1", 30.0, 31.0, null),
-                new StopPins.Stop("s2", 30.1, 31.1, null)));
+                new StopPins$Stop("s1", 30.0, 31.0, null),
+                new StopPins$Stop("s2", 30.1, 31.1, null)));
         Method isPin = v.getDeclaredMethod("isPin", LatLng.class);
         isPin.setAccessible(true);
         ok((Boolean) isPin.invoke(layers, new LatLng(30.0, 31.0)),

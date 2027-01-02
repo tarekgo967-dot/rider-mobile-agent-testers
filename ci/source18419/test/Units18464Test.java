@@ -139,7 +139,7 @@ public class Units18464Test {
         ok(c.getMethod("bannerInstructionText").getReturnType()
                 == String.class, "bannerInstructionText");
         ok(c.getMethod("turnIconShape", ManeuverType.class, TurnSide.class)
-                .getReturnType() == TurnIcon.Shape.class, "turnIconShape");
+                .getReturnType() == TurnIcon$Shape.class, "turnIconShape");
         ok(c.getMethod("cameraModeLabel").getReturnType() == String.class,
            "cameraModeLabel");
         ok(c.getMethod("setTypeface", android.graphics.Typeface.class)

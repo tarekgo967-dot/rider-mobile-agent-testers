@@ -15,8 +15,5 @@ public final class BundledMapSource
             extends dev.togo.rider.source18419.BundledMapSourceCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
-        public static final java.util.List access$initialTiles(Companion companion) {
-            return companion.initialTiles();
-        }
     }
 }

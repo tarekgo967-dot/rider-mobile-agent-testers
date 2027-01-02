@@ -25,12 +25,9 @@ import dev.togo.rider.offlinemap.MainActivity$startMap$7;
 import dev.togo.rider.offlinemap.MainActivity$startMap$8;
 import dev.togo.rider.offlinemap.MainActivity$startMap$9;
 import dev.togo.rider.offlinemap.MainActivity$startMap$finishStart$1;
-import dev.togo.rider.source18419.MainActivityStartMap10Source;
 import dev.togo.rider.source18419.MainActivityStartMap11Source;
 import dev.togo.rider.source18419.MainActivityStartMap12Source;
 import dev.togo.rider.source18419.MainActivityStartMap13Source;
-import dev.togo.rider.source18419.MainActivityStartMap15Source;
-import dev.togo.rider.source18419.MainActivityStartMap16Source;
 import dev.togo.rider.source18419.MainActivityStartMap2Source;
 import dev.togo.rider.source18419.MainActivityStartMap3ExternalSyntheticLambda0Source;
 import dev.togo.rider.source18419.MainActivityStartMap3ExternalSyntheticLambda1Source;
@@ -72,12 +69,12 @@ public class Units18475Test {
     }
 
     public static void main(String[] args) throws Exception {
-        ok(MainActivity$startMap$10.class.getSuperclass() == MainActivityStartMap10Source.class, "MainActivity$startMap$10 extends MainActivityStartMap10Source");
+        ok(MainActivity$startMap$10.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$startMap$10 extends MainActivity$startMap$10");
         ok(Modifier.isPublic(MainActivity$startMap$10.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$10.class.getModifiers()), "MainActivity$startMap$10 public final");
         ok(MainActivity$startMap$10.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$startMap$10 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
-        ok(Modifier.isPublic(MainActivityStartMap10Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$10 field this$0 public");
-        ok(MainActivityStartMap10Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$startMap$10 invoke(Ljava/lang/Object;)");
-        ok(MainActivityStartMap10Source.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$startMap$10 invoke(Ljava/lang/String;)");
+        ok(Modifier.isPublic(MainActivity$startMap$10.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$10 field this$0 public");
+        ok(MainActivity$startMap$10.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$startMap$10 invoke(Ljava/lang/Object;)");
+        ok(MainActivity$startMap$10.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$startMap$10 invoke(Ljava/lang/String;)");
         ok(MainActivity$startMap$11.class.getSuperclass() == MainActivityStartMap11Source.class, "MainActivity$startMap$11 extends MainActivityStartMap11Source");
         ok(Modifier.isPublic(MainActivity$startMap$11.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$11.class.getModifiers()), "MainActivity$startMap$11 public final");
         ok(MainActivity$startMap$11.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$startMap$11 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
@@ -97,19 +94,19 @@ public class Units18475Test {
         ok(Modifier.isPublic(MainActivityStartMap13Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$13 field this$0 public");
         ok(MainActivityStartMap13Source.class.getDeclaredMethod("invoke") != null, "MainActivity$startMap$13 invoke()");
         ok(MainActivity$startMap$13.class.getMethod("invoke") != null, "MainActivity$startMap$13 invoke()");
-        ok(MainActivity$startMap$15.class.getSuperclass() == MainActivityStartMap15Source.class, "MainActivity$startMap$15 extends MainActivityStartMap15Source");
+        ok(MainActivity$startMap$15.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$startMap$15 extends MainActivity$startMap$15");
         ok(Modifier.isPublic(MainActivity$startMap$15.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$15.class.getModifiers()), "MainActivity$startMap$15 public final");
         ok(MainActivity$startMap$15.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.HomeOverlay.class) != null, "MainActivity$startMap$15 ctor (Ldev/togo/rider/offlinemap/MainActivity;Ldev/togo/rider/offlinemap/HomeOverlay;)");
-        ok(Modifier.isPublic(MainActivityStartMap15Source.class.getDeclaredField("$homeOverlay").getModifiers()), "MainActivity$startMap$15 field $homeOverlay public");
-        ok(Modifier.isPublic(MainActivityStartMap15Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$15 field this$0 public");
-        ok(MainActivityStartMap15Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$startMap$15 invoke(Ljava/lang/Object;)");
-        ok(MainActivityStartMap15Source.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$startMap$15 invoke(Ljava/lang/String;)");
-        ok(MainActivity$startMap$16.class.getSuperclass() == MainActivityStartMap16Source.class, "MainActivity$startMap$16 extends MainActivityStartMap16Source");
+        ok(Modifier.isPublic(MainActivity$startMap$15.class.getDeclaredField("$homeOverlay").getModifiers()), "MainActivity$startMap$15 field $homeOverlay public");
+        ok(Modifier.isPublic(MainActivity$startMap$15.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$15 field this$0 public");
+        ok(MainActivity$startMap$15.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$startMap$15 invoke(Ljava/lang/Object;)");
+        ok(MainActivity$startMap$15.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$startMap$15 invoke(Ljava/lang/String;)");
+        ok(MainActivity$startMap$16.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$startMap$16 extends MainActivity$startMap$16");
         ok(Modifier.isPublic(MainActivity$startMap$16.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$16.class.getModifiers()), "MainActivity$startMap$16 public final");
         ok(MainActivity$startMap$16.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$startMap$16 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
-        ok(Modifier.isPublic(MainActivityStartMap16Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$16 field this$0 public");
-        ok(MainActivityStartMap16Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$startMap$16 invoke(Ljava/lang/Object;)");
-        ok(MainActivityStartMap16Source.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$startMap$16 invoke(Ljava/lang/String;)");
+        ok(Modifier.isPublic(MainActivity$startMap$16.class.getDeclaredField("this$0").getModifiers()), "MainActivity$startMap$16 field this$0 public");
+        ok(MainActivity$startMap$16.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$startMap$16 invoke(Ljava/lang/Object;)");
+        ok(MainActivity$startMap$16.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$startMap$16 invoke(Ljava/lang/String;)");
         ok(MainActivity$startMap$2.class.getSuperclass() == MainActivityStartMap2Source.class, "MainActivity$startMap$2 extends MainActivityStartMap2Source");
         ok(Modifier.isPublic(MainActivity$startMap$2.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$2.class.getModifiers()), "MainActivity$startMap$2 public final");
         ok(MainActivity$startMap$2.class.getDeclaredConstructor(dev.togo.rider.offlinemap.HomeOverlay.class, dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$startMap$2 ctor (Ldev/togo/rider/offlinemap/HomeOverlay;Ldev/togo/rider/offlinemap/MainActivity;)");
@@ -129,7 +126,7 @@ public class Units18475Test {
         ok(MainActivity$startMap$3$$ExternalSyntheticLambda0.class.getMethod("run") != null, "MainActivity$startMap$3$$ExternalSyntheticLambda0 run()");
         ok(MainActivity$startMap$3$$ExternalSyntheticLambda1.class.getSuperclass() == MainActivityStartMap3ExternalSyntheticLambda1Source.class, "MainActivity$startMap$3$$ExternalSyntheticLambda1 extends MainActivityStartMap3ExternalSyntheticLambda1Source");
         ok(Modifier.isPublic(MainActivity$startMap$3$$ExternalSyntheticLambda1.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$3$$ExternalSyntheticLambda1.class.getModifiers()), "MainActivity$startMap$3$$ExternalSyntheticLambda1 public final");
-        ok(MainActivity$startMap$3$$ExternalSyntheticLambda1.class.getDeclaredConstructor(kotlin.jvm.functions.Function0.class, dev.togo.rider.offlinemap.MainActivity.ShiftStart.class, dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.HomeOverlay.class) != null, "MainActivity$startMap$3$$ExternalSyntheticLambda1 ctor (Lkotlin/jvm/functions/Function0;Ldev/togo/rider/offlinemap/MainActivity$ShiftStart;Ldev/togo/rider/offlinemap/MainActivity;Ldev/togo/rider/offlinemap/HomeOverlay;)");
+        ok(MainActivity$startMap$3$$ExternalSyntheticLambda1.class.getDeclaredConstructor(kotlin.jvm.functions.Function0.class, dev.togo.rider.offlinemap.MainActivity$ShiftStart.class, dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.HomeOverlay.class) != null, "MainActivity$startMap$3$$ExternalSyntheticLambda1 ctor (Lkotlin/jvm/functions/Function0;Ldev/togo/rider/offlinemap/MainActivity$ShiftStart;Ldev/togo/rider/offlinemap/MainActivity;Ldev/togo/rider/offlinemap/HomeOverlay;)");
         ok(Modifier.isPublic(MainActivityStartMap3ExternalSyntheticLambda1Source.class.getDeclaredField("f$0").getModifiers()), "MainActivity$startMap$3$$ExternalSyntheticLambda1 field f$0 public");
         ok(Modifier.isPublic(MainActivityStartMap3ExternalSyntheticLambda1Source.class.getDeclaredField("f$1").getModifiers()), "MainActivity$startMap$3$$ExternalSyntheticLambda1 field f$1 public");
         ok(Modifier.isPublic(MainActivityStartMap3ExternalSyntheticLambda1Source.class.getDeclaredField("f$2").getModifiers()), "MainActivity$startMap$3$$ExternalSyntheticLambda1 field f$2 public");
@@ -194,7 +191,7 @@ public class Units18475Test {
         ok(MainActivity$startMap$6$3$$ExternalSyntheticLambda0.class.getMethod("run") != null, "MainActivity$startMap$6$3$$ExternalSyntheticLambda0 run()");
         ok(MainActivity$startMap$6$3$$ExternalSyntheticLambda1.class.getSuperclass() == MainActivityStartMap63ExternalSyntheticLambda1Source.class, "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 extends MainActivityStartMap63ExternalSyntheticLambda1Source");
         ok(Modifier.isPublic(MainActivity$startMap$6$3$$ExternalSyntheticLambda1.class.getModifiers()) && Modifier.isFinal(MainActivity$startMap$6$3$$ExternalSyntheticLambda1.class.getModifiers()), "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 public final");
-        ok(MainActivity$startMap$6$3$$ExternalSyntheticLambda1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.DataApiClient.Outcome.class, dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 ctor (Ldev/togo/rider/offlinemap/DataApiClient$Outcome;Ldev/togo/rider/offlinemap/MainActivity;)");
+        ok(MainActivity$startMap$6$3$$ExternalSyntheticLambda1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.DataApiClient$Outcome.class, dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 ctor (Ldev/togo/rider/offlinemap/DataApiClient$Outcome;Ldev/togo/rider/offlinemap/MainActivity;)");
         ok(Modifier.isPublic(MainActivityStartMap63ExternalSyntheticLambda1Source.class.getDeclaredField("f$0").getModifiers()), "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 field f$0 public");
         ok(Modifier.isPublic(MainActivityStartMap63ExternalSyntheticLambda1Source.class.getDeclaredField("f$1").getModifiers()), "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 field f$1 public");
         ok(MainActivity$startMap$6$3$$ExternalSyntheticLambda1.class.getMethod("run") != null, "MainActivity$startMap$6$3$$ExternalSyntheticLambda1 run()");
@@ -237,7 +234,7 @@ public class Units18475Test {
         ok(MainActivityStartMap3Source.class.getDeclaredMethod(
                 "invoke$lambda$4$lambda$2",
                 kotlin.jvm.functions.Function0.class,
-                MainActivity.ShiftStart.class, MainActivity.class,
+                MainActivity$ShiftStart.class, MainActivity.class,
                 HomeOverlay.class) != null,
                 "startMap3 invoke$lambda$4$lambda$2");
         ok(MainActivityStartMap3Source.class.getDeclaredMethod(
@@ -261,7 +258,7 @@ public class Units18475Test {
                 "startMap63 invoke$lambda$2");
         ok(MainActivityStartMap63Source.class.getDeclaredMethod(
                 "invoke$lambda$2$lambda$1",
-                DataApiClient.Outcome.class, MainActivity.class)
+                DataApiClient$Outcome.class, MainActivity.class)
                 != null, "startMap63 invoke$lambda$2$lambda$1");
         ok(new MainActivity$startMap$11(null).toString().endsWith("/0"),
                 "startMap11 arity 0");

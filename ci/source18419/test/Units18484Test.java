@@ -69,7 +69,7 @@ public class Units18484Test {
           ok(fld.getType() == long.class && java.lang.reflect.Modifier.isProtected(m) && java.lang.reflect.Modifier.isStatic(m) && java.lang.reflect.Modifier.isFinal(m), "field WATCHDOG_MS"); }
         { java.lang.reflect.Field fld = c.getDeclaredField("currentOrder");
           int m = fld.getModifiers();
-          ok(fld.getType() == dev.togo.rider.offlinemap.OrdersPage.Order.class && java.lang.reflect.Modifier.isPublic(m) && java.lang.reflect.Modifier.isStatic(m), "field currentOrder"); }
+          ok(fld.getType() == dev.togo.rider.offlinemap.OrdersPage$Order.class && java.lang.reflect.Modifier.isPublic(m) && java.lang.reflect.Modifier.isStatic(m), "field currentOrder"); }
         { java.lang.reflect.Field fld = c.getDeclaredField("DATA_TAG");
           int m = fld.getModifiers();
           ok(fld.getType() == java.lang.String.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m) && java.lang.reflect.Modifier.isFinal(m), "field DATA_TAG"); }
@@ -147,7 +147,7 @@ public class Units18484Test {
           ok(fld.getType() == java.util.List.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field deliveryLog"); }
         { java.lang.reflect.Field fld = c.getDeclaredField("demoOrderRow");
           int m = fld.getModifiers();
-          ok(fld.getType() == dev.togo.rider.offlinemap.OrdersPage.Order.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field demoOrderRow"); }
+          ok(fld.getType() == dev.togo.rider.offlinemap.OrdersPage$Order.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field demoOrderRow"); }
         { java.lang.reflect.Field fld = c.getDeclaredField("dest");
           int m = fld.getModifiers();
           ok(fld.getType() == dev.togo.rider.offlinemap.DestinationSheet.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field dest"); }
@@ -369,7 +369,7 @@ public class Units18484Test {
           ok(fld.getType() == long.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field routeOriginRetryAt"); }
         { java.lang.reflect.Field fld = c.getDeclaredField("routePlan");
           int m = fld.getModifiers();
-          ok(fld.getType() == dev.togo.rider.offlinemap.RouteLegs.Plan.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field routePlan"); }
+          ok(fld.getType() == dev.togo.rider.offlinemap.RouteLegs$Plan.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field routePlan"); }
         { java.lang.reflect.Field fld = c.getDeclaredField("routePlanHasOrigin");
           int m = fld.getModifiers();
           ok(fld.getType() == boolean.class && java.lang.reflect.Modifier.isProtected(m) && !java.lang.reflect.Modifier.isStatic(m), "field routePlanHasOrigin"); }

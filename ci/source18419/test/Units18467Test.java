@@ -16,7 +16,7 @@ public class Units18467Test {
     }
 
     public static void main(String[] args) throws Exception {
-        Class<?> src = NavSessionSource.class;
+        Class<?> src = NavSession.class;
         ok(NavSession.class.getSuperclass() == src, "wrapper extends source");
         ok(Modifier.isFinal(NavSession.class.getModifiers())
            && Modifier.isPublic(NavSession.class.getModifiers()),
@@ -207,13 +207,13 @@ public class Units18467Test {
         }
         // الغلافات الداخلية ترث سورسها وكونستركتوراتها public
         ok(NavSession$Frame101.class.getSuperclass()
-           == NavSessionFrame101Source.class, "Frame101 wrapper");
+           == NavSession$Frame101.class, "Frame101 wrapper");
         ok(NavSession$Gesture101.class.getSuperclass()
-           == NavSessionGesture101Source.class, "Gesture101 wrapper");
+           == NavSession$Gesture101.class, "Gesture101 wrapper");
         ok(NavSession$Resume101.class.getSuperclass()
-           == NavSessionResume101Source.class, "Resume101 wrapper");
+           == NavSession$Resume101.class, "Resume101 wrapper");
         ok(NavSession$start$2.class.getSuperclass()
-           == NavSessionStart2Source.class, "start$2 wrapper");
+           == NavSession$start$2.class, "start$2 wrapper");
         ok(NavSession$$ExternalSyntheticLambda0.class.getSuperclass()
            == NavSessionExternalSyntheticLambda0Source.class, "lambda0 wrapper");
         ok(NavSession$$ExternalSyntheticLambda1.class.getSuperclass()

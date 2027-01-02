@@ -14,19 +14,8 @@ public final class HomeOverlay
     public static final int PILL_MIN_DP = 96;
     public static final int SHEET_APPROX = 190;
     public static final int TOP = 48;
-    public static final Companion Companion = new Companion(null);
+    public static final HomeOverlay$Companion Companion = new HomeOverlay$Companion(null);
     public HomeOverlay(Context context) { super(context); }
-    public static final class Companion
-            extends dev.togo.rider.source18419.HomeOverlayCompanionSource {
-        private Companion() { super(); }
-        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super();
-        }
-    }
-    public static final class ProgressBar
-            extends dev.togo.rider.source18419.HomeOverlayProgressBarSource {
-        public ProgressBar(Context context) { super(context); }
-    }
     public enum Strip {
         FAILED, AUTH;
         private static final kotlin.enums.EnumEntries $ENTRIES =

@@ -41,7 +41,7 @@ public class Units18471Test {
         ok(Modifier.isProtected(MapSheetSource.class
                 .getDeclaredConstructor(android.content.Context.class)
                 .getModifiers()), "source ctor protected");
-        ok(MapSheet.Companion != null, "Companion present");
+        ok(MapSheet$Companion != null, "Companion present");
         // حقول smali الـ46 (Companion في الغلاف، الباقي في السورس)
         String[] fields = {"TAG", "invNow", "BG", "INK", "LINE",
             "MUT", "NAVY", "OK", "PRI", "animator", "baseY",
@@ -113,7 +113,7 @@ public class Units18471Test {
                 kotlin.jvm.functions.Function0.class) != null,
            "showDone sig");
         ok(method(MapSheetSource.class, "showShift",
-                ShiftSheetView.Model.class) != null, "showShift sig");
+                ShiftSheetView$Model.class) != null, "showShift sig");
         ok(method(MapSheetSource.class, "settle", boolean.class,
                 boolean.class, String.class) != null, "settle sig");
         ok(method(MapSheetSource.class, "applySafeInsets",

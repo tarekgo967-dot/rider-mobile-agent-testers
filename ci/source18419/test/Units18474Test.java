@@ -25,9 +25,6 @@ import dev.togo.rider.offlinemap.MainActivity$showLoginIfNeeded$outcome$1;
 import dev.togo.rider.offlinemap.MainActivity$showLoginIfNeeded$page$1$1;
 import dev.togo.rider.offlinemap.MapSheetOrder;
 import dev.togo.rider.offlinemap.OrdersPage;
-import dev.togo.rider.source18419.MainActivityCompanionSource;
-import dev.togo.rider.source18419.MainActivityDestSheet2Source;
-import dev.togo.rider.source18419.MainActivityInstallBackStack1Source;
 import dev.togo.rider.source18419.MainActivityJwtTick1ExternalSyntheticLambda0Source;
 import dev.togo.rider.source18419.MainActivityJwtTick1ExternalSyntheticLambda1Source;
 import dev.togo.rider.source18419.MainActivityJwtTick1Source;
@@ -37,17 +34,13 @@ import dev.togo.rider.source18419.MainActivityMapKeptBytes11Source;
 import dev.togo.rider.source18419.MainActivityNavTick1Source;
 import dev.togo.rider.source18419.MainActivityOnAuthExpired2Source;
 import dev.togo.rider.source18419.MainActivityOnCreate4Source;
-import dev.togo.rider.source18419.MainActivityOnRequestPermissionsResult3Source;
 import dev.togo.rider.source18419.MainActivityPickImage1Source;
 import dev.togo.rider.source18419.MainActivityPushPhoto1Source;
 import dev.togo.rider.source18419.MainActivityRatingPage1Source;
 import dev.togo.rider.source18419.MainActivityReadPollTick1Source;
-import dev.togo.rider.source18419.MainActivityRenderStops1Source;
 import dev.togo.rider.source18419.MainActivityRenderStops2Source;
-import dev.togo.rider.source18419.MainActivityRiderAttributionSource;
 import dev.togo.rider.source18419.MainActivitySessionGoneOutcome1Source;
 import dev.togo.rider.source18419.MainActivityShowLoginIfNeededOutcome1Source;
-import dev.togo.rider.source18419.MainActivityShowLoginIfNeededPage11Source;
 import dev.togo.rider.source18419.MainActivityWhenMappingsSource;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -93,12 +86,12 @@ public class Units18474Test {
         ok(MainActivity$jwtTick$1.class.getDeclaredMethod("$r8$lambda$i1AwvcD3S7KeazSt19BCld9M4PI", MainActivity.class) != null, "MainActivity$jwtTick$1 $r8$lambda$i1AwvcD3S7KeazSt19BCld9M4PI");
         ok(MainActivity$jwtTick$1.class.getDeclaredMethod("$r8$lambda$wF8ls0hjB7iYuOytY7QxaOvK6vI", MainActivity.class) != null, "MainActivity$jwtTick$1 $r8$lambda$wF8ls0hjB7iYuOytY7QxaOvK6vI");
         ok(MainActivityJwtTick1Source.class.getDeclaredMethod("run") != null, "MainActivity$jwtTick$1 run()");
-        ok(MainActivity$renderStops$1.class.getSuperclass() == MainActivityRenderStops1Source.class, "MainActivity$renderStops$1 extends MainActivityRenderStops1Source");
+        ok(MainActivity$renderStops$1.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$renderStops$1 extends MainActivity$renderStops$1");
         ok(Modifier.isPublic(MainActivity$renderStops$1.class.getModifiers()) && Modifier.isFinal(MainActivity$renderStops$1.class.getModifiers()), "MainActivity$renderStops$1 public final");
         ok(MainActivity$renderStops$1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$renderStops$1 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
-        ok(Modifier.isPublic(MainActivityRenderStops1Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$renderStops$1 field this$0 public");
-        ok(MainActivityRenderStops1Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$renderStops$1 invoke(Ljava/lang/Object;)");
-        ok(MainActivityRenderStops1Source.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$renderStops$1 invoke(Ljava/lang/String;)");
+        ok(Modifier.isPublic(MainActivity$renderStops$1.class.getDeclaredField("this$0").getModifiers()), "MainActivity$renderStops$1 field this$0 public");
+        ok(MainActivity$renderStops$1.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$renderStops$1 invoke(Ljava/lang/Object;)");
+        ok(MainActivity$renderStops$1.class.getDeclaredMethod("invoke", java.lang.String.class) != null, "MainActivity$renderStops$1 invoke(Ljava/lang/String;)");
         ok(MainActivity$renderStops$2.class.getSuperclass() == MainActivityRenderStops2Source.class, "MainActivity$renderStops$2 extends MainActivityRenderStops2Source");
         ok(Modifier.isPublic(MainActivity$renderStops$2.class.getModifiers()) && Modifier.isFinal(MainActivity$renderStops$2.class.getModifiers()), "MainActivity$renderStops$2 public final");
         ok(MainActivity$renderStops$2.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$renderStops$2 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
@@ -109,7 +102,7 @@ public class Units18474Test {
         ok(Modifier.isPublic(MainActivity$legsSignature$1.class.getModifiers()) && Modifier.isFinal(MainActivity$legsSignature$1.class.getModifiers()), "MainActivity$legsSignature$1 public final");
         ok(MainActivity$legsSignature$1.class.getDeclaredConstructor() != null, "MainActivity$legsSignature$1 ctor ()");
         ok(MainActivity$legsSignature$1.INSTANCE != null && MainActivity$legsSignature$1.INSTANCE.getClass() == MainActivity$legsSignature$1.class, "MainActivity$legsSignature$1 INSTANCE");
-        ok(MainActivityLegsSignature1Source.class.getDeclaredMethod("invoke", dev.togo.rider.offlinemap.OrdersPage.Order.class) != null, "MainActivity$legsSignature$1 invoke(Ldev/togo/rider/offlinemap/OrdersPage$Order;)");
+        ok(MainActivityLegsSignature1Source.class.getDeclaredMethod("invoke", dev.togo.rider.offlinemap.OrdersPage$Order.class) != null, "MainActivity$legsSignature$1 invoke(Ldev/togo/rider/offlinemap/OrdersPage$Order;)");
         ok(MainActivityLegsSignature1Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$legsSignature$1 invoke(Ljava/lang/Object;)");
         ok(MainActivity$mapKeptBytes$1$1.class.getSuperclass() == MainActivityMapKeptBytes11Source.class, "MainActivity$mapKeptBytes$1$1 extends MainActivityMapKeptBytes11Source");
         ok(Modifier.isPublic(MainActivity$mapKeptBytes$1$1.class.getModifiers()) && Modifier.isFinal(MainActivity$mapKeptBytes$1$1.class.getModifiers()), "MainActivity$mapKeptBytes$1$1 public final");
@@ -133,24 +126,24 @@ public class Units18474Test {
         ok(Modifier.isPublic(MainActivityOnCreate4Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$onCreate$4 field this$0 public");
         ok(MainActivityOnCreate4Source.class.getDeclaredMethod("run") != null, "MainActivity$onCreate$4 run()");
         ok(MainActivityOnCreate4Source.class.getDeclaredMethod("run$orig110") != null, "MainActivity$onCreate$4 run$orig110()");
-        ok(MainActivity$installBackStack$1.class.getSuperclass() == MainActivityInstallBackStack1Source.class, "MainActivity$installBackStack$1 extends MainActivityInstallBackStack1Source");
+        ok(MainActivity$installBackStack$1.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$installBackStack$1 extends MainActivity$installBackStack$1");
         ok(Modifier.isPublic(MainActivity$installBackStack$1.class.getModifiers()) && Modifier.isFinal(MainActivity$installBackStack$1.class.getModifiers()), "MainActivity$installBackStack$1 public final");
         ok(MainActivity$installBackStack$1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$installBackStack$1 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
-        ok(Modifier.isPublic(MainActivityInstallBackStack1Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$installBackStack$1 field this$0 public");
-        ok(MainActivityInstallBackStack1Source.class.getDeclaredMethod("handleOnBackPressed") != null, "MainActivity$installBackStack$1 handleOnBackPressed()");
+        ok(Modifier.isPublic(MainActivity$installBackStack$1.class.getDeclaredField("this$0").getModifiers()), "MainActivity$installBackStack$1 field this$0 public");
+        ok(MainActivity$installBackStack$1.class.getDeclaredMethod("handleOnBackPressed") != null, "MainActivity$installBackStack$1 handleOnBackPressed()");
         ok(MainActivity$showLoginIfNeeded$outcome$1.class.getSuperclass() == MainActivityShowLoginIfNeededOutcome1Source.class, "MainActivity$showLoginIfNeeded$outcome$1 extends MainActivityShowLoginIfNeededOutcome1Source");
         ok(Modifier.isPublic(MainActivity$showLoginIfNeeded$outcome$1.class.getModifiers()) && Modifier.isFinal(MainActivity$showLoginIfNeeded$outcome$1.class.getModifiers()), "MainActivity$showLoginIfNeeded$outcome$1 public final");
         ok(MainActivity$showLoginIfNeeded$outcome$1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$showLoginIfNeeded$outcome$1 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
         ok(Modifier.isPublic(MainActivityShowLoginIfNeededOutcome1Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$showLoginIfNeeded$outcome$1 field this$0 public");
         ok(MainActivityShowLoginIfNeededOutcome1Source.class.getDeclaredMethod("invoke") != null, "MainActivity$showLoginIfNeeded$outcome$1 invoke()");
         ok(MainActivity$showLoginIfNeeded$outcome$1.class.getMethod("invoke") != null, "MainActivity$showLoginIfNeeded$outcome$1 invoke()");
-        ok(MainActivity$showLoginIfNeeded$page$1$1.class.getSuperclass() == MainActivityShowLoginIfNeededPage11Source.class, "MainActivity$showLoginIfNeeded$page$1$1 extends MainActivityShowLoginIfNeededPage11Source");
+        ok(MainActivity$showLoginIfNeeded$page$1$1.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$showLoginIfNeeded$page$1$1 extends MainActivity$showLoginIfNeeded$page$1$1");
         ok(Modifier.isPublic(MainActivity$showLoginIfNeeded$page$1$1.class.getModifiers()) && Modifier.isFinal(MainActivity$showLoginIfNeeded$page$1$1.class.getModifiers()), "MainActivity$showLoginIfNeeded$page$1$1 public final");
         ok(MainActivity$showLoginIfNeeded$page$1$1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.LoginPage.class) != null, "MainActivity$showLoginIfNeeded$page$1$1 ctor (Ldev/togo/rider/offlinemap/MainActivity;Ldev/togo/rider/offlinemap/LoginPage;)");
-        ok(Modifier.isPublic(MainActivityShowLoginIfNeededPage11Source.class.getDeclaredField("$it").getModifiers()), "MainActivity$showLoginIfNeeded$page$1$1 field $it public");
-        ok(Modifier.isPublic(MainActivityShowLoginIfNeededPage11Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$showLoginIfNeeded$page$1$1 field this$0 public");
-        ok(MainActivityShowLoginIfNeededPage11Source.class.getDeclaredMethod("invoke", java.lang.Object.class, java.lang.Object.class) != null, "MainActivity$showLoginIfNeeded$page$1$1 invoke(Ljava/lang/Object;Ljava/lang/Object;)");
-        ok(MainActivityShowLoginIfNeededPage11Source.class.getDeclaredMethod("invoke", java.lang.String.class, java.lang.String.class) != null, "MainActivity$showLoginIfNeeded$page$1$1 invoke(Ljava/lang/String;Ljava/lang/String;)");
+        ok(Modifier.isPublic(MainActivity$showLoginIfNeeded$page$1$1.class.getDeclaredField("$it").getModifiers()), "MainActivity$showLoginIfNeeded$page$1$1 field $it public");
+        ok(Modifier.isPublic(MainActivity$showLoginIfNeeded$page$1$1.class.getDeclaredField("this$0").getModifiers()), "MainActivity$showLoginIfNeeded$page$1$1 field this$0 public");
+        ok(MainActivity$showLoginIfNeeded$page$1$1.class.getDeclaredMethod("invoke", java.lang.Object.class, java.lang.Object.class) != null, "MainActivity$showLoginIfNeeded$page$1$1 invoke(Ljava/lang/Object;Ljava/lang/Object;)");
+        ok(MainActivity$showLoginIfNeeded$page$1$1.class.getDeclaredMethod("invoke", java.lang.String.class, java.lang.String.class) != null, "MainActivity$showLoginIfNeeded$page$1$1 invoke(Ljava/lang/String;Ljava/lang/String;)");
         ok(MainActivity$sessionGone$outcome$1.class.getSuperclass() == MainActivitySessionGoneOutcome1Source.class, "MainActivity$sessionGone$outcome$1 extends MainActivitySessionGoneOutcome1Source");
         ok(Modifier.isPublic(MainActivity$sessionGone$outcome$1.class.getModifiers()) && Modifier.isFinal(MainActivity$sessionGone$outcome$1.class.getModifiers()), "MainActivity$sessionGone$outcome$1 public final");
         ok(MainActivity$sessionGone$outcome$1.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$sessionGone$outcome$1 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
@@ -163,18 +156,18 @@ public class Units18474Test {
         ok(Modifier.isPublic(MainActivityOnAuthExpired2Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$onAuthExpired$2 field this$0 public");
         ok(MainActivityOnAuthExpired2Source.class.getDeclaredMethod("invoke") != null, "MainActivity$onAuthExpired$2 invoke()");
         ok(MainActivity$onAuthExpired$2.class.getMethod("invoke") != null, "MainActivity$onAuthExpired$2 invoke()");
-        ok(MainActivity$onRequestPermissionsResult$3.class.getSuperclass() == MainActivityOnRequestPermissionsResult3Source.class, "MainActivity$onRequestPermissionsResult$3 extends MainActivityOnRequestPermissionsResult3Source");
+        ok(MainActivity$onRequestPermissionsResult$3.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$onRequestPermissionsResult$3 extends MainActivity$onRequestPermissionsResult$3");
         ok(Modifier.isPublic(MainActivity$onRequestPermissionsResult$3.class.getModifiers()) && Modifier.isFinal(MainActivity$onRequestPermissionsResult$3.class.getModifiers()), "MainActivity$onRequestPermissionsResult$3 public final");
         ok(MainActivity$onRequestPermissionsResult$3.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$onRequestPermissionsResult$3 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
-        ok(Modifier.isPublic(MainActivityOnRequestPermissionsResult3Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$onRequestPermissionsResult$3 field this$0 public");
-        ok(MainActivityOnRequestPermissionsResult3Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$onRequestPermissionsResult$3 invoke(Ljava/lang/Object;)");
-        ok(MainActivityOnRequestPermissionsResult3Source.class.getDeclaredMethod("invoke", dev.togo.rider.offlinemap.LocationSource.Fix.class) != null, "MainActivity$onRequestPermissionsResult$3 invoke(Ldev/togo/rider/offlinemap/LocationSource$Fix;)");
-        ok(MainActivity$destSheet$2.class.getSuperclass() == MainActivityDestSheet2Source.class, "MainActivity$destSheet$2 extends MainActivityDestSheet2Source");
+        ok(Modifier.isPublic(MainActivity$onRequestPermissionsResult$3.class.getDeclaredField("this$0").getModifiers()), "MainActivity$onRequestPermissionsResult$3 field this$0 public");
+        ok(MainActivity$onRequestPermissionsResult$3.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "MainActivity$onRequestPermissionsResult$3 invoke(Ljava/lang/Object;)");
+        ok(MainActivity$onRequestPermissionsResult$3.class.getDeclaredMethod("invoke", dev.togo.rider.offlinemap.LocationSource$Fix.class) != null, "MainActivity$onRequestPermissionsResult$3 invoke(Ldev/togo/rider/offlinemap/LocationSource$Fix;)");
+        ok(MainActivity$destSheet$2.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$destSheet$2 extends MainActivity$destSheet$2");
         ok(Modifier.isPublic(MainActivity$destSheet$2.class.getModifiers()) && Modifier.isFinal(MainActivity$destSheet$2.class.getModifiers()), "MainActivity$destSheet$2 public final");
         ok(MainActivity$destSheet$2.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$destSheet$2 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
-        ok(Modifier.isPublic(MainActivityDestSheet2Source.class.getDeclaredField("this$0").getModifiers()), "MainActivity$destSheet$2 field this$0 public");
-        ok(MainActivityDestSheet2Source.class.getDeclaredMethod("invoke", java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class) != null, "MainActivity$destSheet$2 invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)");
-        ok(MainActivityDestSheet2Source.class.getDeclaredMethod("invoke", double.class, double.class, java.lang.String.class, java.lang.String.class) != null, "MainActivity$destSheet$2 invoke(DDLjava/lang/String;Ljava/lang/String;)");
+        ok(Modifier.isPublic(MainActivity$destSheet$2.class.getDeclaredField("this$0").getModifiers()), "MainActivity$destSheet$2 field this$0 public");
+        ok(MainActivity$destSheet$2.class.getDeclaredMethod("invoke", java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class) != null, "MainActivity$destSheet$2 invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)");
+        ok(MainActivity$destSheet$2.class.getDeclaredMethod("invoke", double.class, double.class, java.lang.String.class, java.lang.String.class) != null, "MainActivity$destSheet$2 invoke(DDLjava/lang/String;Ljava/lang/String;)");
         ok(MainActivity$loadOrders$2$9$2.class.getSuperclass() == MainActivityLoadOrders292Source.class, "MainActivity$loadOrders$2$9$2 extends MainActivityLoadOrders292Source");
         ok(Modifier.isPublic(MainActivity$loadOrders$2$9$2.class.getModifiers()) && Modifier.isFinal(MainActivity$loadOrders$2$9$2.class.getModifiers()), "MainActivity$loadOrders$2$9$2 public final");
         ok(MainActivity$loadOrders$2$9$2.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivity$loadOrders$2$9$2 ctor (Ldev/togo/rider/offlinemap/MainActivity;)");
@@ -201,14 +194,14 @@ public class Units18474Test {
         ok(Modifier.isPublic(MainActivityRatingPage1Source.class.getDeclaredField("$it").getModifiers()), "MainActivity$ratingPage$1 field $it public");
         ok(MainActivityRatingPage1Source.class.getDeclaredMethod("invoke") != null, "MainActivity$ratingPage$1 invoke()");
         ok(MainActivity$ratingPage$1.class.getMethod("invoke") != null, "MainActivity$ratingPage$1 invoke()");
-        ok(MainActivity$Companion.class.getSuperclass() == MainActivityCompanionSource.class, "MainActivity$Companion extends MainActivityCompanionSource");
+        ok(MainActivity$Companion.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$Companion extends MainActivity$Companion");
         ok(Modifier.isPublic(MainActivity$Companion.class.getModifiers()) && Modifier.isFinal(MainActivity$Companion.class.getModifiers()), "MainActivity$Companion public final");
         ok(MainActivity$Companion.class.getDeclaredConstructor() != null, "MainActivity$Companion ctor ()");
         ok(MainActivity$Companion.class.getDeclaredConstructor(kotlin.jvm.internal.DefaultConstructorMarker.class) != null, "MainActivity$Companion ctor (Lkotlin/jvm/internal/DefaultConstructorMarker;)");
-        ok(MainActivity$RiderAttribution.class.getSuperclass() == MainActivityRiderAttributionSource.class, "MainActivity$RiderAttribution extends MainActivityRiderAttributionSource");
+        ok(MainActivity$RiderAttribution.class.getSuperclass() == null /*18485 collapsed*/, "MainActivity$RiderAttribution extends MainActivity$RiderAttribution");
         ok(Modifier.isPublic(MainActivity$RiderAttribution.class.getModifiers()) && Modifier.isFinal(MainActivity$RiderAttribution.class.getModifiers()), "MainActivity$RiderAttribution public final");
         ok(MainActivity$RiderAttribution.class.getDeclaredConstructor(dev.togo.rider.offlinemap.MainActivity.class, android.content.Context.class, org.maplibre.android.maps.MapLibreMap.class) != null, "MainActivity$RiderAttribution ctor (Ldev/togo/rider/offlinemap/MainActivity;Landroid/content/Context;Lorg/maplibre/android/maps/MapLibreMap;)");
-        ok(Modifier.isPublic(MainActivityRiderAttributionSource.class.getDeclaredField("this$0").getModifiers()), "MainActivity$RiderAttribution field this$0 public");
+        ok(Modifier.isPublic(MainActivity$RiderAttribution.class.getDeclaredField("this$0").getModifiers()), "MainActivity$RiderAttribution field this$0 public");
         ok(MainActivity$WhenMappings.class.getSuperclass() == MainActivityWhenMappingsSource.class, "MainActivity$WhenMappings extends MainActivityWhenMappingsSource");
         ok(Modifier.isPublic(MainActivity$WhenMappings.class.getModifiers()) && Modifier.isFinal(MainActivity$WhenMappings.class.getModifiers()), "MainActivity$WhenMappings public final");
         ok(MainActivity$WhenMappings.class.getDeclaredConstructor() != null, "MainActivity$WhenMappings ctor ()");
@@ -235,7 +228,7 @@ public class Units18474Test {
                 "WhenMappings NEXT_STOP=11");
         ok(MainActivity$WhenMappings.$EnumSwitchMapping$0 == map,
                 "WhenMappings inherited field");
-        OrdersPage.Order order = new OrdersPage.Order("id1", "n", "r", "z",
+        OrdersPage$Order order = new OrdersPage$Order("id1", "n", "r", "z",
                 "a", "d", "f", false, "k", 30.5, 31.25, null, null, null,
                 null, null, null, null, null, null, null, false, null, null);
         ok("id1@30.5,31.25".equals(
@@ -278,7 +271,7 @@ public class Units18474Test {
             threw = true;
         }
         ok(threw, "jwtTick lambda0 null check");
-        Method show = MainActivityRiderAttributionSource.class
+        Method show = MainActivity$RiderAttribution.class
                 .getDeclaredMethod("showAttributionDialog", String[].class);
         ok(Modifier.isProtected(show.getModifiers()),
                 "RiderAttribution showAttributionDialog protected");

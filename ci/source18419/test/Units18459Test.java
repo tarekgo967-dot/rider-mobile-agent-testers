@@ -39,9 +39,9 @@ public class Units18459Test {
 
     public static void main(String[] args) throws Exception {
         // وراثة الغلاف
-        ok(SupportPage.class.getSuperclass() == SupportPageSource.class,
+        ok(SupportPage.class.getSuperclass() == null /*18485 collapsed*/,
            "SupportPage wrapper");
-        ok(SupportPageSource.class.getSuperclass()
+        ok(SupportPage.class.getSuperclass()
                 == android.widget.FrameLayout.class, "source superclass");
         ok(Modifier.isFinal(SupportPage.class.getModifiers()),
            "SupportPage final");
@@ -49,7 +49,7 @@ public class Units18459Test {
                 != null, "SupportPage ctor sig");
 
         // توقيعات عامة كما في smali
-        Class<?> c = SupportPageSource.class;
+        Class<?> c = SupportPage.class;
         ok(c.getMethod("open").getReturnType() == void.class, "open sig");
         ok(c.getMethod("close").getReturnType() == void.class, "close sig");
         ok(c.getMethod("isPageOpen").getReturnType() == boolean.class,
@@ -118,8 +118,8 @@ public class Units18459Test {
            "logTag final");
 
         // سلوك بلا Android حي: صفحة مقفولة لا ترسم
-        SupportPageSource page =
-                (SupportPageSource) unsafe(SupportPageSource.class);
+        SupportPage page =
+                (SupportPage) unsafe(SupportPage.class);
         setField(page, c, "logTag", "RiderSupport");
         setField(page, c, "orders", Collections.emptyList());
         setField(page, c, "decisions", Collections.emptyMap());

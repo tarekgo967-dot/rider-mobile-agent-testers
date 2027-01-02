@@ -280,13 +280,13 @@ public class Units18482Test {
         ok(RouteLegsBuild2Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "RouteLegsBuild2Source invoke");
         ok(RouteLegsBuild3Source.class.getDeclaredMethod("invoke", java.lang.Double.class) != null, "RouteLegsBuild3Source invoke");
         ok(RouteLegsBuild3Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "RouteLegsBuild3Source invoke");
-        ok(RouteOrderOrderMeasure1Source.class.getDeclaredMethod("invoke", dev.togo.rider.offlinemap.RouteOrder.Stop.class, dev.togo.rider.offlinemap.RouteOrder.Stop.class) != null, "RouteOrderOrderMeasure1Source invoke");
+        ok(RouteOrderOrderMeasure1Source.class.getDeclaredMethod("invoke", dev.togo.rider.offlinemap.RouteOrder$Stop.class, dev.togo.rider.offlinemap.RouteOrder$Stop.class) != null, "RouteOrderOrderMeasure1Source invoke");
         ok(RouteOrderOrderMeasure1Source.class.getDeclaredMethod("invoke", java.lang.Object.class, java.lang.Object.class) != null, "RouteOrderOrderMeasure1Source invoke");
         ok(RouteOrderOrderNext2Source.class.getDeclaredMethod("invoke", kotlin.Pair.class) != null, "RouteOrderOrderNext2Source invoke");
         ok(RouteOrderOrderNext2Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "RouteOrderOrderNext2Source invoke");
         ok(RouteOrderOrderNext3Source.class.getDeclaredMethod("invoke", kotlin.Pair.class) != null, "RouteOrderOrderNext3Source invoke");
         ok(RouteOrderOrderNext3Source.class.getDeclaredMethod("invoke", java.lang.Object.class) != null, "RouteOrderOrderNext3Source invoke");
-        ok(RemainingDefaults18482Source.SettingsPageDefault.class.getDeclaredMethod("render$default", dev.togo.rider.offlinemap.SettingsPage.class, java.lang.String.class, java.lang.String.class, dev.togo.rider.offlinemap.SettingsPage.Place.class, dev.togo.rider.offlinemap.SettingsPage.Place.class, java.lang.String.class, int.class, java.lang.Object.class) != null, "RemainingDefaults18482Source.SettingsPageDefault render$default");
+        ok(RemainingDefaults18482Source.SettingsPageDefault.class.getDeclaredMethod("render$default", dev.togo.rider.offlinemap.SettingsPage.class, java.lang.String.class, java.lang.String.class, dev.togo.rider.offlinemap.SettingsPage$Place.class, dev.togo.rider.offlinemap.SettingsPage$Place.class, java.lang.String.class, int.class, java.lang.Object.class) != null, "RemainingDefaults18482Source.SettingsPageDefault render$default");
         ok(RemainingDefaults18482Source.SettingsPageDefault.class.getDeclaredMethod("setPlaceStatus$default", dev.togo.rider.offlinemap.SettingsPage.class, java.lang.String.class, java.lang.String.class, boolean.class, int.class, java.lang.Object.class) != null, "RemainingDefaults18482Source.SettingsPageDefault setPlaceStatus$default");
         ok(RemainingDefaults18482Source.SettingsPageDefault.class.getDeclaredMethod("setStatus$default", dev.togo.rider.offlinemap.SettingsPage.class, java.lang.String.class, boolean.class, int.class, java.lang.Object.class) != null, "RemainingDefaults18482Source.SettingsPageDefault setStatus$default");
         ok(UpdatePartsAssembleSha1Source.class.getDeclaredMethod("invoke", byte.class) != null, "UpdatePartsAssembleSha1Source invoke");
@@ -323,11 +323,11 @@ public class Units18482Test {
                 .rows(null);
         eq(Integer.valueOf(rows.size()), Integer.valueOf(3),
                 "harness rows size");
-        eq(((OrdersPage.Order) rows.get(0)).getId(), "hx-1",
+        eq(((OrdersPage$Order) rows.get(0)).getId(), "hx-1",
                 "harness row1 id");
-        eq(((OrdersPage.Order) rows.get(1)).getJobKind(),
+        eq(((OrdersPage$Order) rows.get(1)).getJobKind(),
                 "return_pickup", "harness row2 kind");
-        eq(((OrdersPage.Order) rows.get(2)).getId(), "hx-3",
+        eq(((OrdersPage$Order) rows.get(2)).getId(), "hx-3",
                 "harness row3 id");
         System.out.println("Units18482Test OK " + n + " checks");
     }

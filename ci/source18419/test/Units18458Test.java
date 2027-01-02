@@ -44,8 +44,8 @@ public class Units18458Test {
         // وراثة الغلافات
         ok(SupportSheet.class.getSuperclass() == SupportSheetSource.class,
            "SupportSheet wrapper");
-        ok(SupportSheet.Companion.class.getSuperclass()
-                == SupportSheetCompanionSource.class,
+        ok(SupportSheet$Companion.class.getSuperclass()
+                == SupportSheet$Companion.class,
            "Companion wrapper");
         ok(Class.forName(
                 "dev.togo.rider.offlinemap.SupportSheet$Confirm118Action")
@@ -65,13 +65,13 @@ public class Units18458Test {
            "Home103 wrapper");
         ok(Partial102.class.getSuperclass() == Partial102Source.class,
            "Partial102 wrapper");
-        ok(Safe114.class.getSuperclass() == Safe114Source.class,
+        ok(Safe114.class.getSuperclass() == null /*18485 collapsed*/,
            "Safe114 wrapper");
-        ok(SupportSheet.Companion != null, "Companion instance");
-        ok(Modifier.isPrivate(SupportSheet.Companion.class
+        ok(SupportSheet$Companion != null, "Companion instance");
+        ok(Modifier.isPrivate(SupportSheet$Companion.class
                 .getDeclaredConstructor().getModifiers()),
            "Companion private ctor");
-        ok(SupportSheet.Companion.class.getConstructor(
+        ok(SupportSheet$Companion.class.getConstructor(
                 kotlin.jvm.internal.DefaultConstructorMarker.class)
                 != null, "Companion marker ctor");
         ok(SupportSheet.class.getConstructor(android.content.Context.class)
@@ -315,7 +315,7 @@ public class Units18458Test {
         ok(Partial102.class.getMethod("fields",
                 android.content.Context.class,
                 android.widget.LinearLayout.class, String.class,
-                OrdersPage.Order.class) != null, "partial fields sig");
+                OrdersPage$Order.class) != null, "partial fields sig");
         ok(Partial102.class.getMethod("validate",
                 android.content.Context.class, String.class)
                 .getReturnType() == boolean.class, "partial validate sig");

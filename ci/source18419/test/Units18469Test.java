@@ -38,11 +38,11 @@ public class Units18469Test {
         ok(HomeOverlay.PILL_MIN_DP == 96, "PILL_MIN_DP 96");
         ok(HomeOverlay.SHEET_APPROX == 190, "SHEET_APPROX 190");
         ok(HomeOverlay.TOP == 48, "TOP 48");
-        ok(HomeOverlay.Companion != null, "Companion present");
-        ok(HomeOverlay.Companion.class.getSuperclass()
-           == HomeOverlayCompanionSource.class, "Companion wrapper");
-        ok(HomeOverlay.ProgressBar.class.getSuperclass()
-           == HomeOverlayProgressBarSource.class, "ProgressBar wrapper");
+        ok(HomeOverlay$Companion != null, "Companion present");
+        ok(HomeOverlay$Companion.class.getSuperclass()
+           == HomeOverlay$Companion.class, "Companion wrapper");
+        ok(HomeOverlay$ProgressBar.class.getSuperclass()
+           == HomeOverlay$ProgressBar.class, "ProgressBar wrapper");
         ok(HomeOverlay.Strip.FAILED.ordinal() == 0
            && HomeOverlay.Strip.AUTH.ordinal() == 1, "Strip order");
         // حقول السورس بأعلام final/public

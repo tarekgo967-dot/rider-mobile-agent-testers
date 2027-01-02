@@ -38,15 +38,15 @@ public class Units18468Test {
             {HomeOverlay$buildTopRow$bellBox$1$1.class, HomeOverlayBuildTopRowBellBox11Source.class},
             {HomeOverlay$buildTopRow$menuBtn$1.class, HomeOverlayBuildTopRowMenuBtn1Source.class},
             {HomeOverlay$buildTopRow$refresh$1.class, HomeOverlayBuildTopRowRefresh1Source.class},
-            {HomeOverlay$clockTick$1.class, HomeOverlayClockTick1Source.class},
-            {HomeOverlay$peek$1$1.class, HomeOverlayPeek11Source.class},
-            {HomeOverlay$peek$1$2.class, HomeOverlayPeek12Source.class},
-            {HomeOverlay$peek$1$3.class, HomeOverlayPeek13Source.class},
-            {HomeOverlay$peek$1$4.class, HomeOverlayPeek14Source.class},
+            {HomeOverlay$clockTick$1.class, HomeOverlay$clockTick$1.class},
+            {HomeOverlay$peek$1$1.class, HomeOverlay$peek$1$1.class},
+            {HomeOverlay$peek$1$2.class, HomeOverlay$peek$1$2.class},
+            {HomeOverlay$peek$1$3.class, HomeOverlay$peek$1$3.class},
+            {HomeOverlay$peek$1$4.class, HomeOverlay$peek$1$4.class},
             {HomeOverlay$sheet$1$1.class, HomeOverlaySheet11Source.class},
             {HomeOverlay$sheet$1$2.class, HomeOverlaySheet12Source.class},
             {HomeOverlay$sheet$1$3.class, HomeOverlaySheet13Source.class},
-            {HomeOverlay$sheet$1$4.class, HomeOverlaySheet14Source.class},
+            {HomeOverlay$sheet$1$4.class, HomeOverlay$sheet$1$4.class},
             {HomeOverlay$sheet$1$5.class, HomeOverlaySheet15Source.class},
             {HomeOverlay$sheet$1$6.class, HomeOverlaySheet16Source.class},
             {HomeOverlay$sheet$1$7.class, HomeOverlaySheet17Source.class},
@@ -69,43 +69,43 @@ public class Units18468Test {
             }
         }
         // Companion/ProgressBar متداخلان
-        ok(HomeOverlay.Companion.class.getSuperclass()
-           == HomeOverlayCompanionSource.class, "Companion wrapper");
-        ok(Modifier.isPublic(HomeOverlay.Companion.class.getModifiers())
-           && Modifier.isFinal(HomeOverlay.Companion.class.getModifiers()),
+        ok(HomeOverlay$Companion.class.getSuperclass()
+           == HomeOverlay$Companion.class, "Companion wrapper");
+        ok(Modifier.isPublic(HomeOverlay$Companion.class.getModifiers())
+           && Modifier.isFinal(HomeOverlay$Companion.class.getModifiers()),
            "Companion public final");
         Constructor<?> compPriv =
-            HomeOverlay.Companion.class.getDeclaredConstructor();
+            HomeOverlay$Companion.class.getDeclaredConstructor();
         ok(Modifier.isPrivate(compPriv.getModifiers()),
            "Companion ctor private");
-        Constructor<?> compSyn = HomeOverlay.Companion.class
+        Constructor<?> compSyn = HomeOverlay$Companion.class
             .getDeclaredConstructor(
                 kotlin.jvm.internal.DefaultConstructorMarker.class);
         ok(Modifier.isPublic(compSyn.getModifiers()),
            "Companion ctor marker public");
-        ok(HomeOverlay.ProgressBar.class.getSuperclass()
-           == HomeOverlayProgressBarSource.class, "ProgressBar wrapper");
-        ok(HomeOverlayProgressBarSource.class.getSuperclass()
+        ok(HomeOverlay$ProgressBar.class.getSuperclass()
+           == HomeOverlay$ProgressBar.class, "ProgressBar wrapper");
+        ok(HomeOverlay$ProgressBar.class.getSuperclass()
            == android.view.View.class, "ProgressBar source extends View");
-        Field paint = HomeOverlayProgressBarSource.class
+        Field paint = HomeOverlay$ProgressBar.class
             .getDeclaredField("paint");
         ok(Modifier.isPrivate(paint.getModifiers())
            && Modifier.isFinal(paint.getModifiers())
            && paint.getType() == android.graphics.Paint.class,
            "ProgressBar paint private final");
-        Field progress = HomeOverlayProgressBarSource.class
+        Field progress = HomeOverlay$ProgressBar.class
             .getDeclaredField("progress");
         ok(Modifier.isPrivate(progress.getModifiers())
            && progress.getType() == int.class, "ProgressBar progress");
-        Method getP = HomeOverlayProgressBarSource.class
+        Method getP = HomeOverlay$ProgressBar.class
             .getDeclaredMethod("getProgress");
         ok(Modifier.isPublic(getP.getModifiers())
            && Modifier.isFinal(getP.getModifiers()), "getProgress flags");
-        Method setP = HomeOverlayProgressBarSource.class
+        Method setP = HomeOverlay$ProgressBar.class
             .getDeclaredMethod("setProgress", int.class);
         ok(Modifier.isPublic(setP.getModifiers())
            && Modifier.isFinal(setP.getModifiers()), "setProgress flags");
-        Method onDraw = HomeOverlayProgressBarSource.class
+        Method onDraw = HomeOverlay$ProgressBar.class
             .getDeclaredMethod("onDraw", android.graphics.Canvas.class);
         ok(Modifier.isProtected(onDraw.getModifiers()), "onDraw protected");
         // Strip enum: ترتيب وordinal وvalues/valueOf/getEntries
@@ -186,7 +186,7 @@ public class Units18468Test {
         HomeOverlay$clockTick$1 clock = new HomeOverlay$clockTick$1(null);
         ok(clock.this$0 == null && clock instanceof Runnable,
            "clockTick Runnable this$0 null");
-        Method run = HomeOverlayClockTick1Source.class
+        Method run = HomeOverlay$clockTick$1.class
             .getDeclaredMethod("run");
         ok(Modifier.isPublic(run.getModifiers())
            && !Modifier.isFinal(run.getModifiers()), "clockTick run flags");

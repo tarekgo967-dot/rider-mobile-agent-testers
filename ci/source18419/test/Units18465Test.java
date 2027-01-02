@@ -31,41 +31,41 @@ public class Units18465Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات ال36 كلها
         Object[][] wrap = {
-            {Nt498$1.class, Nt4981Source.class},
-            {Nt498$2.class, Nt4982Source.class},
-            {Nt498$3.class, Nt4983Source.class},
-            {Nt498$4.class, Nt4984Source.class},
-            {Nt498$4$1.class, Nt4984_1Source.class},
-            {Nt498$4$2.class, Nt4984_2Source.class},
-            {Nt498$4$3.class, Nt4984_3Source.class},
-            {Nt498$4$4.class, Nt4984_4Source.class},
-            {Nt498$5.class, Nt4985Source.class},
-            {Nt498$5$1.class, Nt4985_1Source.class},
-            {Nt498$6.class, Nt4986Source.class},
-            {Nt498$7.class, Nt4987Source.class},
-            {Nt498$8.class, Nt4988Source.class},
-            {Nt498$9.class, Nt4989Source.class},
-            {Nt498$10.class, Nt49810Source.class},
-            {Nt498$11.class, Nt49811Source.class},
-            {Nt498$12.class, Nt49812Source.class},
-            {Nt498$13.class, Nt49813Source.class},
-            {Nt498$14.class, Nt49814Source.class},
-            {Nt498$15.class, Nt49815Source.class},
-            {Nt498$15$1.class, Nt49815_1Source.class},
-            {Nt498$16.class, Nt49816Source.class},
-            {Nt498$16$1.class, Nt49816_1Source.class},
-            {Nt498$17.class, Nt49817Source.class},
-            {Nt498$18.class, Nt49818Source.class},
-            {Nt498$19.class, Nt49819Source.class},
-            {Nt498$19$1.class, Nt49819_1Source.class},
-            {Nt498$19$1$1.class, Nt49819_1_1Source.class},
-            {Nt498$19$1$1$1.class, Nt49819_1_1_1Source.class},
-            {Nt498$20.class, Nt49820Source.class},
-            {Nt498$20$1.class, Nt49820_1Source.class},
-            {Nt498$20$1$1.class, Nt49820_1_1Source.class},
-            {Nt498$20$1$1$1.class, Nt49820_1_1_1Source.class},
-            {Nt498$CapScroll.class, Nt498CapScrollSource.class},
-            {Nt498$Group.class, Nt498GroupSource.class},
+            {Nt498$1.class, Nt498$1.class},
+            {Nt498$2.class, Nt498$2.class},
+            {Nt498$3.class, Nt498$3.class},
+            {Nt498$4.class, Nt498$4.class},
+            {Nt498$4$1.class, Nt498$4$1.class},
+            {Nt498$4$2.class, Nt498$4$2.class},
+            {Nt498$4$3.class, Nt498$4$3.class},
+            {Nt498$4$4.class, Nt498$4$4.class},
+            {Nt498$5.class, Nt498$5.class},
+            {Nt498$5$1.class, Nt498$5$1.class},
+            {Nt498$6.class, Nt498$6.class},
+            {Nt498$7.class, Nt498$7.class},
+            {Nt498$8.class, Nt498$8.class},
+            {Nt498$9.class, Nt498$9.class},
+            {Nt498$10.class, Nt498$10.class},
+            {Nt498$11.class, Nt498$11.class},
+            {Nt498$12.class, Nt498$12.class},
+            {Nt498$13.class, Nt498$13.class},
+            {Nt498$14.class, Nt498$14.class},
+            {Nt498$15.class, Nt498$15.class},
+            {Nt498$15$1.class, Nt498$15$1.class},
+            {Nt498$16.class, Nt498$16.class},
+            {Nt498$16$1.class, Nt498$16$1.class},
+            {Nt498$17.class, Nt498$17.class},
+            {Nt498$18.class, Nt498$18.class},
+            {Nt498$19.class, Nt498$19.class},
+            {Nt498$19$1.class, Nt498$19$1.class},
+            {Nt498$19$1$1.class, Nt498$19$1$1.class},
+            {Nt498$19$1$1$1.class, Nt498$19$1$1$1.class},
+            {Nt498$20.class, Nt498$20.class},
+            {Nt498$20$1.class, Nt498$20$1.class},
+            {Nt498$20$1$1.class, Nt498$20$1$1.class},
+            {Nt498$20$1$1$1.class, Nt498$20$1$1$1.class},
+            {Nt498$CapScroll.class, Nt498$CapScroll.class},
+            {Nt498$Group.class, Nt498$Group.class},
         };
         eq(wrap.length, 35, "35 class wrappers + Cb interface");
         for (Object[] w : wrap) {
@@ -103,24 +103,24 @@ public class Units18465Test {
 
         // حقول ملتقطة: أسماء وأنواع وfinal
         Object[][] fields = {
-            {Nt4983Source.class, "val$id", String.class},
-            {Nt4984_1Source.class, "this$0", Nt498$4.class},
-            {Nt4984_2Source.class, "val$err", String.class},
-            {Nt4985Source.class, "val$key", String.class},
-            {Nt4985Source.class, "val$n", NotificationCenter.Item.class},
-            {Nt4985Source.class, "val$ev", String.class},
-            {Nt4985Source.class, "val$loud", boolean.class},
-            {Nt4985Source.class, "val$done", Nt498$Cb.class},
-            {Nt4985_1Source.class, "val$g", boolean.class},
-            {Nt4987Source.class, "val$grp", List.class},
-            {Nt4987Source.class, "val$evs", String[].class},
-            {Nt4987Source.class, "val$mi", int.class},
-            {Nt4987Source.class, "val$ei", int.class},
-            {Nt4987Source.class, "val$okSoFar", boolean.class},
-            {Nt49814Source.class, "val$box", NotificationPanel.class},
-            {Nt49816Source.class, "val$okBtn", android.widget.TextView.class},
-            {Nt49819_1_1_1Source.class, "this$2", Nt498$19$1$1.class},
-            {Nt49820_1_1_1Source.class, "this$2", Nt498$20$1$1.class},
+            {Nt498$3.class, "val$id", String.class},
+            {Nt498$4$1.class, "this$0", Nt498$4.class},
+            {Nt498$4$2.class, "val$err", String.class},
+            {Nt498$5.class, "val$key", String.class},
+            {Nt498$5.class, "val$n", NotificationCenter.Item.class},
+            {Nt498$5.class, "val$ev", String.class},
+            {Nt498$5.class, "val$loud", boolean.class},
+            {Nt498$5.class, "val$done", Nt498$Cb.class},
+            {Nt498$5$1.class, "val$g", boolean.class},
+            {Nt498$7.class, "val$grp", List.class},
+            {Nt498$7.class, "val$evs", String[].class},
+            {Nt498$7.class, "val$mi", int.class},
+            {Nt498$7.class, "val$ei", int.class},
+            {Nt498$7.class, "val$okSoFar", boolean.class},
+            {Nt498$14.class, "val$box", NotificationPanel.class},
+            {Nt498$16.class, "val$okBtn", android.widget.TextView.class},
+            {Nt498$19$1$1$1.class, "this$2", Nt498$19$1$1.class},
+            {Nt498$20$1$1$1.class, "this$2", Nt498$20$1$1.class},
         };
         for (Object[] f : fields) {
             Field fld = field((Class<?>) f[0], (String) f[1]);
@@ -128,9 +128,9 @@ public class Units18465Test {
             ok(Modifier.isFinal(fld.getModifiers()), "field final " + f[1]);
         }
         // عيبا $15/$19 الأصليان: حقل معلن لا يُسند (لا final)
-        ok(!Modifier.isFinal(field(Nt49815Source.class, "val$okBtn")
+        ok(!Modifier.isFinal(field(Nt498$15.class, "val$okBtn")
                 .getModifiers()), "$15 dead val$okBtn non-final");
-        ok(!Modifier.isFinal(field(Nt49819Source.class, "val$n")
+        ok(!Modifier.isFinal(field(Nt498$19.class, "val$n")
                 .getModifiers()), "$19 dead val$n non-final");
         eq(get(new Nt498$15(), "val$okBtn"), null, "$15 val$okBtn null");
         eq(get(new Nt498$19(), "val$n"), null, "$19 val$n null");
@@ -139,14 +139,14 @@ public class Units18465Test {
         Nt498$Group g = new Nt498$Group();
         ok(g.all != null && g.all.isEmpty(), "Group.all empty list");
         eq(g.n, null, "Group.n null");
-        ok(Modifier.isPublic(field(Nt498GroupSource.class, "all")
+        ok(Modifier.isPublic(field(Nt498$Group.class, "all")
                 .getModifiers()), "Group.all public (access raise)");
 
         // CapScroll: capPx public وonMeasure protected
-        Field cap = field(Nt498CapScrollSource.class, "capPx");
+        Field cap = field(Nt498$CapScroll.class, "capPx");
         ok(Modifier.isPublic(cap.getModifiers()) && cap.getType() == int.class,
            "capPx public int");
-        ok(Modifier.isProtected(Nt498CapScrollSource.class
+        ok(Modifier.isProtected(Nt498$CapScroll.class
                 .getDeclaredMethod("onMeasure", int.class, int.class)
                 .getModifiers()), "onMeasure protected");
 

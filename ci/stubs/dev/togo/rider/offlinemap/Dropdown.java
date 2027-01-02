@@ -5,7 +5,7 @@ package dev.togo.rider.offlinemap;
  * TRAPEZOID/DIAMOND/NONE، وCardOutline غلاف smali يرث
  * DropdownSource.CardOutline. */
 public class Dropdown extends dev.togo.rider.source18419.DropdownSource {
-    public static final Companion Companion = new Companion();
+    public static final Dropdown$Companion Companion = new Dropdown$Companion();
     public Dropdown(android.content.Context context) { super(context); }
     public enum Pointer {
         TRAPEZOID, DIAMOND, NONE;
@@ -13,13 +13,6 @@ public class Dropdown extends dev.togo.rider.source18419.DropdownSource {
             kotlin.enums.EnumEntriesKt.enumEntries(values());
         public static kotlin.enums.EnumEntries getEntries() {
             return $ENTRIES;
-        }
-    }
-    public static class Companion
-            extends dev.togo.rider.source18419.DropdownCompanionSource {
-        private Companion() { super(); }
-        public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super();
         }
     }
     public static class CardOutline

@@ -48,25 +48,11 @@ public final class LocalTileArchive
             extends dev.togo.rider.source18419.LocalTileArchiveCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
-        public static final Opened access$openAsset(Companion companion,
-                android.content.res.AssetManager assets) throws java.io.IOException {
-            return (Opened) companion.openAsset(assets);
-        }
-    }
-    public static final class Opened
-            extends dev.togo.rider.source18419.LocalTileArchiveOpenedSource {
-        public Opened(java.nio.channels.FileChannel channel, long dataStart,
-                long archiveLength, java.io.Closeable holder) {
-            super(channel, dataStart, archiveLength, holder);
-        }
     }
     public static final class Entry
             extends dev.togo.rider.source18419.LocalTileArchiveEntrySource {
         public Entry(long id, long run, int length, long offset) {
             super(id, run, length, offset);
         }
-    }
-    public static final class Tile extends dev.togo.rider.source18419.LocalTileSource {
-        public Tile(long offset, byte[] data) { super(offset, data); }
     }
 }

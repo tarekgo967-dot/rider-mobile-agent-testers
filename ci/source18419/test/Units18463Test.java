@@ -50,18 +50,18 @@ public class Units18463Test {
 
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات والسوبركلاس
-        ok(NavOverlay.BannerView.class.getSuperclass()
-                == NavOverlayBannerViewSource.class, "banner wrapper");
-        ok(NavOverlay.PillView.class.getSuperclass()
-                == NavOverlayPillViewSource.class, "pill wrapper");
-        ok(NavOverlay.ControlView.class.getSuperclass()
-                == NavOverlayControlViewSource.class, "control wrapper");
-        ok(NavOverlay.MarkersView.class.getSuperclass()
-                == NavOverlayMarkersViewSource.class, "markers wrapper");
-        for (Class<?> c : new Class<?>[]{NavOverlayBannerViewSource.class,
-                NavOverlayPillViewSource.class,
-                NavOverlayControlViewSource.class,
-                NavOverlayMarkersViewSource.class}) {
+        ok(NavOverlay$BannerView.class.getSuperclass()
+                == NavOverlay$BannerView.class, "banner wrapper");
+        ok(NavOverlay$PillView.class.getSuperclass()
+                == NavOverlay$PillView.class, "pill wrapper");
+        ok(NavOverlay$ControlView.class.getSuperclass()
+                == NavOverlay$ControlView.class, "control wrapper");
+        ok(NavOverlay$MarkersView.class.getSuperclass()
+                == NavOverlay$MarkersView.class, "markers wrapper");
+        for (Class<?> c : new Class<?>[]{NavOverlay$BannerView.class,
+                NavOverlay$PillView.class,
+                NavOverlay$ControlView.class,
+                NavOverlay$MarkersView.class}) {
             ok(c.getSuperclass() == android.view.View.class,
                c.getSimpleName() + " superclass");
             ok(c.getDeclaredConstructor(NavOverlay.class,
@@ -74,7 +74,7 @@ public class Units18463Test {
         }
 
         // توقيعات BannerView كما في smali
-        Class<?> b = NavOverlayBannerViewSource.class;
+        Class<?> b = NavOverlay$BannerView.class;
         ok(b.getMethod("apply", NavState.class) != null, "banner apply");
         ok(b.getMethod("currentDistance").getReturnType() == String.class,
            "currentDistance");
@@ -110,7 +110,7 @@ public class Units18463Test {
            "banner instruction value");
 
         // توقيعات PillView + قيم ذهبية للمقاسات
-        Class<?> p = NavOverlayPillViewSource.class;
+        Class<?> p = NavOverlay$PillView.class;
         ok(p.getMethod("getIconStep").getReturnType()
                 == RouteStepView.class, "getIconStep");
         ok(p.getMethod("setIconStep", RouteStepView.class) != null,
@@ -150,7 +150,7 @@ public class Units18463Test {
            "endPad navy");
 
         // توقيعات ControlView + ControlKind
-        Class<?> c = NavOverlayControlViewSource.class;
+        Class<?> c = NavOverlay$ControlView.class;
         ok(c.getMethod("getKind").getReturnType() == ControlKind.class,
            "getKind");
         ok(c.getMethod("setKind", ControlKind.class) != null, "setKind");
@@ -204,7 +204,7 @@ public class Units18463Test {
            "speedValue -5");
 
         // توقيعات MarkersView + قيم ذهبية
-        Class<?> mk = NavOverlayMarkersViewSource.class;
+        Class<?> mk = NavOverlay$MarkersView.class;
         ok(mk.getMethod("apply", NavState.class) != null, "markers apply");
         ok(mk.getMethod("getProject").getReturnType() == Function2.class,
            "getProject");

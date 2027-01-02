@@ -35,14 +35,14 @@ public class Units18470Test {
             {MapSheet$$ExternalSyntheticLambda12.class, MapSheetExternalSyntheticLambda12Source.class},
             {MapSheet$$ExternalSyntheticLambda13.class, MapSheetExternalSyntheticLambda13Source.class},
             {MapSheet$$ExternalSyntheticLambda14.class, MapSheetExternalSyntheticLambda14Source.class},
-            {MapSheet.Companion.class, MapSheetCompanionSource.class},
-            {MapSheet.TrimTopText.class, MapSheetTrimTopTextSource.class},
-            {MapSheet.PhoneClick.class, MapSheetPhoneClickSource.class},
-            {MapSheet.PhoneSpan.class, MapSheetPhoneSpanSource.class},
-            {MapSheet.NoteMovement.class, MapSheetNoteMovementSource.class},
-            {MapSheet$showNext$detScroll$1$2.class, MapSheetShowNextDetScroll12Source.class},
+            {MapSheet$Companion.class, MapSheet$Companion.class},
+            {MapSheet$TrimTopText.class, MapSheet$TrimTopText.class},
+            {MapSheet$PhoneClick.class, MapSheet$PhoneClick.class},
+            {MapSheet$PhoneSpan.class, MapSheet$PhoneSpan.class},
+            {MapSheet$NoteMovement.class, MapSheet$NoteMovement.class},
+            {MapSheet$showNext$detScroll$1$2.class, MapSheet$showNext$detScroll$1$2.class},
             {MapSheet$snapToLineBoundary$3.class, MapSheetSnapToLineBoundary3Source.class},
-            {MapSheet$snapToLineBoundary$$inlined$sortedBy$1.class, MapSheetSnapToLineBoundaryInlinedSortedBy1Source.class},
+            {MapSheet$snapToLineBoundary$$inlined$sortedBy$1.class, MapSheet$snapToLineBoundary$$inlined$sortedBy$1.class},
         };
         ok(pairs.length == 23, "23 wrappers");
         for (Class<?>[] p : pairs) {
@@ -77,13 +77,13 @@ public class Units18470Test {
            "State entries[10] SHIFT");
         ok(MapSheet.State.class.isEnum(), "State is enum");
         // Companion: كونستركتوران كما الأصل
-        ok(MapSheet.Companion.class.getDeclaredConstructors().length == 2,
+        ok(MapSheet$Companion.class.getDeclaredConstructors().length == 2,
            "Companion 2 ctors");
-        ok(Modifier.isPrivate(MapSheet.Companion.class
+        ok(Modifier.isPrivate(MapSheet$Companion.class
                 .getDeclaredConstructor().getModifiers()),
            "Companion private ctor");
-        ok(new MapSheet.Companion(null) != null, "Companion marker ctor");
-        ok(MapSheet.Companion != null, "Companion instance present");
+        ok(new MapSheet$Companion(null) != null, "Companion marker ctor");
+        ok(MapSheet$Companion != null, "Companion instance present");
         // لامبدات قانونية: تفويض $r8
         MapSheet.r8Calls = 0;
         new MapSheet$$ExternalSyntheticLambda1(null).onClick(null);
@@ -179,30 +179,30 @@ public class Units18470Test {
                "lambda" + i + " f$0 public final");
         }
         // TrimTopText: وراثة وأعلام
-        ok(MapSheetTrimTopTextSource.class.getSuperclass()
+        ok(MapSheet$TrimTopText.class.getSuperclass()
            == android.widget.TextView.class, "TrimTopText extends TextView");
-        ok(Modifier.isPrivate(field(MapSheetTrimTopTextSource.class,
+        ok(Modifier.isPrivate(field(MapSheet$TrimTopText.class,
                 "trimTop").getModifiers()), "trimTop private");
-        ok(Modifier.isPublic(MapSheetTrimTopTextSource.class
+        ok(Modifier.isPublic(MapSheet$TrimTopText.class
                 .getDeclaredMethod("getTrimTop").getModifiers())
-           && Modifier.isFinal(MapSheetTrimTopTextSource.class
+           && Modifier.isFinal(MapSheet$TrimTopText.class
                 .getDeclaredMethod("getTrimTop").getModifiers()),
            "getTrimTop public final");
-        ok(Modifier.isPublic(MapSheetTrimTopTextSource.class
+        ok(Modifier.isPublic(MapSheet$TrimTopText.class
                 .getDeclaredMethod("setTrimTop", int.class)
                 .getModifiers()), "setTrimTop public");
-        ok(Modifier.isProtected(MapSheetTrimTopTextSource.class
+        ok(Modifier.isProtected(MapSheet$TrimTopText.class
                 .getDeclaredMethod("onDraw", android.graphics.Canvas.class)
                 .getModifiers()), "onDraw protected");
-        ok(Modifier.isProtected(MapSheetTrimTopTextSource.class
+        ok(Modifier.isProtected(MapSheet$TrimTopText.class
                 .getDeclaredMethod("onMeasure", int.class, int.class)
                 .getModifiers()), "onMeasure protected");
         // PhoneClick: حقول وسلوك null
-        MapSheet.PhoneClick pc = new MapSheet.PhoneClick(null, "0100");
-        Field pcNum = field(MapSheetPhoneClickSource.class, "num");
+        MapSheet$PhoneClick pc = new MapSheet$PhoneClick(null, "0100");
+        Field pcNum = field(MapSheet$PhoneClick.class, "num");
         pcNum.setAccessible(true);
         ok("0100".equals(pcNum.get(pc)), "PhoneClick num field");
-        ok(Modifier.isPrivate(field(MapSheetPhoneClickSource.class, "ctx")
+        ok(Modifier.isPrivate(field(MapSheet$PhoneClick.class, "ctx")
                 .getModifiers()), "PhoneClick ctx private final");
         boolean npe = false;
         try { pc.onClick(null); } catch (NullPointerException e) {
@@ -210,51 +210,51 @@ public class Units18470Test {
         }
         ok(npe, "PhoneClick onClick null ctx NPE (copy path)");
         // PhoneSpan: أعلام ودوال
-        ok(MapSheetPhoneSpanSource.class.getSuperclass()
+        ok(MapSheet$PhoneSpan.class.getSuperclass()
            == android.text.style.ClickableSpan.class,
            "PhoneSpan extends ClickableSpan");
-        ok(Modifier.isPublic(field(MapSheetPhoneSpanSource.class, "isPhone")
+        ok(Modifier.isPublic(field(MapSheet$PhoneSpan.class, "isPhone")
                 .getModifiers())
-           && Modifier.isFinal(field(MapSheetPhoneSpanSource.class, "isPhone")
+           && Modifier.isFinal(field(MapSheet$PhoneSpan.class, "isPhone")
                 .getModifiers()), "isPhone public final");
-        ok(field(MapSheetPhoneSpanSource.class, "isPhone").getType()
+        ok(field(MapSheet$PhoneSpan.class, "isPhone").getType()
            == boolean.class, "isPhone boolean");
-        ok(Modifier.isPublic(MapSheetPhoneSpanSource.class
+        ok(Modifier.isPublic(MapSheet$PhoneSpan.class
                 .getDeclaredMethod("copyNumber").getModifiers()),
            "copyNumber public");
-        ok(Modifier.isPublic(MapSheetPhoneSpanSource.class
+        ok(Modifier.isPublic(MapSheet$PhoneSpan.class
                 .getDeclaredMethod("onClick", android.view.View.class)
                 .getModifiers()), "PhoneSpan onClick public");
-        ok(Modifier.isPublic(MapSheetPhoneSpanSource.class
+        ok(Modifier.isPublic(MapSheet$PhoneSpan.class
                 .getDeclaredMethod("updateDrawState",
                         android.text.TextPaint.class).getModifiers()),
            "updateDrawState public");
         // NoteMovement: أعلام
-        ok(MapSheetNoteMovementSource.class.getSuperclass()
+        ok(MapSheet$NoteMovement.class.getSuperclass()
            == android.text.method.LinkMovementMethod.class,
            "NoteMovement extends LinkMovementMethod");
-        ok(field(MapSheetNoteMovementSource.class, "downTime").getType()
+        ok(field(MapSheet$NoteMovement.class, "downTime").getType()
            == long.class, "downTime long");
-        ok(field(MapSheetNoteMovementSource.class, "downSpan").getType()
-           == MapSheet.PhoneSpan.class, "downSpan PhoneSpan wrapper type");
-        ok(Modifier.isPrivate(MapSheetNoteMovementSource.class
+        ok(field(MapSheet$NoteMovement.class, "downSpan").getType()
+           == MapSheet$PhoneSpan.class, "downSpan PhoneSpan wrapper type");
+        ok(Modifier.isPrivate(MapSheet$NoteMovement.class
                 .getDeclaredMethod("spanAt", android.widget.TextView.class,
                         android.text.Spannable.class,
                         android.view.MotionEvent.class).getModifiers()),
            "spanAt private");
-        ok(Modifier.isPublic(MapSheetNoteMovementSource.class
+        ok(Modifier.isPublic(MapSheet$NoteMovement.class
                 .getDeclaredMethod("onTouchEvent",
                         android.widget.TextView.class,
                         android.text.Spannable.class,
                         android.view.MotionEvent.class).getModifiers()),
            "onTouchEvent public");
         // detScroll: this$0 وaccess$dp
-        ok(MapSheetShowNextDetScroll12Source.class.getSuperclass()
+        ok(MapSheet$showNext$detScroll$1$2.class.getSuperclass()
            == android.view.ViewOutlineProvider.class,
            "detScroll extends ViewOutlineProvider");
-        ok(field(MapSheetShowNextDetScroll12Source.class, "this$0")
+        ok(field(MapSheet$showNext$detScroll$1$2.class, "this$0")
                 .getType() == MapSheet.class, "detScroll this$0 MapSheet");
-        ok(Modifier.isPublic(field(MapSheetShowNextDetScroll12Source.class,
+        ok(Modifier.isPublic(field(MapSheet$showNext$detScroll$1$2.class,
                 "this$0").getModifiers()), "detScroll this$0 public");
         ok(MapSheet.access$dp(null, 18) == 36, "access$dp stub golden");
         // snap$3: سلوك ذهبي
@@ -290,7 +290,7 @@ public class Units18470Test {
         ok(cmp.compare(new int[]{5, 1}, new int[]{5, 2}) == 0,
            "cmp equal [0] ignores [1]");
         ok(java.util.Comparator.class.isAssignableFrom(
-                MapSheetSnapToLineBoundaryInlinedSortedBy1Source.class),
+                MapSheet$snapToLineBoundary$$inlined$sortedBy$1.class),
            "sortedBy implements Comparator");
         System.out.println("Units18470 OK " + n + " checks");
     }

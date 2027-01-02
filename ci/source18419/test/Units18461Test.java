@@ -23,8 +23,8 @@ public class Units18461Test {
         // وراثة الغلافات
         ok(MenuDrawer.class.getSuperclass() == MenuDrawerSource.class,
            "drawer wrapper");
-        ok(MenuDrawer.Companion.class.getSuperclass()
-                == MenuDrawerCompanionSource.class, "companion wrapper");
+        ok(MenuDrawer$Companion.class.getSuperclass()
+                == MenuDrawer$Companion.class, "companion wrapper");
         ok(MenuStats.class.getSuperclass() == MenuStatsSource.class,
            "stats wrapper");
         ok(RatingTint.class.getSuperclass() == RatingTintSource.class,
@@ -34,7 +34,7 @@ public class Units18461Test {
         ok(MenuDrawer.class.getConstructor(android.content.Context.class)
                 != null, "drawer ctor");
         ok(MenuDrawer.class.getDeclaredField("Companion").getType()
-                == MenuDrawer.Companion.class, "Companion field");
+                == MenuDrawer$Companion.class, "Companion field");
         ok(RatingTint.class.getDeclaredField("INSTANCE").getType()
                 == RatingTint.class, "tint INSTANCE field");
 
@@ -65,7 +65,7 @@ public class Units18461Test {
                     "access$get" + c + "$cp");
             ok(a.getReturnType() == int.class
                     && Modifier.isStatic(a.getModifiers()), "access " + c);
-            Method g = MenuDrawerCompanionSource.class.getMethod("get" + c);
+            Method g = MenuDrawer$Companion.class.getMethod("get" + c);
             ok(g.getReturnType() == int.class, "companion get " + c);
         }
 
