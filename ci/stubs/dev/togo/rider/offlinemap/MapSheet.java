@@ -75,4 +75,12 @@ public final class MapSheet
         r8Calls++; r8LastSheet = sheet; r8LastView = view;
     }
     public MapSheet(Context context) { super(context); }
+    // 18482 stub تجميع: $r8/access$ بتوقيعات smali
+    public static void access$r8$lambda$dFkY4w_Z2QEfpYNbF_7K0xnW9uk(dev.togo.rider.offlinemap.MapSheet a0, android.view.View a1) {  }
+    public static void access$r8$lambda$vlndvR_4GriLnVZj9__KeToKI9U(dev.togo.rider.offlinemap.MapSheet a0, android.view.View a1) {  }
+    public static void access$r8$lambda$itXfU_jXhiorid_S7wnmzvBfNKU(dev.togo.rider.offlinemap.MapSheet a0, android.view.View a1) {  }
+    public static void access$r8$lambda$3lE7_9r_pNU0_tuRUoDOZnlWEQc(dev.togo.rider.offlinemap.MapSheet a0, android.view.View a1) {  }
+    public static void access$r8$lambda$Xp_c4NvO7J5_lr1KdGItfuTlwHg(kotlin.jvm.functions.Function0 a0, android.view.View a1) {  }
+    public static void access$r8$lambda$MfJrrLDQVcGJEu9ruQfe_rZOhn0(dev.togo.rider.offlinemap.MapSheet a0, android.view.View a1) {  }
+    public static void access$r8$lambda$qM__fatRwubgy0qvmQnF_0tQoQA(dev.togo.rider.offlinemap.MapSheet a0, android.animation.ValueAnimator a1) {  }
 }

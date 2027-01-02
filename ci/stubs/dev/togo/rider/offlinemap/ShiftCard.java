@@ -17,7 +17,7 @@ public class ShiftCard extends ShiftCardSource {
         }
         public Badge(String text, int bg, int fg, int border, boolean pill,
                 int mask, DefaultConstructorMarker marker) {
-            super(text, bg, fg, border, (mask & 16) != 0 ? false : pill);
+            super(text, bg, fg, border, pill, mask, marker);
         }
     }
     public static class Orders extends ShiftCardOrdersSource {
@@ -31,12 +31,7 @@ public class ShiftCard extends ShiftCardSource {
         public Model(String title, int titleColor, String subtitle,
                 Badge badge, Orders orders, String footer, boolean centred,
                 int mask, DefaultConstructorMarker marker) {
-            super(title, (mask & 2) != 0 ? -15656921 : titleColor,
-                  (mask & 4) != 0 ? null : subtitle,
-                  (mask & 8) != 0 ? null : badge,
-                  (mask & 16) != 0 ? null : orders,
-                  (mask & 32) != 0 ? "يعمل المنبّه والتطبيق مفتوح فقط." : footer,
-                  (mask & 64) != 0 ? false : centred);
+            super(title, titleColor, subtitle, badge, orders, footer, centred, mask, marker);
         }
     }
 }

@@ -27,7 +27,7 @@ public class OrdersPage extends dev.togo.rider.source18419.OrdersPageSource {
                 String cashDeltaText, int mask,
                 kotlin.jvm.internal.DefaultConstructorMarker marker) {
             super(settlement, originalReference, originalCustomer, dateText,
-                amountText, cashDeltaText);
+                amountText, cashDeltaText, mask, marker);
         }
     }
     public static class AdminAssignment extends dev.togo.rider.source18419.AdminAssignmentSource {
@@ -49,7 +49,7 @@ public class OrdersPage extends dev.togo.rider.source18419.OrdersPageSource {
                      String pay, Adjustment adj, boolean wh, Long ver, String last,
                      int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
             super(id, name, ref, zone, addr, due, fee, done, kind, lat, lng,
-                zc, ls, nb, bld, apt, det, phone, dm, pay, adj, wh, ver, last);
+                zc, ls, nb, bld, apt, det, phone, dm, pay, adj, wh, ver, last, mask, marker);
         }
     }
 

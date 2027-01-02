@@ -4,7 +4,7 @@ package dev.togo.rider.offlinemap;
 public final class SessionRecovery
         extends dev.togo.rider.source18419.SessionRecoverySource {
     public static final SessionRecovery INSTANCE = new SessionRecovery();
-    private SessionRecovery() { super(); }
+    public SessionRecovery() { super(); }
     public enum Decision {
         RETRY, SIGN_IN;
         private static final kotlin.enums.EnumEntries $ENTRIES =

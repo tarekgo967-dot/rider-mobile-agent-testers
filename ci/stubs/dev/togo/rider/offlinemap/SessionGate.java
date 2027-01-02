@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class SessionGate
         extends dev.togo.rider.source18419.SessionGateSource {
     public static final SessionGate INSTANCE = new SessionGate();
-    private SessionGate() { super(); }
+    public SessionGate() { super(); }
 }

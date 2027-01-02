@@ -8,6 +8,10 @@ public final class ProfilePage
     public ProfilePage(android.content.Context context, ProfileStyle style) {
         super(context, style);
     }
+    public ProfilePage(android.content.Context context, ProfileStyle style,
+            int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        super(context, style, mask, marker);
+    }
     public static final int access$getAVATAR_BG$cp() {
         return dev.togo.rider.source18419.ProfileView.AVATAR_BG;
     }

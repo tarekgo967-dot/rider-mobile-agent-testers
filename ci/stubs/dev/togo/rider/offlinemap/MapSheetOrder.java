@@ -7,7 +7,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
  * بنفس الاسم الكامل في classes5 (18455). */
 public class MapSheetOrder extends MapSheetOrderSource {
     public static final MapSheetOrder INSTANCE = new MapSheetOrder();
-    private MapSheetOrder() { super(); }
+    public MapSheetOrder() { super(); }
     public enum Card {
         BREAK, NO_SHIFT_ASSIGNED, NONE, SHIFT, PREPARING, NO_LOCATION,
         ORDER_LOCK_GAP, RETURN_POINT, DONE, NO_NEXT_ORDER, NEXT_STOP;
@@ -35,7 +35,7 @@ public class MapSheetOrder extends MapSheetOrderSource {
                 DefaultConstructorMarker marker) {
             super(work, brk, shiftKnown, hasData, booting, loadError,
                 membershipLag, hasNextStop, left, done, navReturn,
-                routeLockGap, noLocationAll);
+                routeLockGap, noLocationAll, mask, marker);
         }
     }
 }

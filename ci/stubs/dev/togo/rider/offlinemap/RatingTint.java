@@ -4,5 +4,5 @@ package dev.togo.rider.offlinemap;
 public final class RatingTint
         extends dev.togo.rider.source18419.RatingTintSource {
     public static final RatingTint INSTANCE = new RatingTint();
-    private RatingTint() { super(); }
+    public RatingTint() { super(); }
 }

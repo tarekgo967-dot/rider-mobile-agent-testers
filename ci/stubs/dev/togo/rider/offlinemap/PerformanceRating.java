@@ -3,5 +3,5 @@ package dev.togo.rider.offlinemap;
 public final class PerformanceRating
         extends dev.togo.rider.source18419.PerformanceRatingSource {
     public static final PerformanceRating INSTANCE = new PerformanceRating();
-    private PerformanceRating() { super(); }
+    public PerformanceRating() { super(); }
 }

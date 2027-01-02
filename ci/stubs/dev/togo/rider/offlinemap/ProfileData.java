@@ -14,6 +14,6 @@ public class ProfileData extends ProfileDataSource {
             Integer monthSuccess, Integer rating, ShiftWindow shift,
             int mask, DefaultConstructorMarker marker) {
         super(name, phone, counts, buildNumber, mapBytes, totalSuccess,
-            monthSuccess, rating, shift);
+            monthSuccess, rating, shift, mask, marker);
     }
 }

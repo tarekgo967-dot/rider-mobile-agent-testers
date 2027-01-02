@@ -6,5 +6,5 @@ public class ShiftAlarm extends ShiftAlarmSource {
     public static final String ACTION_FIRE = "dev.togo.rider.offlinemap.SHIFT_ALARM";
     public static final String CHANNEL_ID = "shift2";
     public static final ShiftAlarm INSTANCE = new ShiftAlarm();
-    private ShiftAlarm() { super(); }
+    public ShiftAlarm() { super(); }
 }

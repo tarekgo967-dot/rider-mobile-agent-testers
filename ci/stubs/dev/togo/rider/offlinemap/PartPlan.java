@@ -7,7 +7,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
  * بترتيب clinit الأصلي KEEP ثم FETCH. */
 public class PartPlan extends PartPlanSource {
     public static final PartPlan INSTANCE = new PartPlan();
-    private PartPlan() { super(); }
+    public PartPlan() { super(); }
     public enum Action {
         KEEP, FETCH;
         private static final kotlin.enums.EnumEntries $ENTRIES =

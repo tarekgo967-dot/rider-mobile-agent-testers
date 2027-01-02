@@ -6,7 +6,7 @@ import dev.togo.rider.source18419.NotificationsPostResultSource;
 public final class Notifications
         extends dev.togo.rider.source18419.NotificationsSource {
     public static final Notifications INSTANCE = new Notifications();
-    private Notifications() { super(); }
+    public Notifications() { super(); }
     public static class PostResult extends NotificationsPostResultSource {
         public PostResult(boolean posted, String reason) { super(posted, reason); }
     }

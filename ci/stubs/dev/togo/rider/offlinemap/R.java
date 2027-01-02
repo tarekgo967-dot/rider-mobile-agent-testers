@@ -48,6 +48,8 @@ public final class R {
         public static int rider_update_button;
         public static int surface_background;
         public static int surface_content;
+        public static int rider_offline_map;
+        public static int rider_startup_splash;
     }
     public static final class raw {
         public static int update_press;
