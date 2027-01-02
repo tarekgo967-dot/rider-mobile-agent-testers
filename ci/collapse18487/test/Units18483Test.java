@@ -67,7 +67,7 @@ public class Units18483Test {
         ok(dev.togo.rider.offlinemap.DownloadGuard.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.DownloadGuard clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.Dropdown.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.Dropdown clinit18483Companion");
         ok(dev.togo.rider.offlinemap.GatewayClient.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.GatewayClient clinit18483Companion");
-        ok(dev.togo.rider.source18419.RemainingSmall18482Source.HarnessOrdersSmall.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.source18419.RemainingSmall18482Source.HarnessOrdersSmall clinit18483INSTANCE");
+        ok(dev.togo.rider.source18419.RemainingSmall18482Source.HarnessOrdersSmall.class.getDeclaredMethod("clinit18483INSTANCE") != null, "dev.togo.rider.source18419.RemainingSmall18482Source.HarnessOrdersSmall clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.HomeOverlay$setHeldReturns$1.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.HomeOverlay$setHeldReturns$1 clinit18483INSTANCE");
         ok(dev.togo.rider.offlinemap.HomeOverlay.class.getDeclaredField("Companion") != null, "dev.togo.rider.offlinemap.HomeOverlay clinit18483Companion");
         ok(dev.togo.rider.offlinemap.InstallSession.class.getDeclaredField("INSTANCE") != null, "dev.togo.rider.offlinemap.InstallSession clinit18483INSTANCE");

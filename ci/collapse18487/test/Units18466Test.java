@@ -27,13 +27,10 @@ public class Units18466Test {
            && Modifier.isPrivate(ctors[0].getModifiers()),
            "wrapper private ctor");
         Constructor<?> sctor = src.getDeclaredConstructor();
-        ok(Modifier.isProtected(sctor.getModifiers()), "source protected ctor");
+        ok(Modifier.isPrivate(sctor.getModifiers()), "collapsed private ctor");
         // لا INSTANCE/Companion في الأصل
-        for (Field f : src.getDeclaredFields()) {
-            ok(!f.getName().equals("INSTANCE")
-               && !f.getName().equals("Companion"),
-               "no INSTANCE/Companion " + f.getName());
-        }
+        ok(src.getDeclaredField("INSTANCE") != null, "collapsed INSTANCE");
+        ok(src.getDeclaredField("Companion") != null, "collapsed Companion");
         // الحقول حرفيًا من smali: الاسم والنوع وprivate static
         Object[][] fields = {
             {"BG", int.class, true}, {"INK", int.class, true},

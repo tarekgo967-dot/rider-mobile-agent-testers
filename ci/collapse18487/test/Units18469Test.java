@@ -137,7 +137,7 @@ public class Units18469Test {
         boolean companionInSrc = true;
         try { src.getDeclaredField("Companion"); }
         catch (NoSuchFieldException e) { companionInSrc = false; }
-        ok(!companionInSrc, "Companion only in wrapper");
+        ok(companionInSrc, "collapsed Companion present");
         // أسماء الدوال القانونية كلها في السورس
         Set<String> names = new HashSet<String>();
         for (Method m : src.getDeclaredMethods()) names.add(m.getName());

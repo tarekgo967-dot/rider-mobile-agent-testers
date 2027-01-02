@@ -148,8 +148,8 @@ public class Units18470Test {
         // f$0 نوعه MapSheet في الباقي
         for (int i : new int[]{0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14}) {
             Class<?> src = Class.forName(
-                    "dev.togo.rider.source18419."
-                    + "MapSheetExternalSyntheticLambda" + i + "Source");
+                    "dev.togo.rider.offlinemap."
+                    + "MapSheet$$ExternalSyntheticLambda" + i);
             ok(field(src, "f$0").getType() == MapSheet.class,
                "lambda" + i + " f$0 MapSheet");
             ok(Modifier.isPublic(field(src, "f$0").getModifiers())
