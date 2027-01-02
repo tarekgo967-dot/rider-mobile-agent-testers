@@ -39,4 +39,7 @@ public class ArraysKt {
         }
         return sb.toString();
     }
+
+    public static String joinToString$default(int[] a, CharSequence sep, CharSequence pre, CharSequence post, int limit, CharSequence trunc, kotlin.jvm.functions.Function1 tr, int mask, Object marker) { return ""; }
+
 }

@@ -273,13 +273,13 @@ public final class RemainingSmall18482Source {
             int top = 0;
             boolean found = false;
             if (container != null) {
-                int childCount = container.getChildCount();
+                int childCount = ((android.view.ViewGroup) container).getChildCount();
                 int index = 0;
                 while (true) {
                     if (index < childCount) {
                         break;
                     }
-                    View child = container.getChildAt(index);
+                    View child = ((android.view.ViewGroup) container).getChildAt(index);
                     index++;
                     if (child != null) {
                         continue;

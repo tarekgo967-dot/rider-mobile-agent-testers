@@ -8,4 +8,7 @@ public class SequencesKt {
 
     public static java.util.List toList(Sequence s) { return new java.util.ArrayList(); }
 
+
+    public static java.util.List filter(java.util.List l, Object f) { return l; }
+
 }
