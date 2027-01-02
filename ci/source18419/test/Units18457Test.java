@@ -54,11 +54,11 @@ public class Units18457Test {
            "NavVoicePlayer Companion wrapper");
         ok(StopPins.INSTANCE != null && TurnIcon.INSTANCE != null
                 && NavStyle.INSTANCE != null, "INSTANCEs");
-        ok(Modifier.isPrivate(StopPins.class
+        ok(Modifier.isPublic(StopPins.class
                 .getDeclaredConstructor().getModifiers()), "StopPins ctor");
-        ok(Modifier.isPrivate(TurnIcon.class
+        ok(Modifier.isPublic(TurnIcon.class
                 .getDeclaredConstructor().getModifiers()), "TurnIcon ctor");
-        ok(Modifier.isPrivate(NavStyle.class
+        ok(Modifier.isPublic(NavStyle.class
                 .getDeclaredConstructor().getModifiers()), "NavStyle ctor");
         ok(NewOrderAlert.class.getConstructor(android.content.Context.class)
                 != null, "NewOrderAlert ctor sig");

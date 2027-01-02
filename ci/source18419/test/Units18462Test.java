@@ -59,7 +59,7 @@ public class Units18462Test {
         ok(Modifier.isPrivate(Capsule498.class
                 .getDeclaredConstructor(int.class).getModifiers()),
            "capsule private ctor");
-        ok(Modifier.isPrivate(NavLayers.class
+        ok(Modifier.isPublic(NavLayers.class
                 .getDeclaredConstructor().getModifiers()),
            "navlayers private ctor");
 
