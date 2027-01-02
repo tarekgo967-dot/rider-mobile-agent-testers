@@ -11,7 +11,7 @@ public final class NavSession$Gesture101
         implements MapLibreMap.OnCameraMoveStartedListener {
     public final NavSession session;
 
-    public NavSession$Gesture101(NavSession session {
+    public NavSession$Gesture101(NavSession session) {
         this.session = session;
     }
 

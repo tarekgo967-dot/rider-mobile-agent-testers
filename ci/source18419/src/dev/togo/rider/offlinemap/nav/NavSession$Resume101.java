@@ -8,7 +8,7 @@ import dev.togo.rider.offlinemap.nav.NavSession;
 public final class NavSession$Resume101 implements Runnable {
     public final NavSession session;
 
-    public NavSession$Resume101(NavSession session {
+    public NavSession$Resume101(NavSession session) {
         this.session = session;
     }
 

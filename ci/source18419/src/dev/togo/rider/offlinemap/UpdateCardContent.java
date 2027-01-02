@@ -19,7 +19,7 @@ public final class UpdateCardContent {
     protected final boolean primary;
     protected final Float progress;
 
-    public UpdateCardContent(UpdateCardState state, String title, String detail, boolean detailIsError, String button, boolean primary, Float progress {
+    public UpdateCardContent(UpdateCardState state, String title, String detail, boolean detailIsError, String button, boolean primary, Float progress) {
         Intrinsics.checkNotNullParameter(state, "state");
         Intrinsics.checkNotNullParameter(title, "title");
         this.state = state;

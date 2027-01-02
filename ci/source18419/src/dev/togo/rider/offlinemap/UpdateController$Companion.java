@@ -7,7 +7,7 @@ import dev.togo.rider.offlinemap.UpdateController;
  * مترجم؛ الغلاف بنفس التوقيعات والكونستركتورين.
  */
 public final class UpdateController$Companion {
-    private UpdateController$Companion( {
+    private UpdateController$Companion() {
     }
 
     public final String getCHANNEL() {

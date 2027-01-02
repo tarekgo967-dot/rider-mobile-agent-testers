@@ -8,6 +8,6 @@ import dev.togo.rider.source18419.DropdownSource;
  * بـDefaultConstructorMarker).
  */
 public final class Dropdown$Companion {
-    private Dropdown$Companion( {
+    private Dropdown$Companion() {
     }
 }

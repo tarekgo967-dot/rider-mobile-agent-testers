@@ -63,7 +63,7 @@ public final class NavOverlay$BannerView extends View {
     private Typeface tf;
     protected final NavOverlay this$0;
 
-        public NavOverlay$BannerView(NavOverlay navOverlay, Context context {
+        public NavOverlay$BannerView(NavOverlay navOverlay, Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.this$0 = navOverlay;

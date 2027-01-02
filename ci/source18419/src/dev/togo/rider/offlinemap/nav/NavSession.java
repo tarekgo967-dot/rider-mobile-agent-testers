@@ -777,7 +777,7 @@ public final class NavSession {
         showProgress(str);
     }
 
-    public NavSession(MapLibreMap map, NavOverlay overlay, NavVoicePlayer voice {
+    public NavSession(MapLibreMap map, NavOverlay overlay, NavVoicePlayer voice) {
         Intrinsics.checkNotNullParameter(map, "map");
         Intrinsics.checkNotNullParameter(overlay, "overlay");
         this.map = map;
@@ -805,7 +805,7 @@ public final class NavSession {
         this.LITE_LABELS = new Regex("poi|housenumber|transit|airport|aeroway|mountain|park|water_name|waterway", RegexOption.IGNORE_CASE);
     }
 
-    public NavSession(MapLibreMap mapLibreMap, NavOverlay navOverlay, NavVoicePlayer navVoicePlayer, int i, DefaultConstructorMarker defaultConstructorMarker {
+    public NavSession(MapLibreMap mapLibreMap, NavOverlay navOverlay, NavVoicePlayer navVoicePlayer, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(mapLibreMap, navOverlay, (i & 4) != 0 ? null : navVoicePlayer);
     }
 

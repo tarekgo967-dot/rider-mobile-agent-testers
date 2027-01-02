@@ -11,7 +11,7 @@ import kotlin.jvm.internal.Intrinsics;
 public final class NavRunner$Failure$NoRoute extends NavRunner.Failure {
     private final String detail;
 
-    public NavRunner$Failure$NoRoute(String detail {
+    public NavRunner$Failure$NoRoute(String detail) {
         super("no-route", "مفيش مسار للعنوان ده", null);
         Intrinsics.checkNotNullParameter(detail, "detail");
         this.detail = detail;

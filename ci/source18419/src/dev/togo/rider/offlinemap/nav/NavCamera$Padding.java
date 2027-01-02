@@ -15,7 +15,7 @@ public final class NavCamera$Padding {
     protected final int left;
     protected final int right;
 
-    public NavCamera$Padding(int top, int bottom, int left, int right {
+    public NavCamera$Padding(int top, int bottom, int left, int right) {
         this.top = top;
         this.bottom = bottom;
         this.left = left;

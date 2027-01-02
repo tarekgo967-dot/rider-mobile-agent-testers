@@ -12,7 +12,7 @@ import dev.togo.rider.source18419.MenuDrawerSource;
  * غلاف MenuDrawer. لا تغيير شكل أو أداء في قائمة التنقل.
  */
 public final class MenuDrawer$Companion {
-    private MenuDrawer$Companion( {
+    private MenuDrawer$Companion() {
     }
 
     public final int getSCRIM() {

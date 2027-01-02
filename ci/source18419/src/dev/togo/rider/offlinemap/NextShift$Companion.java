@@ -14,7 +14,7 @@ import kotlin.jvm.internal.Intrinsics;
  * access$getZone$cp بنفس التوقيعين الأصليين.
  */
 public final class NextShift$Companion {
-    private NextShift$Companion( {
+    private NextShift$Companion() {
     }
 
     private final String unit(int n, String one, String two, String few,

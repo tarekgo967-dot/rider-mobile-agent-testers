@@ -18,7 +18,7 @@ public final class NavDestination {
     protected final String sid;
     protected final String name;
 
-    public NavDestination(double lat, double lng, List stations, String source, String sid, String name {
+    public NavDestination(double lat, double lng, List stations, String source, String sid, String name) {
         Intrinsics.checkNotNullParameter(stations, "stations");
         Intrinsics.checkNotNullParameter(source, "source");
         this.lat = lat;

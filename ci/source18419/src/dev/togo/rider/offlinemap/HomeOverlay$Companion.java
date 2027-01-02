@@ -5,7 +5,7 @@ package dev.togo.rider.offlinemap;
  * في الرئيسي)؛ الغلاف بنفس الاسم public final بكونستركتور
  * private وsynthetic marker كما الأصل يرث هذا السورس. */
 public final class HomeOverlay$Companion {
-    private HomeOverlay$Companion( {
+    private HomeOverlay$Companion() {
     }
 
     public HomeOverlay$Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

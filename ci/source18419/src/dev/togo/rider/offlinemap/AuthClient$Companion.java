@@ -11,7 +11,7 @@ import kotlin.text.StringsKt;
  * العربية وتحويل الأرقام العربية وتطبيع الهاتف ولواحق الإيميل.
  */
 public final class AuthClient$Companion {
-    private AuthClient$Companion( {
+    private AuthClient$Companion() {
     }
 
     public final String arabic(String code, int http) {

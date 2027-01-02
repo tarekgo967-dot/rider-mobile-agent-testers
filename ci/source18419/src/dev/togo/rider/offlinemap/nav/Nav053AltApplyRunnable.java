@@ -14,7 +14,7 @@ public final class Nav053AltApplyRunnable implements Runnable {
     private final List list;
     private final NavSession session;
 
-    public Nav053AltApplyRunnable(NavSession session, List list {
+    public Nav053AltApplyRunnable(NavSession session, List list) {
         this.session = session;
         this.list = list;
     }

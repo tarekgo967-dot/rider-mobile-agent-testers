@@ -21,7 +21,7 @@ public final class UpdateRelease {
     protected final List parts;
     protected final List patches;
 
-    public UpdateRelease(int versionCode, String version, String apkUrl, String sha256, long size, String partsBase, List parts, List patches {
+    public UpdateRelease(int versionCode, String version, String apkUrl, String sha256, long size, String partsBase, List parts, List patches) {
         Intrinsics.checkNotNullParameter(version, "version");
         Intrinsics.checkNotNullParameter(apkUrl, "apkUrl");
         Intrinsics.checkNotNullParameter(sha256, "sha256");

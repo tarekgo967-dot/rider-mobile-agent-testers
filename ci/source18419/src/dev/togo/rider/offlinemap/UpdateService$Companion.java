@@ -16,7 +16,7 @@ import kotlin.jvm.internal.Intrinsics;
  * (UpdateControllerSource) بتوقيع حرفي.
  */
 public final class UpdateService$Companion {
-    private UpdateService$Companion( {
+    private UpdateService$Companion() {
     }
 
     public final void begin(Context context) {

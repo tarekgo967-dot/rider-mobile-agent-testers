@@ -7,7 +7,7 @@ package dev.togo.rider.offlinemap;
  * بالكونستركتور الخاص والـsynthetic بنفس التوقيعات.
  */
 public final class NewOrderAlert$Companion {
-    private NewOrderAlert$Companion( {
+    private NewOrderAlert$Companion() {
     }
 
     public NewOrderAlert$Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

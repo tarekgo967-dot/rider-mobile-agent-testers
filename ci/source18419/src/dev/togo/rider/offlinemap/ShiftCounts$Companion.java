@@ -19,7 +19,7 @@ import kotlin.jvm.internal.Intrinsics;
  * ShiftCounts زي ما هما من 18440.
  */
 public final class ShiftCounts$Companion {
-    private ShiftCounts$Companion( {
+    private ShiftCounts$Companion() {
     }
 
     public final ShiftCounts of(List<OrderRow> rows) {

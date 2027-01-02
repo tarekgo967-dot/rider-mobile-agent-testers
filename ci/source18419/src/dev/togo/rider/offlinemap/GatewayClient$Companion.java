@@ -5,7 +5,7 @@ package dev.togo.rider.offlinemap;
  * مترجم؛ الغلاف بنفس التوقيعات والكونستركتورين.
  */
 public final class GatewayClient$Companion {
-    private GatewayClient$Companion( {
+    private GatewayClient$Companion() {
     }
 
     public GatewayClient$Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

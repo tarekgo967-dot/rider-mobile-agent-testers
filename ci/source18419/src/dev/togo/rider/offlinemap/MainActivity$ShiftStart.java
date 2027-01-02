@@ -16,7 +16,7 @@ public final class MainActivity$ShiftStart {
     protected final String error;
     protected final String message;
 
-    public MainActivity$ShiftStart(boolean ok, boolean reconciled, String error, String message {
+    public MainActivity$ShiftStart(boolean ok, boolean reconciled, String error, String message) {
         this.ok = ok;
         this.reconciled = reconciled;
         this.error = error;

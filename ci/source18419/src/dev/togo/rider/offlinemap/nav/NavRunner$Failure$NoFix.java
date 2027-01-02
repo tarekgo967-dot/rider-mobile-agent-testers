@@ -7,7 +7,7 @@ import dev.togo.rider.offlinemap.nav.NavRunner;
  * حرفيان). الغلاف بنفس الاسم والكونستركتور العام.
  */
 public final class NavRunner$Failure$NoFix extends NavRunner.Failure {
-    public NavRunner$Failure$NoFix( {
+    public NavRunner$Failure$NoFix() {
         super("no-fix", "بانتظار إشارة GPS", null);
     }
 }

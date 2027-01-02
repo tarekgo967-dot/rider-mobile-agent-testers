@@ -15,7 +15,7 @@ public final class StopPins$Stop {
     protected final double lng;
     protected final String zoneHex;
 
-    public StopPins$Stop(String id, double lat, double lng, String zoneHex {
+    public StopPins$Stop(String id, double lat, double lng, String zoneHex) {
         Intrinsics.checkNotNullParameter(id, "id");
         this.id = id;
         this.lat = lat;

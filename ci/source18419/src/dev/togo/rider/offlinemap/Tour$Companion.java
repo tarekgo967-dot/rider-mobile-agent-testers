@@ -10,7 +10,7 @@ import java.util.List;
  * بالكونستركتورين (الخاص والـsynthetic بعلامة DefaultConstructorMarker).
  */
 public final class Tour$Companion {
-    private Tour$Companion( {
+    private Tour$Companion() {
     }
 
     public final List<Tour$Step> getSTEPS() {

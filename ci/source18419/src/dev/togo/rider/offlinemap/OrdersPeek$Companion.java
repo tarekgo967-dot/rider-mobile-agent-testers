@@ -5,7 +5,7 @@ package dev.togo.rider.offlinemap;
  * مترجم؛ الغلاف بنفس التوقيعات والكونستركتورين.
  */
 public final class OrdersPeek$Companion {
-    private OrdersPeek$Companion( {
+    private OrdersPeek$Companion() {
     }
 
     public OrdersPeek$Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

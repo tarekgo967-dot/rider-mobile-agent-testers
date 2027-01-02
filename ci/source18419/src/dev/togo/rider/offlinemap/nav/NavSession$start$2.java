@@ -15,7 +15,7 @@ public final class NavSession$start$2 extends Lambda
         implements Function2 {
     public final NavSession this$0;
 
-    public NavSession$start$2(NavSession navSession {
+    public NavSession$start$2(NavSession navSession) {
         super(2);
         this.this$0 = navSession;
     }

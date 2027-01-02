@@ -7,7 +7,7 @@ import dev.togo.rider.offlinemap.nav.NavRunner;
  * والرسالة حرفيان). الغلاف بنفس الاسم والكونستركتور العام.
  */
 public final class NavRunner$Failure$NoDestination extends NavRunner.Failure {
-    public NavRunner$Failure$NoDestination( {
+    public NavRunner$Failure$NoDestination() {
         super("no-destination", "مفيش محطة للتوجيه", null);
     }
 }

@@ -7,6 +7,6 @@ package dev.togo.rider.offlinemap;
  * بـDefaultConstructorMarker ويرث هذا السورس.
  */
 public final class SupportSheet$Companion {
-    private SupportSheet$Companion( {
+    private SupportSheet$Companion() {
     }
 }

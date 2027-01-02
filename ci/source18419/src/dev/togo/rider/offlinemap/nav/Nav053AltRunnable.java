@@ -19,7 +19,7 @@ import dev.togo.rider.offlinemap.routing.OsrmEngine;
 public final class Nav053AltRunnable implements Runnable {
     private final NavSession session;
 
-    public Nav053AltRunnable(NavSession session {
+    public Nav053AltRunnable(NavSession session) {
         this.session = session;
     }
 

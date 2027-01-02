@@ -8,7 +8,7 @@ import dev.togo.rider.offlinemap.WayNameIndex;
  * access$getZOOMS$cp بنفس الاسم كما في الأصل.
  */
 public final class WayNameIndex$Companion {
-    private WayNameIndex$Companion( {
+    private WayNameIndex$Companion() {
     }
 
     public final int[] getZOOMS() {

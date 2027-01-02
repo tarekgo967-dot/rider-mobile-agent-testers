@@ -18,7 +18,7 @@ public final class TurnIcon$Shape {
     protected final kotlin.Triple circle;
     protected final List pin;
 
-    public TurnIcon$Shape(dev.togo.rider.offlinemap.nav.TurnIcon.Kind kind, List leg, List arm, List head, kotlin.Triple circle, List pin {
+    public TurnIcon$Shape(dev.togo.rider.offlinemap.nav.TurnIcon.Kind kind, List leg, List arm, List head, kotlin.Triple circle, List pin) {
         Intrinsics.checkNotNullParameter(kind, "kind");
         Intrinsics.checkNotNullParameter(leg, "leg");
         this.kind = kind;

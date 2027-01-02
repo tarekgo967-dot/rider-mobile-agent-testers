@@ -9,6 +9,6 @@ package dev.togo.rider.offlinemap;
  * غلاف MapMarkers. لا تغيير شكل أو أداء في الخريطة.
  */
 public final class MapMarkers$Companion {
-    private MapMarkers$Companion( {
+    private MapMarkers$Companion() {
     }
 }

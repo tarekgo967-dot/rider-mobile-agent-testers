@@ -9,7 +9,7 @@ import dev.togo.rider.offlinemap.nav.NavSession;
 public final class NavSession$Frame101 implements Choreographer.FrameCallback {
     public final NavSession session;
 
-    public NavSession$Frame101(NavSession session {
+    public NavSession$Frame101(NavSession session) {
         this.session = session;
     }
 

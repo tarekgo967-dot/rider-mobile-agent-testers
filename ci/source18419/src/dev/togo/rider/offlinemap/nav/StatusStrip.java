@@ -30,7 +30,7 @@ public final class StatusStrip extends View {
     private Typeface tf;
     private boolean weakFix;
 
-    public StatusStrip(Context context {
+    public StatusStrip(Context context) {
         super(context);
         Intrinsics.checkNotNullParameter(context, "context");
         this.weakFix = true;

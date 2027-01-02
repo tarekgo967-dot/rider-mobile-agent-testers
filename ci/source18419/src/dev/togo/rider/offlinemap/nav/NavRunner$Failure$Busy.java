@@ -7,7 +7,7 @@ import dev.togo.rider.offlinemap.nav.NavRunner;
  * حرفيان). الغلاف بنفس الاسم والكونستركتور العام.
  */
 public final class NavRunner$Failure$Busy extends NavRunner.Failure {
-    public NavRunner$Failure$Busy( {
+    public NavRunner$Failure$Busy() {
         super("busy", "فيه توجيه شغال بالفعل", null);
     }
 }

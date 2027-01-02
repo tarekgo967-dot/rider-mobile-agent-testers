@@ -8,7 +8,7 @@ import dev.togo.rider.offlinemap.LoginPage;
  * مترجم؛ الغلاف بنفس التوقيعات والكونستركتورين.
  */
 public final class LoginPage$Companion {
-    private LoginPage$Companion( {
+    private LoginPage$Companion() {
     }
 
     public final int getAUTH_BG() {
