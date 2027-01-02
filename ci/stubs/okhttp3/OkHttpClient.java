@@ -1,6 +1,6 @@
 package okhttp3;
 /** Stub تجميع فقط. */
-public class OkHttpClient {
+public class OkHttpClient implements Call.Factory {
     public Call newCall(Request r) { return null; }
     public static class Builder {
         public Builder connectTimeout(long t, java.util.concurrent.TimeUnit u) { return this; }

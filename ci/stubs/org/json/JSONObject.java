@@ -19,26 +19,26 @@ public class JSONObject {
         map.putAll(((JSONObject) parsed).map);
     }
     public JSONObject(Map copyFrom) { if (copyFrom != null) map.putAll(copyFrom); }
-    public JSONObject put(String name, boolean value) throws JSONException {
+    public JSONObject put(String name, boolean value) {
         map.put(name, Boolean.valueOf(value)); return this;
     }
-    public JSONObject put(String name, double value) throws JSONException {
+    public JSONObject put(String name, double value) {
         map.put(name, Double.valueOf(value)); return this;
     }
-    public JSONObject put(String name, int value) throws JSONException {
+    public JSONObject put(String name, int value) {
         map.put(name, Integer.valueOf(value)); return this;
     }
-    public JSONObject put(String name, long value) throws JSONException {
+    public JSONObject put(String name, long value) {
         map.put(name, Long.valueOf(value)); return this;
     }
-    public JSONObject put(String name, Object value) throws JSONException {
+    public JSONObject put(String name, Object value) {
         if (value == null) map.remove(name); else map.put(name, value);
         return this;
     }
-    public JSONObject put(String name, Collection value) throws JSONException {
+    public JSONObject put(String name, Collection value) {
         map.put(name, value == null ? null : new JSONArray(value)); return this;
     }
-    public JSONObject put(String name, Map value) throws JSONException {
+    public JSONObject put(String name, Map value) {
         map.put(name, value == null ? null : new JSONObject(value)); return this;
     }
     public JSONObject putOpt(String name, Object value) throws JSONException {
