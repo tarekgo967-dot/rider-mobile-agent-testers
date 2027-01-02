@@ -650,7 +650,7 @@ public class NavOverlaySource extends FrameLayout {
         canvas.drawPath(path2, paint);
     }
 
-    public final float smoothRotation(float target) {
+    private final float smoothRotation(float target) {
         if (Float.isNaN(this.shownRotation)) {
             this.shownRotation = target;
             return target;
