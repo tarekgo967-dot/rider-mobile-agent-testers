@@ -239,7 +239,7 @@ public class SupportPageSource extends FrameLayout {
         this.column.addView(header());
         this.column.addView(hero());
         Support102.entry(getContext(), this.column);
-        Iterator<T> it = this.orders.iterator();
+        Iterator it = this.orders.iterator();
         while (true) {
             if (!it.hasNext()) {
                 obj = null;
@@ -461,7 +461,7 @@ public class SupportPageSource extends FrameLayout {
         ArrayList<OrdersPage.Order> arrayList = new ArrayList();
         for (Object obj : list) {
             if (!((OrdersPage.Order) obj).getDone()) {
-                arrayList.add(obj);
+                arrayList.add((OrdersPage.Order) obj);
             }
         }
         for (final OrdersPage.Order order : arrayList) {
