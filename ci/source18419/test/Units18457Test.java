@@ -1,3 +1,32 @@
+import dev.togo.rider.offlinemap.Nav053;
+import dev.togo.rider.offlinemap.NewOrderAlert;
+import dev.togo.rider.offlinemap.NtLineSpan;
+import dev.togo.rider.offlinemap.nav.Nav053AltApplyRunnable;
+import dev.togo.rider.offlinemap.nav.Nav053AltRunnable;
+import dev.togo.rider.offlinemap.nav.NavLayers;
+import dev.togo.rider.offlinemap.nav.NavSession;
+import dev.togo.rider.offlinemap.nav.NavState;
+import dev.togo.rider.offlinemap.nav.NavStyle;
+import dev.togo.rider.offlinemap.nav.RouteStepView;
+import dev.togo.rider.offlinemap.nav.StopPins;
+import dev.togo.rider.offlinemap.nav.TurnIcon;
+import dev.togo.rider.offlinemap.routing.BrouterRoute;
+import dev.togo.rider.offlinemap.routing.Maneuver;
+import dev.togo.rider.offlinemap.routing.ManeuverType;
+import dev.togo.rider.offlinemap.routing.RouteStep;
+import dev.togo.rider.offlinemap.routing.StepSource;
+import dev.togo.rider.offlinemap.routing.TurnSide;
+import dev.togo.rider.source18419.Nav053AltApplyRunnableSource;
+import dev.togo.rider.source18419.Nav053AltRunnableSource;
+import dev.togo.rider.source18419.NavStateCompanionSource;
+import dev.togo.rider.source18419.NavStyleSource;
+import dev.togo.rider.source18419.NavVoicePlayerCompanionSource;
+import dev.togo.rider.source18419.NewOrderAlertCompanionSource;
+import dev.togo.rider.source18419.NewOrderAlertSource;
+import dev.togo.rider.source18419.NtLineSpanSource;
+import dev.togo.rider.source18419.RouteStepViewCompanionSource;
+import dev.togo.rider.source18419.StopPinsSource;
+import dev.togo.rider.source18419.TurnIconSource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.offlinemap.nav.*;
 import dev.togo.rider.offlinemap.routing.*;
@@ -32,11 +61,11 @@ public class Units18457Test {
            "NewOrderAlert wrapper");
         ok(NavStyle.class.getSuperclass() == NavStyleSource.class,
            "NavStyle wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.nav.NavState$Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.nav.NavState.Companion")
                 .getSuperclass() == NavStateCompanionSource.class,
            "NavState Companion wrapper");
         ok(Class.forName(
-                "dev.togo.rider.offlinemap.nav.RouteStepView$Companion")
+                "dev.togo.rider.offlinemap.nav.RouteStepView.Companion")
                 .getSuperclass() == RouteStepViewCompanionSource.class,
            "RouteStepView Companion wrapper");
         ok(NtLineSpan.class.getSuperclass() == NtLineSpanSource.class,
@@ -45,11 +74,11 @@ public class Units18457Test {
                 == Nav053AltRunnableSource.class, "AltRunnable wrapper");
         ok(Nav053AltApplyRunnable.class.getSuperclass()
                 == Nav053AltApplyRunnableSource.class, "AltApply wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.NewOrderAlert$Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.NewOrderAlert.Companion")
                 .getSuperclass() == NewOrderAlertCompanionSource.class,
            "NewOrderAlert Companion wrapper");
         ok(Class.forName(
-                "dev.togo.rider.offlinemap.nav.voice.NavVoicePlayer$Companion")
+                "dev.togo.rider.offlinemap.nav.voice.NavVoicePlayer.Companion")
                 .getSuperclass() == NavVoicePlayerCompanionSource.class,
            "NavVoicePlayer Companion wrapper");
         ok(StopPins.INSTANCE != null && TurnIcon.INSTANCE != null

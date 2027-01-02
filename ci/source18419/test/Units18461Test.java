@@ -1,3 +1,14 @@
+import dev.togo.rider.offlinemap.CompletedGlyph;
+import dev.togo.rider.offlinemap.MenuDrawer;
+import dev.togo.rider.offlinemap.MenuHeader;
+import dev.togo.rider.offlinemap.MenuPage;
+import dev.togo.rider.offlinemap.MenuStats;
+import dev.togo.rider.offlinemap.RatingTint;
+import dev.togo.rider.offlinemap.SeparatorStyle;
+import dev.togo.rider.source18419.MenuDrawerCompanionSource;
+import dev.togo.rider.source18419.MenuDrawerSource;
+import dev.togo.rider.source18419.MenuStatsSource;
+import dev.togo.rider.source18419.RatingTintSource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.Field;

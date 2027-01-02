@@ -11,7 +11,7 @@ public final class WayNameIndex extends dev.togo.rider.source18419.WayNameIndexS
     private static final int[] ZOOMS = {16, 15, 14};
     public WayNameIndex(LocalTileArchive archive) { super(archive); }
     public static final int[] access$getZOOMS$cp() { return ZOOMS; }
-    static final class Companion extends dev.togo.rider.source18419.WayNameIndexCompanionSource {
+    public static final class Companion extends dev.togo.rider.source18419.WayNameIndexCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
     }

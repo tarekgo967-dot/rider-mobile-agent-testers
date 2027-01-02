@@ -1,3 +1,17 @@
+import dev.togo.rider.offlinemap.MainActivity;
+import dev.togo.rider.offlinemap.NotificationCenter;
+import dev.togo.rider.offlinemap.NotificationPanel;
+import dev.togo.rider.offlinemap.Nt498;
+import dev.togo.rider.offlinemap.Nt498$Cb;
+import dev.togo.rider.offlinemap.Nt498$Group;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.*;

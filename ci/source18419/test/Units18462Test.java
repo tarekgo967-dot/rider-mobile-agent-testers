@@ -1,3 +1,10 @@
+import dev.togo.rider.offlinemap.Capsule498;
+import dev.togo.rider.offlinemap.MapMarkers;
+import dev.togo.rider.offlinemap.OrdersPage;
+import dev.togo.rider.source18419.Capsule498Source;
+import dev.togo.rider.source18419.MapMarkersCompanionSource;
+import dev.togo.rider.source18419.MapMarkersSource;
+import dev.togo.rider.source18419.NavLayersSource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.offlinemap.nav.NavLayers;
 import dev.togo.rider.offlinemap.nav.StopPins;

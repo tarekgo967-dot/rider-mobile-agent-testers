@@ -1,3 +1,14 @@
+import dev.togo.rider.offlinemap.UpdateCardState;
+import dev.togo.rider.offlinemap.UpdateCardView;
+import dev.togo.rider.offlinemap.UpdateCardView.CanvasView;
+import dev.togo.rider.offlinemap.UpdateController;
+import dev.togo.rider.offlinemap.UpdateJob;
+import dev.togo.rider.offlinemap.UpdatePatch;
+import dev.togo.rider.offlinemap.UpdateRelease;
+import dev.togo.rider.source18419.UpdateCardCanvasSource;
+import dev.togo.rider.source18419.UpdateCardViewSource;
+import dev.togo.rider.source18419.UpdateControllerSource;
+import dev.togo.rider.source18419.UpdateJobSource;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Paint;
@@ -223,7 +234,7 @@ public class Units18443Test {
         System.out.println("SECTION // Tokens");
         // Tokens حرفيًا
         Class<?> tokens = Class.forName(
-            "dev.togo.rider.source18419.UpdateCardCanvasSource$Tokens");
+            "dev.togo.rider.source18419.UpdateCardCanvasSource.Tokens");
         eq(Float.valueOf(tokenFloat(tokens, "CARD_WIDTH_RATIO")),
             Float.valueOf(0.623f), "Tokens ratio");
         eq(Float.valueOf(tokenFloat(tokens, "CARD_MAX_WIDTH")),

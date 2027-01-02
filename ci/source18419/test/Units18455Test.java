@@ -1,3 +1,56 @@
+import dev.togo.rider.offlinemap.ArchiveText;
+import dev.togo.rider.offlinemap.AuthClientKt;
+import dev.togo.rider.offlinemap.Boot102;
+import dev.togo.rider.offlinemap.BreakStartRunnable;
+import dev.togo.rider.offlinemap.CardLong;
+import dev.togo.rider.offlinemap.Delete102;
+import dev.togo.rider.offlinemap.Fetch92;
+import dev.togo.rider.offlinemap.First102;
+import dev.togo.rider.offlinemap.Home104;
+import dev.togo.rider.offlinemap.MapSheetOrder;
+import dev.togo.rider.offlinemap.Offline102;
+import dev.togo.rider.offlinemap.OrderStops;
+import dev.togo.rider.offlinemap.OrdersPage;
+import dev.togo.rider.offlinemap.OsrmTable;
+import dev.togo.rider.offlinemap.PartPlan;
+import dev.togo.rider.offlinemap.PerformanceRating;
+import dev.togo.rider.offlinemap.PeriodList;
+import dev.togo.rider.offlinemap.ProfileStyle;
+import dev.togo.rider.offlinemap.RouteLegs;
+import dev.togo.rider.offlinemap.RowTap;
+import dev.togo.rider.offlinemap.Stations106;
+import dev.togo.rider.offlinemap.Ui102;
+import dev.togo.rider.offlinemap.UpdateController;
+import dev.togo.rider.offlinemap.UpdateLog;
+import dev.togo.rider.offlinemap.WalletHistoryMap;
+import dev.togo.rider.source18419.ArchiveTextSource;
+import dev.togo.rider.source18419.AuthClientKtSource;
+import dev.togo.rider.source18419.Boot102Source;
+import dev.togo.rider.source18419.BreakStartRunnableSource;
+import dev.togo.rider.source18419.CardLongSource;
+import dev.togo.rider.source18419.DataApiClientCompanionSource;
+import dev.togo.rider.source18419.Delete102Source;
+import dev.togo.rider.source18419.Fetch92Source;
+import dev.togo.rider.source18419.First102Source;
+import dev.togo.rider.source18419.GatewayClientCompanionSource;
+import dev.togo.rider.source18419.HeadingArrowSource;
+import dev.togo.rider.source18419.Home104Source;
+import dev.togo.rider.source18419.LoginPageCompanionSource;
+import dev.togo.rider.source18419.ManeuverTypeNamesSource;
+import dev.togo.rider.source18419.Offline102Source;
+import dev.togo.rider.source18419.OrderStopsSource;
+import dev.togo.rider.source18419.OrdersPeekCompanionSource;
+import dev.togo.rider.source18419.OsrmTableSource;
+import dev.togo.rider.source18419.PerformanceRatingSource;
+import dev.togo.rider.source18419.PeriodListSource;
+import dev.togo.rider.source18419.ProfilePageCompanionSource;
+import dev.togo.rider.source18419.RowTapSource;
+import dev.togo.rider.source18419.SmallUnitsView;
+import dev.togo.rider.source18419.Stations106Source;
+import dev.togo.rider.source18419.Ui102Source;
+import dev.togo.rider.source18419.UpdateControllerCompanionSource;
+import dev.togo.rider.source18419.UpdateLogSource;
+import dev.togo.rider.source18419.WalletHistoryMapSource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.offlinemap.nav.HeadingArrow;
 import dev.togo.rider.offlinemap.nav.ManeuverTypeNames;
@@ -43,12 +96,12 @@ public class Units18455Test {
         ok(Home104.class.getSuperclass() == Home104Source.class, "Home104 wrapper");
         ok(CardLong.class.getSuperclass() == CardLongSource.class, "CardLong wrapper");
         ok(RowTap.class.getSuperclass() == RowTapSource.class, "RowTap wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient$Companion").getSuperclass() == DataApiClientCompanionSource.class, "DataApiClient Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.GatewayClient$Companion").getSuperclass() == GatewayClientCompanionSource.class, "GatewayClient Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.UpdateController$Companion").getSuperclass() == UpdateControllerCompanionSource.class, "UpdateController Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.OrdersPeek$Companion").getSuperclass() == OrdersPeekCompanionSource.class, "OrdersPeek Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LoginPage$Companion").getSuperclass() == LoginPageCompanionSource.class, "LoginPage Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.ProfilePage$Companion").getSuperclass() == ProfilePageCompanionSource.class, "ProfilePage Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient.Companion").getSuperclass() == DataApiClientCompanionSource.class, "DataApiClient Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.GatewayClient.Companion").getSuperclass() == GatewayClientCompanionSource.class, "GatewayClient Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.UpdateController.Companion").getSuperclass() == UpdateControllerCompanionSource.class, "UpdateController Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.OrdersPeek.Companion").getSuperclass() == OrdersPeekCompanionSource.class, "OrdersPeek Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.LoginPage.Companion").getSuperclass() == LoginPageCompanionSource.class, "LoginPage Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.ProfilePage.Companion").getSuperclass() == ProfilePageCompanionSource.class, "ProfilePage Companion wrapper");
         ok(HeadingArrow.class.getSuperclass() == HeadingArrowSource.class, "HeadingArrow wrapper");
         ok(ManeuverTypeNames.class.getSuperclass() == ManeuverTypeNamesSource.class, "ManeuverTypeNames wrapper");
         ok(OrderStops.INSTANCE.getClass() == OrderStops.class
@@ -190,18 +243,18 @@ public class Units18455Test {
         // LoginView/ProfileView clinit يستخدم Color.rgb (Stub في JVM)
         // فتوقيعات الـCompanion بالانعكاس بلا تهيئة الكلاس الخارجي
         Class loginCompanion = Class.forName(
-                "dev.togo.rider.offlinemap.LoginPage$Companion");
+                "dev.togo.rider.offlinemap.LoginPage.Companion");
         ok(loginCompanion.getMethod("getAUTH_BG") != null, "login AUTH_BG sig");
         ok(loginCompanion.getMethod("getINK") != null, "login INK sig");
         ok(loginCompanion.getMethod("getBAD") != null, "login BAD sig");
         Class profileCompanion = Class.forName(
-                "dev.togo.rider.offlinemap.ProfilePage$Companion");
+                "dev.togo.rider.offlinemap.ProfilePage.Companion");
         ok(profileCompanion.getMethod("getBG") != null, "profile BG sig");
         ok(profileCompanion.getMethod("getORANGE") != null, "profile ORANGE sig");
         ok(profileCompanion.getMethod("getSUCCESS_INK") != null, "profile SUCCESS_INK sig");
         eq(UpdateController.Companion.getCHANNEL(),
            UpdateController.access$getCHANNEL$cp(), "update CHANNEL");
-        ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient$Companion") != null, "data companion class");
+        ok(Class.forName("dev.togo.rider.offlinemap.DataApiClient.Companion") != null, "data companion class");
         ok(AuthClientKt.access$getJSON_MEDIA$p() != null, "json media");
 
         // UpdateLog: حد 50 وtail بلا سياق

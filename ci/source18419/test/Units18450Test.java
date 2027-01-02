@@ -1,3 +1,11 @@
+import dev.togo.rider.source18419.DestinationSheetSource;
+import dev.togo.rider.source18419.FreshFixSource;
+import dev.togo.rider.source18419.LocationDotSource;
+import dev.togo.rider.source18419.LocationSourceCompanionSource;
+import dev.togo.rider.source18419.LocationSourceSource;
+import dev.togo.rider.source18419.NavBeaconSource;
+import dev.togo.rider.source18419.ReturnFix108CbSource;
+import dev.togo.rider.source18419.ReturnFix108Source;
 import dev.togo.rider.offlinemap.DestinationSheet;
 import dev.togo.rider.offlinemap.FreshFix;
 import dev.togo.rider.offlinemap.LocationDot;
@@ -30,7 +38,7 @@ public class Units18450Test {
     public static void main(String[] args) throws Exception {
         // وراثة الغلافات
         ok(LocationSource.class.getSuperclass() == LocationSourceSource.class, "LocationSource wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LocationSource$Companion").getSuperclass() == LocationSourceCompanionSource.class, "Companion wrapper");
+        ok(Class.forName("dev.togo.rider.offlinemap.LocationSource.Companion").getSuperclass() == LocationSourceCompanionSource.class, "Companion wrapper");
         ok(FreshFix.class.getSuperclass() == FreshFixSource.class, "FreshFix wrapper");
         ok(ReturnFix108.class.getSuperclass() == ReturnFix108Source.class, "ReturnFix108 wrapper");
         ok(ReturnFix108.Cb.class.getSuperclass() == ReturnFix108CbSource.class, "Cb wrapper");
@@ -43,7 +51,7 @@ public class Units18450Test {
         ok(Function1.class.isAssignableFrom(FreshFix.class), "FreshFix Function1");
         ok(Function1.class.isAssignableFrom(ReturnFix108.Cb.class), "Cb Function1");
         ok(Modifier.isPublic(LocationSource.class.getDeclaredConstructor(android.content.Context.class).getModifiers()), "LocationSource public ctor");
-        ok(Modifier.isPrivate(Class.forName("dev.togo.rider.offlinemap.LocationSource$Companion").getDeclaredConstructor().getModifiers()), "Companion private ctor");
+        ok(Modifier.isPrivate(Class.forName("dev.togo.rider.offlinemap.LocationSource.Companion").getDeclaredConstructor().getModifiers()), "Companion private ctor");
         ok(Modifier.isPublic(FreshFix.class.getDeclaredConstructor().getModifiers()), "FreshFix public ctor");
         ok(Modifier.isPublic(ReturnFix108.class.getDeclaredConstructor().getModifiers()), "ReturnFix108 public ctor");
         ok(Modifier.isPublic(NavBeacon.class.getDeclaredConstructor(android.content.Context.class).getModifiers()), "NavBeacon public ctor");

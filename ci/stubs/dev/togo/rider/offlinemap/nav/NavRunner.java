@@ -11,7 +11,7 @@ public final class NavRunner extends dev.togo.rider.source18419.NavRunnerSource 
             kotlin.jvm.functions.Function2 onFailed) {
         super(context, workDir, fixProvider, wayNames, onStarted, onFailed);
     }
-    static final class Companion extends dev.togo.rider.source18419.NavRunnerCompanionSource {
+    public static final class Companion extends dev.togo.rider.source18419.NavRunnerCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) { super(); }
     }

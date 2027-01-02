@@ -1,3 +1,5 @@
+import dev.togo.rider.offlinemap.PartPlan.Action;
+import dev.togo.rider.offlinemap.UpdateParts;
 import dev.togo.rider.offlinemap.DataApiClient;
 import dev.togo.rider.offlinemap.GatewayClient;
 import dev.togo.rider.offlinemap.PartPlan;

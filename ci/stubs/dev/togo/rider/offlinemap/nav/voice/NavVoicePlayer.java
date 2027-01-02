@@ -11,7 +11,7 @@ public class NavVoicePlayer extends dev.togo.rider.source18419.NavVoicePlayerSou
             int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         super(context, assetsDir, mask, marker);
     }
-    static class Companion
+    public static class Companion
             extends dev.togo.rider.source18419.NavVoicePlayerCompanionSource {
         private Companion() { super(); }
         public Companion(kotlin.jvm.internal.DefaultConstructorMarker marker) {

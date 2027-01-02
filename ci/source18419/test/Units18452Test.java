@@ -1,3 +1,10 @@
+import dev.togo.rider.source18419.BundledMapSourceCompanionSource;
+import dev.togo.rider.source18419.BundledMapSourceSource;
+import dev.togo.rider.source18419.LocalTileArchiveCompanionSource;
+import dev.togo.rider.source18419.LocalTileArchiveEntrySource;
+import dev.togo.rider.source18419.LocalTileArchiveOpenedSource;
+import dev.togo.rider.source18419.LocalTileArchiveSource;
+import dev.togo.rider.source18419.Nav053Source;
 import dev.togo.rider.offlinemap.BundledMapSource;
 import dev.togo.rider.offlinemap.LocalTileArchive;
 import dev.togo.rider.offlinemap.Nav053;
@@ -52,17 +59,17 @@ public class Units18452Test {
         ok(Nav053.class.getSuperclass() == Nav053Source.class, "Nav053 wrapper");
         ok(BundledMapSource.class.getSuperclass() == BundledMapSourceSource.class,
            "Bundled wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.BundledMapSource$Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.BundledMapSource.Companion")
                 .getSuperclass() == BundledMapSourceCompanionSource.class,
            "Bundled Companion wrapper");
         ok(LocalTileArchive.class.getSuperclass() == LocalTileArchiveSource.class,
            "Archive wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive$Companion")
+        ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive.Companion")
                 .getSuperclass() == LocalTileArchiveCompanionSource.class,
            "Archive Companion wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive$Opened")
+        ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive.Opened")
                 .getSuperclass() == LocalTileArchiveOpenedSource.class, "Opened wrapper");
-        ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive$Entry")
+        ok(Class.forName("dev.togo.rider.offlinemap.LocalTileArchive.Entry")
                 .getSuperclass() == LocalTileArchiveEntrySource.class, "Entry wrapper");
         ok(java.io.Closeable.class.isAssignableFrom(BundledMapSource.class),
            "Bundled Closeable");
@@ -209,7 +216,7 @@ public class Units18452Test {
 
         // Entry/Opened ذهبي
         Class entryClass = Class.forName(
-                "dev.togo.rider.offlinemap.LocalTileArchive$Entry");
+                "dev.togo.rider.offlinemap.LocalTileArchive.Entry");
         Constructor entryCtor = entryClass.getDeclaredConstructor(
                 long.class, long.class, int.class, long.class);
         entryCtor.setAccessible(true);
