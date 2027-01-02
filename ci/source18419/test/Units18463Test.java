@@ -139,14 +139,14 @@ public class Units18463Test {
            "textSize warn");
         setB(pill, "warn", false);
         setB(pill, "navy", true);
-        // NavStyle compact=false افتراضيًا: altPill 34/14/14/10
-        ok((Float) call(pill, "heightDp", new Class<?>[0]) == 34.0f,
+        // NavStyle compact=true افتراضيًا: altPill 28/13/12/8
+        ok((Float) call(pill, "heightDp", new Class<?>[0]) == 28.0f,
            "heightDp navy");
-        ok((Float) call(pill, "textSize", ff, 2.0f) == 28.0f,
+        ok((Float) call(pill, "textSize", ff, 2.0f) == 26.0f,
            "textSize navy");
-        ok((Float) call(pill, "startPad", ff, 2.0f) == 28.0f,
+        ok((Float) call(pill, "startPad", ff, 2.0f) == 24.0f,
            "startPad navy");
-        ok((Float) call(pill, "endPad", ff, 2.0f) == 20.0f,
+        ok((Float) call(pill, "endPad", ff, 2.0f) == 16.0f,
            "endPad navy");
 
         // توقيعات ControlView + ControlKind
