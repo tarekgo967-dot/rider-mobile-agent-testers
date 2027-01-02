@@ -214,7 +214,7 @@ public final class MainActivityLoadOrdersSource {
     }
 
     public static void loadOrders$lambda$234$orig110(
-            MainActivity self) {
+            MainActivity self) throws org.json.JSONException {
         Intrinsics.checkNotNullParameter(self, "this$0");
         Context context = (Context) self;
         String jwt = SessionGate.INSTANCE.ensureFresh(context);
