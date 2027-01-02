@@ -5,7 +5,4 @@ public final class PendingDelivery
         extends dev.togo.rider.source18419.PendingDeliverySource {
     public static final PendingDelivery INSTANCE = new PendingDelivery();
     public PendingDelivery() { super(); }
-    public static class Record extends dev.togo.rider.source18419.PendingRecordSource {
-        public Record(String orderId, long version, long dueMinor, long atMillis) { super(orderId, version, dueMinor, atMillis); }
-    }
 }

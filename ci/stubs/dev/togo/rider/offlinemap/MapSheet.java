@@ -21,32 +21,7 @@ public final class MapSheet
             return $ENTRIES;
         }
     }
-    public static final Companion Companion = new Companion(null);
-    public static final class Companion
-            extends dev.togo.rider.source18419.MapSheetCompanionSource {
-        private Companion() { super(); }
-        public Companion(kotlin.jvm.internal.DefaultConstructorMarker m) {
-            super();
-        }
-    }
-    public static final class TrimTopText extends
-            dev.togo.rider.source18419.MapSheetTrimTopTextSource {
-        public TrimTopText(Context context) { super(context); }
-    }
-    public static final class PhoneClick extends
-            dev.togo.rider.source18419.MapSheetPhoneClickSource {
-        public PhoneClick(Context ctx, String num) { super(ctx, num); }
-    }
-    public static final class PhoneSpan extends
-            dev.togo.rider.source18419.MapSheetPhoneSpanSource {
-        public PhoneSpan(Context ctx, String num, boolean isPhone) {
-            super(ctx, num, isPhone);
-        }
-    }
-    public static final class NoteMovement extends
-            dev.togo.rider.source18419.MapSheetNoteMovementSource {
-        public NoteMovement() { super(); }
-    }
+    public static final MapSheet$Companion Companion = new MapSheet$Companion(null);
     public static int access$dp(MapSheet sheet, int v) { return v * 2; }
     public static void $r8$lambda$7zelp1GFH2MjgYgV1zafpPKTk6k(MapSheet sheet, android.view.View view) {
         r8Calls++; r8LastSheet = sheet; r8LastView = view;

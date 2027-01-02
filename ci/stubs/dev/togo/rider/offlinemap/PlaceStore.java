@@ -3,7 +3,4 @@ package dev.togo.rider.offlinemap;
 public class PlaceStore extends dev.togo.rider.source18419.PlaceStoreSource {
     public static final PlaceStore INSTANCE = new PlaceStore();
     public PlaceStore() { super(); }
-    public static class Place extends dev.togo.rider.source18419.PlaceStorePlaceSource {
-        public Place(double lat, double lng) { super(lat, lng); }
-    }
 }

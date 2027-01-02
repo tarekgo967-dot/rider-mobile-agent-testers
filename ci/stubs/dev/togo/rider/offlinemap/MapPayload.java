@@ -3,7 +3,4 @@ package dev.togo.rider.offlinemap;
 public class MapPayload extends dev.togo.rider.source18419.MapPayloadSource {
     public static final MapPayload INSTANCE = new MapPayload();
     public MapPayload() { super(); }
-    public static class Manifest extends dev.togo.rider.source18419.MapManifestSource {
-        public Manifest(String version, long size, String sha256, String partsBase, java.util.List parts) { super(version, size, sha256, partsBase, parts); }
-    }
 }

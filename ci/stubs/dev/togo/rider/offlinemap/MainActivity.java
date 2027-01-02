@@ -16,20 +16,13 @@ public class MainActivity
     public void home102SignOut() {}
     public void home102Reload() {}
     public static HomeOverlay access$getHome$p(MainActivity a) { return null; }
-    public static java.util.List<OrdersPage.Order> access$getStopOrders$p(MainActivity a) { return null; }
+    public static java.util.List<OrdersPage$Order> access$getStopOrders$p(MainActivity a) { return null; }
     public static void access$renderMapSheet(MainActivity a) { }
-    public static class ShiftStart extends dev.togo.rider.source18419.ShiftStartSource {
-        public ShiftStart(boolean ok, boolean reconciled, String error, String message) { super(ok, reconciled, error, message); }
-        public ShiftStart(boolean ok, boolean reconciled, String error, String message, int mask,
-                kotlin.jvm.internal.DefaultConstructorMarker marker) {
-            super(ok, reconciled, error, message, mask, marker);
-        }
-    }
 
     // 18472: access$ مجموعة صفحات MainActivity (stub تجميع)
     public static void access$attemptLogin(MainActivity a, LoginPage p, String id, String pw) {  }
     public static void access$confirmDelivery(MainActivity a) {  }
-    public static void access$confirmWarehouseReceive(MainActivity a, OrdersPage.Order o) {  }
+    public static void access$confirmWarehouseReceive(MainActivity a, OrdersPage$Order o) {  }
     public static void access$decide(MainActivity a, String id, String d, String r, String s) {  }
     public static java.util.Map access$deliveryCounts(MainActivity a) { return null; }
     public static java.util.List access$getDeliveryLog$p(MainActivity a) { return null; }
@@ -82,7 +75,7 @@ public class MainActivity
     public static void access$openSupport(MainActivity a) {  }
     public static void access$openWallet(MainActivity a) {  }
     public static RatingPage access$ratingPage(MainActivity a) { return null; }
-    public static void access$showInvoice(MainActivity a, OrdersPage.Order o, long v, long d, boolean x, boolean y) {  }
+    public static void access$showInvoice(MainActivity a, OrdersPage$Order o, long v, long d, boolean x, boolean y) {  }
     public static void access$showMapPending$start(MapInstaller i, MainActivity a, MapPendingView p) {  }
     public static void access$signOut(MainActivity a) {  }
 
@@ -119,7 +112,7 @@ public class MainActivity
     public static SupportSheet access$getSupportSheet$p(MainActivity a) { return null; }
     public static org.maplibre.android.maps.MapView access$getView$p(MainActivity a) { return null; }
     public static WalletPage access$getWallet$p(MainActivity a) { return null; }
-    public static void access$onLocationFix(MainActivity a, LocationSource.Fix fix) {  }
+    public static void access$onLocationFix(MainActivity a, LocationSource$Fix fix) {  }
     public static void access$openLoginDoor(MainActivity a, String source) {  }
     public static void access$pickStopFromPeek(MainActivity a, String id) {  }
     public static void access$revealMap(MainActivity a, org.maplibre.android.maps.MapView view) {  }
@@ -139,7 +132,7 @@ public class MainActivity
     public static void access$toggleOrdersPeek(MainActivity a) {  }
     public static boolean access$getStartInFlight$p(MainActivity a) { return false; }
     public static void access$setStartInFlight$p(MainActivity a, boolean v) {  }
-    public static MainActivity.ShiftStart access$openShift(MainActivity a, String jwt) { return null; }
+    public static MainActivity$ShiftStart access$openShift(MainActivity a, String jwt) { return null; }
     public static void access$sessionGone(MainActivity a, String source) {  }
     public static void access$onAuthExpired(MainActivity a, String code, String source) {  }
     public static LocationSource access$getLocation$p(MainActivity a) { return null; }
@@ -166,7 +159,7 @@ public class MainActivity
     public static Integer access$getPerformanceRating$p(MainActivity a) { return null; }
     public static int access$getPlannedOrdersCount$p(MainActivity a) { return 0; }
     public static RatingPage access$getRating$p(MainActivity a) { return null; }
-    public static RouteLegs.Plan access$getRoutePlan$p(MainActivity a) { return null; }
+    public static RouteLegs$Plan access$getRoutePlan$p(MainActivity a) { return null; }
     public static boolean access$getRoutePlanHasOrigin$p(MainActivity a) { return false; }
     public static String access$getRoutePlanSig$p(MainActivity a) { return null; }
     public static Integer access$getSuccessMonth$p(MainActivity a) { return null; }
@@ -196,10 +189,10 @@ public class MainActivity
     public static void access$setReturnPrompt$p(MainActivity a, ReturnPointPrompt v) { }
     public static void access$setSupport$p(MainActivity a, SupportPage v) { }
     public static void access$askConfirm(MainActivity a, String s, String s2, String s3, kotlin.jvm.functions.Function0 f) { }
-    public static void access$holdKindSend(MainActivity a, OrdersPage.Order o, boolean z) { }
+    public static void access$holdKindSend(MainActivity a, OrdersPage$Order o, boolean z) { }
     public static void access$maybeShowReward(MainActivity a) { }
     public static boolean access$requireFreshFix(MainActivity a, String s) { return false; }
-    public static void access$updateNearButton(MainActivity a, LocationSource.Fix f, OrdersPage.Order o) { }
+    public static void access$updateNearButton(MainActivity a, LocationSource$Fix f, OrdersPage$Order o) { }
     public static int access$getNOTIF_REQUEST$p() { return 0; }
 
     // 18479: access$ جلسة/ملاحة الرئيسي (stub تجميع)
@@ -237,7 +230,7 @@ public class MainActivity
     public static void access$setLoginPage$p(MainActivity a, LoginPage v) { }
     public static void access$setOpenShiftId$p(MainActivity a, String v) { }
     public static void access$setRouteOriginRetryAt$p(MainActivity a, long v) { }
-    public static void access$setRoutePlan$p(MainActivity a, RouteLegs.Plan v) { }
+    public static void access$setRoutePlan$p(MainActivity a, RouteLegs$Plan v) { }
     public static void access$setRoutePlanHasOrigin$p(MainActivity a, boolean v) { }
     public static void access$setRoutePlanSig$p(MainActivity a, String v) { }
     public static void access$setScopeRetryCount$p(MainActivity a, int v) { }
@@ -375,20 +368,20 @@ public class MainActivity
     // 18482 stub تجميع: $r8/access$ بتوقيعات smali
     public static void $r8$lambda$o9GRfnYo0Z4RK6MeZXncvnl_f2A(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void $r8$lambda$83ZoKJmkxomVXdWrSUX4GTyh3YY(dev.togo.rider.offlinemap.MainActivity a0) {  }
-    public static void $r8$lambda$qth1B2BbwG9N_Cbt5y4Zj_0meHI(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, dev.togo.rider.offlinemap.RouteLegs.Plan a2) {  }
+    public static void $r8$lambda$qth1B2BbwG9N_Cbt5y4Zj_0meHI(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, dev.togo.rider.offlinemap.RouteLegs$Plan a2) {  }
     public static void $r8$lambda$DHoLLjnuDDPXzgiaVBMSyyWUNFE(dev.togo.rider.offlinemap.NotificationCenter.Answer a0, dev.togo.rider.offlinemap.MainActivity a1) {  }
     public static void $r8$lambda$cED27nHl3ifajFivCTCO4VEZJsY(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void $r8$lambda$r69EbZpDg7zS1cjhFSkHCp9CB4s(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, long a2, java.lang.String a3) {  }
-    public static void $r8$lambda$TgUPBTh8IWocaOb6tnbmh3PF33c(dev.togo.rider.offlinemap.OrdersPage.Order a0, android.content.DialogInterface a1, int a2) {  }
+    public static void $r8$lambda$TgUPBTh8IWocaOb6tnbmh3PF33c(dev.togo.rider.offlinemap.OrdersPage$Order a0, android.content.DialogInterface a1, int a2) {  }
     public static void $r8$lambda$nZpo4p_pMbke_9ap5c_8eup_hKg(dev.togo.rider.offlinemap.WalletPage a0, dev.togo.rider.offlinemap.WalletPage.Period a1) {  }
     public static java.lang.Thread $r8$lambda$AVbP_zQ9FERvjCiEIeJuuhUJdds(java.lang.Runnable a0) { return null; }
-    public static void $r8$lambda$peVVk5rmJmF13jmA8CPtIyDjMxE(dev.togo.rider.offlinemap.DataApiClient.Outcome a0, dev.togo.rider.offlinemap.SupportPage a1) {  }
+    public static void $r8$lambda$peVVk5rmJmF13jmA8CPtIyDjMxE(dev.togo.rider.offlinemap.DataApiClient$Outcome a0, dev.togo.rider.offlinemap.SupportPage a1) {  }
     public static void $r8$lambda$IL5dC1v30GtQpWJYHHu10lzmWHo(dev.togo.rider.offlinemap.MainActivity a0) {  }
-    public static void $r8$lambda$8bGe7pREFx2mzrl2aBJQt7rsga4(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.DataApiClient.Outcome a1, dev.togo.rider.offlinemap.OrdersPage.Order a2) {  }
+    public static void $r8$lambda$8bGe7pREFx2mzrl2aBJQt7rsga4(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.DataApiClient$Outcome a1, dev.togo.rider.offlinemap.OrdersPage$Order a2) {  }
     public static void $r8$lambda$qEYSbxBYZB6xi88eh1FCDLMZAaA(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, java.lang.String a2) {  }
     public static void $r8$lambda$grS5a3jOAPdB5Qd9oDKKn3MOggA(dev.togo.rider.offlinemap.MainActivity a0, int a1) {  }
     public static void $r8$lambda$ixfCuZAw3eI2G1_nPBVe7f0rqOg(dev.togo.rider.offlinemap.MainActivity a0) {  }
-    public static void $r8$lambda$lTRT18hzLVaZq7WOC0m14RrdKtc(java.lang.String a0, dev.togo.rider.offlinemap.OrdersPage.Order a1, boolean a2, boolean a3, dev.togo.rider.offlinemap.MainActivity a4, long a5, long a6, android.content.DialogInterface a7, int a8) {  }
+    public static void $r8$lambda$lTRT18hzLVaZq7WOC0m14RrdKtc(java.lang.String a0, dev.togo.rider.offlinemap.OrdersPage$Order a1, boolean a2, boolean a3, dev.togo.rider.offlinemap.MainActivity a4, long a5, long a6, android.content.DialogInterface a7, int a8) {  }
     public static void $r8$lambda$VoncmR7wdRuXtDjViQbE8scGiuo(dev.togo.rider.offlinemap.MainActivity a0, boolean a1) {  }
     public static void $r8$lambda$qe5lJZj9QE08xo6nrKavMPYzOs0(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void $r8$lambda$RypRI4VjRrRTqnmHYqcC535UWTI(dev.togo.rider.offlinemap.AccountPage a0) {  }
@@ -398,11 +391,11 @@ public class MainActivity
     public static void $r8$lambda$t0dvaGJoeBJxEvdAjGmvfeEwM1A(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.BundledMapSource a1, org.maplibre.android.maps.MapView a2, boolean a3, double a4, double a5) {  }
     public static void $r8$lambda$HKQIOiwJaFVG1KTmYqgv0pb1MG0(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.BundledMapSource a1, dev.togo.rider.offlinemap.HomeOverlay a2, dev.togo.rider.offlinemap.LocationDot a3, org.maplibre.android.maps.MapLibreMap a4) {  }
     public static void $r8$lambda$SpUauzFnNPWXfnvXZU2izBL1gdk(java.lang.String a0, android.content.DialogInterface a1, int a2) {  }
-    public static void $r8$lambda$JM1GvtSwjkOJftTk0eoH1V3Rcsc(dev.togo.rider.offlinemap.OrdersPage.Order a0, dev.togo.rider.offlinemap.MainActivity a1, long a2, long a3, android.content.DialogInterface a4, int a5) {  }
-    public static void $r8$lambda$3g_DiuE3ZWP1dudaSEv6W6dxbcs(dev.togo.rider.offlinemap.OrdersPage.Order a0, android.content.DialogInterface a1, int a2) {  }
+    public static void $r8$lambda$JM1GvtSwjkOJftTk0eoH1V3Rcsc(dev.togo.rider.offlinemap.OrdersPage$Order a0, dev.togo.rider.offlinemap.MainActivity a1, long a2, long a3, android.content.DialogInterface a4, int a5) {  }
+    public static void $r8$lambda$3g_DiuE3ZWP1dudaSEv6W6dxbcs(dev.togo.rider.offlinemap.OrdersPage$Order a0, android.content.DialogInterface a1, int a2) {  }
     public static void $r8$lambda$0QXyqrkntYO_SOtSlve6EMkcBKo(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.SupportPage a1) {  }
-    public static void $r8$lambda$17TgZfALEt7bX_bnzNHNPONedmw(dev.togo.rider.offlinemap.AccountPage a0, dev.togo.rider.offlinemap.MainActivity a1, dev.togo.rider.offlinemap.DataApiClient.Outcome a2) {  }
-    public static void $r8$lambda$ElkZ9SGeJ9GSvfdjn6dYiFPIt54(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.OrdersPage.Order a1, java.lang.String a2, java.lang.String a3, android.content.DialogInterface a4, int a5) {  }
+    public static void $r8$lambda$17TgZfALEt7bX_bnzNHNPONedmw(dev.togo.rider.offlinemap.AccountPage a0, dev.togo.rider.offlinemap.MainActivity a1, dev.togo.rider.offlinemap.DataApiClient$Outcome a2) {  }
+    public static void $r8$lambda$ElkZ9SGeJ9GSvfdjn6dYiFPIt54(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.OrdersPage$Order a1, java.lang.String a2, java.lang.String a3, android.content.DialogInterface a4, int a5) {  }
     public static void $r8$lambda$PpuD_f8u3LIRbof0Vs2gb17Kxn0(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void $r8$lambda$HjoWDAW5aAIoPawYimruTLkhTBI(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.AccountPage a1) {  }
     public static void $r8$lambda$jF9ph7KBSrxSPoyvhstp7McfL34(dev.togo.rider.offlinemap.MainActivity a0, org.maplibre.android.geometry.LatLng a1, android.content.DialogInterface a2, int a3) {  }
@@ -411,7 +404,7 @@ public class MainActivity
     public static void $r8$lambda$hEhLtbfaZLmmViwoepgrIPaqu04(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, java.lang.String a2, java.lang.String a3, java.lang.String a4, java.lang.String a5) {  }
     public static void $r8$lambda$QUQK41VMGAZqWh47QWC2eLuFsHo(kotlin.jvm.functions.Function0 a0, android.content.DialogInterface a1, int a2) {  }
     public static void $r8$lambda$qEts0j6vaLAKE07R2SlsMTj_Hnc(dev.togo.rider.offlinemap.MainActivity a0, android.content.DialogInterface a1, int a2) {  }
-    public static void $r8$lambda$nra2KVp243Dd7uR3A6UxN79dS34(dev.togo.rider.offlinemap.DataApiClient.Outcome a0, dev.togo.rider.offlinemap.MainActivity a1, java.lang.String a2) {  }
+    public static void $r8$lambda$nra2KVp243Dd7uR3A6UxN79dS34(dev.togo.rider.offlinemap.DataApiClient$Outcome a0, dev.togo.rider.offlinemap.MainActivity a1, java.lang.String a2) {  }
     public static void $r8$lambda$Dm5itYe_d2TTOGwux57WIa75bLc(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, java.lang.String a2, dev.togo.rider.offlinemap.LoginPage a3) {  }
     public static void $r8$lambda$1aKjTN0rlG3oJVJepZbAULVxWTM(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void $r8$lambda$cqKafyA4aJQ4VjH9gC417rZiYu0(dev.togo.rider.offlinemap.MainActivity a0) {  }
@@ -422,32 +415,32 @@ public class MainActivity
     public static void $r8$lambda$MfGqupt7Shx8zYgEAUe69sxeSRY(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, java.lang.String a2) {  }
     public static void $r8$lambda$NSmmE5lgD45QcrUp9tnQO9oKw6o(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.WalletPage.Period a1, dev.togo.rider.offlinemap.WalletPage a2) {  }
     public static void $r8$lambda$UNwD6dpAKTucWNM17xW8SKdbkHI(dev.togo.rider.offlinemap.MainActivity a0) {  }
-    public static void $r8$lambda$WlNdhtEfX5Hj7ngLjuwP_EdXghw(dev.togo.rider.offlinemap.AuthClient.Result a0, dev.togo.rider.offlinemap.MainActivity a1, dev.togo.rider.offlinemap.LoginPage a2, java.lang.String a3) {  }
-    public static void $r8$lambda$uro2nxkrD35mZrjfxrKMrIFOLa8(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.DataApiClient.Outcome a1, java.lang.String a2, java.util.List a3, dev.togo.rider.offlinemap.Assignments.Result a4, org.json.JSONObject a5, boolean a6, java.lang.Integer a7, boolean a8, java.lang.Integer a9, boolean a10, dev.togo.rider.offlinemap.DataApiClient.Outcome a11) {  }
+    public static void $r8$lambda$WlNdhtEfX5Hj7ngLjuwP_EdXghw(dev.togo.rider.offlinemap.AuthClient$Result a0, dev.togo.rider.offlinemap.MainActivity a1, dev.togo.rider.offlinemap.LoginPage a2, java.lang.String a3) {  }
+    public static void $r8$lambda$uro2nxkrD35mZrjfxrKMrIFOLa8(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.DataApiClient$Outcome a1, java.lang.String a2, java.util.List a3, dev.togo.rider.offlinemap.Assignments$Result a4, org.json.JSONObject a5, boolean a6, java.lang.Integer a7, boolean a8, java.lang.Integer a9, boolean a10, dev.togo.rider.offlinemap.DataApiClient$Outcome a11) {  }
     public static void $r8$lambda$KfLMIMf1EquJeOuYswIhH636OfY(dev.togo.rider.offlinemap.MapInstaller a0, dev.togo.rider.offlinemap.MainActivity a1, dev.togo.rider.offlinemap.MapPendingView a2) {  }
     public static void $r8$lambda$bryXfxAauST1NcU2TERVzy6vhB0(dev.togo.rider.offlinemap.MainActivity a0, java.util.ArrayList a1, java.lang.String a2) {  }
     public static void $r8$lambda$vdzSCaOfGcsn4LcJZx2rqbuxfkY(dev.togo.rider.offlinemap.MainActivity a0, boolean a1) {  }
     public static void access$r8$lambda$R8NAOva_qunIMSBrBS_c5umDdPE(dev.togo.rider.offlinemap.MapInstaller a0) {  }
-    public static void access$r8$lambda$i_kTm45G_Y3dP_WmewYmbcNzlWc(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.OrdersPage.Order a1, java.lang.Long a2, android.content.DialogInterface a3, int a4) {  }
+    public static void access$r8$lambda$i_kTm45G_Y3dP_WmewYmbcNzlWc(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.OrdersPage$Order a1, java.lang.Long a2, android.content.DialogInterface a3, int a4) {  }
     public static void access$r8$lambda$SoK2u_4Punwtjad_hoM2TyLtkYc(android.content.DialogInterface a0, int a1) {  }
     public static void access$r8$lambda$UCGs_7QoQK7dle6B_JTxU5omYtU(dev.togo.rider.offlinemap.MainActivity a0, android.content.DialogInterface a1, int a2) {  }
-    public static void access$r8$lambda$JI_nOQolLmLxC_7PgfmXKWXM4HQ(dev.togo.rider.offlinemap.WalletPage a0, dev.togo.rider.offlinemap.WalletPage.Period a1, dev.togo.rider.offlinemap.MainActivity a2, dev.togo.rider.offlinemap.DataApiClient.Outcome a3) {  }
+    public static void access$r8$lambda$JI_nOQolLmLxC_7PgfmXKWXM4HQ(dev.togo.rider.offlinemap.WalletPage a0, dev.togo.rider.offlinemap.WalletPage.Period a1, dev.togo.rider.offlinemap.MainActivity a2, dev.togo.rider.offlinemap.DataApiClient$Outcome a3) {  }
     public static void access$r8$lambda$u_nZ2VPNnrUzYBZb0LWvp6sLUaI(dev.togo.rider.offlinemap.WalletPage a0, dev.togo.rider.offlinemap.WalletPage.Summary a1, dev.togo.rider.offlinemap.WalletPage.Period a2) {  }
     public static boolean access$r8$lambda$Zz_apGwL03_FcOe4X_k_YKV_W3c(dev.togo.rider.offlinemap.MainActivity a0, org.maplibre.android.geometry.LatLng a1) { return false; }
     public static void access$r8$lambda$6nCRUCdqbdi3H6Zos_G9a6C54Hc(dev.togo.rider.offlinemap.MainActivity a0, org.maplibre.android.maps.MapLibreMap a1, dev.togo.rider.offlinemap.HomeOverlay a2, dev.togo.rider.offlinemap.LocationDot a3, org.maplibre.android.maps.Style a4) {  }
     public static void access$r8$lambda$5tO9FoZL_xCndlNVkC5UgVhgY_A(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void access$r8$lambda$BGn_GegSMiBg4CpkswoqReBXkFY(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, android.content.SharedPreferences a2, java.lang.String a3) {  }
-    public static void access$r8$lambda$5xRBWFnT6s7h2B5LRMql_SYbWuU(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.DataApiClient.Outcome a1) {  }
-    public static void access$r8$lambda$vJaFlXdum_4t87UPrlI0mZyySU4(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.OrdersPage.Order a1, long a2, long a3, java.lang.String a4, double[] a5, java.lang.String a6) {  }
+    public static void access$r8$lambda$5xRBWFnT6s7h2B5LRMql_SYbWuU(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.DataApiClient$Outcome a1) {  }
+    public static void access$r8$lambda$vJaFlXdum_4t87UPrlI0mZyySU4(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.OrdersPage$Order a1, long a2, long a3, java.lang.String a4, double[] a5, java.lang.String a6) {  }
     public static void access$r8$lambda$Djf6CE_RexrRWWcUk_JM0xvDnBM(dev.togo.rider.offlinemap.MainActivity a0, java.lang.String a1, java.lang.String a2, java.lang.String a3) {  }
     public static void access$r8$lambda$OVYRDkN33p_mY6WHYDqGkljsf0g(dev.togo.rider.offlinemap.MainActivity a0) {  }
     public static void access$r8$lambda$UuqPcIK2Xt8wWi_X0D0anh9soCw(dev.togo.rider.offlinemap.AccountPage a0, dev.togo.rider.offlinemap.WalletPage.Summary a1) {  }
     public static void access$r8$lambda$7mA5RLQHMnl_s0iSG0_UKmMGwaI(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.MapInstaller a1, android.os.Bundle a2) {  }
     public static void access$r8$lambda$udAkxuo5HB1Ek7Rd6kxdh_HiJyg(dev.togo.rider.offlinemap.MainActivity a0, java.util.List a1) {  }
     public static void access$r8$lambda$vEzIAsHwlIwiZxZtIX5v_ipo0gc(dev.togo.rider.offlinemap.MainActivity a0, dev.togo.rider.offlinemap.MapInstaller a1, boolean a2, dev.togo.rider.offlinemap.MapPendingView a3) {  }
-    public static void access$r8$lambda$p64vyScnft3x_Wptu_wSJFMEJ08(dev.togo.rider.offlinemap.DataApiClient.Outcome a0, dev.togo.rider.offlinemap.MainActivity a1) {  }
+    public static void access$r8$lambda$p64vyScnft3x_Wptu_wSJFMEJ08(dev.togo.rider.offlinemap.DataApiClient$Outcome a0, dev.togo.rider.offlinemap.MainActivity a1) {  }
 
     public boolean nav053AfterDelivery(String id) { return false; }
-    public void nav053StampOthers(dev.togo.rider.offlinemap.LocationSource.Fix fix) { }
+    public void nav053StampOthers(dev.togo.rider.offlinemap.LocationSource$Fix fix) { }
 
 }

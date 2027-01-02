@@ -5,9 +5,4 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 public final class MapInstaller
         extends dev.togo.rider.source18419.MapInstallerSource {
     public MapInstaller(Context context) { super(context); }
-    public static final class Companion
-            extends dev.togo.rider.source18419.MapInstallerCompanionSource {
-        private Companion() { super(); }
-        public Companion(DefaultConstructorMarker marker) { super(); }
-    }
 }
