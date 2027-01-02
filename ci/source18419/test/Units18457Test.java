@@ -296,9 +296,10 @@ public class Units18457Test {
         eq(ns.getSheetTopPx(), 222, "sheetTopPx roundtrip");
         eq(ns.getSafeAreaBottomPx(), 33, "safeAreaBottomPx roundtrip");
 
-        // ControlKind: ترتيب package-private
+        // ControlKind: ترتيب (كان package-private، رُفع public في
+        // 18463 علم وصول فقط لأن سورس ControlView في باكدج أخرى)
         Class ck = Class.forName("dev.togo.rider.offlinemap.nav.ControlKind");
-        ok(!Modifier.isPublic(ck.getModifiers()), "ControlKind package-private");
+        ok(Modifier.isPublic(ck.getModifiers()), "ControlKind public 18463");
         Object[] kinds = ck.getEnumConstants();
         eq(kinds.length, 5, "ControlKind count");
         eq(kinds[0].toString(), "MUTE", "ControlKind 0");
