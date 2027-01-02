@@ -20,7 +20,8 @@ public class HomeOverlayOrdersArabic5002Source extends Lambda implements Functio
         this.$context = context;
     }
 
-    public final Typeface invoke() {
+    @Override
+    public final Object invoke() {
         try {
             return Typeface.createFromAsset(this.$context.getAssets(),
                     "fonts/OrdersArabic-500.ttf");
@@ -29,8 +30,4 @@ public class HomeOverlayOrdersArabic5002Source extends Lambda implements Functio
         }
     }
 
-    @Override
-    public Object invoke() {
-        return invoke();
-    }
 }

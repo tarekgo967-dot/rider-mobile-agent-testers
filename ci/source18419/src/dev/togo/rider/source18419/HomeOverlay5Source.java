@@ -19,7 +19,8 @@ public class HomeOverlay5Source extends Lambda implements Function0 {
         this.this$0 = homeOverlay;
     }
 
-    public final void invoke() {
+    @Override
+    public final Object invoke() {
         if (!HomeOverlay.access$getSheet$p(this.this$0).isCollapsed()) {
             HomeOverlay.access$getPeek$p(this.this$0).close();
         }
@@ -32,11 +33,6 @@ public class HomeOverlay5Source extends Lambda implements Function0 {
         int offset = HomeOverlay.access$getSheet$p(this.this$0).foldOffset();
         Log.i("RiderOverlay", "sheet-fold collapsed=" + collapsed
                 + " top=" + top + " offset=" + offset);
-    }
-
-    @Override
-    public Object invoke() {
-        invoke();
         return Unit.INSTANCE;
     }
 }

@@ -20,7 +20,8 @@ public class HomeOverlayAlexandria9002Source extends Lambda implements Function0
         this.$context = context;
     }
 
-    public final Typeface invoke() {
+    @Override
+    public final Object invoke() {
         try {
             return Typeface.createFromAsset(this.$context.getAssets(),
                     "fonts/Alexandria-900.ttf");
@@ -29,8 +30,4 @@ public class HomeOverlayAlexandria9002Source extends Lambda implements Function0
         }
     }
 
-    @Override
-    public Object invoke() {
-        return invoke();
-    }
 }

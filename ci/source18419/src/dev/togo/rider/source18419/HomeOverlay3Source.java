@@ -8,7 +8,8 @@ import kotlin.jvm.internal.Lambda;
 /** 18468: نقل HomeOverlay$3 حرفيًا (الممنوعات قائمة/
  * كبسولة/إشعارات/رفريش داخل الرئيسي لا تُلمس؛ هذا تفويض
  * on* فقط)؛ الغلاف بنفس الاسم رُفع علمه وكونستركتوره إلى
- * public فقط، وthis$0 public لعبور الباكدجة. */
+ * public فقط، وthis$0 public لعبور الباكدجة؛ invoke()V
+ * الأصلي في الغلاف يفوّض لـinvoke()Object هنا (نمط 18458). */
 public class HomeOverlay3Source extends Lambda implements Function0 {
     public final HomeOverlay this$0;
 
@@ -17,13 +18,9 @@ public class HomeOverlay3Source extends Lambda implements Function0 {
         this.this$0 = homeOverlay;
     }
 
-    public final void invoke() {
-        HomeOverlay.access$placeLocate(this.this$0);
-    }
-
     @Override
-    public Object invoke() {
-        invoke();
+    public final Object invoke() {
+        HomeOverlay.access$placeLocate(this.this$0);
         return Unit.INSTANCE;
     }
 }
