@@ -1,0 +1,22 @@
+package dev.togo.rider.offlinemap;
+
+import android.view.View;
+import dev.togo.rider.offlinemap.HomeOverlay;
+import dev.togo.rider.source18419.*;
+
+// 18485: انهيار الغلافات — كلاس حقيقي بنفس الاسم الكامل
+// (جسم Source + طرق/حقول الغلاف؛ smali/stub/Source محذوفة)
+public final class HomeOverlay$$ExternalSyntheticLambda16 implements android.view.View.OnLongClickListener {
+
+    public final HomeOverlay f$0;
+
+    public HomeOverlay$$ExternalSyntheticLambda16(HomeOverlay f0) {
+        this.f$0 = f0;
+    }
+
+    // 18482: جسم الواجهة من smali حرفيًا؛ التفويض لـ$r8 في المالك
+    @Override
+    public final boolean onLongClick(android.view.View a0) {
+        return dev.togo.rider.offlinemap.HomeOverlay.$r8$lambda$kRR7spwmG0stcaYiaiRrzMReClg(this.f$0, a0);
+    }
+}
