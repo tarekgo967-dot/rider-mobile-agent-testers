@@ -1,3 +1,9 @@
+import dev.togo.rider.offlinemap.MapSheet;
+import dev.togo.rider.offlinemap.ShiftSheetView;
+import dev.togo.rider.source18419.MapSheetSource;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.*;

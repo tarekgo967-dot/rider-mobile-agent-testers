@@ -1,3 +1,7 @@
+import dev.togo.rider.source18419.MainActivityHelpersSource;
+import dev.togo.rider.source18419.MainActivityPagesSource;
+import java.util.Calendar;
+import java.util.Collections;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.*;
@@ -28,7 +32,7 @@ public class Units18477Test {
         ok(MainActivityHelpersSource.class.getDeclaredMethod("deliveryCounts", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityHelpersSource deliveryCounts");
         ok(MainActivityPagesSource.class.getDeclaredMethod("destSheet", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityPagesSource destSheet");
         ok(MainActivityPagesSource.class.getDeclaredMethod("drawer", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityPagesSource drawer");
-        ok(MainActivityHelpersSource.class.getDeclaredMethod("dueText", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage$Order.class) != null, "MainActivityHelpersSource dueText");
+        ok(MainActivityHelpersSource.class.getDeclaredMethod("dueText", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage.Order.class) != null, "MainActivityHelpersSource dueText");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("emptyReason", dev.togo.rider.offlinemap.MainActivity.class, String.class) != null, "MainActivityHelpersSource emptyReason");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("exactAlarmAllowed", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityHelpersSource exactAlarmAllowed");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("existingInstallReason", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityHelpersSource existingInstallReason");
@@ -56,7 +60,7 @@ public class Units18477Test {
         ok(MainActivityHelpersSource.class.getDeclaredMethod("ordersDayKey", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityHelpersSource ordersDayKey");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("ordersDayKeyOf", dev.togo.rider.offlinemap.MainActivity.class, java.util.Calendar.class) != null, "MainActivityHelpersSource ordersDayKeyOf");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("ordersReason", dev.togo.rider.offlinemap.MainActivity.class, String.class) != null, "MainActivityHelpersSource ordersReason");
-        ok(MainActivityPagesSource.class.getDeclaredMethod("pageOrders", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage$Filter.class) != null, "MainActivityPagesSource pageOrders");
+        ok(MainActivityPagesSource.class.getDeclaredMethod("pageOrders", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage.Filter.class) != null, "MainActivityPagesSource pageOrders");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("parseActiveIds", dev.togo.rider.offlinemap.MainActivity.class, org.json.JSONObject.class) != null, "MainActivityHelpersSource parseActiveIds");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("parseWhen", dev.togo.rider.offlinemap.MainActivity.class, String.class) != null, "MainActivityHelpersSource parseWhen");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("pastNotBefore", dev.togo.rider.offlinemap.MainActivity.class, String.class) != null, "MainActivityHelpersSource pastNotBefore");
@@ -80,7 +84,7 @@ public class Units18477Test {
         ok(MainActivityPagesSource.class.getDeclaredMethod("tour", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityPagesSource tour");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("walletReason", dev.togo.rider.offlinemap.MainActivity.class, String.class, String.class) != null, "MainActivityHelpersSource walletReason");
         ok(MainActivityHelpersSource.class.getDeclaredMethod("walletReason$default", dev.togo.rider.offlinemap.MainActivity.class, String.class, String.class, int.class, Object.class) != null, "MainActivityHelpersSource walletReason$default");
-        ok(MainActivityHelpersSource.class.getDeclaredMethod("withinDeliverySquare", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage$Order.class, String.class, String.class) != null, "MainActivityHelpersSource withinDeliverySquare");
+        ok(MainActivityHelpersSource.class.getDeclaredMethod("withinDeliverySquare", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage.Order.class, String.class, String.class) != null, "MainActivityHelpersSource withinDeliverySquare");
 
         // قيم ذهبية: مساعدات نقية
         eq(MainActivityHelpersSource.money(null, 0L), "0 ج.م", "money 0");

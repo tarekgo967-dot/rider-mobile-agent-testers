@@ -1,3 +1,6 @@
+import dev.togo.rider.source18419.MainActivityOnCreateSource;
+import dev.togo.rider.source18419.MainActivityRemainingSource;
+import dev.togo.rider.source18419.MainActivityStartMapSource;
 import dev.togo.rider.offlinemap.*;
 import dev.togo.rider.source18419.*;
 import java.lang.reflect.*;
@@ -31,11 +34,11 @@ public class Units18481Test {
         ok(MainActivityRemainingSource.class.getDeclaredMethod("bottomInset", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource bottomInset");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("decide", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class) != null, "MainActivityRemainingSource decide");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("decide$lambda$46", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class) != null, "MainActivityRemainingSource decide$lambda$46");
-        ok(MainActivityRemainingSource.class.getDeclaredMethod("decide$lambda$46$lambda$45", dev.togo.rider.offlinemap.DataApiClient$Outcome.class, dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource decide$lambda$46$lambda$45");
+        ok(MainActivityRemainingSource.class.getDeclaredMethod("decide$lambda$46$lambda$45", dev.togo.rider.offlinemap.DataApiClient.Outcome.class, dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource decide$lambda$46$lambda$45");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("failStartup", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class, java.lang.Throwable.class) != null, "MainActivityRemainingSource failStartup");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("failStartup$default", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class, java.lang.Throwable.class, int.class, java.lang.Object.class) != null, "MainActivityRemainingSource failStartup$default");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("guardDiag110", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class, java.lang.Throwable.class) != null, "MainActivityRemainingSource guardDiag110");
-        ok(MainActivityRemainingSource.class.getDeclaredMethod("holdKindSend", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage$Order.class, boolean.class) != null, "MainActivityRemainingSource holdKindSend");
+        ok(MainActivityRemainingSource.class.getDeclaredMethod("holdKindSend", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage.Order.class, boolean.class) != null, "MainActivityRemainingSource holdKindSend");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("injectDemoOrder", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource injectDemoOrder");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("installBackStack", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource installBackStack");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("maybeShowReward", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource maybeShowReward");
@@ -48,7 +51,7 @@ public class Units18481Test {
         ok(MainActivityOnCreateSource.class.getDeclaredMethod("onCreate$lambda$15", dev.togo.rider.offlinemap.MainActivity.class, android.os.Bundle.class) != null, "MainActivityOnCreateSource onCreate$lambda$15");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("onScopeDenied", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class) != null, "MainActivityRemainingSource onScopeDenied");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("pickStopFromPeek", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class) != null, "MainActivityRemainingSource pickStopFromPeek");
-        ok(MainActivityRemainingSource.class.getDeclaredMethod("pickStopFromPeek$lambda$171", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage$Order.class, java.lang.String.class, java.lang.String.class, android.content.DialogInterface.class, int.class) != null, "MainActivityRemainingSource pickStopFromPeek$lambda$171");
+        ok(MainActivityRemainingSource.class.getDeclaredMethod("pickStopFromPeek$lambda$171", dev.togo.rider.offlinemap.MainActivity.class, dev.togo.rider.offlinemap.OrdersPage.Order.class, java.lang.String.class, java.lang.String.class, android.content.DialogInterface.class, int.class) != null, "MainActivityRemainingSource pickStopFromPeek$lambda$171");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("recordSigningCert", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class) != null, "MainActivityRemainingSource recordSigningCert");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("recordStartupDiag", dev.togo.rider.offlinemap.MainActivity.class, java.lang.String.class, java.lang.Throwable.class) != null, "MainActivityRemainingSource recordStartupDiag");
         ok(MainActivityRemainingSource.class.getDeclaredMethod("recordStartupNumbers", dev.togo.rider.offlinemap.MainActivity.class) != null, "MainActivityRemainingSource recordStartupNumbers");

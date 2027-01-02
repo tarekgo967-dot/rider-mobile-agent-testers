@@ -1,3 +1,6 @@
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Modifier;
+import kotlin.Result.Companion;
 import java.lang.reflect.*;
 
 /** اختبار وحدات 18484: هيكل MainActivity الأخير في

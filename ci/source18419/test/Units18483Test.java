@@ -1,3 +1,14 @@
+import dev.togo.rider.source18419.AssignmentsResultSource;
+import dev.togo.rider.source18419.MapSheetOrderWhenMappingsSource;
+import dev.togo.rider.source18419.MenuStatsSource;
+import dev.togo.rider.source18419.MutableDeliverySource;
+import dev.togo.rider.source18419.NavFormatWhenMappingsSource;
+import dev.togo.rider.source18419.NavStateSource;
+import dev.togo.rider.source18419.NextShiftSource;
+import dev.togo.rider.source18419.Safe1141Source;
+import dev.togo.rider.source18419.WayNameIndexSource;
+import java.util.Arrays;
+import java.util.Collections;
 import dev.togo.rider.source18419.*;
 import java.util.*;
 
@@ -56,7 +67,7 @@ public class Units18483Test {
         ok(dev.togo.rider.source18419.DownloadGuardSource.class.getDeclaredMethod("clinit18483INSTANCE") != null, "dev.togo.rider.source18419.DownloadGuardSource clinit18483INSTANCE");
         ok(dev.togo.rider.source18419.DropdownSource.class.getDeclaredMethod("clinit18483Companion") != null, "dev.togo.rider.source18419.DropdownSource clinit18483Companion");
         ok(dev.togo.rider.source18419.GatewaySource.class.getDeclaredMethod("clinit18483Companion") != null, "dev.togo.rider.source18419.GatewaySource clinit18483Companion");
-        ok(dev.togo.rider.source18419.RemainingSmall18482Source$HarnessOrdersSmall.class.getDeclaredMethod("clinit18483INSTANCE") != null, "dev.togo.rider.source18419.RemainingSmall18482Source$HarnessOrdersSmall clinit18483INSTANCE");
+        ok(dev.togo.rider.source18419.RemainingSmall18482Source.HarnessOrdersSmall.class.getDeclaredMethod("clinit18483INSTANCE") != null, "dev.togo.rider.source18419.RemainingSmall18482Source.HarnessOrdersSmall clinit18483INSTANCE");
         ok(dev.togo.rider.source18419.HomeOverlaySetHeldReturns1Source.class.getDeclaredMethod("clinit18483INSTANCE") != null, "dev.togo.rider.source18419.HomeOverlaySetHeldReturns1Source clinit18483INSTANCE");
         ok(dev.togo.rider.source18419.HomeOverlaySource.class.getDeclaredMethod("clinit18483Companion") != null, "dev.togo.rider.source18419.HomeOverlaySource clinit18483Companion");
         ok(dev.togo.rider.source18419.InstallSessionSource.class.getDeclaredMethod("clinit18483INSTANCE") != null, "dev.togo.rider.source18419.InstallSessionSource clinit18483INSTANCE");
