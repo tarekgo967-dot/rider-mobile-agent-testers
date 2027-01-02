@@ -24,6 +24,9 @@ public final class R {
         public static int ic_notif_edit;
         public static int ic_notif_clock;
         public static int ic_nav_speaker;
+        public static int ic_nav_fit;
+        public static int ic_nav_arrow;
+        public static int ic_nav_muted;
         public static int ic_person;
         public static int ic_medal;
         public static int ic_trophy;
