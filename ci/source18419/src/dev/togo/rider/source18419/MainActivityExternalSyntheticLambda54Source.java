@@ -1,4 +1,5 @@
 package dev.togo.rider.source18419;
+import kotlin.jvm.functions.Function0;
 
 
 

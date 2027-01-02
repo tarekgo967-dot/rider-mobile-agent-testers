@@ -1,4 +1,17 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.BundledMapSource;
+import dev.togo.rider.offlinemap.MainActivity;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda59;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda60;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda61;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda62;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda63;
+import dev.togo.rider.offlinemap.MainActivity$onCreate$4;
+import dev.togo.rider.offlinemap.MapInstaller;
+import dev.togo.rider.offlinemap.OrderCard;
+import dev.togo.rider.offlinemap.Signing;
+import dev.togo.rider.offlinemap.StartupSplashView;
+import dev.togo.rider.offlinemap.Typefaces;
 
 import android.app.Activity;
 import android.content.Context;

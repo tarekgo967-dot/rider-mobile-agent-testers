@@ -1,4 +1,6 @@
 package dev.togo.rider.source18419;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.Lambda;
 
 import dev.togo.rider.offlinemap.MainActivity;
 import dev.togo.rider.offlinemap.MenuDrawer;

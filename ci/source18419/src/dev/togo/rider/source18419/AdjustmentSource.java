@@ -91,7 +91,7 @@ public class AdjustmentSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.OrdersPage$Adjustment
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.OrdersPage.Adjustment
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ AdjustmentSource(boolean a0, java.lang.String a1, java.lang.String a2, java.lang.String a3, java.lang.String a4, java.lang.String a5, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, a2, a3, a4, (mask & 32) != 0 ? null : a5);

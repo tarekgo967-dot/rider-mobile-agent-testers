@@ -1,4 +1,22 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda13;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda15;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda16;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda23;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda24;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda3;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda4;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda40;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda41;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda42;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda47;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda48;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda52;
+import dev.togo.rider.offlinemap.MainActivity$askReturnPoint$prompt$1$1;
+import dev.togo.rider.offlinemap.MainActivity$askReturnPoint$prompt$1$2;
+import dev.togo.rider.offlinemap.MainActivity$confirmDelivery$1;
+import dev.togo.rider.offlinemap.MainActivity$confirmDelivery$2;
+import dev.togo.rider.offlinemap.MainActivity$confirmDelivery$3;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;

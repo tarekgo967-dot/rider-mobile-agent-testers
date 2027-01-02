@@ -1,4 +1,26 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda0;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda11;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda19;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda20;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda21;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda25;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda33;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda44;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda49;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda55;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda67;
+import dev.togo.rider.offlinemap.MainActivity$notificationPanel$2;
+import dev.togo.rider.offlinemap.MainActivity$notificationPanel$3;
+import dev.togo.rider.offlinemap.MainActivity$notificationPanel$4;
+import dev.togo.rider.offlinemap.MainActivity$notificationPanel$5;
+import dev.togo.rider.offlinemap.MainActivity$notificationPanel$6;
+import dev.togo.rider.offlinemap.MainActivity$notificationPanel$7;
+import dev.togo.rider.offlinemap.MainActivity$openNotifications$page$1$1;
+import dev.togo.rider.offlinemap.MainActivity$openNotifications$page$1$2;
+import dev.togo.rider.offlinemap.MainActivity$openNotifications$page$1$3;
+import dev.togo.rider.offlinemap.MainActivity$openNotifications$page$1$4;
+import dev.togo.rider.offlinemap.MainActivity$openNotifications$page$1$5;
 
 import android.app.AlertDialog;
 import android.content.SharedPreferences;

@@ -74,7 +74,7 @@ public class AlarmPlanSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.ShiftAlarmPlan$Plan
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.ShiftAlarmPlan.Plan
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ AlarmPlanSource(boolean a0, boolean a1, java.lang.String a2, java.util.List a3, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this((mask & 1) != 0 ? false : a0, (mask & 2) != 0 ? false : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a3);

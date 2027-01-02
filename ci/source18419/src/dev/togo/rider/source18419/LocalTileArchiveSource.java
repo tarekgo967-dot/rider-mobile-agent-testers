@@ -1,4 +1,5 @@
 package dev.togo.rider.source18419;
+import kotlin.Result.Companion;
 
 import android.content.res.AssetManager;
 import android.util.Log;

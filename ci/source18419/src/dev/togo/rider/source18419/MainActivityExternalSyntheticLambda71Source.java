@@ -1,4 +1,5 @@
 package dev.togo.rider.source18419;
+import java.util.List;
 
 import dev.togo.rider.offlinemap.Assignments;
 import dev.togo.rider.offlinemap.DataApiClient;

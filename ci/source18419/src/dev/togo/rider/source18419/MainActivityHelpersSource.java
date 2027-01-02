@@ -1,4 +1,6 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.MainActivity$legsSignature$1;
+import dev.togo.rider.offlinemap.MainActivity$mapKeptBytes$1$1;
 
 import android.app.AlarmManager;
 import android.content.SharedPreferences;

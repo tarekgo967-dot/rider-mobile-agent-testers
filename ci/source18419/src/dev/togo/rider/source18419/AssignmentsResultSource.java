@@ -94,7 +94,7 @@ public class AssignmentsResultSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.Assignments$Result
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.Assignments.Result
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ AssignmentsResultSource(java.util.List a0, int a1, int a2, int a3, java.util.List a4, java.util.List a5, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, a2, a3, (mask & 16) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a4, (mask & 32) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a5);
