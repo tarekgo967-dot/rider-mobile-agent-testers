@@ -94,4 +94,9 @@ public class NotificationsSource {
             return new Notifications.PostResult(false, "failed");
         }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.Notifications بنفس الترتيب
+    public static dev.togo.rider.offlinemap.Notifications clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.Notifications();
+    }
 }

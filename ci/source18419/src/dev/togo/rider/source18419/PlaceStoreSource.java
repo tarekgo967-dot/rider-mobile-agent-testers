@@ -120,4 +120,9 @@ public class PlaceStoreSource {
             return null;
         }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PlaceStore بنفس الترتيب
+    public static dev.togo.rider.offlinemap.PlaceStore clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.PlaceStore();
+    }
 }

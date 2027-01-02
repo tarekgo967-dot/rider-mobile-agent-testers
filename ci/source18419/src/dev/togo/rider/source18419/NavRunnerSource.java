@@ -286,4 +286,9 @@ public class NavRunnerSource {
         this.busy.set(false);
         this.worker.shutdown();
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.NavRunner بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.NavRunner.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.nav.NavRunner.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

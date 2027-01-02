@@ -85,4 +85,10 @@ public class RawHintSource {
             + ", roadName=" + roadName
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.routing.RouteBuilder$RawHint
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ RawHintSource(double a0, java.lang.String a1, int a2, int a3, java.lang.Double a4, java.lang.String a5, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, (mask & 8) != 0 ? -1 : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? null : a5);
+    }
 }

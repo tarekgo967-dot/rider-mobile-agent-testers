@@ -46,4 +46,9 @@ public class PendingDeliverySource {
         Intrinsics.checkNotNullParameter(context, "context");
         context.getSharedPreferences(FILE, 0).edit().clear().apply();
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PendingDelivery بنفس الترتيب
+    public static dev.togo.rider.offlinemap.PendingDelivery clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.PendingDelivery();
+    }
 }

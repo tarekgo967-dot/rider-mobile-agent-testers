@@ -163,4 +163,9 @@ public class RiderProfileSource {
         Intrinsics.checkNotNullParameter(context, "context");
         return Intrinsics.areEqual(read(context, KEY_WORKING), "1");
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RiderProfile بنفس الترتيب
+    public static dev.togo.rider.offlinemap.RiderProfile clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.RiderProfile();
+    }
 }

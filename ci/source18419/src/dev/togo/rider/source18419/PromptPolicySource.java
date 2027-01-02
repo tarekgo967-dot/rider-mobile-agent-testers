@@ -73,4 +73,9 @@ public class PromptPolicySource {
         double atMeters = prompt.getAtMeters() - positionMeters;
         return atMeters >= 0.0d && level(atMeters) == prompt.getLevel();
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.voice.PromptPolicy بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.voice.PromptPolicy clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.voice.PromptPolicy();
+    }
 }

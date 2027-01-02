@@ -211,4 +211,9 @@ public class NavFormatSource {
             default: return String.valueOf(exit);
         }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.NavFormat بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.NavFormat clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.NavFormat();
+    }
 }

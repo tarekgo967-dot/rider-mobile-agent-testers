@@ -34,4 +34,9 @@ public class PerformanceRatingSource {
         }
         return Integer.valueOf((int) Math.round(d));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PerformanceRating بنفس الترتيب
+    public static dev.togo.rider.offlinemap.PerformanceRating clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.PerformanceRating();
+    }
 }

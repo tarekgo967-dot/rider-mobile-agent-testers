@@ -217,4 +217,15 @@ public class NavStateSource {
             + ", headingUp=" + headingUp
             + ", mapBearing=" + mapBearing + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.nav.NavState
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ NavStateSource(boolean a0, boolean a1, double a2, dev.togo.rider.offlinemap.nav.RouteStepView a3, dev.togo.rider.offlinemap.nav.RouteStepView a4, double a5, java.lang.String a6, java.lang.String a7, java.util.List a8, java.lang.String a9, java.lang.String a10, boolean a11, boolean a12, boolean a13, java.lang.String a14, java.util.List a15, double a16, double a17, java.lang.Double a18, boolean a19, double a20, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this((mask & 1) != 0 ? false : a0, (mask & 2) != 0 ? false : a1, (mask & 4) != 0 ? Double.NaN : a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? Double.NaN : a5, (mask & 64) != 0 ? null : a6, (mask & 128) != 0 ? null : a7, (mask & 256) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a8, (mask & 512) != 0 ? null : a9, (mask & 1024) != 0 ? "0" : a10, (mask & 2048) != 0 ? false : a11, (mask & 4096) != 0 ? true : a12, (mask & 8192) != 0 ? false : a13, (mask & 16384) != 0 ? null : a14, (mask & 32768) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a15, (mask & 65536) != 0 ? Double.NaN : a16, (mask & 131072) != 0 ? Double.NaN : a17, (mask & 262144) != 0 ? null : a18, (mask & 524288) != 0 ? true : a19, (mask & 1048576) != 0 ? 0.0 : a20);
+    }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.NavState بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.NavState.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.nav.NavState.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

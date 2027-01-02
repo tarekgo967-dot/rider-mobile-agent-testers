@@ -198,4 +198,9 @@ public class NavStyleSource {
     public final void setSheetTopPx(int i) {
         sheetTopPx = i;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.NavStyle بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.NavStyle clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.NavStyle();
+    }
 }

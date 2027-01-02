@@ -77,4 +77,27 @@ public class NextShiftSource {
             + ", late=" + late
             + ")";
     }
+
+    // 18483: clinit NextShift بنفس الترتيب (Companion ثم zone ثم locale)
+    public static dev.togo.rider.offlinemap.NextShift.Companion
+            clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.NextShift.Companion(
+                (kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
+
+    public static java.util.TimeZone clinit18483Zone() {
+        java.util.TimeZone zone =
+                java.util.TimeZone.getTimeZone("Africa/Cairo");
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(
+                zone, "getTimeZone(...)");
+        return zone;
+    }
+
+    public static java.util.Locale clinit18483Locale() {
+        java.util.Locale locale =
+                java.util.Locale.forLanguageTag("ar-EG-u-nu-latn");
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(
+                locale, "forLanguageTag(...)");
+        return locale;
+    }
 }

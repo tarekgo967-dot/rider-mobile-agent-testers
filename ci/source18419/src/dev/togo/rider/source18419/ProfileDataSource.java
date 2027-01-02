@@ -114,4 +114,10 @@ public class ProfileDataSource {
             + ", shift=" + shift
             + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.ProfileData
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ ProfileDataSource(java.lang.String a0, java.lang.String a1, dev.togo.rider.offlinemap.ShiftCounts a2, java.lang.Long a3, java.lang.Long a4, java.lang.Integer a5, java.lang.Integer a6, java.lang.Integer a7, dev.togo.rider.offlinemap.ShiftWindow a8, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, (mask & 2) != 0 ? null : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3, (mask & 16) != 0 ? null : a4, (mask & 32) != 0 ? null : a5, (mask & 64) != 0 ? null : a6, (mask & 128) != 0 ? null : a7, (mask & 256) != 0 ? null : a8);
+    }
 }

@@ -1160,4 +1160,15 @@ public class ProfileView extends FrameLayout {
     public void setOrdersOnRight(boolean ordersOnRight) {
         this.ordersOnRight = ordersOnRight;
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.ProfilePage
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ ProfileView(android.content.Context a0, dev.togo.rider.offlinemap.ProfileStyle a1, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, (mask & 2) != 0 ? dev.togo.rider.offlinemap.ProfileStyle.MINIMAL : a1);
+    }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.ProfilePage بنفس الترتيب
+    public static dev.togo.rider.offlinemap.ProfilePage.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.ProfilePage.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

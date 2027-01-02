@@ -243,4 +243,9 @@ public class RouteBuilderSource {
         Intrinsics.checkNotNullParameter(to, "to");
         return Math.hypot((to.getLat() - from.getLat()) * EARTH_METERS_PER_DEGREE, (to.getLng() - from.getLng()) * EARTH_METERS_PER_DEGREE * Math.cos(Math.toRadians((from.getLat() + to.getLat()) / 2.0d)));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.routing.RouteBuilder بنفس الترتيب
+    public static dev.togo.rider.offlinemap.routing.RouteBuilder clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.routing.RouteBuilder();
+    }
 }

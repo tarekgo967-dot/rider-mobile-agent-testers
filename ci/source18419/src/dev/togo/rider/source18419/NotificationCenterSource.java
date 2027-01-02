@@ -154,4 +154,9 @@ public class NotificationCenterSource {
         Intrinsics.checkNotNullExpressionValue(put, "put(...)");
         return client.mutateRpc("rider_v2_notification_mark", put, requestKey);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.NotificationCenter بنفس الترتيب
+    public static dev.togo.rider.offlinemap.NotificationCenter clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.NotificationCenter();
+    }
 }

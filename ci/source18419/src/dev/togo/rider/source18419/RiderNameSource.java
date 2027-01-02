@@ -89,4 +89,9 @@ public class RiderNameSource {
         Intrinsics.checkNotNullExpressionValue(upper, "toUpperCase(...)");
         return upper;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RiderName بنفس الترتيب
+    public static dev.togo.rider.offlinemap.RiderName clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.RiderName();
+    }
 }

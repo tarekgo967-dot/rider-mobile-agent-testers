@@ -247,4 +247,10 @@ public class OrderSource {
             + ", version=" + version
             + ", doneAtText=" + doneAtText + ")";
     }
+
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.OrdersPage$Order
+    // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
+    public /* synthetic */ OrderSource(java.lang.String a0, java.lang.String a1, java.lang.String a2, java.lang.String a3, java.lang.String a4, java.lang.String a5, java.lang.String a6, boolean a7, java.lang.String a8, java.lang.Double a9, java.lang.Double a10, java.lang.String a11, java.lang.String a12, java.lang.String a13, java.lang.String a14, java.lang.String a15, java.lang.String a16, java.lang.String a17, java.lang.Long a18, java.lang.String a19, dev.togo.rider.offlinemap.OrdersPage.Adjustment a20, boolean a21, java.lang.Long a22, java.lang.String a23, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
+        this(a0, a1, a2, a3, a4, (mask & 32) != 0 ? null : a5, (mask & 64) != 0 ? null : a6, (mask & 128) != 0 ? false : a7, (mask & 256) != 0 ? null : a8, (mask & 512) != 0 ? null : a9, (mask & 1024) != 0 ? null : a10, (mask & 2048) != 0 ? null : a11, (mask & 4096) != 0 ? null : a12, (mask & 8192) != 0 ? null : a13, (mask & 16384) != 0 ? null : a14, (mask & 32768) != 0 ? null : a15, (mask & 65536) != 0 ? null : a16, (mask & 131072) != 0 ? null : a17, (mask & 262144) != 0 ? null : a18, (mask & 524288) != 0 ? null : a19, (mask & 1048576) != 0 ? null : a20, (mask & 2097152) != 0 ? false : a21, (mask & 4194304) != 0 ? null : a22, (mask & 8388608) != 0 ? null : a23);
+    }
 }

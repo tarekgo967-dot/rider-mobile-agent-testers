@@ -81,4 +81,9 @@ public class OrderStopsSource {
         }
         return Double.valueOf(optDouble);
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.OrderStops بنفس الترتيب
+    public static dev.togo.rider.offlinemap.OrderStops clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.OrderStops();
+    }
 }

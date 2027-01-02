@@ -551,4 +551,9 @@ public class OrdersPeekSource extends FrameLayout {
             function1.invoke(phone);
         }
     }
+
+    // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.OrdersPeek بنفس الترتيب
+    public static dev.togo.rider.offlinemap.OrdersPeek.Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.OrdersPeek.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    }
 }

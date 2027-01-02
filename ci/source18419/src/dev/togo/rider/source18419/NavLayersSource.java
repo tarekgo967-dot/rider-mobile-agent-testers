@@ -241,4 +241,9 @@ public class NavLayersSource {
             }
         }, 30, null) + "]},\"properties\":{}}";
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.NavLayers بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.NavLayers clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.NavLayers();
+    }
 }

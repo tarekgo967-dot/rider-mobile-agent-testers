@@ -96,4 +96,9 @@ public class PartPlanSource {
         Intrinsics.checkNotNullParameter(part, "part");
         return part.getName() + ".tmp";
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.PartPlan بنفس الترتيب
+    public static dev.togo.rider.offlinemap.PartPlan clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.PartPlan();
+    }
 }

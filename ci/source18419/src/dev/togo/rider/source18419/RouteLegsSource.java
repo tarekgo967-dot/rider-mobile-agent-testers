@@ -109,4 +109,9 @@ public class RouteLegsSource {
         Intrinsics.checkNotNullParameter(filesDir, "filesDir");
         return new BrouterEngine(new File(filesDir, "routing"));
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RouteLegs بنفس الترتيب
+    public static dev.togo.rider.offlinemap.RouteLegs clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.RouteLegs();
+    }
 }

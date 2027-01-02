@@ -41,4 +41,9 @@ public class RatingTintSource {
         return score.intValue() >= 90 ? GREEN
                 : score.intValue() >= 70 ? AMBER : RED;
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RatingTint بنفس الترتيب
+    public static dev.togo.rider.offlinemap.RatingTint clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.RatingTint();
+    }
 }

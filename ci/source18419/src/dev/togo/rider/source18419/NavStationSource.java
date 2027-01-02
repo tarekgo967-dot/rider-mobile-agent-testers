@@ -38,7 +38,7 @@ public class NavStationSource {
     }
 
     public static dev.togo.rider.offlinemap.nav.NavStation copy$default(dev.togo.rider.offlinemap.nav.NavStation self, double lat, double lng, int number, boolean current,
-            int mask, Object markerObj) {
+            int mask, Object marker) {
         if ((mask & 1) != 0) lat = self.lat;
         if ((mask & 2) != 0) lng = self.lng;
         if ((mask & 4) != 0) number = self.number;
@@ -71,5 +71,12 @@ public class NavStationSource {
             + ", number=" + number
             + ", current=" + current
             + ")";
+    }
+
+    // 18483: كونستركتور ثانوي منقول حرفيًا من NavStation
+    public NavStationSource(double lat, double lng, int number,
+            boolean current, String zoneHex) {
+        this(lat, lng, number, current);
+        this.zoneHex = zoneHex;
     }
 }

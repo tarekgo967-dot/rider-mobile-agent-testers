@@ -88,4 +88,9 @@ public class RerouteAlertSource {
             player = null;
         }
     }
+
+    // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.nav.RerouteAlert بنفس الترتيب
+    public static dev.togo.rider.offlinemap.nav.RerouteAlert clinit18483INSTANCE() {
+        return new dev.togo.rider.offlinemap.nav.RerouteAlert();
+    }
 }
