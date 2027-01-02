@@ -123,15 +123,15 @@ public class MapMarkersSource extends View {
             return;
         }
         if (!Double.isNaN(this.homeLat)) {
-            destMark(canvas, function2.invoke(Double.valueOf(this.homeLat), Double.valueOf(this.homeLng)), "home", Intrinsics.areEqual(this.activeKey, "home"));
+            destMark(canvas, (PointF) function2.invoke(Double.valueOf(this.homeLat), Double.valueOf(this.homeLng)), "home", Intrinsics.areEqual(this.activeKey, "home"));
         }
         if (!Double.isNaN(this.workLat)) {
-            destMark(canvas, function2.invoke(Double.valueOf(this.workLat), Double.valueOf(this.workLng)), "work", Intrinsics.areEqual(this.activeKey, "work"));
+            destMark(canvas, (PointF) function2.invoke(Double.valueOf(this.workLat), Double.valueOf(this.workLng)), "work", Intrinsics.areEqual(this.activeKey, "work"));
         }
         if (Double.isNaN(this.retLat)) {
             return;
         }
-        returnMark(canvas, function2.invoke(Double.valueOf(this.retLat), Double.valueOf(this.retLng)));
+        returnMark(canvas, (PointF) function2.invoke(Double.valueOf(this.retLat), Double.valueOf(this.retLng)));
     }
 
     private final void destMark(Canvas canvas, PointF point, String key, boolean active) {

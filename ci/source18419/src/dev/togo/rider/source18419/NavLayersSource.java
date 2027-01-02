@@ -55,7 +55,8 @@ public class NavLayersSource {
         }
         double latitude = latLng.getLatitude();
         double longitude = latLng.getLongitude();
-        for (LatLng latLng2 : list) {
+        for (Object item : list) {
+            LatLng latLng2 = (LatLng) item;
             if (Math.abs(latitude - latLng2.getLatitude()) <= 1.0E-6d && Math.abs(longitude - latLng2.getLongitude()) <= 1.0E-6d) {
                 return true;
             }
