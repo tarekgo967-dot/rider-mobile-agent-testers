@@ -71,7 +71,7 @@ public class ShiftStartSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MainActivity$ShiftStart
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MainActivity.ShiftStart
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ ShiftStartSource(boolean a0, boolean a1, java.lang.String a2, java.lang.String a3, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, (mask & 2) != 0 ? false : a1, (mask & 4) != 0 ? null : a2, (mask & 8) != 0 ? null : a3);

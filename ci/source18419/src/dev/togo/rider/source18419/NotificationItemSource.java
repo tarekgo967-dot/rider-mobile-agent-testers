@@ -153,7 +153,7 @@ public class NotificationItemSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.NotificationCenter$Item
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.NotificationCenter.Item
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ NotificationItemSource(java.lang.String a0, java.lang.String a1, java.lang.String a2, java.lang.String a3, java.lang.String a4, java.lang.String a5, java.lang.String a6, java.lang.String a7, java.lang.Long a8, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, a2, a3, a4, a5, a6, a7, (mask & 256) != 0 ? null : a8);

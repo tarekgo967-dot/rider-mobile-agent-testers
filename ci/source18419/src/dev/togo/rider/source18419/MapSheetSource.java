@@ -1,4 +1,20 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda1;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda10;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda11;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda12;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda13;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda14;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda2;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda3;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda4;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda5;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda6;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda7;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda8;
+import dev.togo.rider.offlinemap.MapSheet$$ExternalSyntheticLambda9;
+import dev.togo.rider.offlinemap.MapSheet$snapToLineBoundary$$inlined$sortedBy$1;
+import dev.togo.rider.offlinemap.MapSheet$snapToLineBoundary$3;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

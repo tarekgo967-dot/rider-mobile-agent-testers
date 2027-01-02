@@ -118,7 +118,7 @@ public class OrdersPeekRowSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.OrdersPeek$Row
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.OrdersPeek.Row
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ OrdersPeekRowSource(java.lang.String a0, java.lang.Integer a1, java.lang.String a2, java.lang.String a3, java.lang.String a4, java.lang.String a5, boolean a6, java.util.List a7, boolean a8, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, a2, a3, a4, a5, (mask & 64) != 0 ? false : a6, (mask & 128) != 0 ? kotlin.collections.CollectionsKt.emptyList() : a7, (mask & 256) != 0 ? false : a8);

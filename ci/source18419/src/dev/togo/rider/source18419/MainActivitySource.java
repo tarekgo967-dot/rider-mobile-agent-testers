@@ -1,4 +1,5 @@
 package dev.togo.rider.source18419;
+import kotlin.Result.Companion;
 
 /**
  * 18484: هيكل MainActivity الأخير منقول حرفيًا من smali

@@ -1,4 +1,10 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda22;
+import dev.togo.rider.offlinemap.MainActivity$$ExternalSyntheticLambda43;
+import dev.togo.rider.offlinemap.MainActivity$supportPage$2;
+import dev.togo.rider.offlinemap.MainActivity$supportPage$3;
+import dev.togo.rider.offlinemap.MainActivity$supportPage$4;
+import dev.togo.rider.offlinemap.MainActivity$supportPage$5;
 
 import android.util.Log;
 import android.widget.FrameLayout;

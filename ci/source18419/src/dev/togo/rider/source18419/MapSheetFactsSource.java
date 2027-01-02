@@ -143,7 +143,7 @@ public class MapSheetFactsSource {
             + ")";
     }
 
-    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MapSheetOrder$Facts
+    // 18483: synthetic ctor منقول حرفيًا من dev.togo.rider.offlinemap.MapSheetOrder.Facts
     // (ماسك الافتراضيات بنفس الترتيب؛ الغلاف synthetic يفوّض)
     public /* synthetic */ MapSheetFactsSource(boolean a0, boolean a1, boolean a2, boolean a3, boolean a4, boolean a5, boolean a6, boolean a7, int a8, int a9, boolean a10, boolean a11, boolean a12, int mask, kotlin.jvm.internal.DefaultConstructorMarker marker) {
         this(a0, a1, a2, a3, a4, a5, a6, a7, a8, (mask & 512) != 0 ? 0 : a9, a10, (mask & 2048) != 0 ? false : a11, (mask & 4096) != 0 ? false : a12);

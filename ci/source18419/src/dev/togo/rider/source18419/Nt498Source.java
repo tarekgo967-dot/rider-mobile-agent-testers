@@ -1,4 +1,27 @@
 package dev.togo.rider.source18419;
+import dev.togo.rider.offlinemap.Nt498$1;
+import dev.togo.rider.offlinemap.Nt498$10;
+import dev.togo.rider.offlinemap.Nt498$11;
+import dev.togo.rider.offlinemap.Nt498$12;
+import dev.togo.rider.offlinemap.Nt498$13;
+import dev.togo.rider.offlinemap.Nt498$14;
+import dev.togo.rider.offlinemap.Nt498$15;
+import dev.togo.rider.offlinemap.Nt498$16;
+import dev.togo.rider.offlinemap.Nt498$17;
+import dev.togo.rider.offlinemap.Nt498$18;
+import dev.togo.rider.offlinemap.Nt498$19;
+import dev.togo.rider.offlinemap.Nt498$2;
+import dev.togo.rider.offlinemap.Nt498$20;
+import dev.togo.rider.offlinemap.Nt498$3;
+import dev.togo.rider.offlinemap.Nt498$4;
+import dev.togo.rider.offlinemap.Nt498$5;
+import dev.togo.rider.offlinemap.Nt498$6;
+import dev.togo.rider.offlinemap.Nt498$7;
+import dev.togo.rider.offlinemap.Nt498$8;
+import dev.togo.rider.offlinemap.Nt498$9;
+import dev.togo.rider.offlinemap.Nt498$CapScroll;
+import dev.togo.rider.offlinemap.Nt498$Cb;
+import dev.togo.rider.offlinemap.Nt498$Group;
 
 import android.app.Activity;
 import android.app.Notification;
