@@ -130,8 +130,8 @@ public class Units18468Test {
         for (Class<?> w : hyphenWrappers) {
             ok(w.getInterfaces().length == 1,
                "hyphen wrapper interface " + w.getSimpleName());
-            ok(w.getSuperclass().getInterfaces().length == 0,
-               "hyphen source no interface " + w.getSimpleName());
+            ok(w.getSuperclass().getInterfaces().length == 1,
+               "hyphen source interface (18482) " + w.getSimpleName());
             Field f0 = w.getSuperclass().getDeclaredField("f$0");
             ok(Modifier.isPublic(f0.getModifiers())
                && Modifier.isFinal(f0.getModifiers())
