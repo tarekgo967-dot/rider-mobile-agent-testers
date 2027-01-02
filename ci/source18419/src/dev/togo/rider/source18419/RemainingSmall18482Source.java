@@ -79,7 +79,7 @@ public final class RemainingSmall18482Source {
 
         // 18483: إنشاء INSTANCE منقول من clinit HarnessOrders
         public static dev.togo.rider.offlinemap.HarnessOrders
-                clinit18483Instance() {
+                clinit18483INSTANCE() {
             return new dev.togo.rider.offlinemap.HarnessOrders();
         }
         public static boolean enabled(HarnessOrders self) {
