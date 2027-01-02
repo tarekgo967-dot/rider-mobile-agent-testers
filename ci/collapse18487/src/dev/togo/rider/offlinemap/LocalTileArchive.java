@@ -367,7 +367,7 @@ public final class LocalTileArchive implements Closeable {
             this();
         }
         // 18485: طرق الغلاف (تفويض/access$/r8) بأجسام حقيقية
-        public static final dev.togo.rider.offlinemap.LocalTileArchive.Opened access$openAsset(dev.togo.rider.offlinemap.LocalTileArchive.Companion a0, android.content.res.AssetManager a1) {
+        public static final dev.togo.rider.offlinemap.LocalTileArchive.Opened access$openAsset(dev.togo.rider.offlinemap.LocalTileArchive.Companion a0, android.content.res.AssetManager a1) throws java.io.IOException {
             dev.togo.rider.offlinemap.LocalTileArchive.Opened p0 = a0.openAsset(a1);
             return p0;
         }
