@@ -92,6 +92,10 @@ public class Units18471Test {
             {"cardBoxesForShots$app_release", ""}};
         for (String[] p : pub) {
             Class<?>[] a = p[1].isEmpty() ? new Class<?>[0]
+                    : p[1].equals("boolean")
+                    ? new Class<?>[]{boolean.class}
+                    : p[1].equals("int")
+                    ? new Class<?>[]{int.class}
                     : new Class<?>[]{Class.forName(p[1])};
             Method m = method(MapSheetSource.class, p[0], a);
             ok(Modifier.isPublic(m.getModifiers())
