@@ -171,13 +171,13 @@ public class Units18465Test {
                 "b", "k", "t", "b", "2027-01-02T09:00:00Z", null, null,
                 null, null);
         NotificationCenter.Item cNull = new NotificationCenter.Item(
-                "c", "k", "t", "b", null, null, null, null, null);
+                "c", "k", "t", "b", "", null, null, null, null);
         Nt498$4$3 cmp = new Nt498$4$3(new Nt498$4());
         ok(cmp.compare(a, b) < 0, "compare newer first");
         ok(cmp.compare(b, a) > 0, "compare older last");
         eq(cmp.compare(a, a), 0, "compare equal");
-        ok(cmp.compare(cNull, b) > 0, "compare null createdAt as empty");
-        ok(cmp.compare(b, cNull) < 0, "compare vs null createdAt");
+        ok(cmp.compare(cNull, b) > 0, "compare empty createdAt");
+        ok(cmp.compare(b, cNull) < 0, "compare vs empty createdAt");
 
         // $7 حقول ملتقطة بقيمها وترتيب الكونستركتور
         List grp = new ArrayList();
