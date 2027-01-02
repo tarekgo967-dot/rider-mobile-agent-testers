@@ -152,8 +152,12 @@ public class Units18468Test {
         HomeOverlay$$ExternalSyntheticLambda4 l4 =
             new HomeOverlay$$ExternalSyntheticLambda4(null);
         ok(l4.f$0 == null, "lambda4 f$0 null");
-        l4.run();
-        ok(true, "lambda4 run delegates");
+        // 18469: الرئيسي صار سورسًا فالتفويض حقيقي وcheckNotNull
+        // الأصلي في hideMapSheet$lambda$11 يرمي عند null (كان stub
+        // لا-op في 18468).
+        boolean npe = false;
+        try { l4.run(); } catch (NullPointerException e) { npe = true; }
+        ok(npe, "lambda4 run delegates to real source checkNotNull");
         HomeOverlay$$ExternalSyntheticLambda2 l2 =
             new HomeOverlay$$ExternalSyntheticLambda2(
                 HomeOverlay.Strip.AUTH, "x", null);
