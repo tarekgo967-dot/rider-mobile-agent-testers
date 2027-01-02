@@ -33,8 +33,10 @@ public class Units18461Test {
                 == android.widget.FrameLayout.class, "drawer superclass");
         ok(MenuDrawer.class.getConstructor(android.content.Context.class)
                 != null, "drawer ctor");
-        ok(MenuDrawer.Companion != null, "Companion field");
-        ok(RatingTint.INSTANCE != null, "tint INSTANCE");
+        ok(MenuDrawer.class.getDeclaredField("Companion").getType()
+                == MenuDrawer.Companion.class, "Companion field");
+        ok(RatingTint.class.getDeclaredField("INSTANCE").getType()
+                == RatingTint.class, "tint INSTANCE field");
 
         // ثوابت عامة بنفس القيم (compile-time، بلا clinit)
         ok(MenuDrawerSource.AVATAR == 46, "AVATAR");
