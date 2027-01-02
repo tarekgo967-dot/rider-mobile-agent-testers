@@ -79,7 +79,7 @@ public class RouteStepViewSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.nav.RouteStepView بنفس الترتيب
-    public static dev.togo.rider.offlinemap.nav.RouteStepView.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.nav.RouteStepView.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.nav.RouteStepView$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.nav.RouteStepView$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

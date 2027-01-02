@@ -248,7 +248,7 @@ public class OrdersPeekSource extends FrameLayout {
         return ordersPeek.toggle(list, z);
     }
 
-    public final boolean toggle(List<OrdersPeek.Row> rows, boolean pending) {
+    public final boolean toggle(List<OrdersPeek$Row> rows, boolean pending) {
         Intrinsics.checkNotNullParameter(rows, "rows");
         if (this.targetOpen) {
             close();
@@ -265,7 +265,7 @@ public class OrdersPeekSource extends FrameLayout {
         ordersPeek.show(list, z);
     }
 
-    public final void show(List<OrdersPeek.Row> rows, boolean pending) {
+    public final void show(List<OrdersPeek$Row> rows, boolean pending) {
         Intrinsics.checkNotNullParameter(rows, "rows");
         this.targetOpen = true;
         this.dropdown.getHeader().removeAllViews();
@@ -287,7 +287,7 @@ public class OrdersPeekSource extends FrameLayout {
         } else if (rows.isEmpty()) {
             this.dropdown.getList().addView(empty("لا توجد طلبات متبقية."));
         } else {
-            for (OrdersPeek.Row row : rows) {
+            for (OrdersPeek$Row row : rows) {
                 LinearLayout list = this.dropdown.getList();
                 RowTap rowTap = new RowTap(row);
                 View rowView = rowView(row);
@@ -330,7 +330,7 @@ public class OrdersPeekSource extends FrameLayout {
         return textView;
     }
 
-    private final String eta(OrdersPeek.Row row) {
+    private final String eta(OrdersPeek$Row row) {
         String time = row.getTime();
         String str = null;
         if (time == null || !(!StringsKt.isBlank(time)) || Intrinsics.areEqual(time, "—")) {
@@ -346,7 +346,7 @@ public class OrdersPeekSource extends FrameLayout {
         return time + " · " + str;
     }
 
-    private final View rowView(final OrdersPeek.Row row) {
+    private final View rowView(final OrdersPeek$Row row) {
         String str;
         int intValue;
         LinearLayout linearLayout = new LinearLayout(getContext());
@@ -519,7 +519,7 @@ public class OrdersPeekSource extends FrameLayout {
         return linearLayout;
     }
 
-        public static final void rowView$lambda$11$lambda$10(OrdersPeek.Row row, OrdersPeek this$0, View view) {
+        public static final void rowView$lambda$11$lambda$10(OrdersPeek$Row row, OrdersPeek this$0, View view) {
         Context context = view.getContext();
         Intrinsics.checkNotNullParameter(row, "$row");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -532,7 +532,7 @@ public class OrdersPeekSource extends FrameLayout {
         OrderCard.showById(context, id);
     }
 
-        public static final void rowView$lambda$15$lambda$14(OrdersPeek.Row row, OrdersPeek this$0, View view) {
+        public static final void rowView$lambda$15$lambda$14(OrdersPeek$Row row, OrdersPeek this$0, View view) {
         Intrinsics.checkNotNullParameter(row, "$row");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Log.i("RiderOrdersPeek", "peek-number value=" + row.getNumber() + " id=" + row.getId());
@@ -553,7 +553,7 @@ public class OrdersPeekSource extends FrameLayout {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.OrdersPeek بنفس الترتيب
-    public static dev.togo.rider.offlinemap.OrdersPeek.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.OrdersPeek.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.OrdersPeek$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.OrdersPeek$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

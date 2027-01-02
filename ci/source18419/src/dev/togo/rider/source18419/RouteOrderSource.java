@@ -48,19 +48,19 @@ public class RouteOrderSource {
         return result;
     }
 
-    public static RouteOrder.Result order$default(RouteOrder self, List stops,
+    public static RouteOrder$Result order$default(RouteOrder self, List stops,
             String first, List locked, Function2 distance, int mask,
             Object marker) {
         if ((mask & 8) != 0) distance = null;
         return self.order(stops, first, locked, distance);
     }
 
-    public final RouteOrder.Result order(List stops, String first, List locked,
+    public final RouteOrder$Result order(List stops, String first, List locked,
             final Function2 distance) {
         Intrinsics.checkNotNullParameter(stops, "stops");
         ArrayList located = new ArrayList();
         for (Object item : stops) {
-            RouteOrder.Stop stop = (RouteOrder.Stop) item;
+            RouteOrder$Stop stop = (RouteOrder$Stop) item;
             if (stop.getLat() != null && stop.getLng() != null) {
                 located.add(stop);
             }
@@ -69,21 +69,21 @@ public class RouteOrderSource {
         if (locked != null && !locked.isEmpty()) {
             ArrayList result = new ArrayList(locked);
             for (Object item : located) {
-                String id = ((RouteOrder.Stop) item).getId();
+                String id = ((RouteOrder$Stop) item).getId();
                 if (!locked.contains(id)) result.add(id);
             }
-            return new RouteOrder.Result(result, "locked", withoutPosition);
+            return new RouteOrder$Result(result, "locked", withoutPosition);
         }
         if (located.isEmpty()) {
-            return new RouteOrder.Result(Collections.emptyList(), "empty",
+            return new RouteOrder$Result(Collections.emptyList(), "empty",
                 withoutPosition);
         }
         Function2 measure = distance != null ? distance : new Function2() {
             @Override public Object invoke(Object a, Object b) {
                 Intrinsics.checkNotNullParameter(a, "a");
                 Intrinsics.checkNotNullParameter(b, "b");
-                RouteOrder.Stop from = (RouteOrder.Stop) a;
-                RouteOrder.Stop to = (RouteOrder.Stop) b;
+                RouteOrder$Stop from = (RouteOrder$Stop) a;
+                RouteOrder$Stop to = (RouteOrder$Stop) b;
                 double value = Double.MAX_VALUE;
                 if (from.getLat() != null && from.getLng() != null
                         && to.getLat() != null && to.getLng() != null) {
@@ -100,7 +100,7 @@ public class RouteOrderSource {
         LinkedHashMap byId = new LinkedHashMap();
         ArrayList remaining = new ArrayList(located.size());
         for (Object item : located) {
-            RouteOrder.Stop stop = (RouteOrder.Stop) item;
+            RouteOrder$Stop stop = (RouteOrder$Stop) item;
             byId.put(stop.getId(), stop);
             remaining.add(stop.getId());
         }
@@ -118,7 +118,7 @@ public class RouteOrderSource {
             remaining.remove(start);
         }
         while (!remaining.isEmpty()) {
-            RouteOrder.Stop current = (RouteOrder.Stop) byId.get(
+            RouteOrder$Stop current = (RouteOrder$Stop) byId.get(
                 result.get(result.size() - 1));
             ArrayList candidates = new ArrayList(remaining.size());
             for (Object item : remaining) {
@@ -149,15 +149,15 @@ public class RouteOrderSource {
             result.add(next);
             remaining.remove(next);
         }
-        return new RouteOrder.Result(result, basis, withoutPosition);
+        return new RouteOrder$Result(result, basis, withoutPosition);
     }
 
     public static final double access$straight(RouteOrder self,
-            RouteOrder.Stop a, RouteOrder.Stop b) {
+            RouteOrder$Stop a, RouteOrder$Stop b) {
         return ((RouteOrderSource) self).straight(a, b);
     }
 
-    private final double straight(RouteOrder.Stop a, RouteOrder.Stop b) {
+    private final double straight(RouteOrder$Stop a, RouteOrder$Stop b) {
         if (a.getLat() == null || a.getLng() == null || b.getLat() == null
                 || b.getLng() == null) {
             return Double.MAX_VALUE;

@@ -56,7 +56,7 @@ public final class RemainingDefaults18482Source {
     }
 
     public static final class DataApiClientDefault {
-        public static DataApiClient.Outcome courierState$default(
+        public static DataApiClient$Outcome courierState$default(
                 DataApiClient self, String subject, String columns,
                 int mask, Object marker) throws JSONException {
             if ((mask & 2) != 0) {
@@ -65,7 +65,7 @@ public final class RemainingDefaults18482Source {
             return self.courierState(subject, columns);
         }
 
-        public static DataApiClient.Outcome rpc$default(
+        public static DataApiClient$Outcome rpc$default(
                 DataApiClient self, String function, JSONObject body,
                 int mask, Object marker) {
             if ((mask & 2) != 0) {
@@ -76,7 +76,7 @@ public final class RemainingDefaults18482Source {
     }
 
     public static final class GatewayClientDefault {
-        public static GatewayClient.Answer rpc$default(
+        public static GatewayClient$Answer rpc$default(
                 GatewayClient self, String name, JSONObject args,
                 int mask, Object marker) throws JSONException {
             if ((mask & 2) != 0) {
@@ -85,7 +85,7 @@ public final class RemainingDefaults18482Source {
             return self.rpc(name, args);
         }
 
-        public static GatewayClient.Answer table$default(
+        public static GatewayClient$Answer table$default(
                 GatewayClient self, String table, String projection,
                 JSONArray filters, int limit, String single, int mask,
                 Object marker) throws JSONException {
@@ -118,7 +118,7 @@ public final class RemainingDefaults18482Source {
 
     public static final class PostgrestClientDefault {
         // عيب أصلي محفوظ: mask متجاهل كليًا كما smali
-        public static GatewayClient.Answer table$default(
+        public static GatewayClient$Answer table$default(
                 PostgrestClient self, String name, String select,
                 JSONArray ignoredRows, int ignoredLimit,
                 String ignoredOrder, int mask, Object marker) {
@@ -141,8 +141,8 @@ public final class RemainingDefaults18482Source {
     public static final class SettingsPageDefault {
         // عيب أصلي محفوظ: mask ‏0x10 فقط كما smali
         public static void render$default(SettingsPage self,
-                String name, String phone, SettingsPage.Place home,
-                SettingsPage.Place work, String error, int mask,
+                String name, String phone, SettingsPage$Place home,
+                SettingsPage$Place work, String error, int mask,
                 Object marker) {
             if ((mask & 16) != 0) {
                 error = null;

@@ -45,7 +45,7 @@ public class RouteBuilderSource {
         return routeBuilder.build(list, list2, d);
     }
 
-    public final BrouterRoute build(List<RouteBuilder.RawPoint> rawPoints, List<RouteBuilder.RawHint> hints, double minStepSpacingMeters) {
+    public final BrouterRoute build(List<RouteBuilder$RawPoint> rawPoints, List<RouteBuilder$RawHint> hints, double minStepSpacingMeters) {
         double[] dArr;
         Pair pair;
         Intrinsics.checkNotNullParameter(rawPoints, "rawPoints");
@@ -53,9 +53,9 @@ public class RouteBuilderSource {
         if (rawPoints.size() < 2) {
             throw new IllegalArgumentException("route needs at least two points".toString());
         }
-        List<RouteBuilder.RawPoint> list = rawPoints;
+        List<RouteBuilder$RawPoint> list = rawPoints;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
-        for (RouteBuilder.RawPoint rawPoint : list) {
+        for (RouteBuilder$RawPoint rawPoint : list) {
             arrayList.add(new LatLng(rawPoint.getLat(), rawPoint.getLng()));
         }
         ArrayList arrayList2 = arrayList;
@@ -66,7 +66,7 @@ public class RouteBuilderSource {
         double d = 0.0d;
         double d2 = 0.0d;
         while (i < size) {
-            RouteBuilder.RawPoint rawPoint2 = rawPoints.get(i);
+            RouteBuilder$RawPoint rawPoint2 = rawPoints.get(i);
             d = i == 0 ? 0.0d : RangesKt.coerceAtLeast(rawPoint2.getMeters(), d);
             d2 = i == 0 ? 0.0d : RangesKt.coerceAtLeast(rawPoint2.getSeconds(), d2);
             dArr2[i] = d;
@@ -77,16 +77,16 @@ public class RouteBuilderSource {
         double last2 = ArraysKt.last(dArr3);
         ArrayList arrayList3 = new ArrayList();
         for (Object obj : hints) {
-            RouteBuilder.RawHint rawHint = (RouteBuilder.RawHint) obj;
+            RouteBuilder$RawHint rawHint = (RouteBuilder$RawHint) obj;
             double seconds = rawHint.getSeconds();
             if (!Double.isInfinite(seconds) && !Double.isNaN(seconds) && rawHint.getSeconds() >= 0.0d) {
                 arrayList3.add(obj);
             }
         }
-        List<RouteBuilder.RawHint> sortedWith = CollectionsKt.sortedWith(arrayList3, new Comparator() { // from class: dev.togo.rider.offlinemap.routing.RouteBuilder$build$$inlined$sortedBy$1
+        List<RouteBuilder$RawHint> sortedWith = CollectionsKt.sortedWith(arrayList3, new Comparator() { // from class: dev.togo.rider.offlinemap.routing.RouteBuilder$build$$inlined$sortedBy$1
                         @Override
             public final int compare(Object t, Object t2) {
-                return ComparisonsKt.compareValues(Double.valueOf(((RouteBuilder.RawHint) t).getSeconds()), Double.valueOf(((RouteBuilder.RawHint) t2).getSeconds()));
+                return ComparisonsKt.compareValues(Double.valueOf(((RouteBuilder$RawHint) t).getSeconds()), Double.valueOf(((RouteBuilder$RawHint) t2).getSeconds()));
             }
         });
         if ((!sortedWith.isEmpty()) && last2 > 0.0d) {
@@ -99,10 +99,10 @@ public class RouteBuilderSource {
         return new BrouterRoute(arrayList2, dArr2, dArr, (List) pair.getFirst(), last, last2, (StepSource) pair.getSecond());
     }
 
-    private final List<RouteStep> stepsFromHints(List<RouteBuilder.RawHint> hints, double[] meters, double[] seconds, double totalMeters, double totalSeconds, double spacing) {
+    private final List<RouteStep> stepsFromHints(List<RouteBuilder$RawHint> hints, double[] meters, double[] seconds, double totalMeters, double totalSeconds, double spacing) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(TuplesKt.to(Double.valueOf(0.0d), VoiceHintMapper.INSTANCE.depart()));
-        for (RouteBuilder.RawHint rawHint : hints) {
+        for (RouteBuilder$RawHint rawHint : hints) {
             int length = meters.length;
             int nodeIndex = rawHint.getNodeIndex();
             double metersAtSeconds = (1 > nodeIndex || nodeIndex >= length) ? metersAtSeconds(seconds, meters, rawHint.getSeconds()) : meters[rawHint.getNodeIndex()];

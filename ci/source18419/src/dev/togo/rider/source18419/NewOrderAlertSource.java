@@ -20,7 +20,7 @@ import kotlin.jvm.internal.Intrinsics;
  * {180,120,180} وrunCatching بـtry/catch بنفس المسارات.
  * NewOrderAlert في smali غلاف يرث هذا السورس وبيحتفظ بـCompanion
  * وclinit والكونستركتور؛ Companion غلاف يرث
- * NewOrderAlertCompanionSource الفارغ، وring$1 اتحذفت وحلّت
+ * NewOrderAlert$Companion الفارغ، وring$1 اتحذفت وحلّت
  * محلها anonymous Runnable بنفس حارس async-guard111
  * وrun$orig111 وpostDelayed 4000. access$ الأربعة هنا بنفس
  * التوقيعات (وسيطها نوع الغلاف والحقول الخاصة عبر cast).
@@ -154,7 +154,7 @@ public class NewOrderAlertSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.NewOrderAlert بنفس الترتيب
-    public static dev.togo.rider.offlinemap.NewOrderAlert.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.NewOrderAlert.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.NewOrderAlert$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.NewOrderAlert$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

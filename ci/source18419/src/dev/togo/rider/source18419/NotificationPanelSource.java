@@ -227,7 +227,7 @@ public class NotificationPanelSource extends FrameLayout {
         sizeDp(textView, 22.0f);
         textView.setIncludeFontPadding(false);
         textView.setTypeface(Typefaces.INSTANCE.bold());
-        textView.setTextColor(ProfilePage.Companion.getINK());
+        textView.setTextColor(ProfilePage$Companion.getINK());
         tightLines(textView, 22.0f);
         this.title = textView;
         linearLayout.addView(textView, new LinearLayout.LayoutParams(0, -2, 1.0f));
@@ -358,7 +358,7 @@ public class NotificationPanelSource extends FrameLayout {
         TextView textView = new TextView(getContext());
         textView.setText(text);
         sizeDp(textView, 14.0f);
-        textView.setTextColor(ProfilePage.Companion.getMUTED());
+        textView.setTextColor(ProfilePage$Companion.getMUTED());
         textView.setGravity(17);
         textView.setPadding(dp(12), dp(24), dp(12), dp(24));
         return textView;
@@ -435,7 +435,7 @@ public class NotificationPanelSource extends FrameLayout {
         textView.setTypeface(Typefaces.INSTANCE.bold());
         tightLines(textView, 14.0f);
         Log.i("RiderNotifyRow", "title lineH=" + textView.getLineHeight() + " minH=" + textView.getMinHeight() + " padT=" + textView.getPaddingTop() + " padB=" + textView.getPaddingBottom() + " sz=" + textView.getTextSize());
-        textView.setTextColor(ProfilePage.Companion.getINK());
+        textView.setTextColor(ProfilePage$Companion.getINK());
         textView.setMaxLines(2);
         textView.setEllipsize(null);
         linearLayout3.addView(textView, new LinearLayout.LayoutParams(-2, -2, 0.0f));

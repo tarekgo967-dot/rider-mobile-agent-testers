@@ -199,7 +199,7 @@ public class ShiftSheetViewSource extends LinearLayout {
         requestLayout();
     }
 
-    public final void render(ShiftSheetView.Model model) {
+    public final void render(ShiftSheetView$Model model) {
         Intrinsics.checkNotNullParameter(model, "model");
         this.phase = model.getPhase();
         this.statusView.setText(model.getStatus());

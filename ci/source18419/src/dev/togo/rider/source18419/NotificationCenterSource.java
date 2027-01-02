@@ -92,7 +92,7 @@ public class NotificationCenterSource {
         return item;
     }
 
-    public final NotificationCenter.Answer parse(GatewayClient.Answer answer) {
+    public final NotificationCenter.Answer parse(GatewayClient$Answer answer) {
         NotificationCenter.Item item;
         Intrinsics.checkNotNullParameter(answer, "answer");
         if (!answer.getOk()) {
@@ -139,7 +139,7 @@ public class NotificationCenterSource {
         return parse(client.rpc("rider_v2_notifications", new JSONObject()));
     }
 
-    public final GatewayClient.Answer mark(PostgrestClient client, String id, String event, String requestKey) {
+    public final GatewayClient$Answer mark(PostgrestClient client, String id, String event, String requestKey) {
         Intrinsics.checkNotNullParameter(client, "client");
         Intrinsics.checkNotNullParameter(id, "id");
         Intrinsics.checkNotNullParameter(event, "event");

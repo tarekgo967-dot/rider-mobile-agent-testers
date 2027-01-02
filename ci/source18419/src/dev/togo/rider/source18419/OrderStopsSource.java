@@ -42,8 +42,8 @@ public class OrderStopsSource {
         Intrinsics.checkNotNullParameter(orders, "orders");
         ArrayList arrayList = new ArrayList();
         for (Object item : orders) {
-            OrdersPage.Order order = (OrdersPage.Order) item;
-            StopPins.Stop stop = null;
+            OrdersPage$Order order = (OrdersPage$Order) item;
+            StopPins$Stop stop = null;
             if (order.getAdjustment() == null) {
                 Double lat = order.getLat();
                 Double lng = order.getLng();
@@ -57,7 +57,7 @@ public class OrderStopsSource {
                                 && (!Intrinsics.areEqual(lat, Double.valueOf(0.0d))
                                         || !Intrinsics.areEqual(
                                                 lng, Double.valueOf(0.0d)))) {
-                            stop = new StopPins.Stop(order.getId(),
+                            stop = new StopPins$Stop(order.getId(),
                                     lat.doubleValue(), lng.doubleValue(),
                                     order.getZoneColor());
                         }

@@ -63,14 +63,14 @@ public class OsrmEngineSource {
 
     public OsrmEngineSource(OkHttpClient client, String baseUrl, int mask,
             DefaultConstructorMarker marker) {
-        this((mask & 1) != 0 ? OsrmEngine.Companion.defaultClient() : client,
+        this((mask & 1) != 0 ? OsrmEngine$Companion.defaultClient() : client,
             (mask & 2) != 0 ? "https://router.project-osrm.org"
                 : baseUrl);
     }
 
     public final OsrmEngine.Outcome route(LatLng from, LatLng to) {
         OsrmEngine.Outcome outcome = routeOnce(from, to);
-        if (outcome instanceof OsrmEngine.Outcome.Ok) return outcome;
+        if (outcome instanceof OsrmEngine$Outcome$Ok) return outcome;
         if (Nav053.bearingsSuffix().length() == 0) return outcome;
         double speed = Nav053.speed;
         Nav053.speed = 0.0;
@@ -95,14 +95,14 @@ public class OsrmEngineSource {
             try (Response response = client.newCall(request).execute()) {
                 if (!response.isSuccessful()) {
                     Log.w(TAG, "osrm-http code=" + response.code());
-                    return new OsrmEngine.Outcome.Failed(
+                    return new OsrmEngine$Outcome$Failed(
                         "osrm-http-" + response.code());
                 }
                 ResponseBody responseBody = response.body();
                 body = responseBody == null ? null
                     : responseBody.string();
                 if (body == null) {
-                    return new OsrmEngine.Outcome.Failed("osrm-empty");
+                    return new OsrmEngine$Outcome$Failed("osrm-empty");
                 }
             }
             try {
@@ -111,12 +111,12 @@ public class OsrmEngineSource {
                 Log.w(TAG, "osrm-parse-failed "
                     + e.getClass().getSimpleName() + ": "
                     + e.getMessage());
-                return new OsrmEngine.Outcome.Failed("osrm-parse");
+                return new OsrmEngine$Outcome$Failed("osrm-parse");
             }
         } catch (Throwable e) {
             Log.w(TAG, "osrm-failed " + e.getClass().getSimpleName()
                 + ": " + e.getMessage());
-            return new OsrmEngine.Outcome.Failed("osrm-offline");
+            return new OsrmEngine$Outcome$Failed("osrm-offline");
         }
     }
 
@@ -170,12 +170,12 @@ public class OsrmEngineSource {
         String code = json.optString("code");
         if (!Intrinsics.areEqual(code, "Ok")) {
             Intrinsics.checkNotNull(code);
-            return new OsrmEngine.Outcome.Failed(
+            return new OsrmEngine$Outcome$Failed(
                 "osrm-" + code.toLowerCase(Locale.ROOT));
         }
         JSONArray routes = json.optJSONArray("routes");
         if (routes == null || routes.length() == 0) {
-            return new OsrmEngine.Outcome.Failed("osrm-no-routes");
+            return new OsrmEngine$Outcome$Failed("osrm-no-routes");
         }
         ArrayList parsed = new ArrayList(routes.length());
         for (int i = 0; i < routes.length(); i++) {
@@ -186,7 +186,7 @@ public class OsrmEngineSource {
             if (route != null) parsed.add(route);
         }
         if (parsed.isEmpty()) {
-            return new OsrmEngine.Outcome.Failed(
+            return new OsrmEngine$Outcome$Failed(
                 "osrm-unusable-route");
         }
         BrouterRoute primary = (BrouterRoute) parsed.get(0);
@@ -194,7 +194,7 @@ public class OsrmEngineSource {
             + " meters=" + (int) primary.getTotalMeters()
             + " steps=" + primary.getSteps().size());
         Intrinsics.checkNotNullExpressionValue(primary, "get(...)");
-        return new OsrmEngine.Outcome.Ok(primary,
+        return new OsrmEngine$Outcome$Ok(primary,
             CollectionsKt.drop(parsed, 1));
     }
 
@@ -222,7 +222,7 @@ public class OsrmEngineSource {
             Intrinsics.checkNotNullExpressionValue(previous, "get(...)");
             LatLng current = (LatLng) points.get(i);
             Intrinsics.checkNotNullExpressionValue(current, "get(...)");
-            total += OsrmEngine.Companion.distanceMeters(previous, current);
+            total += OsrmEngine$Companion.distanceMeters(previous, current);
             cumulative[i] = total;
         }
         double totalMeters = ArraysKt.last(cumulative);
@@ -351,7 +351,7 @@ public class OsrmEngineSource {
         int best = 0;
         double bestDistance = Double.MAX_VALUE;
         for (int i = 0; i < points.size(); i++) {
-            double distance = OsrmEngine.Companion.distanceMeters(
+            double distance = OsrmEngine$Companion.distanceMeters(
                 (LatLng) points.get(i), new LatLng(lat, lng));
             if (distance < bestDistance) {
                 best = i;
@@ -412,7 +412,7 @@ public class OsrmEngineSource {
     }
 
     // 18483: إنشاء Companion منقول من clinit dev.togo.rider.offlinemap.routing.OsrmEngine بنفس الترتيب
-    public static dev.togo.rider.offlinemap.routing.OsrmEngine.Companion clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.routing.OsrmEngine.Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
+    public static dev.togo.rider.offlinemap.routing.OsrmEngine$Companion clinit18483Companion() {
+        return new dev.togo.rider.offlinemap.routing.OsrmEngine$Companion((kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 }

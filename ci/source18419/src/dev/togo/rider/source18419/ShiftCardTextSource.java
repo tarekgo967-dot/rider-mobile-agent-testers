@@ -97,32 +97,32 @@ public class ShiftCardTextSource {
         return clock(startsAtMillis) + " إلى " + end;
     }
 
-    public final ShiftSheetView.Model build(long nowMillis,
+    public final ShiftSheetView$Model build(long nowMillis,
             long startsAtMillis, long endsAtMillis, boolean openShift) {
         String window = window(startsAtMillis, endsAtMillis);
         if (openShift) {
-            return new ShiftSheetView.Model(ShiftSheetView.Phase.RUNNING,
+            return new ShiftSheetView$Model(ShiftSheetView.Phase.RUNNING,
                 "المناوبة قائمة", window);
         }
         if (startsAtMillis <= 0) {
-            return new ShiftSheetView.Model(ShiftSheetView.Phase.BEFORE,
+            return new ShiftSheetView$Model(ShiftSheetView.Phase.BEFORE,
                 "لا توجد مناوبة مجدولة حاليًا", window);
         }
         if (endsAtMillis > 0 && nowMillis >= endsAtMillis) {
-            return new ShiftSheetView.Model(ShiftSheetView.Phase.BEFORE,
+            return new ShiftSheetView$Model(ShiftSheetView.Phase.BEFORE,
                 "انتهت المناوبة", window);
         }
         if (endsAtMillis <= 0 && !Intrinsics.areEqual(dayKey(startsAtMillis),
                 dayKey(nowMillis))) {
-            return new ShiftSheetView.Model(ShiftSheetView.Phase.BEFORE,
+            return new ShiftSheetView$Model(ShiftSheetView.Phase.BEFORE,
                 "لا توجد مناوبة مجدولة حاليًا", window);
         }
         if (nowMillis >= startsAtMillis) {
-            return new ShiftSheetView.Model(ShiftSheetView.Phase.LATE,
+            return new ShiftSheetView$Model(ShiftSheetView.Phase.LATE,
                 "تأخر البدء " + minutes((int) ((nowMillis - startsAtMillis)
                     / 60000L)), window);
         }
-        return new ShiftSheetView.Model(ShiftSheetView.Phase.BEFORE,
+        return new ShiftSheetView$Model(ShiftSheetView.Phase.BEFORE,
             startText(startsAtMillis, nowMillis,
                 (int) ((startsAtMillis - nowMillis) / 60000L)), window);
     }

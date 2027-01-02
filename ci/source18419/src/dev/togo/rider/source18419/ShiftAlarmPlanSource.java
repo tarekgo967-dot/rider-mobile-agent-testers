@@ -93,7 +93,7 @@ public class ShiftAlarmPlanSource {
                     || at - serverNow.longValue() > WINDOW_LIMIT) {
                 continue;
             }
-            jobs.add(new ShiftAlarmPlan.Job(firstIds[i], at + offset,
+            jobs.add(new ShiftAlarmPlan$Job(firstIds[i], at + offset,
                 Math.min(endsAt.longValue(), at + HOUR) + offset,
                 firstTitles[i]));
         }
@@ -105,7 +105,7 @@ public class ShiftAlarmPlanSource {
                     || at - serverNow.longValue() > WINDOW_LIMIT) {
                 continue;
             }
-            jobs.add(new ShiftAlarmPlan.Job(i + 9100, at + offset,
+            jobs.add(new ShiftAlarmPlan$Job(i + 9100, at + offset,
                 Math.min(endsAt.longValue(), at + HOUR) + offset, TITLE_NOW));
         }
         return new ShiftAlarmPlan.Plan(false, false,

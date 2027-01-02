@@ -54,11 +54,11 @@ public class RouteLegsSource {
         return format;
     }
 
-    public final RouteLegs.Plan build(BrouterEngine engine, List stops) {
+    public final RouteLegs$Plan build(BrouterEngine engine, List stops) {
         Intrinsics.checkNotNullParameter(engine, "engine");
         Intrinsics.checkNotNullParameter(stops, "stops");
         if (stops.size() < 2) {
-            return new RouteLegs.Plan(Collections.emptyList(),
+            return new RouteLegs$Plan(Collections.emptyList(),
                 Collections.emptyList(), Collections.emptyList());
         }
         ArrayList distances = new ArrayList(stops.size() - 1);
@@ -67,8 +67,8 @@ public class RouteLegsSource {
         for (int i = 0; i < stops.size() - 1; i++) {
             Object result = BrouterEngine.route$default(engine,
                 (LatLng) stops.get(i), (LatLng) stops.get(i + 1), 0L, 4, null);
-            if (result instanceof BrouterEngine.Result.Ok) {
-                BrouterEngine.Result.Ok ok = (BrouterEngine.Result.Ok) result;
+            if (result instanceof BrouterEngine$Result$Ok) {
+                BrouterEngine$Result$Ok ok = (BrouterEngine$Result$Ok) result;
                 distances.add(Double.valueOf(ok.getRoute().getTotalMeters()));
                 seconds.add(Double.valueOf(
                     SpeedModel.effSec(ok.getRoute().getTotalMeters())));
@@ -77,9 +77,9 @@ public class RouteLegsSource {
                 for (int j = start; j < routePoints.size(); j++) {
                     points.add(routePoints.get(j));
                 }
-            } else if (result instanceof BrouterEngine.Result.Failed) {
+            } else if (result instanceof BrouterEngine$Result$Failed) {
                 Log.i(TAG, "leg-failed index=" + i + " reason="
-                    + ((BrouterEngine.Result.Failed) result).getReason());
+                    + ((BrouterEngine$Result$Failed) result).getReason());
                 distances.add(null);
                 seconds.add(null);
             }
@@ -91,7 +91,7 @@ public class RouteLegsSource {
         Log.i(TAG, "legs count=" + distances.size() + " routed=" + routed
             + " points=" + points.size() + " m=" + joinRounded(distances)
             + " s=" + joinRounded(seconds));
-        return new RouteLegs.Plan(distances, seconds, points);
+        return new RouteLegs$Plan(distances, seconds, points);
     }
 
     private static String joinRounded(List values) {

@@ -15,7 +15,7 @@ import org.json.JSONObject;
  * مترجم، تكافؤ سطر بسطر: نفس النصوص العربية ومفاتيح rider-return/
  * togo_ret ونفس save/load/queue/clear ولوجات ret-* ونفس قيم
  * armed/deferred/next/manual الافتراضية. ReturnPoint$Point نفسها
- * منقولة قبل كده في ReturnPointSource.
+ * منقولة قبل كده في ReturnPoint$Point.
  * ReturnPoint في smali غلاف يرث ReturnPointObjectSource وبيحتفظ
  * بـINSTANCE وclinit والكونستركتور الخاص.
  */
@@ -32,7 +32,7 @@ public class ReturnPointObjectSource {
     protected ReturnPointObjectSource() {
     }
 
-    public static ReturnPoint.Point save$default(ReturnPoint self,
+    public static ReturnPoint$Point save$default(ReturnPoint self,
             Context context, double lat, double lng, String source,
             String after, String queued, long nowMillis, int mask,
             Object marker) {
@@ -41,12 +41,12 @@ public class ReturnPointObjectSource {
         return self.save(context, lat, lng, source, after, queued, nowMillis);
     }
 
-    public final ReturnPoint.Point save(Context context, double lat, double lng,
+    public final ReturnPoint$Point save(Context context, double lat, double lng,
             String source, String after, String queued, long nowMillis) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(queued, "queued");
-        ReturnPoint.Point point = new ReturnPoint.Point("ret-" + nowMillis,
+        ReturnPoint$Point point = new ReturnPoint$Point("ret-" + nowMillis,
             lat, lng, source, "armed", queued, after, isoUtc(nowMillis));
         try {
             context.getSharedPreferences(PREFS, 0).edit()
@@ -59,7 +59,7 @@ public class ReturnPointObjectSource {
         return point;
     }
 
-    public final ReturnPoint.Point load(Context context) {
+    public final ReturnPoint$Point load(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         String text = context.getSharedPreferences(PREFS, 0)
             .getString(KEY, null);
@@ -92,16 +92,16 @@ public class ReturnPointObjectSource {
         if (after.trim().isEmpty()) after = null;
         String at = json.optString("at", "");
         Intrinsics.checkNotNullExpressionValue(at, "optString(...)");
-        return new ReturnPoint.Point(id, lat, lng, source, status, queued,
+        return new ReturnPoint$Point(id, lat, lng, source, status, queued,
             after, at);
     }
 
-    public final ReturnPoint.Point queue(Context context, boolean go) {
+    public final ReturnPoint$Point queue(Context context, boolean go) {
         Intrinsics.checkNotNullParameter(context, "context");
-        ReturnPoint.Point point = load(context);
+        ReturnPoint$Point point = load(context);
         if (point == null) return null;
         String queued = go ? "next" : "deferred";
-        ReturnPoint.Point updated = ReturnPoint.Point.copy$default(point,
+        ReturnPoint$Point updated = ReturnPoint$Point.copy$default(point,
             null, 0.0d, 0.0d, null, null, queued, null, null, 223, null);
         try {
             context.getSharedPreferences(PREFS, 0).edit()

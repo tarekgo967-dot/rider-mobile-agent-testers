@@ -108,7 +108,7 @@ public class OrderCardSource {
         return (int) ((i * context.getResources().getDisplayMetrics().density) + 0.5f);
     }
 
-    private static String dueText(OrdersPage.Order order) {
+    private static String dueText(OrdersPage$Order order) {
         Long dueMinor = order.getDueMinor();
         if (dueMinor == null) {
             return "المبلغ غير متحقق، حدّث الطلب";
@@ -149,7 +149,7 @@ public class OrderCardSource {
         return sb.toString();
     }
 
-    public static void put(String str, OrdersPage.Order order) {
+    public static void put(String str, OrdersPage$Order order) {
         if (str != null) {
             MAP.put(str, order);
             if (CURRENT == null) {
@@ -162,7 +162,7 @@ public class OrderCardSource {
         ACTIVITY = context;
     }
 
-    public static void show(Context context, OrdersPage.Order order) {
+    public static void show(Context context, OrdersPage$Order order) {
         Context context2 = ACTIVITY;
         if (context2 != null) {
             context = context2;
@@ -249,7 +249,7 @@ public class OrderCardSource {
 
     public static void showById(Context context, String str) {
         if (str != null) {
-            OrdersPage.Order order = (OrdersPage.Order) MAP.get(str);
+            OrdersPage$Order order = (OrdersPage$Order) MAP.get(str);
             if (order != null) {
                 show(context, order);
             } else {

@@ -79,9 +79,9 @@ public class NextShiftSource {
     }
 
     // 18483: clinit NextShift بنفس الترتيب (Companion ثم zone ثم locale)
-    public static dev.togo.rider.offlinemap.NextShift.Companion
+    public static dev.togo.rider.offlinemap.NextShift$Companion
             clinit18483Companion() {
-        return new dev.togo.rider.offlinemap.NextShift.Companion(
+        return new dev.togo.rider.offlinemap.NextShift$Companion(
                 (kotlin.jvm.internal.DefaultConstructorMarker) null);
     }
 

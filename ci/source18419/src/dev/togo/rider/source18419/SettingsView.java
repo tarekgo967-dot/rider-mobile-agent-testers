@@ -72,7 +72,7 @@ public class SettingsView extends FrameLayout {
         Typeface created = Typeface.create(Typeface.SANS_SERIF, 1);
         if (created == null) throw new NullPointerException("create(...)");
         digitsFace = created;
-        setBackgroundColor(ProfilePage.Companion.getBG());
+        setBackgroundColor(ProfilePage$Companion.getBG());
         setVisibility(8);
         setLayoutDirection(1);
         setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
@@ -138,7 +138,7 @@ public class SettingsView extends FrameLayout {
         }
     }
 
-    private void bindPlace(String key, SettingsPage.Place place,
+    private void bindPlace(String key, SettingsPage$Place place,
                            String activeKey) {
         TextView state = (TextView) findViewWithTag(key + "State");
         TextView coords = (TextView) findViewWithTag(key + "Coords");
@@ -213,11 +213,11 @@ public class SettingsView extends FrameLayout {
     }
 
     private TextView heading(String text) {
-        return txt(16.0f, ProfilePage.Companion.getINK(), text, true);
+        return txt(16.0f, ProfilePage$Companion.getINK(), text, true);
     }
 
     private TextView note(String text) {
-        TextView view = txt(12.5f, ProfilePage.Companion.getMUTED(),
+        TextView view = txt(12.5f, ProfilePage$Companion.getMUTED(),
                             text, false);
         view.setLineSpacing(dpf(4.0f), 1.0f);
         return view;
@@ -227,7 +227,7 @@ public class SettingsView extends FrameLayout {
                            final String coordsTag) {
         final LinearLayout box = new LinearLayout(getContext());
         box.setOrientation(1);
-        box.setBackground(block(ProfilePage.Companion.getSHIFT_BG(), 12.0f));
+        box.setBackground(block(ProfilePage$Companion.getSHIFT_BG(), 12.0f));
         box.setPadding(dp(12), dp(12), dp(12), dp(12));
         final String key = stateTag.startsWith("home") ? "home" : "work";
         LinearLayout row = new LinearLayout(getContext());
@@ -236,13 +236,13 @@ public class SettingsView extends FrameLayout {
         LinearLayout texts = new LinearLayout(getContext());
         texts.setOrientation(1);
         texts.setLayoutDirection(1);
-        texts.addView(txt(14.5f, ProfilePage.Companion.getINK(), title, true));
+        texts.addView(txt(14.5f, ProfilePage$Companion.getINK(), title, true));
         TextView state = new TextView(getContext());
         state.setTag(stateTag);
         state.setText("غير محدد");
         state.setTextSize(12.0f);
         state.setTypeface(Typefaces.INSTANCE.regular());
-        state.setTextColor(ProfilePage.Companion.getMUTED());
+        state.setTextColor(ProfilePage$Companion.getMUTED());
         texts.addView(state);
         row.setClickable(true);
         row.setOnClickListener(new View.OnClickListener() {
@@ -253,7 +253,7 @@ public class SettingsView extends FrameLayout {
         row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1.0f));
         ImageView chevron = new ImageView(getContext());
         chevron.setImageResource(R.drawable.ic_chevron_left);
-        chevron.setColorFilter(ProfilePage.Companion.getMUTED());
+        chevron.setColorFilter(ProfilePage$Companion.getMUTED());
         chevron.setScaleType(ImageView.ScaleType.CENTER);
         row.addView(chevron, new LinearLayout.LayoutParams(-2, -2));
         box.addView(row);
@@ -262,7 +262,7 @@ public class SettingsView extends FrameLayout {
         body.setTag(key + "Body");
         body.setVisibility(8);
         box.addView(body);
-        TextView coords = txt(12.0f, ProfilePage.Companion.getMUTED(),
+        TextView coords = txt(12.0f, ProfilePage$Companion.getMUTED(),
                               "لا يوجد موقع محفوظ بعد", false);
         coords.setTag(coordsTag);
         LinearLayout.LayoutParams coordsLp =
@@ -272,8 +272,8 @@ public class SettingsView extends FrameLayout {
         EditText link = new EditText(getContext());
         link.setTag(key + "Link");
         link.setHint("الصق رابط الموقع من خرائط جوجل");
-        link.setHintTextColor(ProfilePage.Companion.getSECTION());
-        link.setTextColor(ProfilePage.Companion.getINK());
+        link.setHintTextColor(ProfilePage$Companion.getSECTION());
+        link.setTextColor(ProfilePage$Companion.getINK());
         link.setTextSize(13.0f);
         link.setTypeface(Typefaces.INSTANCE.regular());
         link.setGravity(5);
@@ -327,7 +327,7 @@ public class SettingsView extends FrameLayout {
             new LinearLayout.LayoutParams(-1, -2);
         buttonsLp.topMargin = dp(10);
         body.addView(buttons, buttonsLp);
-        TextView status = txt(12.0f, ProfilePage.Companion.getMUTED(),
+        TextView status = txt(12.0f, ProfilePage$Companion.getMUTED(),
                               "", false);
         status.setTag(key + "Status");
         LinearLayout.LayoutParams statusLp =
@@ -340,7 +340,7 @@ public class SettingsView extends FrameLayout {
     private TextView primary(String text, final Function0 action) {
         TextView view = txt(15.0f, -1, text, true);
         view.setGravity(0x11);
-        view.setBackground(block(ProfilePage.Companion.getORANGE(), 12.0f));
+        view.setBackground(block(ProfilePage$Companion.getORANGE(), 12.0f));
         view.setPadding(0, dp(13), 0, dp(13));
         view.setClickable(true);
         view.setOnClickListener(new View.OnClickListener() {
@@ -352,10 +352,10 @@ public class SettingsView extends FrameLayout {
     }
 
     private TextView quiet(String text, final Function0 action) {
-        TextView view = txt(15.0f, ProfilePage.Companion.getINK(),
+        TextView view = txt(15.0f, ProfilePage$Companion.getINK(),
                             text, true);
         view.setGravity(0x11);
-        view.setBackground(block(ProfilePage.Companion.getFIELD_BG(), 12.0f));
+        view.setBackground(block(ProfilePage$Companion.getFIELD_BG(), 12.0f));
         view.setPadding(0, dp(12), 0, dp(12));
         view.setClickable(true);
         view.setOnClickListener(new View.OnClickListener() {
@@ -383,7 +383,7 @@ public class SettingsView extends FrameLayout {
             new LinearLayout.LayoutParams(-1, -2);
         testLp.topMargin = dp(12);
         card.addView(test, testLp);
-        notifState = txt(12.5f, ProfilePage.Companion.getMUTED(), "", false);
+        notifState = txt(12.5f, ProfilePage$Companion.getMUTED(), "", false);
         notifState.setTag("notifState");
         LinearLayout.LayoutParams notifStateLp =
             new LinearLayout.LayoutParams(-1, -2);
@@ -403,7 +403,7 @@ public class SettingsView extends FrameLayout {
             new LinearLayout.LayoutParams(-1, -2);
         notifActionLp.topMargin = dp(8);
         card.addView(notifAction, notifActionLp);
-        exactState = txt(12.5f, ProfilePage.Companion.getMUTED(), "", false);
+        exactState = txt(12.5f, ProfilePage$Companion.getMUTED(), "", false);
         exactState.setTag("exactState");
         LinearLayout.LayoutParams exactStateLp =
             new LinearLayout.LayoutParams(-1, -2);
@@ -469,7 +469,7 @@ public class SettingsView extends FrameLayout {
         avatar.setGravity(0x11);
         GradientDrawable oval = new GradientDrawable();
         oval.setShape(1);
-        oval.setColor(ProfilePage.Companion.getAVATAR_BG());
+        oval.setColor(ProfilePage$Companion.getAVATAR_BG());
         avatar.setBackground(oval);
         String image = RiderProfile.INSTANCE.image(getContext());
         if (image != null) {
@@ -478,7 +478,7 @@ public class SettingsView extends FrameLayout {
         }
         avatarBox.addView(avatar,
             new LinearLayout.LayoutParams(dp(96), dp(96)));
-        TextView edit = txt(13.0f, ProfilePage.Companion.getORANGE(),
+        TextView edit = txt(13.0f, ProfilePage$Companion.getORANGE(),
                             "تعديل الصورة", true);
         edit.setGravity(0x11);
         edit.setClickable(true);
@@ -489,7 +489,7 @@ public class SettingsView extends FrameLayout {
             }
         });
         avatarBox.addView(edit, new LinearLayout.LayoutParams(-2, -2));
-        TextView hint = txt(11.5f, ProfilePage.Companion.getSECTION(),
+        TextView hint = txt(11.5f, ProfilePage$Companion.getSECTION(),
                             "اختر صورة JPG أو PNG أو WebP حتى 8 ميجابايت",
                             false);
         hint.setGravity(0x11);
@@ -501,7 +501,7 @@ public class SettingsView extends FrameLayout {
         avatarBoxLp.topMargin = dp(12);
         avatarBoxLp.bottomMargin = dp(12);
         card.addView(avatarBox, avatarBoxLp);
-        TextView label = txt(12.0f, ProfilePage.Companion.getSECTION(),
+        TextView label = txt(12.0f, ProfilePage$Companion.getSECTION(),
                              "الاسم", false);
         LinearLayout.LayoutParams labelLp =
             new LinearLayout.LayoutParams(-2, -2);
@@ -509,7 +509,7 @@ public class SettingsView extends FrameLayout {
         card.addView(label, labelLp);
         EditText name = new EditText(getContext());
         name.setTag("name");
-        name.setTextColor(ProfilePage.Companion.getINK());
+        name.setTextColor(ProfilePage$Companion.getINK());
         name.setTextSize(16.0f);
         name.setTypeface(Typefaces.INSTANCE.regular());
         name.setGravity(0x15);
@@ -517,7 +517,7 @@ public class SettingsView extends FrameLayout {
         name.setInputType(0x80001);
         name.setMaxLines(1);
         name.setSingleLine(true);
-        name.setBackground(block(ProfilePage.Companion.getFIELD_BG(), 12.0f));
+        name.setBackground(block(ProfilePage$Companion.getFIELD_BG(), 12.0f));
         name.setPadding(dp(12), 0, dp(12), 0);
         LinearLayout.LayoutParams nameLp =
             new LinearLayout.LayoutParams(-1, dp(52));
@@ -548,7 +548,7 @@ public class SettingsView extends FrameLayout {
             new LinearLayout.LayoutParams(-1, -2);
         saveLp.topMargin = dp(14);
         card.addView(save, saveLp);
-        TextView status = txt(12.5f, ProfilePage.Companion.getMUTED(),
+        TextView status = txt(12.5f, ProfilePage$Companion.getMUTED(),
                               "", false);
         status.setTag("status");
         LinearLayout.LayoutParams statusLp =
@@ -627,8 +627,8 @@ public class SettingsView extends FrameLayout {
                 ? "الإشعارات مفتوحة — منبه المناوبة سيظهر."
                 : "الإشعارات مقفولة — منبه المناوبة لن يظهر.");
             notifState.setTextColor(notifications
-                ? ProfilePage.Companion.getMUTED()
-                : ProfilePage.Companion.getORANGE());
+                ? ProfilePage$Companion.getMUTED()
+                : ProfilePage$Companion.getORANGE());
         }
         if (notifAction != null) {
             notifAction.setVisibility(notifications ? 8 : 0);
@@ -638,8 +638,8 @@ public class SettingsView extends FrameLayout {
                 ? "المنبه دقيق — يعمل في وقته."
                 : "المنبه غير دقيق — قد يتأخر. اسمح بـ«المنبهات والتذكيرات».");
             exactState.setTextColor(exact
-                ? ProfilePage.Companion.getMUTED()
-                : ProfilePage.Companion.getORANGE());
+                ? ProfilePage$Companion.getMUTED()
+                : ProfilePage$Companion.getORANGE());
         }
         if (exactAction != null) {
             exactAction.setVisibility(exact ? 8 : 0);
@@ -647,7 +647,7 @@ public class SettingsView extends FrameLayout {
     }
 
     public void render(String name, String phone,
-                       SettingsPage.Place home, SettingsPage.Place work,
+                       SettingsPage$Place home, SettingsPage$Place work,
                        String activeKey) {
         if (name == null) throw new NullPointerException("name");
         avatarView.setText(RiderName.INSTANCE.initial(name));
@@ -709,16 +709,16 @@ public class SettingsView extends FrameLayout {
         TextView view = (TextView) findViewWithTag(key + "Status");
         if (view != null) {
             view.setText(text);
-            view.setTextColor(danger ? ProfilePage.Companion.getDANGER()
-                                     : ProfilePage.Companion.getMUTED());
+            view.setTextColor(danger ? ProfilePage$Companion.getDANGER()
+                                     : ProfilePage$Companion.getMUTED());
         }
     }
 
     public void setStatus(String text, boolean danger) {
         if (text == null) throw new NullPointerException("text");
         statusLine.setText(text);
-        statusLine.setTextColor(danger ? ProfilePage.Companion.getDANGER()
-                                       : ProfilePage.Companion.getMUTED());
+        statusLine.setTextColor(danger ? ProfilePage$Companion.getDANGER()
+                                       : ProfilePage$Companion.getMUTED());
     }
 
     public void togglePlace(String key) {

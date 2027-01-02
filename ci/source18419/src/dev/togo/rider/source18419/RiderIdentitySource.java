@@ -29,15 +29,15 @@ public class RiderIdentitySource {
     protected RiderIdentitySource() {
     }
 
-    public final RiderIdentity.Found find(Object root, String subject) {
+    public final RiderIdentity$Found find(Object root, String subject) {
         return walk(root, subject, "");
     }
 
-    private final RiderIdentity.Found walk(Object node, String subject,
+    private final RiderIdentity$Found walk(Object node, String subject,
             String path) {
         if (node instanceof JSONObject) {
             JSONObject object = (JSONObject) node;
-            RiderIdentity.Found found = read(object, subject, path);
+            RiderIdentity$Found found = read(object, subject, path);
             if (found != null) return found;
             Iterator keys = object.keys();
             Intrinsics.checkNotNullExpressionValue(keys, "keys(...)");
@@ -46,7 +46,7 @@ public class RiderIdentitySource {
                 Object value = object.opt(key);
                 String childPath = path.length() != 0 ? path + "." + key : key;
                 Intrinsics.checkNotNull(childPath);
-                RiderIdentity.Found child = walk(value, subject, childPath);
+                RiderIdentity$Found child = walk(value, subject, childPath);
                 if (child != null) return child;
             }
             return null;
@@ -54,14 +54,14 @@ public class RiderIdentitySource {
         if (!(node instanceof JSONArray)) return null;
         JSONArray array = (JSONArray) node;
         for (int i = 0; i < array.length(); i++) {
-            RiderIdentity.Found child = walk(array.opt(i), subject,
+            RiderIdentity$Found child = walk(array.opt(i), subject,
                 path + "[" + i + "]");
             if (child != null) return child;
         }
         return null;
     }
 
-    private final RiderIdentity.Found read(JSONObject object, String subject,
+    private final RiderIdentity$Found read(JSONObject object, String subject,
             String path) {
         String name = firstString(object, NAME_KEYS);
         if (name == null) return null;
@@ -75,7 +75,7 @@ public class RiderIdentitySource {
                 || !Intrinsics.areEqual(id, subject);
         }
         if (rejected) return null;
-        return new RiderIdentity.Found(name, phone,
+        return new RiderIdentity$Found(name, phone,
             firstDouble(object, RATE_KEYS), path);
     }
 

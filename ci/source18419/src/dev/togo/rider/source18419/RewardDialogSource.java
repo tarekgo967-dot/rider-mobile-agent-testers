@@ -122,7 +122,7 @@ public class RewardDialogSource extends FrameLayout {
         textView2.setText("مبروك!");
         textView2.setTextSize(22.0f);
         textView2.setTypeface(Typefaces.INSTANCE.bold());
-        textView2.setTextColor(ProfilePage.Companion.getINK());
+        textView2.setTextColor(ProfilePage$Companion.getINK());
         textView2.setGravity(17);
         textView2.setPadding(0, dp(6), 0, 0);
         linearLayout2.addView(textView2);
@@ -130,7 +130,7 @@ public class RewardDialogSource extends FrameLayout {
         TextView textView3 = new TextView(getContext());
         textView3.setText("حصلت على حافز من الإدارة");
         textView3.setTextSize(15.0f);
-        textView3.setTextColor(ProfilePage.Companion.getMUTED());
+        textView3.setTextColor(ProfilePage$Companion.getMUTED());
         textView3.setGravity(17);
         textView3.setPadding(0, dp(4), 0, 0);
         linearLayout3.addView(textView3);
@@ -153,7 +153,7 @@ public class RewardDialogSource extends FrameLayout {
         TextView textView5 = new TextView(getContext());
         textView5.setText("أُضيف إلى رصيدك في المحفظة");
         textView5.setTextSize(13.0f);
-        textView5.setTextColor(ProfilePage.Companion.getMUTED());
+        textView5.setTextColor(ProfilePage$Companion.getMUTED());
         textView5.setGravity(17);
         textView5.setPadding(0, dp(4), 0, dp(12));
         linearLayout5.addView(textView5);
@@ -181,7 +181,7 @@ public class RewardDialogSource extends FrameLayout {
         TextView textView7 = new TextView(getContext());
         textView7.setText("التفاصيل");
         textView7.setTextSize(14.0f);
-        textView7.setTextColor(ProfilePage.Companion.getMUTED());
+        textView7.setTextColor(ProfilePage$Companion.getMUTED());
         textView7.setGravity(17);
         textView7.setPadding(dp(12), dp(10), dp(12), dp(6));
         textView7.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));

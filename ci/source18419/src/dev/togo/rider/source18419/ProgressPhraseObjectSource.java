@@ -50,18 +50,18 @@ public class ProgressPhraseObjectSource {
         }
     }
 
-    public final ProgressPhrase.Phrase format(double meters) {
+    public final ProgressPhrase$Phrase format(double meters) {
         if (!Double.isInfinite(meters) && !Double.isNaN(meters) && meters > 35.0d && meters <= 999900.0d) {
             ArrayList arrayList = new ArrayList(6);
             arrayList.add(VoiceCatalogSource.PROGRESS_PREFIX);
             if (meters < 995.0d) {
                 int round = (int) (Math.round(meters / 10.0d) * 10);
                 if (round == 100) {
-                    return new ProgressPhrase.Phrase(CollectionsKt.listOf("d100"), 100.0d);
+                    return new ProgressPhrase$Phrase(CollectionsKt.listOf("d100"), 100.0d);
                 }
                 ArrayList arrayList2 = arrayList;
                 integerUnit(arrayList2, round, "m");
-                return new ProgressPhrase.Phrase(VoiceCatalog.INSTANCE.sanitize(arrayList2), round);
+                return new ProgressPhrase$Phrase(VoiceCatalog.INSTANCE.sanitize(arrayList2), round);
             }
             int round2 = (int) Math.round(meters / 100.0d);
             int i = round2 / 10;
@@ -82,7 +82,7 @@ public class ProgressPhraseObjectSource {
                     arrayList.add(VoiceCatalogSource.PROGRESS_AND);
                     integerUnit(arrayList4, i2 * 100, "m");
                 }
-                return new ProgressPhrase.Phrase(VoiceCatalog.INSTANCE.sanitize(arrayList), round2 * 100.0d);
+                return new ProgressPhrase$Phrase(VoiceCatalog.INSTANCE.sanitize(arrayList), round2 * 100.0d);
             }
         }
         return null;

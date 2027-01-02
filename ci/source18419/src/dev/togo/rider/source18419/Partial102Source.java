@@ -45,7 +45,7 @@ public class Partial102Source implements TextWatcher {
     }
 
     public static void fields(Context context, LinearLayout parent,
-            String decision, OrdersPage.Order order) {
+            String decision, OrdersPage$Order order) {
         PartialView.fields(context, parent, decision, order);
     }
 

@@ -69,17 +69,17 @@ public class OrdersPageSource extends FrameLayout {
     private View headerView;
     private int insetBottom;
     private int insetTop;
-    private List<OrdersPage.AdminAssignment> lastAdmin;
+    private List<OrdersPage$AdminAssignment> lastAdmin;
     private Map<String, Integer> lastCounts;
     private String lastError;
     private OrdersPage.Filter lastFilter;
-    private List<Movements.Entry> lastLog;
+    private List<Movements$Entry> lastLog;
     private Map<String, Integer> lastNumbers;
-    private List<OrdersPage.Order> lastOrders;
+    private List<OrdersPage$Order> lastOrders;
     private int lastPage;
     private String lastQuery;
     private Map<String, Pair> lastTravel;
-    private List<OrdersPage.Order> lastWarehouse;
+    private List<OrdersPage$Order> lastWarehouse;
     private Calendar lastWeek;
     private Function0 onBack;
     private Function1 onCallOrder;
@@ -104,7 +104,7 @@ public class OrdersPageSource extends FrameLayout {
         this.column = linearLayout;
         this.DAY_NAMES = new String[]{"الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"};
         this.MONTH_NAMES = new String[]{"يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"};
-        setBackgroundColor(ProfilePage.Companion.getBG());
+        setBackgroundColor(ProfilePage$Companion.getBG());
         setVisibility(8);
         setLayoutDirection(1);
         setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { 
@@ -315,8 +315,8 @@ public class OrdersPageSource extends FrameLayout {
         ordersPage.render(list, (i2 & 2) != 0 ? OrdersPage.Filter.ACTIVE : filter, (i2 & 4) != 0 ? "" : str, (i2 & 8) != 0 ? null : calendar, (i2 & 16) != 0 ? MapsKt.emptyMap() : map, (i2 & 32) != 0 ? null : str2, (i2 & 64) != 0 ? CollectionsKt.emptyList() : list2, (i2 & 128) != 0 ? 0 : i, (i2 & 256) != 0 ? null : list3, (i2 & 512) != 0 ? MapsKt.emptyMap() : map2, (i2 & 1024) != 0 ? MapsKt.emptyMap() : map3, (i2 & 2048) == 0 ? list4 : null);
     }
 
-    public final void render(List<OrdersPage.Order> orders, OrdersPage.Filter filter, String query, Calendar weekStart, Map<String, Integer> counts, String error, List<OrdersPage.AdminAssignment> admin, int page, List<OrdersPage.Order> warehouse, Map<String, Integer> numbers, Map<String, Pair> travel, List<Movements.Entry> log) {
-        List<OrdersPage.Order> arrayList;
+    public final void render(List<OrdersPage$Order> orders, OrdersPage.Filter filter, String query, Calendar weekStart, Map<String, Integer> counts, String error, List<OrdersPage$AdminAssignment> admin, int page, List<OrdersPage$Order> warehouse, Map<String, Integer> numbers, Map<String, Pair> travel, List<Movements$Entry> log) {
+        List<OrdersPage$Order> arrayList;
         Intrinsics.checkNotNullParameter(orders, "orders");
         Intrinsics.checkNotNullParameter(filter, "filter");
         Intrinsics.checkNotNullParameter(query, "query");
@@ -340,13 +340,13 @@ public class OrdersPageSource extends FrameLayout {
         Intrinsics.checkNotNull(calendar);
         String dayKey = dayKey(calendar);
         if (filter == OrdersPage.Filter.DONE) {
-            List<Movements.Entry> list = this.lastLog;
+            List<Movements$Entry> list = this.lastLog;
             ArrayList arrayList2 = new ArrayList();
             Iterator it = list.iterator();
             while (it.hasNext()) {
                 Object next = it.next();
                 Iterator it2 = it;
-                if (Intrinsics.areEqual(((Movements.Entry) next).getDateKey(), dayKey)) {
+                if (Intrinsics.areEqual(((Movements$Entry) next).getDateKey(), dayKey)) {
                     arrayList2.add(next);
                 }
                 it = it2;
@@ -355,7 +355,7 @@ public class OrdersPageSource extends FrameLayout {
             ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList3, 10));
             Iterator it3 = arrayList3.iterator();
             while (it3.hasNext()) {
-                arrayList4.add(((Movements.Entry) it3.next()).getOrder());
+                arrayList4.add(((Movements$Entry) it3.next()).getOrder());
             }
             arrayList = arrayList4;
         } else {
@@ -381,7 +381,7 @@ public class OrdersPageSource extends FrameLayout {
         ArrayList arrayList5 = new ArrayList();
         for (Object obj : admin) {
             OrdersPage.Filter filter2 = OrdersPage.Filter.ACTIVE;
-            boolean current = ((OrdersPage.AdminAssignment) obj).getCurrent();
+            boolean current = ((OrdersPage$AdminAssignment) obj).getCurrent();
             if (filter != filter2) {
                 current = !current;
             }
@@ -415,8 +415,8 @@ public class OrdersPageSource extends FrameLayout {
             this.column.addView(emptyCard(filter));
             return;
         }
-        for (OrdersPage.Order order : (List<OrdersPage.Order>) (filter == OrdersPage.Filter.DONE ? CollectionsKt.take(CollectionsKt.drop(arrayList, this.pageSize * page), this.pageSize) : arrayList)) {
-            OrdersPage.Adjustment adjustment = order.getAdjustment();
+        for (OrdersPage$Order order : (List<OrdersPage$Order>) (filter == OrdersPage.Filter.DONE ? CollectionsKt.take(CollectionsKt.drop(arrayList, this.pageSize * page), this.pageSize) : arrayList)) {
+            OrdersPage$Adjustment adjustment = order.getAdjustment();
             this.column.addView(adjustment != null ? adjustmentCard(adjustment) : card(order));
         }
         if (filter != OrdersPage.Filter.DONE || arrayList.size() <= this.pageSize) {
@@ -431,7 +431,7 @@ public class OrdersPageSource extends FrameLayout {
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
         linearLayout.setPadding(0, dp(12), 0, dp(12));
-        int muted = ProfilePage.Companion.getMUTED();
+        int muted = ProfilePage$Companion.getMUTED();
         int i2 = current + 1;
         int i3 = this.pageSize;
         TextView txt$default = txt$default((OrdersPage) this, 12.0f, muted, "صفحة " + i2 + " من " + max + " · " + ((current * i3) + 1) + "–" + Math.min(total, i3 * i2) + " من " + total, false, 8, null);
@@ -477,7 +477,7 @@ public class OrdersPageSource extends FrameLayout {
         textView.setTextSize(13.0f);
         textView.setTypeface(Typefaces.INSTANCE.bold());
         textView.setGravity(17);
-        ProfilePage.Companion companion = ProfilePage.Companion;
+        ProfilePage$Companion companion = ProfilePage$Companion;
         textView.setTextColor(enabled ? companion.getINK() : companion.getMUTED());
         textView.setBackground(block(enabled ? -1 : -920071, 12.0f));
         textView.setEnabled(enabled);
@@ -498,10 +498,10 @@ public class OrdersPageSource extends FrameLayout {
         }
     }
 
-    private final View adminCards(List<OrdersPage.AdminAssignment> rows) {
+    private final View adminCards(List<OrdersPage$AdminAssignment> rows) {
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        for (OrdersPage.AdminAssignment adminAssignment : rows) {
+        for (OrdersPage$AdminAssignment adminAssignment : rows) {
             LinearLayout linearLayout2 = new LinearLayout(getContext());
             linearLayout2.setOrientation(1);
             linearLayout2.setBackground(block(-1, 16.0f));
@@ -509,7 +509,7 @@ public class OrdersPageSource extends FrameLayout {
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
             layoutParams.bottomMargin = dp(12);
             linearLayout2.setLayoutParams(layoutParams);
-            int ink = ProfilePage.Companion.getINK();
+            int ink = ProfilePage$Companion.getINK();
             String clean = RiderName.INSTANCE.clean(adminAssignment.getCustomerName());
             if (clean == null) {
                 clean = "عميل";
@@ -529,7 +529,7 @@ public class OrdersPageSource extends FrameLayout {
                 txt$default.setLayoutParams(layoutParams2);
                 linearLayout2.addView(txt$default);
             }
-            TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getMUTED(), "قرار إداري فقط. لا يثبت استلام بضاعة أو تحصيلًا أو أجرًا.", false, 8, null);
+            TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getMUTED(), "قرار إداري فقط. لا يثبت استلام بضاعة أو تحصيلًا أو أجرًا.", false, 8, null);
             txt$default2.setPadding(0, dp(6), 0, 0);
             linearLayout2.addView(txt$default2);
             linearLayout.addView(linearLayout2);
@@ -537,10 +537,10 @@ public class OrdersPageSource extends FrameLayout {
         return linearLayout;
     }
 
-    private final List<View> warehouseCards(List<OrdersPage.Order> rows) {
-        List<OrdersPage.Order> list = rows;
+    private final List<View> warehouseCards(List<OrdersPage$Order> rows) {
+        List<OrdersPage$Order> list = rows;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
-        for (final OrdersPage.Order order : list) {
+        for (final OrdersPage$Order order : list) {
             LinearLayout linearLayout = new LinearLayout(getContext());
             linearLayout.setOrientation(1);
             linearLayout.setBackground(block(-1, 16.0f));
@@ -555,7 +555,7 @@ public class OrdersPageSource extends FrameLayout {
                     warehouseCards$lambda$31$lambda$28$lambda$27(order, (OrdersPage) OrdersPageSource.this, view);
                 }
             });
-            int ink = ProfilePage.Companion.getINK();
+            int ink = ProfilePage$Companion.getINK();
             String clean = RiderName.INSTANCE.clean(order.getCustomerName());
             if (clean == null) {
                 clean = "عميل";
@@ -565,10 +565,10 @@ public class OrdersPageSource extends FrameLayout {
                 clean2 = "بدون مرجع";
             }
             linearLayout.addView(txt(16.0f, ink, clean + " · " + clean2, true));
-            TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage.Companion.getINK(), "مكلف لك اليوم. بانتظار تأكيد الإدارة للاستلام الفعلي من المخزن.", false, 8, null);
+            TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage$Companion.getINK(), "مكلف لك اليوم. بانتظار تأكيد الإدارة للاستلام الفعلي من المخزن.", false, 8, null);
             txt$default.setPadding(0, dp(6), 0, 0);
             linearLayout.addView(txt$default);
-            TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getMUTED(), "الموقع والعنوان متاحان على الخريطة، لكن لا تسجل تسليمًا أو تحصيلًا قبل تأكيد الإدارة. لا يحتاج الأمر أي إجراء منك.", false, 8, null);
+            TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getMUTED(), "الموقع والعنوان متاحان على الخريطة، لكن لا تسجل تسليمًا أو تحصيلًا قبل تأكيد الإدارة. لا يحتاج الأمر أي إجراء منك.", false, 8, null);
             txt$default2.setPadding(0, dp(6), 0, 0);
             linearLayout.addView(txt$default2);
             arrayList.add(linearLayout);
@@ -576,7 +576,7 @@ public class OrdersPageSource extends FrameLayout {
         return arrayList;
     }
 
-        public static final void warehouseCards$lambda$31$lambda$28$lambda$27(OrdersPage.Order o, OrdersPage this$0, View view) {
+        public static final void warehouseCards$lambda$31$lambda$28$lambda$27(OrdersPage$Order o, OrdersPage this$0, View view) {
         String str;
         Intrinsics.checkNotNullParameter(o, "$o");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -672,11 +672,11 @@ public class OrdersPageSource extends FrameLayout {
             final OrdersPage.Filter filter = values[i2];
             boolean z = filter == current;
             if (!z) {
-                i = ProfilePage.Companion.getINK();
+                i = ProfilePage$Companion.getINK();
             }
             TextView txt = txt(13.0f, i, filter.getLabel(), true);
             txt.setGravity(17);
-            ProfilePage.Companion companion = ProfilePage.Companion;
+            ProfilePage$Companion companion = ProfilePage$Companion;
             txt.setBackground(block(z ? companion.getORANGE() : companion.getFIELD_BG(), 12.0f));
             txt.setPadding(dp(12), dp(10), dp(12), dp(10));
             txt.setClickable(true);
@@ -694,9 +694,9 @@ public class OrdersPageSource extends FrameLayout {
             i2++;
             i = -1;
         }
-        TextView txt2 = txt(13.0f, ProfilePage.Companion.getINK(), "تحديث", true);
+        TextView txt2 = txt(13.0f, ProfilePage$Companion.getINK(), "تحديث", true);
         txt2.setGravity(17);
-        txt2.setBackground(block(ProfilePage.Companion.getFIELD_BG(), 12.0f));
+        txt2.setBackground(block(ProfilePage$Companion.getFIELD_BG(), 12.0f));
         txt2.setPadding(dp(12), dp(10), dp(12), dp(10));
         txt2.setClickable(true);
         txt2.setOnClickListener(new View.OnClickListener() { 
@@ -751,7 +751,7 @@ public class OrdersPageSource extends FrameLayout {
                             return Unit.INSTANCE;
             }
         }), new LinearLayout.LayoutParams(dp(64), -1));
-        TextView txt = txt(13.0f, ProfilePage.Companion.getINK(), "اليوم", true);
+        TextView txt = txt(13.0f, ProfilePage$Companion.getINK(), "اليوم", true);
         txt.setGravity(17);
         txt.setBackground(block(-1, 12.0f));
         txt.setPadding(dp(12), 0, dp(12), 0);
@@ -784,7 +784,7 @@ public class OrdersPageSource extends FrameLayout {
     private static final View weekNav$arrow(OrdersPage ordersPage, int i, String str, final Function0 function0) {
         ImageView imageView = new ImageView(ordersPage.getContext());
         imageView.setImageResource(i);
-        imageView.setColorFilter(ProfilePage.Companion.getINK());
+        imageView.setColorFilter(ProfilePage$Companion.getINK());
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setBackground(((OrdersPageSource) ordersPage).block(-1, 12.0f));
         imageView.setContentDescription(str);
@@ -819,10 +819,10 @@ public class OrdersPageSource extends FrameLayout {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
         layoutParams.topMargin = dp(10);
         linearLayout.setLayoutParams(layoutParams);
-        TextView txt$default = txt$default((OrdersPage) this, 14.0f, ProfilePage.Companion.getMUTED(), this.MONTH_NAMES[RangesKt.coerceIn(calendar.get(2), 0, 11)] + " " + calendar.get(1), false, 8, null);
+        TextView txt$default = txt$default((OrdersPage) this, 14.0f, ProfilePage$Companion.getMUTED(), this.MONTH_NAMES[RangesKt.coerceIn(calendar.get(2), 0, 11)] + " " + calendar.get(1), false, 8, null);
         txt$default.setGravity(16);
         linearLayout.addView(txt$default, new LinearLayout.LayoutParams(0, dp(44), 1.0f));
-        TextView txt = txt(14.0f, ProfilePage.Companion.getINK(), calendar.get(5) + " " + this.MONTH_NAMES[RangesKt.coerceIn(calendar.get(2), 0, 11)] + " " + calendar.get(1), true);
+        TextView txt = txt(14.0f, ProfilePage$Companion.getINK(), calendar.get(5) + " " + this.MONTH_NAMES[RangesKt.coerceIn(calendar.get(2), 0, 11)] + " " + calendar.get(1), true);
         txt.setGravity(17);
         txt.setBackground(block(-1, 12.0f));
         txt.setPadding(dp(10), 0, dp(10), 0);
@@ -922,7 +922,7 @@ public class OrdersPageSource extends FrameLayout {
                 i = dp;
                 ink = -1;
             } else {
-                ink = ProfilePage.Companion.getINK();
+                ink = ProfilePage$Companion.getINK();
                 i = dp;
             }
             LinearLayout linearLayout2 = new LinearLayout(getContext());
@@ -930,14 +930,14 @@ public class OrdersPageSource extends FrameLayout {
             linearLayout2.setLayoutDirection(r4);
             linearLayout2.setGravity(17);
             if (i8 != 0) {
-                gradientDrawable = block(ProfilePage.Companion.getORANGE(), 12.0f);
+                gradientDrawable = block(ProfilePage$Companion.getORANGE(), 12.0f);
             } else {
                 gradientDrawable = new GradientDrawable();
                 gradientDrawable.setShape(i3);
                 gradientDrawable.setCornerRadius(dp(i2));
-                gradientDrawable.setColor(ProfilePage.Companion.getFIELD_BG());
+                gradientDrawable.setColor(ProfilePage$Companion.getFIELD_BG());
                 if (areEqual) {
-                    gradientDrawable.setStroke(dp(r4), ProfilePage.Companion.getORANGE());
+                    gradientDrawable.setStroke(dp(r4), ProfilePage$Companion.getORANGE());
                 }
             }
             linearLayout2.setBackground(gradientDrawable);
@@ -994,18 +994,18 @@ public class OrdersPageSource extends FrameLayout {
 
     private final View searchField(String query) {
         FrameLayout frameLayout = new FrameLayout(getContext());
-        frameLayout.setBackground(block(ProfilePage.Companion.getFIELD_BG(), 12.0f));
+        frameLayout.setBackground(block(ProfilePage$Companion.getFIELD_BG(), 12.0f));
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, dp(48));
         layoutParams.topMargin = dp(10);
         frameLayout.setLayoutParams(layoutParams);
-        final TextView txt$default = txt$default((OrdersPage) this, 13.5f, ProfilePage.Companion.getSECTION(), "ابحث بالاسم أو المرجع أو العنوان", false, 8, null);
+        final TextView txt$default = txt$default((OrdersPage) this, 13.5f, ProfilePage$Companion.getSECTION(), "ابحث بالاسم أو المرجع أو العنوان", false, 8, null);
         txt$default.setGravity(21);
         txt$default.setPadding(dp(12), 0, dp(12), 0);
         String str = query;
         txt$default.setVisibility(str.length() == 0 ? 0 : 8);
         EditText editText = new EditText(getContext());
         editText.setBackgroundColor(0);
-        editText.setTextColor(ProfilePage.Companion.getINK());
+        editText.setTextColor(ProfilePage$Companion.getINK());
         editText.setText(str);
         editText.setTextSize(13.5f);
         editText.setTypeface(Typefaces.INSTANCE.regular());
@@ -1034,7 +1034,7 @@ public class OrdersPageSource extends FrameLayout {
         return frameLayout;
     }
 
-    private final View caption(OrdersPage.Filter filter, List<OrdersPage.Order> orders, Calendar base) {
+    private final View caption(OrdersPage.Filter filter, List<OrdersPage$Order> orders, Calendar base) {
         String str;
         int i;
         int i2;
@@ -1049,13 +1049,13 @@ public class OrdersPageSource extends FrameLayout {
         layoutParams.topMargin = dp(12);
         layoutParams.bottomMargin = dp(8);
         frameLayout.setLayoutParams(layoutParams);
-        TextView txt = txt(13.0f, ProfilePage.Companion.getINK(), str, true);
+        TextView txt = txt(13.0f, ProfilePage$Companion.getINK(), str, true);
         txt.setGravity(5);
         FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-1, -1);
         layoutParams2.gravity = 5;
         Unit unit = Unit.INSTANCE;
         frameLayout.addView(txt, layoutParams2);
-        List<OrdersPage.Order> list = orders;
+        List<OrdersPage$Order> list = orders;
         boolean z = list instanceof Collection;
         if (z && list.isEmpty()) {
             i = 0;
@@ -1063,7 +1063,7 @@ public class OrdersPageSource extends FrameLayout {
             Iterator it = list.iterator();
             i = 0;
             while (it.hasNext()) {
-                if (((OrdersPage.Order) it.next()).getAdjustment() == null && (i = i + 1) < 0) {
+                if (((OrdersPage$Order) it.next()).getAdjustment() == null && (i = i + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -1074,7 +1074,7 @@ public class OrdersPageSource extends FrameLayout {
             Iterator it2 = list.iterator();
             i2 = 0;
             while (it2.hasNext()) {
-                if (((OrdersPage.Order) it2.next()).getAdjustment() != null && (i2 = i2 + 1) < 0) {
+                if (((OrdersPage$Order) it2.next()).getAdjustment() != null && (i2 = i2 + 1) < 0) {
                     CollectionsKt.throwCountOverflow();
                 }
             }
@@ -1084,7 +1084,7 @@ public class OrdersPageSource extends FrameLayout {
         strArr[1] = i2 > 0 ? i2 + " قيود تسوية" : null;
         String joinToString$default = CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull((Object[]) strArr), " · ", null, null, 0, null, null, 62, null);
         if (!orders.isEmpty()) {
-            TextView txt$default = txt$default((OrdersPage) this, 12.0f, ProfilePage.Companion.getMUTED(), joinToString$default, false, 8, null);
+            TextView txt$default = txt$default((OrdersPage) this, 12.0f, ProfilePage$Companion.getMUTED(), joinToString$default, false, 8, null);
             txt$default.setGravity(3);
             FrameLayout.LayoutParams layoutParams3 = new FrameLayout.LayoutParams(-2, -1);
             layoutParams3.gravity = 3;
@@ -1094,7 +1094,7 @@ public class OrdersPageSource extends FrameLayout {
         return frameLayout;
     }
 
-    private final View card(final OrdersPage.Order order) {
+    private final View card(final OrdersPage$Order order) {
         String str;
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
@@ -1140,11 +1140,11 @@ public class OrdersPageSource extends FrameLayout {
             textView.setLayoutParams(layoutParams2);
             linearLayout2.addView(textView);
         }
-        linearLayout2.addView(txt(17.0f, ProfilePage.Companion.getINK(), clean, true), new LinearLayout.LayoutParams(0, -2, 1.0f));
+        linearLayout2.addView(txt(17.0f, ProfilePage$Companion.getINK(), clean, true), new LinearLayout.LayoutParams(0, -2, 1.0f));
         Pair pair = this.lastTravel.get(order.getId());
         if (pair != null && (!StringsKt.isBlank((String) pair.getFirst())) && !Intrinsics.areEqual(pair.getFirst(), "—")) {
-            linearLayout2.addView(txt(13.0f, ProfilePage.Companion.getMUTED(), (String) pair.getFirst(), true));
-            TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage.Companion.getMUTED(), (String) pair.getSecond(), false, 8, null);
+            linearLayout2.addView(txt(13.0f, ProfilePage$Companion.getMUTED(), (String) pair.getFirst(), true));
+            TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage$Companion.getMUTED(), (String) pair.getSecond(), false, 8, null);
             txt$default.setPadding(dp(8), 0, dp(8), 0);
             linearLayout2.addView(txt$default);
         }
@@ -1156,17 +1156,17 @@ public class OrdersPageSource extends FrameLayout {
         } else {
             str = Intrinsics.areEqual(order.getJobKind(), "exchange") ? "تبديل: تسليم البديل واستلام المرتجع" : "بانتظار التسليم";
         }
-        TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getMUTED(), str, false, 8, null);
+        TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getMUTED(), str, false, 8, null);
         txt$default2.setPadding(0, dp(6), 0, 0);
         linearLayout.addView(txt$default2);
         String shortRef = Assignments.shortRef(RiderName.INSTANCE.clean(order.getReference()), order.getInvoiceNo());
         if (shortRef == null) {
             shortRef = "بدون مرجع";
         }
-        TextView txt$default3 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getMUTED(), "مرجع الأوردر: " + shortRef, false, 8, null);
+        TextView txt$default3 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getMUTED(), "مرجع الأوردر: " + shortRef, false, 8, null);
         txt$default3.setPadding(0, dp(6), 0, 0);
         linearLayout.addView(txt$default3);
-        int muted = ProfilePage.Companion.getMUTED();
+        int muted = ProfilePage$Companion.getMUTED();
         String clean3 = RiderName.INSTANCE.clean(order.getZoneName());
         if (clean3 == null) {
             clean3 = "بدون زون";
@@ -1176,12 +1176,12 @@ public class OrdersPageSource extends FrameLayout {
         linearLayout.addView(txt$default4);
         String clean4 = RiderName.INSTANCE.clean(order.getDoneAtText());
         if (clean4 != null) {
-            TextView txt$default5 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getMUTED(), clean4, false, 8, null);
+            TextView txt$default5 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getMUTED(), clean4, false, 8, null);
             txt$default5.setPadding(0, dp(4), 0, 0);
             linearLayout.addView(txt$default5);
             String clean5 = RiderName.INSTANCE.clean(order.getPhone());
             if (clean5 != null) {
-                TextView txt$default6 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getINK(), clean5, false, 8, null);
+                TextView txt$default6 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getINK(), clean5, false, 8, null);
                 txt$default6.setPadding(0, dp(8), 0, 0);
                 linearLayout.addView(txt$default6);
             }
@@ -1197,12 +1197,12 @@ public class OrdersPageSource extends FrameLayout {
             if (StringsKt.isBlank(joinToString$default)) {
                 joinToString$default = "العنوان غير متاح";
             }
-            TextView txt$default7 = txt$default((OrdersPage) this, 13.0f, ProfilePage.Companion.getINK(), joinToString$default, false, 8, null);
+            TextView txt$default7 = txt$default((OrdersPage) this, 13.0f, ProfilePage$Companion.getINK(), joinToString$default, false, 8, null);
             txt$default7.setPadding(0, dp(6), 0, 0);
             linearLayout.addView(txt$default7);
             String clean8 = RiderName.INSTANCE.clean(order.getOrderDetails());
             if (clean8 != null) {
-                TextView txt$default8 = txt$default((OrdersPage) this, 13.0f, ProfilePage.Companion.getINK(), clean8, false, 8, null);
+                TextView txt$default8 = txt$default((OrdersPage) this, 13.0f, ProfilePage$Companion.getINK(), clean8, false, 8, null);
                 txt$default8.setPadding(0, dp(6), 0, 0);
                 linearLayout.addView(txt$default8);
             }
@@ -1227,7 +1227,7 @@ public class OrdersPageSource extends FrameLayout {
         if (!order.getDone()) {
             String note = note(order);
             if (note != null) {
-                TextView txt = txt(12.5f, ProfilePage.Companion.getINK(), note, true);
+                TextView txt = txt(12.5f, ProfilePage$Companion.getINK(), note, true);
                 txt.setPadding(0, dp(8), 0, 0);
                 linearLayout.addView(txt);
             }
@@ -1293,7 +1293,7 @@ public class OrdersPageSource extends FrameLayout {
         return linearLayout;
     }
 
-        public static final void card$lambda$89$lambda$88(OrdersPage this$0, OrdersPage.Order order, View view) {
+        public static final void card$lambda$89$lambda$88(OrdersPage this$0, OrdersPage$Order order, View view) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(order, "$order");
         boolean z = !Intrinsics.areEqual(((OrdersPageSource) this$0).openId, order.getId());
@@ -1306,7 +1306,7 @@ public class OrdersPageSource extends FrameLayout {
         ((OrdersPageSource) this$0).redraw();
     }
 
-    private final String note(OrdersPage.Order order) {
+    private final String note(OrdersPage$Order order) {
         String str;
         String str2 = Intrinsics.areEqual(order.getJobKind(), "return_pickup") ? "تستلم الأوردر من العميل (استلام مرتجع). " : "";
         Long dueMinor = order.getDueMinor();
@@ -1359,7 +1359,7 @@ public class OrdersPageSource extends FrameLayout {
         tap.invoke();
     }
 
-    private final View adjustmentCard(OrdersPage.Adjustment adjustment) {
+    private final View adjustmentCard(OrdersPage$Adjustment adjustment) {
         String str;
         String str2;
         LinearLayout linearLayout = new LinearLayout(getContext());
@@ -1369,11 +1369,11 @@ public class OrdersPageSource extends FrameLayout {
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, -2);
         layoutParams.bottomMargin = dp(12);
         linearLayout.setLayoutParams(layoutParams);
-        linearLayout.addView(txt(15.5f, ProfilePage.Companion.getINK(), adjustment.getSettlement() ? "تسوية رصيد سابق" : "قيد تسوية أجر", true));
+        linearLayout.addView(txt(15.5f, ProfilePage$Companion.getINK(), adjustment.getSettlement() ? "تسوية رصيد سابق" : "قيد تسوية أجر", true));
         String clean = RiderName.INSTANCE.clean(adjustment.getOriginalReference());
         if (clean != null) {
             String clean2 = RiderName.INSTANCE.clean(adjustment.getOriginalCustomer());
-            int muted = ProfilePage.Companion.getMUTED();
+            int muted = ProfilePage$Companion.getMUTED();
             if (clean2 == null || (str2 = " · " + clean2) == null) {
                 str2 = "";
             }
@@ -1381,7 +1381,7 @@ public class OrdersPageSource extends FrameLayout {
             txt$default.setPadding(0, dp(6), 0, 0);
             linearLayout.addView(txt$default);
         }
-        TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage.Companion.getMUTED(), adjustment.getDateText(), false, 8, null);
+        TextView txt$default2 = txt$default((OrdersPage) this, 12.5f, ProfilePage$Companion.getMUTED(), adjustment.getDateText(), false, 8, null);
         txt$default2.setPadding(0, dp(4), 0, 0);
         linearLayout.addView(txt$default2);
         LinearLayout linearLayout2 = new LinearLayout(getContext());
@@ -1409,10 +1409,10 @@ public class OrdersPageSource extends FrameLayout {
     private final View fact(String label, String value) {
         LinearLayout linearLayout = new LinearLayout(getContext());
         linearLayout.setOrientation(1);
-        linearLayout.setBackground(block(ProfilePage.Companion.getSHIFT_BG(), 12.0f));
+        linearLayout.setBackground(block(ProfilePage$Companion.getSHIFT_BG(), 12.0f));
         linearLayout.setPadding(dp(10), dp(10), dp(10), dp(10));
-        linearLayout.addView(txt$default((OrdersPage) this, 11.5f, ProfilePage.Companion.getSECTION(), label, false, 8, null));
-        TextView txt = txt(15.5f, ProfilePage.Companion.getINK(), value, true);
+        linearLayout.addView(txt$default((OrdersPage) this, 11.5f, ProfilePage$Companion.getSECTION(), label, false, 8, null));
+        TextView txt = txt(15.5f, ProfilePage$Companion.getINK(), value, true);
         txt.setPadding(0, dp(4), 0, 0);
         linearLayout.addView(txt);
         return linearLayout;
@@ -1423,8 +1423,8 @@ public class OrdersPageSource extends FrameLayout {
         linearLayout.setOrientation(1);
         linearLayout.setBackground(block(-1, 16.0f));
         linearLayout.setPadding(dp(14), dp(14), dp(14), dp(14));
-        linearLayout.addView(txt(16.0f, ProfilePage.Companion.getINK(), "تعذّر تحميل الطلبات", true));
-        TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage.Companion.getMUTED(), reason, false, 8, null);
+        linearLayout.addView(txt(16.0f, ProfilePage$Companion.getINK(), "تعذّر تحميل الطلبات", true));
+        TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage$Companion.getMUTED(), reason, false, 8, null);
         txt$default.setPadding(0, dp(8), 0, 0);
         linearLayout.addView(txt$default);
         return linearLayout;
@@ -1435,8 +1435,8 @@ public class OrdersPageSource extends FrameLayout {
         linearLayout.setOrientation(1);
         linearLayout.setBackground(block(-1, 16.0f));
         linearLayout.setPadding(dp(14), dp(14), dp(14), dp(14));
-        linearLayout.addView(txt(16.0f, ProfilePage.Companion.getINK(), "لا توجد أوردرات مطابقة", true));
-        TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage.Companion.getMUTED(), filter == OrdersPage.Filter.ACTIVE ? "لا توجد أوردرات نشطة مطابقة للبحث." : "جرّب يومًا آخر أو غيّر البحث.", false, 8, null);
+        linearLayout.addView(txt(16.0f, ProfilePage$Companion.getINK(), "لا توجد أوردرات مطابقة", true));
+        TextView txt$default = txt$default((OrdersPage) this, 13.0f, ProfilePage$Companion.getMUTED(), filter == OrdersPage.Filter.ACTIVE ? "لا توجد أوردرات نشطة مطابقة للبحث." : "جرّب يومًا آخر أو غيّر البحث.", false, 8, null);
         txt$default.setPadding(0, dp(8), 0, 0);
         linearLayout.addView(txt$default);
         return linearLayout;

@@ -113,7 +113,7 @@ public class ShiftAlarmSource {
         boolean canNotify = canNotify(context);
         ArrayList arrayList = new ArrayList(plan.getJobs().size());
         int i = 0;
-        for (ShiftAlarmPlan.Job job : (List<ShiftAlarmPlan.Job>) plan.getJobs()) {
+        for (ShiftAlarmPlan$Job job : (List<ShiftAlarmPlan$Job>) plan.getJobs()) {
             if (job.getAtMillis() > System.currentTimeMillis() && scheduleOne(context, job.getId(), job.getTitle(), job.getAtMillis(), plan.getBinding())) {
                 arrayList.add(String.valueOf(job.getId()));
                 i++;

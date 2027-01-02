@@ -24,7 +24,7 @@ public class PlaceStoreSource {
     protected PlaceStoreSource() {
     }
 
-    public final PlaceStore.Place load(Context context, String key) {
+    public final PlaceStore$Place load(Context context, String key) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(key, "key");
         SharedPreferences prefs = context.getSharedPreferences(PREFS, 0);
@@ -32,7 +32,7 @@ public class PlaceStoreSource {
         if (lat == null) return null;
         Double lng = toDoubleOrNull(prefs.getString(key + "-lng", null));
         if (lng == null) return null;
-        return new PlaceStore.Place(lat.doubleValue(), lng.doubleValue());
+        return new PlaceStore$Place(lat.doubleValue(), lng.doubleValue());
     }
 
     public final String active(Context context) {
@@ -42,7 +42,7 @@ public class PlaceStoreSource {
     }
 
     public final boolean save(Context context, String key,
-            PlaceStore.Place place) {
+            PlaceStore$Place place) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(key, "key");
         Intrinsics.checkNotNullParameter(place, "place");
@@ -85,7 +85,7 @@ public class PlaceStoreSource {
         Log.i(TAG, "place-direction-stopped");
     }
 
-    public final PlaceStore.Place parseLink(String raw) {
+    public final PlaceStore$Place parseLink(String raw) {
         String text = raw != null ? raw.trim() : "";
         if (text.length() == 0) return null;
         Pattern[] patterns = new Pattern[] {
@@ -106,7 +106,7 @@ public class PlaceStoreSource {
             if (!Double.isNaN(latValue) && !Double.isNaN(lngValue)
                     && latValue >= -90.0d && latValue <= 90.0d
                     && lngValue >= -180.0d && lngValue <= 180.0d) {
-                return new PlaceStore.Place(latValue, lngValue);
+                return new PlaceStore$Place(latValue, lngValue);
             }
         }
         return null;

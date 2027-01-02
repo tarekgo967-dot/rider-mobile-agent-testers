@@ -20,7 +20,7 @@ public class PartPlanSource {
     protected PartPlanSource() {
     }
 
-    public final PartPlan.Action action(PartPlan.Part part,
+    public final PartPlan.Action action(PartPlan$Part part,
             long presentBytes) {
         Intrinsics.checkNotNullParameter(part, "part");
         if (presentBytes == part.getSize() && part.getSize() > 0) {
@@ -33,7 +33,7 @@ public class PartPlanSource {
         Intrinsics.checkNotNullParameter(parts, "parts");
         Intrinsics.checkNotNullParameter(hashes, "hashes");
         for (Object item : parts) {
-            PartPlan.Part part = (PartPlan.Part) item;
+            PartPlan$Part part = (PartPlan$Part) item;
             String hash = (String) hashes.get(part.getName());
             if (hash == null) hash = "";
             if (!StringsKt.equals(hash, part.getSha256(), true)) {
@@ -53,7 +53,7 @@ public class PartPlanSource {
         Intrinsics.checkNotNullParameter(present, "present");
         if (parts.isEmpty()) return false;
         for (Object item : parts) {
-            PartPlan.Part part = (PartPlan.Part) item;
+            PartPlan$Part part = (PartPlan$Part) item;
             Long bytes = (Long) present.get(part.getName());
             long presentBytes = bytes != null ? bytes.longValue() : -1L;
             if (PartPlan.INSTANCE.action(part, presentBytes)
@@ -69,7 +69,7 @@ public class PartPlanSource {
         Intrinsics.checkNotNullParameter(present, "present");
         List out = new ArrayList();
         for (Object item : parts) {
-            PartPlan.Part part = (PartPlan.Part) item;
+            PartPlan$Part part = (PartPlan$Part) item;
             Long bytes = (Long) present.get(part.getName());
             long presentBytes = bytes != null ? bytes.longValue() : -1L;
             if (PartPlan.INSTANCE.action(part, presentBytes)
@@ -92,7 +92,7 @@ public class PartPlanSource {
         return "‏الجزء " + shownIndex + " فشل، بنعيده";
     }
 
-    public final String tempName(PartPlan.Part part) {
+    public final String tempName(PartPlan$Part part) {
         Intrinsics.checkNotNullParameter(part, "part");
         return part.getName() + ".tmp";
     }

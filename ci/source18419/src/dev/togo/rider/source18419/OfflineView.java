@@ -45,10 +45,10 @@ public final class OfflineView implements Runnable {
         return Offline102.stale;
     }
 
-    public static OrdersPage.Order makeOrder(JSONObject json) {
+    public static OrdersPage$Order makeOrder(JSONObject json) {
         String id = str(json, "id");
         if (id == null || id.length() == 0) return null;
-        OrdersPage.Order order = new OrdersPage.Order(
+        OrdersPage$Order order = new OrdersPage$Order(
             id,
             str(json, "name"),
             str(json, "ref"),
@@ -141,7 +141,7 @@ public final class OfflineView implements Runnable {
             for (int i = 0; i < array.length(); i++) {
                 JSONObject row = array.optJSONObject(i);
                 if (row == null) continue;
-                OrdersPage.Order order = makeOrder(row);
+                OrdersPage$Order order = makeOrder(row);
                 if (order == null) continue;
                 list.add(order);
             }
@@ -167,7 +167,7 @@ public final class OfflineView implements Runnable {
             Iterator it = orders.iterator();
             int count = 0;
             while (it.hasNext() && count < 300) {
-                OrdersPage.Order order = (OrdersPage.Order) it.next();
+                OrdersPage$Order order = (OrdersPage$Order) it.next();
                 if (order.getDone()) continue;
                 JSONObject row = new JSONObject();
                 putStr(row, "id", order.getId());

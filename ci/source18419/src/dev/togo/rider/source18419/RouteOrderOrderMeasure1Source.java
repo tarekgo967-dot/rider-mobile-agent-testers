@@ -18,8 +18,8 @@ public class RouteOrderOrderMeasure1Source extends Lambda implements Function2 {
         super(2);
     }
 
-    public final Double invoke(RouteOrder.Stop a,
-            RouteOrder.Stop b) {
+    public final Double invoke(RouteOrder$Stop a,
+            RouteOrder$Stop b) {
         Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(b, "b");
         double result;
@@ -38,7 +38,7 @@ public class RouteOrderOrderMeasure1Source extends Lambda implements Function2 {
     }
 
     public Object invoke(Object a0, Object a1) {
-        return invoke((RouteOrder.Stop) a0, (RouteOrder.Stop) a1);
+        return invoke((RouteOrder$Stop) a0, (RouteOrder$Stop) a1);
     }
 
     // 18483: إنشاء INSTANCE منقول من clinit dev.togo.rider.offlinemap.RouteOrder$order$measure$1 بنفس الترتيب

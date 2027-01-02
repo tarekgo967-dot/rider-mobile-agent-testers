@@ -81,7 +81,7 @@ public class ShiftCardSource extends LinearLayout {
         return linearLayout;
     }
 
-    public final void render(ShiftCard.Model model) {
+    public final void render(ShiftCard$Model model) {
         Intrinsics.checkNotNullParameter(model, "model");
         this.body.removeAllViews();
         LinearLayout box = box(-1, -1906972);
@@ -97,7 +97,7 @@ public class ShiftCardSource extends LinearLayout {
             t$default.setPadding(0, dp(4), 0, 0);
             box.addView(t$default);
         }
-        ShiftCard.Badge badge = model.getBadge();
+        ShiftCard$Badge badge = model.getBadge();
         if (badge != null) {
             LinearLayout box2 = box(badge.getBg(), badge.getBorder());
             if (badge.getPill()) {
@@ -121,7 +121,7 @@ public class ShiftCardSource extends LinearLayout {
             }
             return;
         }
-        ShiftCard.Orders orders = model.getOrders();
+        ShiftCard$Orders orders = model.getOrders();
         if (orders != null) {
             this.body.addView(box);
             this.body.addView(ordersBox(orders));
@@ -146,7 +146,7 @@ public class ShiftCardSource extends LinearLayout {
         return t$default;
     }
 
-    private final LinearLayout ordersBox(ShiftCard.Orders orders) {
+    private final LinearLayout ordersBox(ShiftCard$Orders orders) {
         LinearLayout box = box(-1, -1906972);
         TextView t = t(15.0f, this.INK, true);
         t.setText("طلبات المناوبة (" + orders.getCount() + ")");
@@ -184,46 +184,46 @@ public class ShiftCardSource extends LinearLayout {
     }
 
     public final void noPlan() {
-        render(new ShiftCard.Model("لا توجد مناوبة مجدولة حاليًا", -11575957, null, null, null, null, true, 60, null));
+        render(new ShiftCard$Model("لا توجد مناوبة مجدولة حاليًا", -11575957, null, null, null, null, true, 60, null));
     }
 
     public final void beforeStart(int minutesToStart, String startTime, String endTime, int count) {
         Intrinsics.checkNotNullParameter(startTime, "startTime");
         Intrinsics.checkNotNullParameter(endTime, "endTime");
-        render(new ShiftCard.Model(startText(minutesToStart, startTime), 0, startTime + " إلى " + endTime + " · " + count + " طلبًا", null, null, null, false, 122, null));
+        render(new ShiftCard$Model(startText(minutesToStart, startTime), 0, startTime + " إلى " + endTime + " · " + count + " طلبًا", null, null, null, false, 122, null));
     }
 
     public final void lateUnstarted(int minutesPast) {
-        render(new ShiftCard.Model("تأخر البدء " + minutesPast + " دقيقة", -5366756, "لم تبدأ المناوبة بعد", null, null, null, false, 120, null));
+        render(new ShiftCard$Model("تأخر البدء " + minutesPast + " دقيقة", -5366756, "لم تبدأ المناوبة بعد", null, null, null, false, 120, null));
     }
 
     public final void inWindow(String readinessEnd) {
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, null, null, null, false, 122, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, null, null, null, false, 122, null));
     }
 
     public final void inWindowWithOrders(String readinessEnd, List rows, int count) {
         Intrinsics.checkNotNullParameter(rows, "rows");
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, null, new ShiftCard.Orders(count, rows), null, false, 106, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, null, new ShiftCard$Orders(count, rows), null, false, 106, null));
     }
 
     public final void lateAssignment(String readinessEnd) {
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard.Badge("أُسندت الطلبات متأخرة من الإدارة", -1116933, -14398864, -3547921, false, 16, null), null, null, false, 114, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard$Badge("أُسندت الطلبات متأخرة من الإدارة", -1116933, -14398864, -3547921, false, 16, null), null, null, false, 114, null));
     }
 
     public final void prepUnknown(String readinessEnd) {
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard.Badge("غير محسوم بعد", -723466, -11575957, -2695967, true), null, null, false, 114, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard$Badge("غير محسوم بعد", -723466, -11575957, -2695967, true), null, null, false, 114, null));
     }
 
     public final void extensionPending(String readinessEnd) {
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard.Badge("طلب التمديد قيد المراجعة", -2327, -7778281, -998263, false, 16, null), null, null, false, 114, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard$Badge("طلب التمديد قيد المراجعة", -2327, -7778281, -998263, false, 16, null), null, null, false, 114, null));
     }
 
     public final void extensionApproved(String readinessEnd) {
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard.Badge("تمت الموافقة على التمديد", -1181457, -14718157, -4201528, false, 16, null), null, null, false, 114, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard$Badge("تمت الموافقة على التمديد", -1181457, -14718157, -4201528, false, 16, null), null, null, false, 114, null));
     }
 
     public final void extensionRejected(String readinessEnd) {
-        render(new ShiftCard.Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard.Badge("رُفض طلب التمديد", -723466, -11575957, -2695967, false, 16, null), null, null, false, 114, null));
+        render(new ShiftCard$Model("المناوبة قائمة", 0, readinessEnd != null ? "الجاهزية حتى " + readinessEnd : null, new ShiftCard$Badge("رُفض طلب التمديد", -723466, -11575957, -2695967, false, 16, null), null, null, false, 114, null));
     }
 
     public final String startText(int minutes, String startTime) {

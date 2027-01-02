@@ -30,14 +30,14 @@ public class PendingDeliverySource {
                 .apply();
     }
 
-    public final PendingDelivery.Record load(Context context) {
+    public final PendingDelivery$Record load(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         SharedPreferences prefs = context.getSharedPreferences(FILE, 0);
         String orderId = prefs.getString("order_id", null);
         if (orderId == null) {
             return null;
         }
-        return new PendingDelivery.Record(orderId,
+        return new PendingDelivery$Record(orderId,
                 prefs.getLong("version", -1L), prefs.getLong("due_minor", 0L),
                 prefs.getLong("at", 0L));
     }

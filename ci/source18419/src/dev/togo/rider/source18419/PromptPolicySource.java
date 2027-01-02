@@ -45,17 +45,17 @@ public class PromptPolicySource {
         return 0 <= ageMs && ageMs < 5001 && !Double.isInfinite(accuracyMeters) && !Double.isNaN(accuracyMeters) && accuracyMeters >= 0.0d && accuracyMeters <= 50.0d && hasFix;
     }
 
-    public final PromptPolicy.Prompt offer(String route, String step, double stepStartMeters, double positionMeters, long nowMs, long fixAgeMs, double accuracyMeters, boolean hasFix) {
+    public final PromptPolicy$Prompt offer(String route, String step, double stepStartMeters, double positionMeters, long nowMs, long fixAgeMs, double accuracyMeters, boolean hasFix) {
         Intrinsics.checkNotNullParameter(route, "route");
         Intrinsics.checkNotNullParameter(step, "step");
         int level = level(stepStartMeters - positionMeters);
         if (!fixValid(fixAgeMs, accuracyMeters, hasFix) || level == 0) {
             return null;
         }
-        return new PromptPolicy.Prompt(route, step, level, stepStartMeters, nowMs);
+        return new PromptPolicy$Prompt(route, step, level, stepStartMeters, nowMs);
     }
 
-    public final boolean canPlay(PromptPolicy.Prompt prompt, String route, String step, double positionMeters, long nowMs, long fixAgeMs, double accuracyMeters, boolean hasFix) {
+    public final boolean canPlay(PromptPolicy$Prompt prompt, String route, String step, double positionMeters, long nowMs, long fixAgeMs, double accuracyMeters, boolean hasFix) {
         Intrinsics.checkNotNullParameter(route, "route");
         Intrinsics.checkNotNullParameter(step, "step");
         if (prompt == null) {

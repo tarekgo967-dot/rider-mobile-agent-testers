@@ -21,19 +21,19 @@ public class SessionRecoverySource {
     protected SessionRecoverySource() {
     }
 
-    public final SessionRecovery.Outcome decide(String source,
+    public final SessionRecovery$Outcome decide(String source,
             Function0 refresh) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(refresh, "refresh");
         String jwt = (String) refresh.invoke();
         if (jwt != null) {
             Log.i(TAG, "session-retry ok source=" + source);
-            return new SessionRecovery.Outcome(
+            return new SessionRecovery$Outcome(
                     SessionRecovery.Decision.RETRY, jwt);
         }
         Log.w(TAG, "session-refused source=" + source
                 + " action=sign-in keep=1");
-        return new SessionRecovery.Outcome(SessionRecovery.Decision.SIGN_IN,
+        return new SessionRecovery$Outcome(SessionRecovery.Decision.SIGN_IN,
                 null);
     }
 

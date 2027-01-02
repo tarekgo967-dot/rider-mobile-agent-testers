@@ -22,7 +22,7 @@ public class RouteProjectorSource {
         protected RouteProjectorSource() {
     }
 
-    public static /* synthetic */ RouteProjector.Fix project$default(RouteProjector routeProjector, double lat, double lng, BrouterRoute route, int fromIndex, int windowSegments, int mask, Object obj) {
+    public static /* synthetic */ RouteProjector$Fix project$default(RouteProjector routeProjector, double lat, double lng, BrouterRoute route, int fromIndex, int windowSegments, int mask, Object obj) {
         if ((mask & 8) != 0) {
             fromIndex = 0;
         }
@@ -32,7 +32,7 @@ public class RouteProjectorSource {
         return routeProjector.project(lat, lng, route, fromIndex, windowSegments);
     }
 
-    public final RouteProjector.Fix project(double lat, double lng, BrouterRoute route, int fromIndex, int windowSegments) {
+    public final RouteProjector$Fix project(double lat, double lng, BrouterRoute route, int fromIndex, int windowSegments) {
         Intrinsics.checkNotNullParameter(route, "route");
         if (Double.isInfinite(lat) || Double.isNaN(lat) || Double.isInfinite(lng) || Double.isNaN(lng)) {
             return null;
@@ -42,14 +42,14 @@ public class RouteProjectorSource {
             return null;
         }
         int coerceIn = RangesKt.coerceIn(fromIndex, 0, points.size() - 2);
-        RouteProjector.Fix scan = scan(lat, lng, route, coerceIn, RangesKt.coerceAtMost(coerceIn + windowSegments, points.size() - 2));
+        RouteProjector$Fix scan = scan(lat, lng, route, coerceIn, RangesKt.coerceAtMost(coerceIn + windowSegments, points.size() - 2));
         return (scan == null || scan.getOffRouteMeters() > 50.0d) ? scan(lat, lng, route, 0, points.size() - 2) : scan;
     }
 
-    private final RouteProjector.Fix scan(double lat, double lng, BrouterRoute route, int from, int to) {
+    private final RouteProjector$Fix scan(double lat, double lng, BrouterRoute route, int from, int to) {
         int i;
         int i2 = from;
-        RouteProjector.Fix fix = null;
+        RouteProjector$Fix fix = null;
         if (to < i2) {
             return null;
         }
@@ -75,7 +75,7 @@ public class RouteProjectorSource {
                 } else {
                     double d4 = cumulativeMeters[i2];
                     i = i3;
-                    fix = new RouteProjector.Fix(i2, hypot, d4 + ((cumulativeMeters[i3] - d4) * coerceIn), latLng.getLat() + ((latLng2.getLat() - latLng.getLat()) * coerceIn), latLng.getLng() + ((latLng2.getLng() - latLng.getLng()) * coerceIn));
+                    fix = new RouteProjector$Fix(i2, hypot, d4 + ((cumulativeMeters[i3] - d4) * coerceIn), latLng.getLat() + ((latLng2.getLat() - latLng.getLat()) * coerceIn), latLng.getLng() + ((latLng2.getLng() - latLng.getLng()) * coerceIn));
                 }
                 if (i2 == to) {
                     break;
@@ -87,7 +87,7 @@ public class RouteProjectorSource {
         return fix;
     }
 
-    public final boolean offRoute(int consecutiveOutside, double remainingMeters, double speedMetersPerSecond, double corridorMeters, RouteProjector.Fix fix) {
+    public final boolean offRoute(int consecutiveOutside, double remainingMeters, double speedMetersPerSecond, double corridorMeters, RouteProjector$Fix fix) {
         Intrinsics.checkNotNullParameter(fix, "fix");
         return fix.getOffRouteMeters() > corridorMeters && consecutiveOutside >= 3 && remainingMeters > 60.0d && speedMetersPerSecond >= 1.5d;
     }

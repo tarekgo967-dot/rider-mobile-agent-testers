@@ -87,7 +87,7 @@ public final class RemainingSmall18482Source {
         }
 
         public static List rows(HarnessOrders self) {
-            OrdersPage.Order first = new OrdersPage.Order(
+            OrdersPage$Order first = new OrdersPage$Order(
                     "hx-1", "\u0639\u0645\u064a\u0644 \u062a\u062c\u0631\u064a\u0628\u064a \u0643\u0627\u0645\u0644",
                     "HX-1", "\u0632\u0648\u0646 \u0627\u0644\u062a\u062c\u0631\u0628\u0629",
                     "\u0634\u0627\u0631\u0639 \u0627\u0644\u062a\u062c\u0631\u0628\u0629\u060c \u0627\u0644\u0645\u0639\u0627\u062f\u064a",
@@ -97,7 +97,7 @@ public final class RemainingSmall18482Source {
                     "\u0637\u0631\u062f \u0648\u0627\u062d\u062f \u2014 2 \u0643\u064a\u0644\u0648",
                     "01000000001", Long.valueOf(12550L), "cod", null,
                     false, null, null, 15728640, null);
-            OrdersPage.Order second = new OrdersPage.Order(
+            OrdersPage$Order second = new OrdersPage$Order(
                     "hx-2", "\u0639\u0645\u064a\u0644 \u0645\u0646 \u063a\u064a\u0631 \u0645\u0648\u0642\u0639",
                     "HX-2", null,
                     "\u0639\u0646\u0648\u0627\u0646 \u0628\u0644\u0627 \u0625\u062d\u062f\u0627\u062b\u064a\u0627\u062a",
@@ -107,12 +107,12 @@ public final class RemainingSmall18482Source {
                     null, Long.valueOf(8000L), "cod", null, false, null,
                     null,
                     15736832, null);
-            OrdersPage.Order third = new OrdersPage.Order(
+            OrdersPage$Order third = new OrdersPage$Order(
                     "hx-3", null, null, null, null, null, null, false,
                     null, Double.valueOf(30.05), Double.valueOf(31.24),
                     null, null, null, null, null, null, null, null,
                     null, null, false, null, null, 15736832, null);
-            return CollectionsKt.listOf(new OrdersPage.Order[]{
+            return CollectionsKt.listOf(new OrdersPage$Order[]{
                     first, second, third});
         }
     }
@@ -153,7 +153,7 @@ public final class RemainingSmall18482Source {
     }
 
     public static final class LocalTileArchiveCompanionSmall {
-        public static LocalTileArchive.Opened openAsset(
+        public static LocalTileArchive$Opened openAsset(
                 LocalTileArchive.Companion self, AssetManager assets)
                 throws java.io.IOException {
             AssetFileDescriptor openFd = assets.openFd("egypt.pmtiles");
@@ -162,7 +162,7 @@ public final class RemainingSmall18482Source {
                     openFd.getFileDescriptor()).getChannel();
             Intrinsics.checkNotNullExpressionValue(channel,
                     "getChannel(...)");
-            return new LocalTileArchive.Opened(channel,
+            return new LocalTileArchive$Opened(channel,
                     openFd.getStartOffset(), openFd.getLength(), openFd);
         }
     }
@@ -318,7 +318,7 @@ public final class RemainingSmall18482Source {
             LatLngBounds.Builder builder = new LatLngBounds.Builder();
             Iterator iterator = stops.iterator();
             while (iterator.hasNext()) {
-                StopPins.Stop stop = (StopPins.Stop) iterator.next();
+                StopPins$Stop stop = (StopPins$Stop) iterator.next();
                 builder.include(new LatLng(stop.getLat(),
                         stop.getLng()));
             }

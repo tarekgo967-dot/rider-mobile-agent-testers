@@ -74,7 +74,7 @@ public final class PartialView implements TextWatcher {
     }
 
     public static void fields(Context context, LinearLayout parent,
-                              String decision, OrdersPage.Order order) {
+                              String decision, OrdersPage$Order order) {
         Partial102.decision = decision;
         Partial102.cash = null;
         Partial102.prepaid = false;

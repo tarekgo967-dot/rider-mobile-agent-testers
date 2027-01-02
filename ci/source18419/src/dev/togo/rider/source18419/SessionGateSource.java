@@ -27,7 +27,7 @@ public class SessionGateSource {
                 Log.i(TAG, "session-refresh reuse current=1");
                 return jwt;
             }
-            AuthClient.Identity identity = new AuthClient(context)
+            AuthClient$Identity identity = new AuthClient(context)
                     .readIdentity(context);
             String refreshed = identity.getJwt();
             if (refreshed != null

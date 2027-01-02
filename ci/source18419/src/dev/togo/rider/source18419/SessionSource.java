@@ -120,7 +120,7 @@ public class SessionSource {
         return nonEmptyOrNull(prefs(context).getString(REFRESH, null));
     }
 
-    public final Session.Renew renew(String jwt, long arrivalMillis,
+    public final Session$Renew renew(String jwt, long arrivalMillis,
             long nowMillis) {
         long iat = -1L;
         long exp = -1L;
@@ -154,9 +154,9 @@ public class SessionSource {
             long ttl = exp - iat;
             String basis = iatFromJwt ? "exp_minus_iat"
                 : "exp_minus_arrival";
-            return new Session.Renew((iat + ttl / 2L) * 1000L, ttl, basis);
+            return new Session$Renew((iat + ttl / 2L) * 1000L, ttl, basis);
         }
-        return new Session.Renew(nowMillis + 0x927c0L, -1L,
+        return new Session$Renew(nowMillis + 0x927c0L, -1L,
             "no-exp-10min");
     }
 
