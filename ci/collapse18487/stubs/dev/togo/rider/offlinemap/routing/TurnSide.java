@@ -1,0 +1,24 @@
+package dev.togo.rider.offlinemap.routing;
+
+import kotlin.enums.EnumEntries;
+import kotlin.enums.EnumEntriesKt;
+
+/**
+ * 18445: نقل enum TurnSide من smali إلى سورس Java مترجم بنفس الاسم
+ * الكامل وترتيب الثوابت حرفيًا من clinit الأصلي (الترتيب بيحكم
+ * ordinal في WhenMappings) ونفس values/valueOf وgetEntries و$ENTRIES.
+ * ملف smali اتحذف والكلاس بييجي من classes5.dex؛ $ENTRIES مش
+ * synthetic في السورس (فرق ميتاداتا بس، بلا أثر وظيفي).
+ * الملف ساكن في stubs/ لأن ده مكان الـstub القديم في ريبو CI
+ * (الكوميت upsert بس بلا حذف)، لكنه سورس حقيقي وبيتdex صراحةً
+ * في خطوة d8، مش stub تجميع.
+ */
+public enum TurnSide {
+    LEFT, RIGHT, NONE;
+
+    private static final EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
+
+    public static EnumEntries getEntries() {
+        return $ENTRIES;
+    }
+}
